@@ -121,7 +121,7 @@ Firebase का free (Spark) plan शुरुआत के लिए काफ�
 
 ## Paid chat: 5 मिनट free, फिर ₹2 / ₹5 / ₹7 प्रति मिनट, और Expert session booking
 
-- **Paid शुरू करना:** Team dashboard → Settings → "Chat is free" का ✔ **हटाएँ** → Save। अब हर student को पहले 5 मिनट free, फिर प्रति मिनट।
+- **Free ↔ Paid (बिना code बदले):** Team dashboard → Settings → सबसे ऊपर "💬 Chat mode": 🎁 FREE chat या 💰 PAID chat चुनें → नीचे Save। अब हर student को पहले 5 मिनट free, फिर प्रति मिनट।
 - **प्रति मिनट दाम (Chat):** Class 10/12 = ₹2, Graduation के बाद = ₹5, Professional/बाकी = ₹7। Settings की "Live rate" table में यही भरें (पहले से 5/10/20 भरा हो तो बदलकर 2/5/7 करें) → Save।
 - 5 मिनट ख़त्म होने पर student को "⏱ Chat जारी रखें ₹2/min" का button दिखता है। Yes करते ही हर मिनट wallet से पैसे कटते हैं; student कभी भी रोक सकता है।
 - **Expert session:** हर expert अपनी session fee और मिनट (15–60) ख़ुद अपने Expert dashboard में रखता है (या आप Experts → Edit में भरें)। Student profile पर "Book session ₹X" दबाता है → Yes → wallet से पूरी fee तुरंत कटती है और chat सीधे उसी expert से जुड़ जाती है, उतने मिनट के लिए।

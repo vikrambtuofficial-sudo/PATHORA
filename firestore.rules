@@ -93,7 +93,7 @@ service cloud.firestore {
     // अभी "Chat पूरी तरह free" mode (site/settings.freeChat, default true): समय की कोई सीमा नहीं
     function siteFree() {
       let p = /databases/$(database)/documents/site/settings;
-      return exists(p) ? get(p).data.get('freeChat', false) == true : false;
+      return exists(p) ? get(p).data.get('freeChat', true) == true : true;
     }
     // प्रति मिनट दाम category से (Settings में बदल सकते हैं): 10/12 ₹2, Graduate ₹5, बाकी ₹7
     function catRate(cat, kind) {

@@ -581,7 +581,7 @@ const price=(cat,kind)=>pick('prices',DEF_PRICE,cat,kind);
 const rate=(cat,kind)=>pick('rates',DEF_RATE,cat,kind);
 /* पहली मुफ़्त Chat: सिर्फ़ FM() मिनट (Settings में बदल सकते हैं, default 5) */
 /* अभी Chat पूरी तरह free (Settings से बदल सकते हैं) */
-const FREE=()=>site.freeChat===true;
+const FREE=()=>site.freeChat!==false;
 const freeLbl=()=>FREE()?T('Chat FREE','Chat मुफ़्त'):T(`First ${FM()} min FREE`,`पहले ${FM()} मिनट मुफ़्त`);
 const FM=()=>{const n=Math.round(+site.freeMin);return n>=1&&n<=60?n:5};
 const freeEnd=c=>c?.sessKind==='sess'?(c.sessGo?c.sessGo+(+c.sessMin||0)*60000:(c.sessAt||0)+7*86400000):(c?.sessAt||0)+FM()*60000;
@@ -1776,6 +1776,10 @@ function drawSettings(){
   const pl=plans().map(p=>[p.n,p.price,p.days,(p.pts||[]).join('; ')].join(' | ')).join('\n');
   const grid=(pre,fn,max)=>`<div class="prices">${CATS.map(([k,i,t])=>`<div><b>${i} ${L(t)}</b><label>${pre==='rt'?'⏱':'💬'} Chat <input class="in" id="${pre}-${k}-chat" inputmode="numeric" maxlength="${max}" value="${fn(k,'chat')}"></label><label>📹 Video <input class="in" id="${pre}-${k}-video" inputmode="numeric" maxlength="${max}" value="${fn(k,'video')}"></label></div>`).join('')}</div>`;
   B.innerHTML=`<div class="panel" style="margin-top:12px"><h3>⚙️ ${T('Settings','सेटिंग्स')}</h3><p class="note">${T('Students see this on the chat and wallet pages.','ये जानकारी छात्रों को Chat और Wallet पेज पर दिखती है।')}</p>
+  <div class="paysw"><b>💬 ${T('Chat mode','Chat का तरीका')}</b>
+   <label class="pso ${FREE()?'on':''}"><input type="radio" name="s-mode" id="s-free" value="free" ${FREE()?'checked':''}> 🎁 <span><b>${T('FREE chat','मुफ़्त Chat')}</b><small>${T('No time limit, no payment, prices hidden. (Now)','कोई समय सीमा नहीं, कोई payment नहीं, दाम छुपे। (अभी)')}</small></span></label>
+   <label class="pso ${FREE()?'':'on'}"><input type="radio" name="s-mode" value="paid" ${FREE()?'':'checked'}> 💰 <span><b>${T('PAID chat','Paid Chat')}</b><small>${T('First free minutes, then per-minute rate from the wallet (rates below). Experts\' special sessions can be booked.','पहले कुछ मिनट मुफ़्त, फिर wallet से प्रति मिनट (दाम नीचे)। Experts के Special सेशन book हो सकते हैं।')}</small></span></label>
+   <p class="m" style="margin:6px 0 0">${T('Change any time and press Save. No code change needed.','कभी भी बदलें और Save दबाएँ। Code बदलने की ज़रूरत नहीं।')}</p></div>
   <div class="form" style="margin-top:12px">
    <div><label class="f" for="s-ph">📞 ${T('Number for calls','Call के लिए नंबर')}</label><input class="in" id="s-ph" inputmode="numeric" maxlength="10" value="${esc(site.phone)}"></div>
    <div><label class="f" for="s-wa">${T('WhatsApp number','WhatsApp नंबर')}</label><input class="in" id="s-wa" inputmode="numeric" maxlength="10" value="${esc(site.wa)}"></div>
@@ -1785,7 +1789,6 @@ function drawSettings(){
    <div class="full"><label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" id="s-ai" style="width:20px;height:20px" ${site.aiOn?'checked':''}> 🤖 ${T('Pathora AI answers when the team is offline','टीम offline हो तो Pathora AI जवाब दे')}</label>
     <p class="note" style="margin-top:6px">${T('Uses Google Gemini through Firebase AI Logic (free tier). Turn on only after enabling AI Logic in the Firebase console (see SETUP.md). AI answers only "After graduation" and "Professional" students, max 25 replies a day per student. The team shows as Online while this dashboard is open.','Firebase AI Logic से Google Gemini (free tier)। Firebase Console में AI Logic चालू करने के बाद ही on करें (SETUP.md देखें)। AI सिर्फ़ "Graduation के बाद" और "Professional" वाले छात्रों को जवाब देता है, हर छात्र को दिन में 25 तक। यह dashboard खुला रहने तक टीम Online दिखती है।')}</p>
     <label class="f" for="s-aim" style="margin-top:8px">${T('AI model','AI model')}</label><input class="in" id="s-aim" maxlength="60" placeholder="gemini-2.5-flash" value="${esc(site.aiModel||'')}"></div>
-   <div class="full"><label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" id="s-free" style="width:20px;height:20px" ${FREE()?'checked':''}> 🎁 ${T('Chat is completely FREE for now (no time limit, no payment, prices hidden)','अभी Chat पूरी तरह मुफ़्त (कोई समय सीमा नहीं, कोई payment नहीं, दाम छुपे)')}</label></div>
    <div><label class="f" for="s-fm">🎁 ${T('Free minutes for the first chat','पहली Chat के मुफ़्त मिनट')}</label><input class="in" id="s-fm" type="number" min="1" max="60" value="${FM()}"></div>
    <div class="full"><label class="f">⏱ ${T('Live price (₹ per minute, from wallet). Each expert can also have their own price (Experts → Edit).','Live का दाम (₹ प्रति मिनट, Wallet से कटता है)। हर expert का अपना दाम भी रख सकते हैं (Experts → Edit)।')}</label>${grid('rt',rate,5)}</div>
    <div class="full"><label class="f">📦 ${T('Full session price (₹)','पूरे सेशन का दाम (₹)')} <small>(${T('first chat minutes are free','पहले मुफ़्त मिनट अलग')})</small></label>${grid('pr',price,6)}</div>
