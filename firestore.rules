@@ -215,8 +215,9 @@ service cloud.firestore {
       allow read: if true;
       allow write: if isAdmin();
       // Expert ख़ुद को Live / Offline कर सके (ज़्यादा से ज़्यादा 4 घंटे)
-      allow update: if isExpertOf(id) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['liveUntil'])
-        && request.resource.data.liveUntil is int && request.resource.data.liveUntil <= request.time.toMillis() + 4 * 3600000;
+      allow update: if isExpertOf(id) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['liveUntil', 'busyUntil'])
+        && request.resource.data.get('liveUntil', 0) is int && request.resource.data.get('liveUntil', 0) <= request.time.toMillis() + 4 * 3600000
+        && request.resource.data.get('busyUntil', 0) is int && request.resource.data.get('busyUntil', 0) <= request.time.toMillis() + 30 * 60000;
     }
     // Expert बनने की application (Registration → Documents → Interview → Probation → Live)
     match /apply/{uid} {
@@ -224,6 +225,16 @@ service cloud.firestore {
       allow delete: if isAdmin();
       allow create, update: if isAdmin() || (signedIn() && request.auth.uid == uid && validApply()
         && (resource == null ? request.resource.data.status == 'new' : request.resource.data.status == resource.data.status));
+    }
+    // Session गिनती: expert के जवाब के बाद छात्र का एक record (हर छात्र-expert जोड़ी एक बार)
+    match /sess/{id} {
+      allow read: if true;
+      allow delete: if isAdmin();
+      allow create: if signedIn() && request.resource.data.keys().hasOnly(['consId', 'uid', 'at'])
+        && request.resource.data.uid == request.auth.uid && id == request.auth.uid + '_' + request.resource.data.consId
+        && request.resource.data.consId is string && chatCons(request.auth.uid) == request.resource.data.consId
+        && 'seenE' in get(/databases/$(database)/documents/chats/$(request.auth.uid)).data
+        && request.resource.data.at is int;
     }
     // छात्र अपने expert को rating दे (सिर्फ़ उसी expert को जिससे chat हुई)
     match /reviews/{id} {

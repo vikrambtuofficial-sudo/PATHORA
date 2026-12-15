@@ -82,7 +82,7 @@ const digits=v=>String(v||'').replace(/\D/g,'').slice(-10);
 
 let fbApp=null,db=null,uid=null,me=null,isTeam=false,ready=false,myX=null;
 let mine={enq:undefined,rep:undefined,chat:null,sub:null,pay:null,wallet:undefined,intake:undefined},subbed=[];
-let reviews={},site={},cons=null,chat={msgs:null,unsub:null,draft:'',sel:{cat:'',topic:'',kind:'',amt:0,cons:null,want:''}},conQ={f:'all',q:''},planSel=-1;
+let reviews={},sessN={},sessMine=new Set(),site={},cons=null,chat={msgs:null,unsub:null,draft:'',sel:{cat:'',topic:'',kind:'',amt:0,cons:null,want:''}},conQ={f:'all',q:''},planSel=-1;
 let team={rows:null,err:null,filter:'all',q:'',tab:'enq',inbox:null,inUnsub:null,cid:null,cmsgs:null,cUnsub:null,wUnsub:null,cwallet:undefined,subs:null,pays:null};
 let form={svc:'career',ints:[],pref:null};
 let teamAt=0,aiBusy=false;
@@ -119,6 +119,7 @@ if(configured){
   auth=getAuth(app);auth.languageCode=LANG;
   db=makeDb(getFirestore(app));
   // सबके लिए खुली जानकारी: सेटिंग्स (फ़ोन, UPI, दाम) और Consultants
+  db.collection('sess').onSnapshot(q=>{const N={},M=new Set();q.docs.forEach(d=>{const x=d.data();N[x.consId]=(N[x.consId]||0)+1;M.add(d.id)});sessN=N;sessMine=M;if(['experts','call'].includes(route()))drawCons();if(route()==='expert')softRender()},()=>{});
   db.collection('reviews').onSnapshot(q=>{const R={};q.docs.forEach(d=>{const x=d.data();(R[x.consId]=R[x.consId]||[]).push(x)});Object.values(R).forEach(a=>a.sort((x,y)=>(y.at||0)-(x.at||0)));reviews=R;if(['experts','call'].includes(route()))drawCons();if(route()==='expert')softRender();if(route()==='chat')drawRate()},()=>{});
   db.doc('presence/team').onSnapshot(s=>{teamAt=+(s.exists&&s.data().at)||0;updOnline()},()=>{});
   db.doc('site/settings').onSnapshot(s=>{site=s.exists?s.data():{};nav();if(['plans','chat','my','','experts','call'].includes(route()))softRender()},()=>{});
@@ -610,7 +611,7 @@ function vCons(){
 /* Expert की profile */
 function onlineTag(){return teamOnline()?`<span class="onl on">● ${T('Online now','अभी Online')}</span>`:site.aiOn?`<span class="onl ai">🤖 ${T('Offline · AI answers now','Offline · अभी AI जवाब देगा')}</span>`:`<span class="onl">○ ${T('Offline · replies soon','Offline · जल्द जवाब')}</span>`}
 function updOnline(){$$('.tonl').forEach(e=>e.innerHTML=onlineTag());if(route()==='chat')drawChatHead()}
-setInterval(()=>{if(document.hidden)return;updOnline()},30000);
+setInterval(()=>{if(document.hidden)return;updOnline();if(['experts','call'].includes(route()))drawCons()},30000);
 function vExpert(){
   const id=decodeURIComponent(location.hash.split('/')[1]||''),c=(cons||[]).find(x=>x.id===id);
   const back=`<a class="back" href="#experts">← ${T('All experts','सभी Experts')}</a>`;
@@ -619,9 +620,9 @@ function vExpert(){
   return `<div class="wrap pg">${back}
   <div class="panel xprof" style="text-align:center"><div class="bigav">${avatar(c)}</div>
    <h2 style="margin:10px 0 2px">${esc(c.name)} <i class="tick">✓</i></h2><div>${starTxt(c.id)}</div>${c.title?`<p class="m" style="margin:0">${esc(c.title)}</p>`:''}
-   <div style="margin:6px 0">${consLive(c)?`<span class="onl on">● ${T('Live now: connect directly','अभी Live: सीधे जुड़ें')}</span>`:`<span class="tonl">${onlineTag()}</span>`}</div>
+   <div style="margin:6px 0">${consStat(c)}${consBusy(c)?`<div class="m" style="font-size:13px">${T('In another chat. You can still send a message; they will reply soon.','अभी दूसरी Chat में हैं। आप message भेज सकते हैं; जल्द जवाब देंगे।')}</div>`:''}</div>
    <div class="chips" style="justify-content:center;margin-top:8px">${(c.fields||[]).map(f=>`<button class="chip" data-hf="${esc(f)}">${esc(FLN(f))}</button>`).join('')}</div>
-   <div class="pstats">${c.exp?`<div><b>${esc(c.exp)}</b><span>${T('years exp.','साल अनुभव')}</span></div>`:''}${c.langs?`<div><b>${esc(c.langs)}</b><span>${T('languages','भाषाएँ')}</span></div>`:''}${c.city?`<div><b>${esc(c.city)}</b><span>${T('city','शहर')}</span></div>`:''}</div>
+   <div class="pstats">${sessOf(c)?`<div><b>${sessOf(c)}</b><span>${T('sessions','सेशन')}</span></div>`:''}${c.exp?`<div><b>${esc(c.exp)}</b><span>${T('years exp.','साल अनुभव')}</span></div>`:''}${c.langs?`<div><b>${esc(c.langs)}</b><span>${T('languages','भाषाएँ')}</span></div>`:''}${c.city?`<div><b>${esc(c.city)}</b><span>${T('city','शहर')}</span></div>`:''}</div>
    ${c.about?`<p style="text-align:left;margin-top:14px">${esc(c.about)}</p>`:''}
    ${(reviews[c.id]||[]).length?`<div class="revs"><b>⭐ ${T('Reviews','Reviews')}</b>${(reviews[c.id]||[]).slice(0,5).map(r=>`<div class="rev"><span class="stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</span> <b>${esc(r.name||'')}</b>${r.text?`<p>${esc(r.text)}</p>`:''}</div>`).join('')}</div>`:''}
    <div class="prow paid"><span>⏱ Live Chat</span><b>${rupee(consRate(c,'chat'))}<small>${T('/min','/मिनट')}</small></b></div>
@@ -649,12 +650,17 @@ function drawCons(){
     :all.length?`<div class="panel empty">${T('No expert found for this field / search. Chat with the Pathora team and we will connect you to the right person.','इस field / खोज में अभी कोई Consultant नहीं है। Pathora टीम से Chat कीजिए, हम आपको सही व्यक्ति से जोड़ेंगे।')}</div>${conQ.f!=='all'||q?team1:''}`:'');
 }
 function photoUrl(u){if(!httpsOk(u))return '';const m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{10,})/);return m?'https://lh3.googleusercontent.com/d/'+m[1]:u}
+const consBusy=c=>!!c&&(+c.busyUntil||0)>Date.now();
+const sessOf=c=>(+c.done||0)+(sessN[c.id]||0);
+const sessTxt=c=>{const n=sessOf(c);return n?`<span class="sessn">${n} ${n===1?T('session','सेशन'):T('sessions','सेशन')}</span>`:''};
+const consStat=c=>consBusy(c)?`<span class="cst busy">● ${T('Busy','Busy')}</span>`:consLive(c)?`<span class="cst av1">● ${T('Available','उपलब्ध')}</span>`:`<span class="cst off">● ${T('Offline','Offline')}</span>`;
 const rStat=id=>{const a=reviews[id]||[];return a.length?{avg:a.reduce((x,y)=>x+y.stars,0)/a.length,n:a.length}:null};
 const starTxt=id=>{const r=rStat(id);return r?`<span class="stars">★ ${r.avg.toFixed(1)} <small>(${r.n})</small></span>`:`<span class="stars new">✨ ${T('New','नए')}</span>`};
 function drawRate(){
   const E=$('#crate');if(!E)return;
   const c=mine.chat||{},cid=c.consId,cc=consById(cid);
   if(!uid||!cid||!cc||!(chat.msgs||[]).some(m=>m.by==='e')){E.innerHTML='';return}
+  if(!sessMine.has(uid+'_'+cid)){sessMine.add(uid+'_'+cid);db.doc('sess/'+uid+'_'+cid).set({consId:cid,uid,at:Date.now()}).catch(()=>{})}
   if(E.querySelector('#ratef:focus-within'))return;
   const old=(reviews[cid]||[]).find(x=>x.uid===uid),st=chat.rs||old?.stars||0;
   E.innerHTML=`<form id="ratef" class="panel" style="margin-bottom:14px"><b>⭐ ${T('Rate','Rating दें')}: ${esc(cc.name)}</b>${old?` <span class="m">· ${T('thank you!','धन्यवाद!')}</span>`:''}
@@ -673,9 +679,9 @@ function avatar(c){
   const ini=esc(String(c.name||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase()),p=photoUrl(c.photo);
   return `<span class="av">${ini}${p?`<img src="${esc(p)}" alt="" loading="lazy" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span>`;
 }
-const consCard=(c,call)=>`<div class="ec"><a class="el" href="#expert/${esc(c.id)}" style="text-decoration:none;color:inherit">${avatar(c)}${c.city?`<span class="m">${esc(c.city)}</span>`:''}</a>
- <div class="em"><a href="#expert/${esc(c.id)}" style="text-decoration:none;color:inherit"><b>${esc(c.name)} <i class="tick">✓</i></b></a> ${starTxt(c.id)}${consLive(c)?`<div><span class="onl on">● ${T('Live now','अभी Live')}</span></div>`:''}<div class="m">${esc((c.fields||[]).map(FLN).join(', '))}</div>${c.langs?`<div class="m">${esc(c.langs)}</div>`:''}
- ${c.exp?`<div class="m">${T('Exp','अनुभव')}: ${esc(c.exp)} ${T('years','साल')}</div>`:''}${c.title?`<div class="m">${esc(c.title)}</div>`:''}
+const consCard=(c,call)=>`<div class="ec"><a class="el" href="#expert/${esc(c.id)}" style="text-decoration:none;color:inherit">${avatar(c)}${starTxt(c.id)}${sessTxt(c)}</a>
+ <div class="em"><a href="#expert/${esc(c.id)}" style="text-decoration:none;color:inherit"><b>${esc(c.name)} <i class="tick">✓</i></b></a><div>${consStat(c)}</div><div class="m">${esc((c.fields||[]).map(FLN).join(', '))}</div>${c.langs?`<div class="m">${esc(c.langs)}</div>`:''}
+ ${c.exp?`<div class="m">${T('Exp','अनुभव')}: ${esc(c.exp)} ${T('years','साल')}</div>`:''}${c.title?`<div class="m">${esc(c.title)}</div>`:''}${c.city?`<div class="m">📍 ${esc(c.city)}</div>`:''}${FREE()?`<div class="freetag">FREE</div>`:''}
  <div class="rate">${rupee(consRate(c,call?'video':'chat'))}${T('/min','/मिनट')} ${per5(consRate(c,call?'video':'chat'))}</div></div>
  <button class="btn ok ${consLive(c)?'livebtn':''}" data-${call?'ccall':'cchat'}="${esc(c.id)}">${consLive(c)?'⚡ '+T('Connect now','अभी जुड़ें'):call?T('Call','Call'):T('Chat','Chat')}</button>
  ${c.about?`<p class="m about">${esc(c.about)}</p>`:''}${(!mine.chat?.freeUsed||FREE())&&!call?`<div class="offer">🎁 ${freeLbl()}</div>`:''}</div>`;
@@ -710,6 +716,7 @@ function openConsEd(id){
    <div><label class="f" for="c-rv">📹 ${T('Own video rate ₹/min','अपना Video दाम ₹/मिनट')}</label><input class="in" id="c-rv" inputmode="numeric" maxlength="5" value="${esc(c.rVideo||'')}"></div>
    <div class="full"><label class="f" for="c-about">${T('About','परिचय')} <small>(${T('shown to students','छात्रों को दिखेगा')})</small></label><textarea class="in" id="c-about" maxlength="500">${esc(c.about)}</textarea></div>
    <div class="full"><label class="f" for="c-photo">${T('Photo link','फ़ोटो link')} <small>(${T('leave blank to show initials','ख़ाली छोड़ें तो नाम के अक्षर दिखेंगे')})</small></label><input class="in" id="c-photo" maxlength="400" placeholder="https://drive.google.com/file/d/..." value="${esc(c.photo)}"><p class="note" style="margin-top:6px">${T('Photo on Google Drive → Share → "Anyone with the link" → Copy link.','Google Drive पर फ़ोटो → Share → "Anyone with the link" → Copy link।')}</p></div>
+   <div><label class="f" for="c-done">${T('Sessions done before Pathora','Pathora से पहले के सेशन')} <small>(${T('added to the count','गिनती में जुड़ेंगे')})</small></label><input class="in" id="c-done" inputmode="numeric" maxlength="6" value="${esc(c.done||'')}"></div>
    <div><label class="f" for="c-order">${T('Order','क्रम')} <small>(${T('smaller first','छोटा नंबर पहले')})</small></label><input class="in" id="c-order" inputmode="numeric" maxlength="3" value="${esc(c.order??'')}"></div>
    <div class="full"><label class="f" for="c-mail">📧 ${T("Expert's Gmail (for Expert login)","Expert का Gmail (Expert login के लिए)")} <small>(${T('they log in with this Gmail and reply only to their own students; their personal number is never shown','इसी Gmail से login करके वे सिर्फ़ अपने छात्रों को जवाब देंगे; उनका या छात्र का निजी नंबर नहीं दिखता')})</small></label><input class="in" id="c-mail" type="email" maxlength="120" placeholder="name@gmail.com" value="${esc(xmailOf(id))}"></div>
    <div style="align-self:end"><label class="ck"><input type="checkbox" id="c-act" ${c.active!==false?'checked':''}> ${T('Show on the app','वेबसाइट पर दिखाएँ')}</label></div>
@@ -721,11 +728,11 @@ function openConsEd(id){
 async function saveCons(btn){
   const v=id=>$('#'+id).value.trim(),err=t=>{$('#c-err').textContent=t},num=id=>+v(id).replace(/\D/g,'')||0;
   const d={name:v('c-name'),title:v('c-title'),fields:cEdit.fields.slice(0,6),exp:v('c-exp').replace(/\D/g,'').slice(0,2),langs:v('c-langs'),city:v('c-city'),
-    mode:v('c-mode'),about:v('c-about'),photo:v('c-photo'),rChat:num('c-rc'),rVideo:num('c-rv'),order:v('c-order')===''?99:num('c-order'),active:$('#c-act').checked,updated:Date.now()};
+    mode:v('c-mode'),about:v('c-about'),photo:v('c-photo'),rChat:num('c-rc'),rVideo:num('c-rv'),order:v('c-order')===''?99:num('c-order'),done:num('c-done'),active:$('#c-act').checked,updated:Date.now()};
   if(!d.name)return err(T('Enter a name.','नाम लिखें।'));
   const mail=v('c-mail').toLowerCase(),oldMail=xmailOf(cEdit.id);
   if(mail&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail))return err(T('Enter a correct Gmail.','सही Gmail लिखें।'));
-  const keep=((cons||[]).find(x=>x.id===cEdit.id)||{}).liveUntil;if(keep)d.liveUntil=keep;
+  const old=(cons||[]).find(x=>x.id===cEdit.id)||{};if(old.liveUntil)d.liveUntil=old.liveUntil;if(old.busyUntil)d.busyUntil=old.busyUntil;
   if(!d.fields.length)return err(T('Choose at least one field.','कम से कम एक Field चुनें।'));
   if(d.photo&&!httpsOk(d.photo))return err(T('Photo link must start with https://','फ़ोटो link https:// से शुरू होना चाहिए।'));
   const id=cEdit.id||('c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
@@ -1033,7 +1040,7 @@ async function pushMsg(cid,side,t,file){
   const now=Date.now();t=String(t).slice(0,1000);
   const meta={last:t.slice(0,120),lastAt:now,lastBy:side};
   if(side==='s'){meta.seenS=now;meta.name=meName()}
-  else if(side==='e'){meta.seenE=now}
+  else if(side==='e'){meta.seenE=now;const c=myCons();if(c&&(+c.busyUntil||0)<now+8*60000)db.doc('consultants/'+c.id).set({busyUntil:now+10*60000},true).catch(()=>{})}
   else{meta.seenT=now;const c=(team.inbox||[]).find(x=>x.id===cid),r=(team.rows||[]).find(x=>x.id===cid);if(!c?.name&&r)meta.name=String(r.e.name).slice(0,80)}
   const m={t,by:side,at:now,from:uid};if(file)m.file=file;
   await db.collection('chats/'+cid+'/msgs').add(m);
@@ -1692,7 +1699,7 @@ document.addEventListener('click',ev=>{
   if(has('aok')){approveApp(d.aok);return}
   if(has('sfile')){sendFileForm();return}
   if(has('xconv')){xp.cid=d.xconv;xp.cUnsub&&xp.cUnsub();xp.cUnsub=null;xp.cmsgs=null;drawXConv();return}
-  if(has('xback')){xp.cUnsub&&xp.cUnsub();xp.cUnsub=null;xp.cid=null;xp.cmsgs=null;drawXInbox();return}
+  if(has('xback')){const mc=myCons();if(mc&&consBusy(mc))db.doc('consultants/'+mc.id).set({busyUntil:0},true).catch(()=>{});xp.cUnsub&&xp.cUnsub();xp.cUnsub=null;xp.cid=null;xp.cmsgs=null;drawXInbox();return}
   if(has('xstart')){xStart(d.xstart);return}
   if(has('xend')){xEnd();return}
   if(has('xlive')){xToggleLive();return}
