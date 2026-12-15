@@ -48,5 +48,22 @@
 Firebase का free (Spark) plan शुरुआत के लिए काफ़ी है। ज़्यादा traffic पर ही Blaze (pay-as-you-go) की ज़रूरत पड़ेगी। Domain का खर्च अलग।
 (ये बातें अनुमान हैं, Firebase की pricing page पर ताज़ा सीमाएँ देख लें।)
 
-## अगला क़दम
+## नए features (Consultants, Chat, Video Call, Subscription)
+इन्हें चालू करने के लिए **नई firestore.rules ज़रूर publish करें**: Firebase Console → Firestore Database → Rules → `firestore.rules` की पूरी फ़ाइल चिपकाएँ → Publish (या `firebase deploy --only firestore:rules`)। इसके बिना नए features "permission" error देंगे।
+
+सब कुछ **टीम डैशबोर्ड** के tabs से संभलता है:
+| Tab | काम |
+|---|---|
+| 📋 Enquiry | पहले जैसा। Editor में अब **📹 Video Call link** (Google Meet / Zoom डालें या "Jitsi link बनाएँ" दबाएँ) और "💬 इस छात्र से Chat करें" बटन है। |
+| 💬 Chat | सभी छात्रों की Live Chat; 🔴 = नया संदेश। छात्र "Call-back चाहिए" / "Video Call चाहिए" बटन से भी माँग भेज सकते हैं। |
+| 👩‍🏫 Consultants | Consultant जोड़ें/बदलें: नाम, field (एक से ज़्यादा), अनुभव, भाषा, फ़ोटो link। छात्र "Consultants" पेज पर field-wise खोजते हैं और वहीं से Enquiry या Chat करते हैं। |
+| 💳 Subscription | छात्र UPI से pay करके UTR भेजता है → यहाँ bank से मिलाकर **Activate** या ❌ Reject करें। |
+| ⚙️ सेटिंग्स | Call नंबर, WhatsApp नंबर, UPI ID और Plans (हर लाइन: `नाम \| दाम \| दिन \| फ़ायदा1; फ़ायदा2`)। |
+
+ध्यान दें:
+- **Chat notification** तभी आती है जब app/website खुली हो (या background tab में हो)। App बंद होने पर भी notification (push) के लिए Firebase Blaze plan + Cloud Functions चाहिए।
+- **Jitsi (meet.jit.si)** पर meeting शुरू करने वाले को (टीम) एक बार Google से login करना पड़ सकता है; छात्र सीधे जुड़ जाता है।
+- **Subscription** अभी manual (UPI + टीम activate) है। Automatic payment (Razorpay) के लिए server (Blaze plan) और Razorpay KYC चाहिए। Play Store पर app डालने से पहले Google Play की payment policy देख लें।
+
+
 Play Store के लिए यही PWA, Bubblewrap/TWA से Android app बनेगा (Google Play Console: एक बार की फ़ीस)।
