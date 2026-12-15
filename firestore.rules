@@ -24,6 +24,32 @@ service cloud.firestore {
         && !t.lower().matches('(?s).*[a-z0-9._%+-]+@[a-z0-9-]+[.][a-z.]{2,}.*')
         && !t.lower().matches('(?s).*(wa[.]me|whatsapp|telegram|t[.]me/|instagram[.]com).*');
     }
+    function validApply() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['name','phone','email','fields','exp','langs','city','title','about','doc','status','at','note'])
+        && d.name is string && d.name.size() > 1 && d.name.size() <= 80
+        && d.phone is string && d.phone.matches('^[6-9][0-9]{9}$')
+        && d.get('email', '') is string && d.get('email', '').size() <= 120
+        && d.fields is list && d.fields.size() > 0 && d.fields.size() <= 6
+        && d.get('exp', '') is string && d.get('exp', '').size() <= 2
+        && d.get('langs', '') is string && d.get('langs', '').size() <= 80
+        && d.get('city', '') is string && d.get('city', '').size() <= 60
+        && d.get('title', '') is string && d.get('title', '').size() <= 120
+        && d.get('about', '') is string && d.get('about', '').size() <= 800
+        && d.get('doc', '') is string && d.get('doc', '').size() <= 500
+        && d.status in ['new', 'interview', 'probation', 'approved', 'rejected']
+        && d.at is int && d.get('note', '') is string && d.get('note', '').size() <= 300;
+    }
+    function validReview(id) {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['consId','stars','text','name','at','uid'])
+        && d.uid == request.auth.uid && id == request.auth.uid + '_' + d.consId
+        && d.consId is string && d.consId.size() > 0 && d.consId.size() <= 40
+        && chatCons(request.auth.uid) == d.consId
+        && d.stars is int && d.stars >= 1 && d.stars <= 5
+        && d.text is string && d.text.size() <= 300 && noContact(d.text)
+        && d.name is string && d.name.size() <= 40 && d.at is int;
+    }
     function validEnquiry(uid) {
       let d = request.resource.data;
       return d.uid == uid
@@ -64,10 +90,15 @@ service cloud.firestore {
       let p = /databases/$(database)/documents/site/settings;
       return exists(p) ? get(p).data.get('freeMin', 5) : 5;
     }
+    // अभी "Chat पूरी तरह free" mode (site/settings.freeChat, default true): समय की कोई सीमा नहीं
+    function siteFree() {
+      let p = /databases/$(database)/documents/site/settings;
+      return exists(p) ? get(p).data.get('freeChat', true) == true : true;
+    }
     function chatOpen(uid) {
       let m = get(/databases/$(database)/documents/chats/$(uid)).data;
       return (m.get('open', false) == true
-            && (m.get('sessKind', '') != 'free'
+            && (m.get('sessKind', '') != 'free' || siteFree()
                 || request.time.toMillis() < m.get('sessAt', 0) + freeMin() * 60000 + 60000))
         || (m.get('live', false) == true
             && request.time.toMillis() < m.get('liveAt', 0) + m.get('paidMin', 0) * 60000 + 90000);
@@ -84,7 +115,7 @@ service cloud.firestore {
         && d.get('sessKind', '') == o.get('sessKind', '')
         && d.get('sessAt', 0) == o.get('sessAt', 0);
       let opening = o.get('open', false) == false && d.get('open', false) == true;
-      let freeStart = opening && o.get('freeUsed', false) == false
+      let freeStart = opening && (o.get('freeUsed', false) == false || siteFree())
         && d.get('freeUsed', false) == true && d.get('sessKind', '') == 'free'
         && d.get('sessAt', 0) > request.time.toMillis() - 60000
         && d.get('sessAt', 0) < request.time.toMillis() + 60000;
@@ -186,6 +217,19 @@ service cloud.firestore {
       // Expert ख़ुद को Live / Offline कर सके (ज़्यादा से ज़्यादा 4 घंटे)
       allow update: if isExpertOf(id) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['liveUntil'])
         && request.resource.data.liveUntil is int && request.resource.data.liveUntil <= request.time.toMillis() + 4 * 3600000;
+    }
+    // Expert बनने की application (Registration → Documents → Interview → Probation → Live)
+    match /apply/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow delete: if isAdmin();
+      allow create, update: if isAdmin() || (signedIn() && request.auth.uid == uid && validApply()
+        && (resource == null ? request.resource.data.status == 'new' : request.resource.data.status == resource.data.status));
+    }
+    // छात्र अपने expert को rating दे (सिर्फ़ उसी expert को जिससे chat हुई)
+    match /reviews/{id} {
+      allow read: if true;
+      allow delete: if isAdmin();
+      allow create, update: if signedIn() && validReview(id);
     }
     match /experts/{email} {
       allow read: if isAdmin() || (signedIn() && myEmail() == email);

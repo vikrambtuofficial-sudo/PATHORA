@@ -119,6 +119,16 @@ Firebase का free (Spark) plan शुरुआत के लिए काफ�
 - Link `https://` से शुरू होना चाहिए। Link private होगा तो छात्र खोल नहीं पाएगा।
 - (फ़ोन से सीधे file upload के लिए Firebase Storage चाहिए, जो Blaze plan पर ही मिलता है; अभी link वाला तरीका free है।)
 
+## Business model: Free chat, Categories, Ratings, Expert joining
+
+- **Chat अभी पूरी तरह free:** Team dashboard → Settings → "Chat is free" (✔ = free)। ✔ रहने पर कोई time limit नहीं, कोई दाम (₹/min) नहीं दिखता, wallet छिपा रहता है। बाद में paid करना हो तो ✔ हटा दें और Save करें: तब पहले 5 मिनट free, फिर expert के दाम पर।
+- **Home पर 2 रास्ते:** 👩‍🏫 *Expert चुनें* (Direct Consultation) और 📝 *अपनी समस्या बताएँ* (Managed Consultation: छात्र अपनी file भरता है, टीम Chat में expert assign करती है)।
+- **Categories:** Education & Career, Admission & Coaching, Govt Jobs & Civil Services, Love & Relationship, Wellness, Life & Personal Growth, Business और Agriculture (जल्द)। Category पर tap करने से उसी के experts दिखते हैं। नए experts जोड़ते समय सही Field चुनें (Love / Wellness भी)।
+- **Rating:** expert के जवाब के बाद छात्र Chat में ⭐ rating दे सकता है। Profile और cards पर ★ औसत दिखता है।
+- **Expert joining:** Home → "क्या आप expert हैं? अभी जुड़ें" (link: `…/PATHORA/#join`)। Expert Gmail से login करके form भरता है (मोबाइल, fields, अनुभव, documents link)।
+  Team dashboard → Experts → **📥 Expert applications** में: documents खोलें → *Interview* → *Probation* → **✅ Approve** (इससे expert बन जाता है और उसका Gmail login जुड़ जाता है; फिर उसका दाम भरें) या *Reject*। Applicant अपनी application का status ख़ुद देख सकता है।
+- Rules बदले हैं: merge के बाद `firestore.rules` फिर से Firebase में Publish करें।
+
 ## Expert login (expert ख़ुद जवाब दे, पर सब Pathora के ज़रिए)
 **Expert जोड़ना (टीम):** Team dashboard → Experts → expert पर ✏️ Edit (या + Add expert) → **"Expert का Gmail"** में उनका Gmail लिखें → Save। उनका दाम (Chat ₹/मिनट, Video ₹/मिनट) भी ज़रूर भरें, नहीं तो वे Live शुरू नहीं कर पाएँगे।
 
