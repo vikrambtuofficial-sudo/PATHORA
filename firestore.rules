@@ -29,12 +29,32 @@ service cloud.firestore {
       return d.keys().hasOnly(['t','by','at','from'])
         && d.t is string && d.t.size() > 0 && d.t.size() <= 1000
         && d.at is int && d.from == request.auth.uid
-        && ((d.by == 's' && request.auth.uid == uid) || (d.by == 't' && isAdmin()));
+        && ((d.by == 's' && request.auth.uid == uid && chatOpen(uid)) || (d.by == 't' && isAdmin()));
+    }
+    // छात्र सिर्फ़ चालू सेशन में संदेश भेज सकता है (पहली मुफ़्त Chat, Paid या Plan)
+    function chatOpen(uid) {
+      return get(/databases/$(database)/documents/chats/$(uid)).data.get('open', false) == true;
     }
     // Chat की सूची वाली जानकारी (आख़िरी संदेश, कब देखा)
-    function validChatMeta() {
+    // छात्र सेशन ख़ुद नहीं खोल सकता, सिवाय: (1) पहली मुफ़्त Chat, एक ही बार  (2) चालू Plan हो तो
+    function validChatMeta(uid) {
       let d = request.resource.data;
-      return d.keys().hasOnly(['name','last','lastAt','lastBy','seenS','seenT'])
+      let o = resource == null ? {} : resource.data;
+      let same = d.get('open', false) == o.get('open', false)
+        && d.get('freeUsed', false) == o.get('freeUsed', false)
+        && d.get('sessKind', '') == o.get('sessKind', '');
+      let opening = o.get('open', false) == false && d.get('open', false) == true;
+      let freeStart = opening && o.get('freeUsed', false) == false
+        && d.get('freeUsed', false) == true && d.get('sessKind', '') == 'free';
+      let planStart = opening && d.get('freeUsed', false) == o.get('freeUsed', false)
+        && d.get('sessKind', '') == 'plan'
+        && exists(/databases/$(database)/documents/subs/$(uid))
+        && get(/databases/$(database)/documents/subs/$(uid)).data.until > request.time.toMillis();
+      return (same || freeStart || planStart)
+        && d.keys().hasOnly(['name','last','lastAt','lastBy','seenS','seenT','open','freeUsed','sessKind','sessAt','cat','topic'])
+        && d.get('cat', '') in ['', 'school', 'grad', 'pro']
+        && d.get('topic', '') is string && d.get('topic', '').size() <= 60
+        && d.get('sessAt', 0) is int
         && d.get('name', '') is string && d.get('name', '').size() <= 80
         && d.get('last', '') is string && d.get('last', '').size() <= 120
         && d.get('lastAt', 0) is int && d.get('seenS', 0) is int && d.get('seenT', 0) is int
@@ -43,10 +63,13 @@ service cloud.firestore {
     // छात्र का payment (UTR) भेजना: status (rejected) सिर्फ़ टीम लिख सकती है
     function validPay() {
       let d = request.resource.data;
-      return d.keys().hasOnly(['plan','amt','days','utr','at','name'])
+      return d.keys().hasOnly(['kind','plan','amt','days','cat','topic','utr','at','name'])
+        && d.get('kind', 'plan') in ['plan', 'chat', 'video']
+        && d.get('cat', '') in ['', 'school', 'grad', 'pro']
+        && d.get('topic', '') is string && d.get('topic', '').size() <= 60
         && d.plan is string && d.plan.size() > 0 && d.plan.size() <= 60
         && d.amt is number && d.amt >= 0 && d.amt <= 1000000
-        && d.days is int && d.days > 0 && d.days <= 3660
+        && d.get('days', 1) is int && d.get('days', 1) > 0 && d.get('days', 1) <= 3660
         && d.utr is string && d.utr.matches('^[A-Za-z0-9]{6,30}$')
         && d.at is int
         && d.name is string && d.name.size() <= 80;
@@ -70,7 +93,7 @@ service cloud.firestore {
     // Live Chat: छात्र अपनी Chat, टीम सबकी
     match /chats/{uid} {
       allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
-      allow create, update: if signedIn() && (isAdmin() || (request.auth.uid == uid && validChatMeta()));
+      allow create, update: if signedIn() && (isAdmin() || (request.auth.uid == uid && validChatMeta(uid)));
       allow delete: if isAdmin();
       match /msgs/{mid} {
         allow read: if signedIn() && (request.auth.uid == uid || isAdmin());

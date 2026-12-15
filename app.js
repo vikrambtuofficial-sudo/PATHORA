@@ -29,7 +29,7 @@ const digits=v=>String(v||'').replace(/\D/g,'').slice(-10);
 
 let db=null,uid=null,me=null,isTeam=false,ready=false;
 let mine={enq:undefined,rep:undefined,chat:null,sub:null,pay:null},subbed=[];
-let site={},cons=null,chat={msgs:null,unsub:null,draft:''},conQ={f:'all',q:''},planSel=-1;
+let site={},cons=null,chat={msgs:null,unsub:null,draft:'',sel:{cat:'',topic:'',kind:''}},conQ={f:'all',q:''},planSel=-1;
 let team={rows:null,err:null,filter:'all',q:'',tab:'enq',inbox:null,inUnsub:null,cid:null,cmsgs:null,cUnsub:null,subs:null,pays:null};
 let form={svc:'career',ints:[],pref:null};
 const configured=!!(firebaseConfig&&firebaseConfig.apiKey&&!firebaseConfig.apiKey.startsWith('YOUR_'));
@@ -83,6 +83,7 @@ function subMine(){
       if(route()==='chat'&&!document.hidden)markSeen();else{toast('💬 Pathora टीम का नया संदेश');notify('Pathora टीम का संदेश',c.last)}
     }
     first=false;nav();
+    if(route()==='chat'&&(!old||old.open!==c?.open||old.freeUsed!==c?.freeUsed))drawChatHead();
   },()=>{}));
 }
 /* सिर्फ़ ज़रूरी हिस्सा दोबारा बनाएँ, ताकि लिखते समय input न मिटे */
@@ -91,6 +92,7 @@ function softRender(){
   if(a&&a.matches&&a.matches('input,textarea,select')&&a.id&&a.id!=='cin')return nav();
   const r=route();
   if(r==='chat'){if($('#chatwrap'))return drawChatHead();}
+  if(r==='plans'&&a&&a.id==='p-utr')return nav();
   render(true);
 }
 function notify(title,body){
@@ -114,7 +116,7 @@ const route=()=>location.hash.replace('#','').split('/')[0];
 function nav(){
   const r=route();
   const c=mine.chat,unread=c&&c.lastBy==='t'&&(c.lastAt||0)>(c.seenS||0);
-  const items=[['','होम'],['services','सेवाएँ'],['consultants','Consultants'],['chat','💬 Chat'+(unread?' <i class="dot"></i>':'')],['plans','Plans'],['my','मेरी Request']];
+  const items=[['','होम'],['services','सेवाएँ'],['consultants','Consultants'],['chat','💬 Chat'+(unread?' <i class="dot"></i>':'')],['plans','💳 दाम'],['my','मेरी Request']];
   if(isTeam)items.push(['team','टीम डैशबोर्ड']);
   $('#nav').innerHTML=items.map(([h,t])=>`<a href="#${h}" class="${r===h?'on':''}">${t}</a>`).join('')+`<a href="#enquiry" class="cta ${r==='enquiry'?'on':''}">Enquiry करें</a>`+(me?`<span class="who"><button data-logout title="${esc(me.email||'')}">Logout</button></span>`:(configured?`<button class="lg" data-login>Login</button>`:''));
 }
@@ -191,10 +193,10 @@ function vHome(){
  <p class="lead">अपने field का Consultant खोजिए, टीम से सीधे Chat कीजिए, और Call या Video Call पर बात कीजिए।</p>
  <div class="focus">
   <a class="fc" href="#consultants" style="text-decoration:none"><i>👩‍🏫</i><div><b>हमारे Consultants</b><span>Field के हिसाब से खोजें: Engineering, Medical, सरकारी नौकरी और भी बहुत कुछ</span></div></a>
-  <a class="fc" href="#chat" style="text-decoration:none"><i>💬</i><div><b>Live Chat</b><span>Pathora टीम से सीधे सवाल पूछें, जवाब यहीं मिलेगा</span></div></a>
-  <a class="fc" href="#chat" style="text-decoration:none"><i>📹</i><div><b>Call / Video Call</b><span>सेशन के लिए Video Call link, या Call-back माँगें</span></div></a>
+  <a class="fc" href="#chat" style="text-decoration:none"><i>💬</i><div><b>Live Chat</b><span>🎁 पहली Chat मुफ़्त! Pathora टीम से सीधे सवाल पूछें</span></div></a>
+  <a class="fc" href="#chat" style="text-decoration:none"><i>📹</i><div><b>Call / Video Call</b><span>Video Call सेशन ${rupee(Math.min(...CATS.map(c=>price(c[0],'video'))))} से (आपकी स्थिति के हिसाब से)</span></div></a>
  </div>
- <p class="later"><a href="#plans"><b>💳 Plans देखें →</b></a> लगातार मार्गदर्शन के लिए Subscription लें।</p>
+ <p class="later"><a href="#plans"><b>💳 दाम देखें →</b></a> 10वीं/12वीं, Graduation के बाद और Professional के लिए अलग-अलग दाम।</p>
 </div></section>
 
 <section><div class="wrap">
@@ -359,7 +361,7 @@ setInterval(()=>{if(route()==='team'&&unlockedAt&&!teamOpen()){lockTeam();render
 document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(route()==='chat')markSeen();if(route()==='team'&&team.cid)markSeenT();if(unlockedAt&&!teamOpen()){lockTeam();if(route()==='team')render()}});
 
 function vTeam(){
-  const head=`<div class="pg"><div class="wrap"><h2>टीम डैशबोर्ड</h2><p class="lead">Enquiry, Chat, Consultants और Subscription यहीं से संभालें।</p>`;
+  const head=`<div class="pg"><div class="wrap"><h2>टीम डैशबोर्ड</h2><p class="lead">Enquiry, Chat, Consultants और Payments यहीं से संभालें।</p>`;
   if(!ready)return head+`<p>लोड हो रहा है…</p></div></div>`;
   if(!uid&&configured)return head+loginBox('टीम डैशबोर्ड के लिए Login करें।')+`</div></div>`;
   if(!isTeam||!db)return head+`<div class="panel empty">यह हिस्सा सिर्फ़ Pathora टीम के लिए है।</div></div></div>`;
@@ -528,30 +530,90 @@ async function delCons(){
   try{await withTimeout(db.doc('consultants/'+cEdit.id).del());closeEd();toast('हटा दिया')}catch(e){toast('हटाया नहीं जा सका')}
 }
 
+/* ---------- दाम: पहली Chat मुफ़्त, फिर हर सेशन का दाम ---------- */
+const CATS=[['school','🎒','10वीं / 12वीं के छात्र'],['grad','🎓','Graduation के बाद'],['pro','💼','Professional / नौकरी में']];
+const CATN=Object.fromEntries(CATS.map(c=>[c[0],c[1]+' '+c[2]]));
+const TOPICS=['कौनसी Coaching join करूँ','सरकारी नौकरी की तैयारी','वैसे ही / सामान्य मार्गदर्शन'];
+const KINDN={chat:'💬 Chat सेशन',video:'📹 Video Call',plan:'💳 Plan'};
+const DEF_PRICE={school:{chat:19,video:19},grad:{chat:49,video:49},pro:{chat:99,video:99}};
+const price=(cat,kind)=>{const p=(site.prices||{})[cat];return p&&p[kind]!=null&&p[kind]!==''?+p[kind]:(DEF_PRICE[cat]||{})[kind]||0};
+const SESSN={free:'🎁 मुफ़्त पहली Chat',paid:'💳 Paid सेशन',plan:'💳 Plan सेशन',gift:'🎁 टीम ने खोला'};
+function guessCat(){const c=mine.enq?.cls||'';return /Graduat/.test(c)?'grad':/नौकरी/.test(c)?'pro':c?'school':''}
+function jitsiLink(seed){const r=[...crypto.getRandomValues(new Uint8Array(4))].map(x=>x.toString(16).padStart(2,'0')).join('');return 'https://meet.jit.si/Pathora-'+String(seed||'call').replace(/[^\w-]/g,'').slice(0,24)+'-'+r}
+
 /* ---------- Live Chat ---------- */
 const chatInput=()=>`<form class="cin" id="cinf"><textarea class="in" id="cin" maxlength="1000" rows="1" placeholder="संदेश लिखें…" enterkeyhint="send"></textarea><button class="btn y" type="submit" aria-label="भेजें">➤</button></form>`;
+let payItem=null;
 function vChat(){
   const head=`<div class="pg"><div class="wrap" style="max-width:860px"><a class="back" href="#">← होम</a><h2>💬 Pathora टीम से Chat</h2>`;
   if(!ready)return head+'<p class="lead">लोड हो रहा है…</p></div></div>';
-  if(!db||!uid)return head+(configured?loginBox('Chat करने के लिए Login करें। आपकी बातचीत सिर्फ़ आप और Pathora टीम देख सकेंगे।'):'<div class="panel empty">वेबसाइट अभी Firebase से जुड़ी नहीं है।</div>')+'</div></div>';
-  return head+`<p class="lead">सवाल लिखिए, टीम यहीं जवाब देगी। Call या Video Call भी यहीं से माँग सकते हैं।</p><div id="chathead"></div>
-  <div id="chatwrap" class="chat"><div class="msgs" id="msgs"></div>${chatInput()}</div>
-  <p class="note" style="margin-top:12px">टीम जल्द से जल्द जवाब देगी। कृपया पासवर्ड, OTP या बैंक की जानकारी Chat में न लिखें।</p></div></div>`;
+  if(!db||!uid)return head+(configured?loginBox('Chat करने के लिए Login करें। <b>पहली Chat मुफ़्त है।</b> आपकी बातचीत सिर्फ़ आप और Pathora टीम देख सकेंगे।'):'<div class="panel empty">वेबसाइट अभी Firebase से जुड़ी नहीं है।</div>')+'</div></div>';
+  if(!chat.sel.cat)chat.sel.cat=mine.chat?.cat||guessCat();
+  return head+`<p class="lead">पहली Chat मुफ़्त है। उसके बाद Chat या Video Call का हर सेशन ${rupee(price('school','chat'))} से शुरू।</p><div id="chathead"></div>
+  <div id="chatwrap" class="chat"><div class="msgs" id="msgs"></div><div id="cfoot"></div></div>
+  <div id="cgate"></div>
+  <p class="note" style="margin-top:12px">कृपया पासवर्ड, OTP या बैंक की जानकारी Chat में न लिखें।</p></div></div>`;
 }
 function drawChatHead(){
   const H=$('#chathead');if(!H)return;
-  const r=mine.rep||{},b=[];
+  const r=mine.rep||{},c=mine.chat||{},b=[];
+  if(c.open)b.push(`<span class="badge b-report">🟢 सेशन चालू · ${esc(SESSN[c.sessKind]||'')}</span>`);
   if(httpsOk(r.meet))b.push(`<a class="btn s y" href="${esc(r.meet)}" target="_blank" rel="noopener noreferrer">📹 Video Call join करें</a>`);
   if(site.phone)b.push(`<a class="btn s d" href="tel:+91${esc(digits(site.phone))}">📞 Pathora को Call करें</a>`);
   if(site.wa)b.push(`<a class="btn s o" href="https://wa.me/91${esc(digits(site.wa))}" target="_blank" rel="noopener">WhatsApp</a>`);
-  b.push(`<button class="btn s o" data-quick="call">📞 मुझे Call-back चाहिए</button>`,`<button class="btn s o" data-quick="vc">📹 Video Call चाहिए</button>`,notifyBtn());
+  if(c.open)b.push(`<button class="btn s o" data-quick="call">📞 मुझे Call-back चाहिए</button>`);
+  else if(c.freeUsed)b.push(`<button class="btn s o" data-gkind="video">📹 Video Call लें</button>`);
+  b.push(notifyBtn());
   H.innerHTML=`<div class="acts2" style="margin-bottom:12px">${b.join('')}</div>${r.sessionAt?`<p class="note" style="margin:0 0 12px">📅 आपका सेशन: <b>${fmtDT(r.sessionAt)}</b>${httpsOk(r.meet)?' · समय पर "Video Call join करें" दबाएँ।':''}</p>`:''}`;
+  drawGate();
+}
+/* Chat बंद हो तो: पहली मुफ़्त Chat शुरू करें, या Pay करके नया सेशन लें */
+function drawGate(){
+  const F=$('#cfoot'),G=$('#cgate');if(!F||!G)return;
+  const c=mine.chat||{},open=!!c.open,st=open?'open':'closed';
+  if(F.dataset.st!==st){F.dataset.st=st;
+    F.innerHTML=open?chatInput():`<div class="lockline">🔒 ${c.freeUsed?'यह सेशन पूरा हो गया है। आगे बात करने के लिए नीचे से नया सेशन लें।':'नीचे दो बातें चुनें और अपनी मुफ़्त Chat शुरू करें।'}</div>`;
+    const I=$('#cin');if(I&&chat.draft){I.value=chat.draft;chat.draft='';I.focus()}}
+  G.innerHTML=open?'':gateHtml(c);
+  const W=$('#chatwrap');if(W)W.hidden=!open&&!c.freeUsed&&!(chat.msgs&&chat.msgs.length);
+}
+function selHtml(showPrice){
+  const s=chat.sel;
+  return `<label class="f" style="margin-top:12px">आप कौन हैं?</label><div class="opts">${CATS.map(([k,i,t])=>`<button type="button" class="opt ${s.cat===k?'on':''}" data-gcat="${k}">${i} ${t}${showPrice?`<small>Chat ${rupee(price(k,'chat'))} · Video ${rupee(price(k,'video'))}</small>`:''}</button>`).join('')}</div>
+   <label class="f" style="margin-top:14px">किस बारे में बात करनी है?</label><div class="chips">${TOPICS.map(t=>`<button type="button" class="chip ${s.topic===t?'on':''}" data-gtopic="${esc(t)}">${esc(t)}</button>`).join('')}</div>`;
+}
+function gateHtml(c){
+  const s=chat.sel,p=mine.pay;
+  if(!c.freeUsed)return `<div class="panel" style="margin-top:16px"><h3>🎁 पहली Chat मुफ़्त</h3>${selHtml(false)}
+   <button class="btn y" style="margin-top:16px" data-gfree>मुफ़्त Chat शुरू करें →</button>
+   <p class="note" style="margin-top:12px">मुफ़्त Chat के बाद आगे की बात के लिए: ${CATS.map(([k,i,t])=>`${i} ${t}: Chat ${rupee(price(k,'chat'))}, Video ${rupee(price(k,'video'))}`).join(' · ')} (प्रति सेशन)</p></div>`;
+  let h='';
+  if(subActive(mine.sub))h+=`<div class="panel" style="margin-top:16px;border:2px solid var(--ok)"><b style="color:var(--ok)">✅ आपका Plan चालू है (${esc(mine.sub.plan)}, ${fmtD(mine.sub.until)} तक)</b><br><button class="btn y" style="margin-top:10px" data-gplan>Plan से नया Chat सेशन शुरू करें →</button></div>`;
+  if(p&&p.status!=='rejected')return h+`<div class="note" style="margin-top:16px">⏳ आपका payment जाँच में है: <b>${esc(p.plan)}</b> · ${rupee(p.amt)} · UTR ${esc(p.utr)}। टीम verify करते ही सेशन चालू हो जाएगा और यहाँ संदेश आएगा।</div>`;
+  if(p&&p.status==='rejected')h+=`<div class="note" style="margin-top:16px;border-left:4px solid var(--red)">❌ आपका पिछला payment (UTR ${esc(p.utr)}) verify नहीं हो सका। सही Transaction ID के साथ फिर भेजें।</div>`;
+  const k=s.kind;
+  h+=`<div class="panel" style="margin-top:16px"><h3>आगे बात करने के लिए सेशन लें</h3>${selHtml(true)}
+   <label class="f" style="margin-top:14px">क्या चाहिए?</label>
+   <div class="opts" style="grid-template-columns:1fr 1fr">${['chat','video'].map(x=>`<button type="button" class="opt ${k===x?'on':''}" data-gkind="${x}">${KINDN[x]}<small>${s.cat?rupee(price(s.cat,x))+' प्रति सेशन':'पहले ऊपर चुनें'}</small></button>`).join('')}</div>
+   <div id="paybox">${s.cat&&s.topic&&k?payBox(payItem=mkItem()):'<p class="note" style="margin-top:14px">ऊपर तीनों चुनें, फिर payment का तरीका दिखेगा।</p>'}</div></div>`;
+  return h;
+}
+const mkItem=()=>{const s=chat.sel;return {kind:s.kind,cat:s.cat,topic:s.topic,label:KINDN[s.kind].replace(/^\S+ /,'')+' · '+CATS.find(c=>c[0]===s.cat)[2],amt:price(s.cat,s.kind)}};
+async function startSess(kind){
+  const s=chat.sel;if(!s.cat||!s.topic)return toast('पहले "आप कौन हैं" और "किस बारे में" चुनें');
+  const now=Date.now(),m={open:true,sessKind:kind,sessAt:now,cat:s.cat,topic:s.topic,name:String(mine.enq?.name||me?.displayName||'छात्र').slice(0,80)};
+  if(kind==='free')m.freeUsed=true;
+  try{
+    await withTimeout(db.doc('chats/'+uid).set(m,true));
+    if(mine.chat)Object.assign(mine.chat,m);else mine.chat=m;drawChatHead();
+    await pushMsg(uid,'s',`नमस्ते! मैं ${CATS.find(c=>c[0]===s.cat)[2]} हूँ। मुझे "${s.topic}" के बारे में बात करनी है।`);
+    toast(kind==='free'?'🎁 मुफ़्त Chat शुरू ✓':'सेशन शुरू ✓');
+  }catch(e){toast('सेशन शुरू नहीं हो सका, फिर कोशिश करें')}
 }
 function startChat(){
   drawChatHead();
-  const I=$('#cin');if(I&&chat.draft){I.value=chat.draft;chat.draft='';I.focus()}
   if(!db||!uid||!$('#msgs'))return;
-  if(!chat.unsub)chat.unsub=db.collection('chats/'+uid+'/msgs').last('at',300,q=>{chat.msgs=q.docs.map(d=>d.data());drawMsgs('s');if(!document.hidden)markSeen()},()=>{chat.msgs=[];drawMsgs('s')});
+  if(!chat.unsub)chat.unsub=db.collection('chats/'+uid+'/msgs').last('at',300,q=>{chat.msgs=q.docs.map(d=>d.data());drawMsgs('s');drawGate();if(!document.hidden)markSeen()},()=>{chat.msgs=[];drawMsgs('s')});
   else drawMsgs('s');
   markSeen();
 }
@@ -561,7 +623,7 @@ function drawMsgs(side){
   const M=$('#msgs');if(!M)return;
   const arr=side==='s'?chat.msgs:team.cmsgs;
   if(!arr){M.innerHTML='<p style="text-align:center;color:var(--mut)">लोड हो रहा है…</p>';return}
-  if(!arr.length){M.innerHTML=`<div class="empty" style="padding:30px 10px">${side==='s'?'👋 नमस्ते! अपना सवाल लिखिए। Pathora टीम जल्द जवाब देगी।':'अभी कोई संदेश नहीं। पहला संदेश भेजें।'}</div>`;return}
+  if(!arr.length){M.innerHTML=`<div class="empty" style="padding:30px 10px">${side==='s'?'👋 नमस्ते! Pathora टीम आपकी मदद के लिए यहाँ है।':'अभी कोई संदेश नहीं। पहला संदेश भेजें।'}</div>`;return}
   const near=!M._init||M.scrollHeight-M.scrollTop-M.clientHeight<120;let day='';
   M.innerHTML=arr.map(m=>{
     const dt=new Date(m.at||0),d=dt.toLocaleDateString('hi-IN',{day:'numeric',month:'short'}),dh=d!==day?(day=d,`<div class="day">${d}</div>`):'',my=m.by===side;
@@ -573,24 +635,19 @@ async function pushMsg(cid,side,t){
   const meta={last:t.slice(0,120),lastAt:now,lastBy:side};
   if(side==='s'){meta.seenS=now;meta.name=String(mine.enq?.name||me?.displayName||'छात्र').slice(0,80)}
   else{meta.seenT=now;const c=(team.inbox||[]).find(x=>x.id===cid),r=(team.rows||[]).find(x=>x.id===cid);if(!c?.name&&r)meta.name=String(r.e.name).slice(0,80)}
-  const p=db.collection('chats/'+cid+'/msgs').add({t,by:side,at:now,from:uid});
-  await Promise.all([p,db.doc('chats/'+cid).set(meta,true)]);
+  await db.collection('chats/'+cid+'/msgs').add({t,by:side,at:now,from:uid});
+  await db.doc('chats/'+cid).set(meta,true);
 }
 async function sendChat(){
   const I=$('#cin');if(!I)return;const t=I.value.trim();if(!t)return;
   const side=route()==='team'?'t':'s',cid=side==='t'?team.cid:uid;if(!cid)return;
   I.value='';I.style.height='';
-  try{await pushMsg(cid,side,t)}catch(e){toast('संदेश नहीं गया, फिर कोशिश करें');if(!I.value)I.value=t}
+  try{await pushMsg(cid,side,t)}catch(e){toast(side==='s'&&!mine.chat?.open?'सेशन बंद है, नया सेशन लें':'संदेश नहीं गया, फिर कोशिश करें');if(!I.value)I.value=t}
 }
 async function quickMsg(k){
-  let t;
-  if(k==='vc')t='📹 मुझे Video Call पर बात करनी है। कृपया समय और link भेजें।';
-  else{
-    let ph=mine.enq?.phone;
-    if(!ph){ph=(prompt('आपका 10 अंकों का मोबाइल नंबर, जिस पर टीम Call करे:')||'').replace(/\D/g,'');if(!/^[6-9]\d{9}$/.test(ph))return toast('सही 10 अंकों का नंबर डालें')}
-    t='📞 कृपया मुझे Call करें। मेरा नंबर: '+ph;
-  }
-  try{await pushMsg(uid,'s',t);toast('टीम को भेज दिया ✓')}catch(e){toast('भेजा नहीं जा सका')}
+  let ph=mine.enq?.phone;
+  if(!ph){ph=(prompt('आपका 10 अंकों का मोबाइल नंबर, जिस पर टीम Call करे:')||'').replace(/\D/g,'');if(!/^[6-9]\d{9}$/.test(ph))return toast('सही 10 अंकों का नंबर डालें')}
+  try{await pushMsg(uid,'s','📞 कृपया मुझे Call करें। मेरा नंबर: '+ph);toast('टीम को भेज दिया ✓')}catch(e){toast('भेजा नहीं जा सका')}
 }
 
 /* टीम: Chat inbox */
@@ -603,20 +660,21 @@ function startInbox(){
     if(!first){const n=team.inbox.find(c=>c.lastBy==='s'&&(c.lastAt||0)>((old.find(o=>o.id===c.id)||{}).lastAt||0));
       if(n&&!(team.tab==='chat'&&team.cid===n.id&&!document.hidden)){toast('💬 '+(n.name||'छात्र')+': नया संदेश');notify('Pathora: '+(n.name||'छात्र'),n.last)}}
     first=false;drawUnread();
-    if(route()==='team'&&team.tab==='chat'){if(!team.cid)drawInbox();else markSeenT()}
+    if(route()==='team'&&team.tab==='chat'){if(!team.cid)drawInbox();else{markSeenT();drawConvHead()}}
   },()=>{team.inbox=[];drawUnread()});
 }
 function stopConv(){team.cUnsub&&team.cUnsub();team.cUnsub=null;team.cmsgs=null}
 function stopTeamChat(){team.inUnsub&&team.inUnsub();team.inUnsub=null;team.inbox=null;stopConv()}
 const tUnread=c=>c.lastBy==='s'&&(c.lastAt||0)>(c.seenT||0);
 function drawUnread(){const e=$('#tunread');if(e){const n=(team.inbox||[]).filter(tUnread).length;e.textContent=n||''}}
+const sessTag=c=>`${c.open?'🟢 '+esc(SESSN[c.sessKind]||'चालू'):'⚪ बंद'}${c.cat?' · '+esc(CATN[c.cat]||''):''}${c.topic?' · '+esc(c.topic):''}`;
 function drawInbox(){
   const B=$('#tbody');if(!B)return;const L=team.inbox;
   if(!L){B.innerHTML='<p>लोड हो रहा है…</p>';return}
   const rid=id=>{const r=(team.rows||[]).find(x=>x.id===id);return r?` <span class="m">· ${esc(r.e.rid)}</span>`:''};
   B.innerHTML=`<div class="acts2" style="margin:12px 0">${notifyBtn()}</div>`+(L.length?`<div class="list">${L.map(c=>`<button class="row" data-conv="${esc(c.id)}"><span class="id">${tUnread(c)?'🔴':'💬'}</span>
-   <span><b>${esc(c.name||'छात्र')}</b>${rid(c.id)}<br><span class="m">${c.lastBy==='t'?'आप: ':''}${esc(c.last||'')}</span></span><span class="m">${fmtDT(c.lastAt)}</span></button>`).join('')}</div>`
-   :'<div class="panel empty"><div style="font-size:40px">💬</div>अभी कोई Chat नहीं। छात्र "💬 Chat" से संदेश भेजेंगे, या आप किसी Enquiry से Chat शुरू कर सकते हैं।</div>');
+   <span><b>${esc(c.name||'छात्र')}</b>${rid(c.id)}<br><span class="m">${sessTag(c)}</span><br><span class="m">${c.lastBy==='t'?'आप: ':''}${esc(c.last||'')}</span></span><span class="m">${fmtDT(c.lastAt)}</span></button>`).join('')}</div>`
+   :'<div class="panel empty"><div style="font-size:40px">💬</div>अभी कोई Chat नहीं। छात्र "💬 Chat" से मुफ़्त Chat शुरू करेंगे, या आप किसी Enquiry से Chat शुरू कर सकते हैं।</div>');
 }
 function openConv(id){
   closeEd();stopConv();team.tab='chat';team.cid=id;
@@ -629,54 +687,80 @@ function ensureConv(){
 function markSeenT(){const c=(team.inbox||[]).find(x=>x.id===team.cid);if(c&&tUnread(c)){c.seenT=Date.now();drawUnread();db.doc('chats/'+team.cid).set({seenT:c.seenT},true).catch(()=>{})}}
 function drawConv(){
   const B=$('#tbody');if(!B)return;
+  B.innerHTML=`<div id="chatwrap" class="chat" style="margin-top:12px"><div class="chd" id="convhead"></div><div class="msgs" id="msgs"></div>${chatInput()}</div>`;
+  drawConvHead();ensureConv();drawMsgs('t');
+}
+function drawConvHead(){
+  const H=$('#convhead');if(!H)return;
   const c=(team.inbox||[]).find(x=>x.id===team.cid)||{},row=(team.rows||[]).find(x=>x.id===team.cid),ph=row?.e.phone;
-  B.innerHTML=`<div id="chatwrap" class="chat" style="margin-top:12px"><div class="chd"><button class="x" data-convback aria-label="वापस">←</button>
-   <div style="flex:1;min-width:120px"><b>${esc(c.name||row?.e.name||'छात्र')}</b><div class="m">${row?esc(row.e.rid)+' · '+esc(SVCN[row.e.svc]||''):''}</div>${subLine(team.cid)}</div>
-   ${ph?`<a class="btn s y" href="tel:+91${esc(ph)}">📞 Call</a><a class="btn s o" href="https://wa.me/91${esc(ph)}" target="_blank" rel="noopener">WhatsApp</a>`:''}${row?`<button class="btn s o" data-open="${esc(row.id)}">Enquiry / VC link</button>`:''}</div>
-   <div class="msgs" id="msgs"></div>${chatInput()}</div>`;
-  ensureConv();drawMsgs('t');
+  H.innerHTML=`<button class="x" data-convback aria-label="वापस">←</button>
+   <div style="flex:1;min-width:140px"><b>${esc(c.name||row?.e.name||'छात्र')}</b><div class="m">${row?esc(row.e.rid)+' · ':''}${sessTag(c)}</div>${subLine(team.cid)}</div>
+   ${c.open?'<button class="btn s y" data-sclose>✅ सेशन पूरा करें</button>':'<button class="btn s o" data-sopen>🔓 सेशन खोलें (बिना payment)</button>'}
+   <button class="btn s o" data-svc2>📹 Video link भेजें</button>
+   ${ph?`<a class="btn s o" href="tel:+91${esc(ph)}">📞 Call</a><a class="btn s o" href="https://wa.me/91${esc(ph)}" target="_blank" rel="noopener">WhatsApp</a>`:''}${row?`<button class="btn s o" data-open="${esc(row.id)}">Enquiry</button>`:''}`;
+}
+async function setSess(open){
+  const id=team.cid;if(!id)return;
+  if(!open&&!confirm('यह सेशन पूरा करें? छात्र को आगे बात करने के लिए नया सेशन (Pay) लेना होगा।'))return;
+  try{
+    await withTimeout(db.doc('chats/'+id).set(open?{open:true,sessKind:'gift',sessAt:Date.now()}:{open:false},true));
+    await pushMsg(id,'t',open?'🔓 टीम ने आपका Chat सेशन खोल दिया है। अब आप संदेश भेज सकते हैं।':'🙏 यह सेशन पूरा हुआ। Pathora से बात करने के लिए धन्यवाद! आगे बात करनी हो तो Chat पेज से नया सेशन लें।');
+    toast(open?'सेशन खुला ✓':'सेशन पूरा ✓');
+  }catch(e){toast('नहीं हो सका, फिर कोशिश करें')}
+}
+async function sendVcLink(id){
+  const row=(team.rows||[]).find(x=>x.id===id),link=jitsiLink(row?.e.rid||id.slice(0,8));
+  await withTimeout(db.doc('reports/'+id).set({meet:link,updated:Date.now()},true));
+  if(row)row.r.meet=link;
+  return link;
 }
 
-/* ---------- Plans / Subscription ---------- */
+/* ---------- Plans / Subscription / दाम ---------- */
 const plans=()=>Array.isArray(site.plans)?site.plans:[];
 const rupee=n=>'₹'+Number(n||0).toLocaleString('en-IN');
 const subActive=s=>!!s&&(s.until||0)>Date.now();
 function subLine(id){const s=team.subs&&team.subs[id];return subActive(s)?`<div class="m" style="color:var(--ok);font-weight:700">💳 ${esc(s.plan)} · ${fmtD(s.until)} तक</div>`:''}
 function vPlans(){
-  const head=`<div class="pg"><div class="wrap"><a class="back" href="#">← होम</a><h2>💳 Plans / Subscription</h2><p class="lead">लगातार मार्गदर्शन के लिए अपना Plan चुनें।</p>`;
+  const head=`<div class="pg"><div class="wrap"><a class="back" href="#">← होम</a><h2>💳 दाम / Plans</h2><p class="lead"><b>पहली Chat मुफ़्त।</b> उसके बाद हर सेशन का दाम आपकी स्थिति के हिसाब से।</p>`;
   if(!configured)return head+'<div class="panel empty">वेबसाइट अभी Firebase से जुड़ी नहीं है।</div></div></div>';
   const P=plans();let top='';
   if(uid){
     const s=mine.sub,p=mine.pay;
-    if(subActive(s))top+=`<div class="panel" style="border:2px solid var(--ok);margin-bottom:16px"><b style="color:var(--ok)">✅ आपका Plan चालू है: ${esc(s.plan)}</b><div style="color:var(--mut)">${fmtD(s.until)} तक</div></div>`;
-    else if(s&&s.until)top+=`<div class="note" style="margin-bottom:16px">आपका पिछला Plan (${esc(s.plan)}) ${fmtD(s.until)} को ख़त्म हो गया। नीचे से फिर से लें।</div>`;
+    if(subActive(s))top+=`<div class="panel" style="border:2px solid var(--ok);margin-bottom:16px"><b style="color:var(--ok)">✅ आपका Plan चालू है: ${esc(s.plan)}</b><div style="color:var(--mut)">${fmtD(s.until)} तक · Plan के दौरान Chat सेशन बिना अलग payment के</div></div>`;
+    else if(s&&s.until)top+=`<div class="note" style="margin-bottom:16px">आपका पिछला Plan (${esc(s.plan)}) ${fmtD(s.until)} को ख़त्म हो गया।</div>`;
     if(p)top+=p.status==='rejected'?`<div class="note" style="margin-bottom:16px;border-left:4px solid var(--red)">❌ आपका payment (UTR ${esc(p.utr)}) verify नहीं हो सका। सही Transaction ID डालकर फिर भेजें या <a href="#chat">Chat पर पूछें</a>।</div>`
-      :`<div class="note" style="margin-bottom:16px">⏳ आपका payment जाँच में है: <b>${esc(p.plan)}</b> · ${rupee(p.amt)} · UTR ${esc(p.utr)}। टीम verify करके Plan चालू करेगी।</div>`;
+      :`<div class="note" style="margin-bottom:16px">⏳ आपका payment जाँच में है: <b>${esc(p.plan)}</b> · ${rupee(p.amt)} · UTR ${esc(p.utr)}।</div>`;
   }
-  if(!P.length)return head+top+`<div class="panel empty"><div style="font-size:40px">💳</div><p>Plans जल्द आ रहे हैं। तब तक Enquiry भेजें।</p><a class="btn y" href="#enquiry">Enquiry करें →</a></div></div></div>`;
-  return head+top+`<div class="svcs">${P.map((p,i)=>`<div class="svc ${planSel===i?'sel':''}"><div class="n">${esc(p.days)} दिन</div><h3>${esc(p.n)}</h3><div class="price">${rupee(p.price)}</div>
+  const table=`<div class="ptab">${CATS.map(([k,i,t])=>`<div class="svc"><div class="n">${i} प्रति सेशन</div><h3>${t}</h3>
+    <div class="prow"><span>💬 Chat</span><b>${rupee(price(k,'chat'))}</b></div><div class="prow"><span>📹 Video Call</span><b>${rupee(price(k,'video'))}</b></div>
+    <div class="acts2" style="margin-top:12px"><button class="btn s d" data-pcat="${k}" data-pkind="chat">Chat लें</button><button class="btn s y" data-pcat="${k}" data-pkind="video">Video Call लें</button></div></div>`).join('')}</div>
+    <div class="note" style="margin-top:12px">🎁 <b>पहली Chat बिल्कुल मुफ़्त:</b> <a href="#chat">अभी शुरू करें →</a> &nbsp;विषय: ${TOPICS.map(esc).join(' · ')}</div>`;
+  const plansH=P.length?`<h3 style="margin-top:34px">लंबे समय के Plans</h3><div class="svcs" style="margin-top:12px">${P.map((p,i)=>`<div class="svc ${planSel===i?'sel':''}"><div class="n">${esc(p.days)} दिन</div><h3>${esc(p.n)}</h3><div class="price">${rupee(p.price)}</div>
    <ul>${(p.pts||[]).map(x=>`<li>${esc(x)}</li>`).join('')}</ul><button class="btn ${planSel===i?'y':'d'}" data-plan="${i}">${planSel===i?'✓ चुना गया':'यह Plan लें →'}</button></div>`).join('')}</div>
-   <div id="paybox">${planSel>=0&&P[planSel]?payBox(P[planSel]):''}</div></div></div>`;
+   <div id="paybox">${planSel>=0&&P[planSel]?payBox(payItem={kind:'plan',label:P[planSel].n,amt:+P[planSel].price,days:+P[planSel].days}):''}</div>`:'';
+  return head+top+table+plansH+'</div></div>';
 }
-function payBox(p){
-  if(!uid)return `<div style="margin-top:18px">${loginBox('Plan लेने के लिए पहले Login करें।')}</div>`;
+function payBox(it){
+  if(!uid)return `<div style="margin-top:18px">${loginBox('Payment के लिए पहले Login करें।')}</div>`;
+  if(mine.pay&&mine.pay.status!=='rejected')return `<div class="note" style="margin-top:16px">⏳ आपका एक payment पहले से जाँच में है (${esc(mine.pay.plan)} · ${rupee(mine.pay.amt)})। उसके verify होने के बाद नया payment भेजें।</div>`;
   const upi=site.upi,nm=site.upiName||'Pathora';
-  if(!upi)return `<div class="panel" style="margin-top:18px"><h3>${esc(p.n)}: ${rupee(p.price)}</h3><p class="note">Online payment जल्द शुरू होगा। अभी Plan लेने के लिए <a href="#chat">Chat पर बताएँ</a>${site.wa?` या <a href="https://wa.me/91${esc(digits(site.wa))}" target="_blank" rel="noopener">WhatsApp करें</a>`:''}।</p></div>`;
-  const link=`upi://pay?pa=${encodeURIComponent(upi)}&pn=${encodeURIComponent(nm)}&am=${encodeURIComponent(p.price)}&cu=INR&tn=${encodeURIComponent('Pathora '+p.n)}`;
-  return `<div class="panel" id="paypanel" style="margin-top:18px"><h3>${esc(p.n)}: ${rupee(p.price)} pay करें</h3>
-   <ol class="paysteps"><li>नीचे के बटन से अपने UPI app (GPay, PhonePe, Paytm आदि) में <b>${rupee(p.price)}</b> pay करें।<br><a class="btn y" style="margin-top:8px" href="${esc(link)}">UPI app से pay करें</a></li>
+  if(!upi)return `<div class="panel" style="margin-top:16px"><h3>${esc(it.label)}: ${rupee(it.amt)}</h3><p class="note">Online payment जल्द शुरू होगा। अभी के लिए ${site.wa?`<a href="https://wa.me/91${esc(digits(site.wa))}" target="_blank" rel="noopener">WhatsApp करें</a>`:'टीम से संपर्क करें'}।</p></div>`;
+  const link=`upi://pay?pa=${encodeURIComponent(upi)}&pn=${encodeURIComponent(nm)}&am=${encodeURIComponent(it.amt)}&cu=INR&tn=${encodeURIComponent('Pathora '+it.label)}`;
+  return `<div class="panel" style="margin-top:16px;border:2px solid var(--yd)"><h3>${esc(it.label)}: ${rupee(it.amt)} pay करें</h3>
+   <ol class="paysteps"><li>नीचे के बटन से अपने UPI app (GPay, PhonePe, Paytm आदि) में <b>${rupee(it.amt)}</b> pay करें।<br><a class="btn y" style="margin-top:8px" href="${esc(link)}">UPI app से ${rupee(it.amt)} pay करें</a></li>
    <li>या इस UPI ID पर pay करें: <b class="en">${esc(upi)}</b> <button type="button" class="btn s o" data-copy="${esc(upi)}">Copy</button> (${esc(nm)})</li>
    <li>Payment के बाद UPI app में दिखी <b>UTR / Transaction ID</b> यहाँ डालें:</li></ol>
    <form id="payf" class="acts2"><input class="in" id="p-utr" maxlength="30" placeholder="जैसे 412345678901" style="flex:1;min-width:200px" autocomplete="off"><button class="btn d" type="submit">भेजें</button></form>
    <div class="err" id="p-err" style="margin-top:8px"></div>
-   <p class="note">टीम payment जाँचकर आपका Plan चालू करेगी। चालू होने पर यहीं दिखेगा।</p></div>`;
+   <p class="note">टीम payment जाँचकर ${it.kind==='plan'?'आपका Plan':'आपका सेशन'} चालू करेगी${it.kind==='video'?' और Video Call का link Chat में भेजेगी':''}।</p></div>`;
 }
 async function submitPay(){
-  const P=plans()[planSel];if(!P||!uid)return;
+  const it=payItem;if(!it||!uid)return;
   const utr=$('#p-utr').value.replace(/\s/g,''),err=t=>{$('#p-err').textContent=t};
   if(!/^[A-Za-z0-9]{6,30}$/.test(utr))return err('सही UTR / Transaction ID डालें (सिर्फ़ अक्षर और अंक)।');
-  const d={plan:String(P.n).slice(0,60),amt:+P.price||0,days:+P.days||30,utr,at:Date.now(),name:String(mine.enq?.name||me?.displayName||'').slice(0,80)};
-  try{await withTimeout(db.doc('payreq/'+uid).set(d));mine.pay=d;planSel=-1;toast('भेज दिया ✓ टीम जाँच करेगी');render(true)}catch(e){err('भेजा नहीं जा सका, फिर कोशिश करें।')}
+  const d={kind:it.kind,plan:String(it.label).slice(0,60),amt:+it.amt||0,utr,at:Date.now(),name:String(mine.enq?.name||me?.displayName||'').slice(0,80)};
+  if(it.kind==='plan')d.days=+it.days||30;else{d.cat=it.cat;d.topic=String(it.topic).slice(0,60)}
+  try{await withTimeout(db.doc('payreq/'+uid).set(d));mine.pay=d;planSel=-1;chat.sel.kind='';toast('भेज दिया ✓ टीम जाँच करेगी');render(true)}catch(e){err('भेजा नहीं जा सका, फिर कोशिश करें।')}
 }
 /* टीम: payments जाँचें */
 async function drawSubs(force){
@@ -690,40 +774,57 @@ async function drawSubs(force){
   if(route()!=='team'||team.tab!=='subs'||!$('#tbody'))return;
   const pend=team.pays.filter(p=>p.status!=='rejected');
   const act=Object.entries(team.subs||{}).filter(([,s])=>subActive(s)).sort((a,b)=>a[1].until-b[1].until);
-  $('#tbody').innerHTML=`<div class="acts2" style="margin:12px 0"><button class="btn s d" data-subsre>↻ ताज़ा करें</button><button class="btn s o" data-tab="set">Plans / UPI बदलें</button></div>
-  <h3>⏳ जाँच के लिए payments (${pend.length})</h3><p class="note">अपने bank / UPI app में UTR और रक़म मिलाएँ, फिर Activate दबाएँ।</p>
-  <div class="list" style="margin:10px 0 24px">${pend.length?pend.map(p=>`<div class="row" style="cursor:default"><span class="id">${rupee(p.amt)}</span><span><b>${esc(p.name||'छात्र')}</b> · ${esc(p.plan)}<br><span class="m">UTR: <b>${esc(p.utr)}</b> · ${fmtDT(p.at)}</span></span>
+  const exp=p=>p.kind&&p.kind!=='plan'&&p.cat?price(p.cat,p.kind):null;
+  $('#tbody').innerHTML=`<div class="acts2" style="margin:12px 0"><button class="btn s d" data-subsre>↻ ताज़ा करें</button><button class="btn s o" data-tab="set">दाम / UPI बदलें</button></div>
+  <h3>⏳ जाँच के लिए payments (${pend.length})</h3><p class="note">अपने bank / UPI app में UTR और रक़म मिलाएँ, फिर Activate दबाएँ। Chat / Video का सेशन अपने-आप खुल जाएगा (Video के लिए link भी Chat में चला जाएगा)।</p>
+  <div class="list" style="margin:10px 0 24px">${pend.length?pend.map(p=>`<div class="row" style="cursor:default"><span class="id">${rupee(p.amt)}</span><span><b>${esc(p.name||'छात्र')}</b> · ${KINDN[p.kind||'plan'].split(' ')[0]} ${esc(p.plan)}<br>
+   <span class="m">UTR: <b>${esc(p.utr)}</b> · ${fmtDT(p.at)}${p.topic?' · '+esc(p.topic):''}</span>${exp(p)!=null&&exp(p)!==p.amt?`<br><b style="color:var(--red)">⚠ दाम ${rupee(exp(p))} होना चाहिए</b>`:''}</span>
    <span class="acts2"><button class="btn s y" data-pact="${esc(p.id)}">✅ Activate</button><button class="btn s o" data-prej="${esc(p.id)}" aria-label="Reject">❌</button></span></div>`).join(''):'<div class="panel empty">कोई pending payment नहीं।</div>'}</div>
-  <h3>✅ चालू Subscriptions (${act.length})</h3>
-  <div class="list" style="margin-top:10px">${act.length?act.map(([id,s])=>`<div class="row" style="cursor:default"><span class="id">${esc(s.plan)}</span><span><b>${esc(s.name||'छात्र')}</b><br><span class="m">${fmtD(s.until)} तक · ${rupee(s.amt)}</span></span><button class="btn s o" data-tchat="${esc(id)}">💬 Chat</button></div>`).join(''):'<div class="panel empty">अभी कोई चालू Subscription नहीं।</div>'}</div>`;
+  <h3>✅ चालू Plans (${act.length})</h3>
+  <div class="list" style="margin-top:10px">${act.length?act.map(([id,s])=>`<div class="row" style="cursor:default"><span class="id">${esc(s.plan)}</span><span><b>${esc(s.name||'छात्र')}</b><br><span class="m">${fmtD(s.until)} तक · ${rupee(s.amt)}</span></span><button class="btn s o" data-tchat="${esc(id)}">💬 Chat</button></div>`).join(''):'<div class="panel empty">अभी कोई चालू Plan नहीं।</div>'}</div>`;
 }
 async function payAct(id){
   const p=(team.pays||[]).find(x=>x.id===id);if(!p)return;
-  const P=plans().find(x=>x.n===p.plan),days=+(P?.days||p.days||30);
-  if(!confirm(`${p.name||'छात्र'} का "${p.plan}" (${days} दिन) चालू करें?\nUTR ${p.utr} · ${rupee(p.amt)}`))return;
-  const cur=(team.subs||{})[id],from=subActive(cur)?cur.until:Date.now();
-  const s={plan:p.plan,amt:p.amt,utr:p.utr,name:p.name||'',until:from+days*86400000,updated:Date.now(),by:uid};
-  try{await withTimeout(db.doc('subs/'+id).set(s));await withTimeout(db.doc('payreq/'+id).del());team.subs[id]=s;team.pays=team.pays.filter(x=>x.id!==id);toast('Plan चालू ✓');drawSubs()}
-  catch(e){toast('नहीं हो सका, फिर कोशिश करें')}
+  const kind=p.kind||'plan';
+  if(kind==='plan'){
+    const P=plans().find(x=>x.n===p.plan),days=+(P?.days||p.days||30);
+    if(!confirm(`${p.name||'छात्र'} का "${p.plan}" (${days} दिन) चालू करें?\nUTR ${p.utr} · ${rupee(p.amt)}`))return;
+    const cur=(team.subs||{})[id],from=subActive(cur)?cur.until:Date.now();
+    const s={plan:p.plan,amt:p.amt,utr:p.utr,name:p.name||'',until:from+days*86400000,updated:Date.now(),by:uid};
+    try{await withTimeout(db.doc('subs/'+id).set(s));await withTimeout(db.doc('payreq/'+id).del());team.subs[id]=s;team.pays=team.pays.filter(x=>x.id!==id);toast('Plan चालू ✓');drawSubs()}
+    catch(e){toast('नहीं हो सका, फिर कोशिश करें')}
+    return;
+  }
+  if(!confirm(`${p.name||'छात्र'} का ${KINDN[kind]} चालू करें?\nUTR ${p.utr} · ${rupee(p.amt)}`))return;
+  try{
+    await withTimeout(db.doc('chats/'+id).set({open:true,sessKind:'paid',sessAt:Date.now(),cat:p.cat||'',topic:p.topic||'',...(p.name?{name:p.name}:{})},true));
+    let msg=`✅ ${rupee(p.amt)} का payment मिल गया, धन्यवाद! आपका ${kind==='video'?'Video Call':'Chat'} सेशन चालू है।`;
+    if(kind==='video'){const link=await sendVcLink(id);msg+=`\n📹 Video Call link: ${link}\nटीम आपको समय बताएगी, उसी समय इस link पर जुड़ें।`}
+    await pushMsg(id,'t',msg);
+    await withTimeout(db.doc('payreq/'+id).del());
+    team.pays=team.pays.filter(x=>x.id!==id);toast('सेशन चालू ✓ छात्र को संदेश चला गया');drawSubs();
+  }catch(e){toast('नहीं हो सका, फिर कोशिश करें')}
 }
 async function payRej(id){
   if(!confirm('यह payment reject करें? छात्र को "verify नहीं हुआ" दिखेगा।'))return;
   try{await withTimeout(db.doc('payreq/'+id).set({status:'rejected'},true));team.pays=team.pays.filter(x=>x.id!==id);toast('Reject किया');drawSubs()}catch(e){toast('नहीं हो सका')}
 }
 
-/* टीम: सेटिंग्स (Call नंबर, WhatsApp, UPI, Plans) */
+/* टीम: सेटिंग्स (Call नंबर, WhatsApp, UPI, दाम, Plans) */
 function drawSettings(){
   const B=$('#tbody');if(!B)return;
   const pl=plans().map(p=>[p.n,p.price,p.days,(p.pts||[]).join('; ')].join(' | ')).join('\n');
-  B.innerHTML=`<div class="panel" style="margin-top:12px"><h3>⚙️ सेटिंग्स</h3><p class="note">ये जानकारी छात्रों को Chat और Plans पेज पर दिखती है।</p>
+  B.innerHTML=`<div class="panel" style="margin-top:12px"><h3>⚙️ सेटिंग्स</h3><p class="note">ये जानकारी छात्रों को Chat और दाम वाले पेज पर दिखती है।</p>
   <div class="form" style="margin-top:12px">
    <div><label class="f" for="s-ph">📞 Call के लिए नंबर</label><input class="in" id="s-ph" inputmode="numeric" maxlength="10" value="${esc(site.phone)}"></div>
    <div><label class="f" for="s-wa">WhatsApp नंबर</label><input class="in" id="s-wa" inputmode="numeric" maxlength="10" value="${esc(site.wa)}"></div>
-   <div><label class="f" for="s-upi">UPI ID <small>(Subscription payment के लिए)</small></label><input class="in" id="s-upi" maxlength="60" placeholder="pathora@okaxis" value="${esc(site.upi)}"></div>
+   <div><label class="f" for="s-upi">UPI ID <small>(payment के लिए)</small></label><input class="in" id="s-upi" maxlength="60" placeholder="pathora@okaxis" value="${esc(site.upi)}"></div>
    <div><label class="f" for="s-upn">UPI पर दिखने वाला नाम</label><input class="in" id="s-upn" maxlength="60" value="${esc(site.upiName)}"></div>
-   <div class="full"><label class="f" for="s-pl">💳 Plans <small>(हर Plan एक लाइन में: नाम | दाम | दिन | फ़ायदे, फ़ायदों को ; से अलग करें)</small></label>
-   <textarea class="in" id="s-pl" maxlength="3000" style="min-height:120px" placeholder="Basic | 499 | 30 | 1 Guidance Session; Chat support; Guidance Report&#10;Premium | 1499 | 90 | 3 Sessions; Video Call; Priority Chat">${esc(pl)}</textarea>
-   <p class="note" style="margin-top:6px">ये दाम सिर्फ़ उदाहरण हैं (placeholder)। अपने दाम और फ़ायदे लिखें। ख़ाली छोड़ने पर Plans पेज पर "जल्द आ रहे हैं" दिखेगा।</p></div>
+   <div class="full"><label class="f">💰 हर सेशन का दाम (₹) <small>(पहली Chat हमेशा मुफ़्त)</small></label>
+    <div class="prices">${CATS.map(([k,i,t])=>`<div><b>${i} ${t}</b><label>💬 Chat <input class="in" id="pr-${k}-chat" inputmode="numeric" maxlength="6" value="${price(k,'chat')}"></label><label>📹 Video <input class="in" id="pr-${k}-video" inputmode="numeric" maxlength="6" value="${price(k,'video')}"></label></div>`).join('')}</div></div>
+   <div class="full"><label class="f" for="s-pl">💳 लंबे समय के Plans <small>(ज़रूरी नहीं। हर लाइन: नाम | दाम | दिन | फ़ायदे, ; से अलग)</small></label>
+   <textarea class="in" id="s-pl" maxlength="3000" style="min-height:90px" placeholder="Monthly | 499 | 30 | जितनी चाहें Chat; 1 Video Call">${esc(pl)}</textarea>
+   <p class="note" style="margin-top:6px">Plan वाले छात्र Plan के दिनों में बिना अलग payment के Chat सेशन शुरू कर सकते हैं। ख़ाली छोड़ें तो सिर्फ़ प्रति-सेशन दाम दिखेंगे।</p></div>
   </div><div class="err" id="s-err" style="margin-top:10px"></div><button class="btn y" data-sset>सेव करें</button></div>`;
 }
 async function saveSettings(btn){
@@ -732,20 +833,22 @@ async function saveSettings(btn){
   if(ph&&!/^[6-9]\d{9}$/.test(ph))return err('Call नंबर 10 अंकों का होना चाहिए।');
   if(wa&&!/^[6-9]\d{9}$/.test(wa))return err('WhatsApp नंबर 10 अंकों का होना चाहिए।');
   if(upi&&!/^[\w.\-]{2,}@[a-zA-Z]{2,}$/.test(upi))return err('UPI ID सही नहीं लगती (जैसे name@okaxis)।');
+  const prices={};
+  for(const [k] of CATS){prices[k]={};for(const x of ['chat','video']){const s=v(`pr-${k}-${x}`);if(!/^\d{1,6}$/.test(s)||+s<1)return err('सभी दाम 1 या उससे ज़्यादा रुपये के अंकों में लिखें।');prices[k][x]=+s}}
   const P=[];
   for(const l of lines(v('s-pl'))){
-    const a=l.split('|').map(x=>x.trim()),price=+String(a[1]||'').replace(/\D/g,''),days=+String(a[2]||'').replace(/\D/g,'');
-    if(!a[0]||!price||!days)return err('यह Plan लाइन सही नहीं: "'+l+'" (नाम | दाम | दिन | फ़ायदे)');
-    P.push({n:a[0].slice(0,60),price,days,pts:a.slice(3).join('|').split(';').map(x=>x.trim()).filter(Boolean).slice(0,10)});
+    const a=l.split('|').map(x=>x.trim()),pr=+String(a[1]||'').replace(/\D/g,''),days=+String(a[2]||'').replace(/\D/g,'');
+    if(!a[0]||!pr||!days)return err('यह Plan लाइन सही नहीं: "'+l+'" (नाम | दाम | दिन | फ़ायदे)');
+    P.push({n:a[0].slice(0,60),price:pr,days,pts:a.slice(3).join('|').split(';').map(x=>x.trim()).filter(Boolean).slice(0,10)});
   }
   if(new Set(P.map(p=>p.n)).size!==P.length)return err('दो Plans का नाम एक जैसा नहीं हो सकता।');
   btn.disabled=true;
-  try{await withTimeout(db.doc('site/settings').set({phone:ph,wa,upi,upiName:v('s-upn'),plans:P.slice(0,6),updated:Date.now()}));toast('सेव हो गया ✓')}catch(e){err('सेव नहीं हो सका।')}
+  try{await withTimeout(db.doc('site/settings').set({phone:ph,wa,upi,upiName:v('s-upn'),prices,plans:P.slice(0,6),updated:Date.now()}));toast('सेव हो गया ✓')}catch(e){err('सेव नहीं हो सका।')}
   btn.disabled=false;
 }
 
 /* ---------- टीम डैशबोर्ड के tabs ---------- */
-const TT=[['enq','📋 Enquiry'],['chat','💬 Chat'],['cons','👩‍🏫 Consultants'],['subs','💳 Subscription'],['set','⚙️ सेटिंग्स']];
+const TT=[['enq','📋 Enquiry'],['chat','💬 Chat'],['cons','👩‍🏫 Consultants'],['subs','💳 Payments'],['set','⚙️ सेटिंग्स']];
 function teamBody(){
   const B=$('#tbody');if(!B||!teamOpen())return;
   $$('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===team.tab));
@@ -782,10 +885,19 @@ document.addEventListener('click',ev=>{
   if(b.hasAttribute('data-save')){saveEd(b);return}
 });
 document.addEventListener('click',ev=>{
-  const b=ev.target.closest('[data-unpref],[data-jitsi],[data-tchat],[data-tab],[data-conv],[data-convback],[data-cf],[data-cenq],[data-cchat],[data-cedit],[data-cfield],[data-csave],[data-cdel],[data-plan],[data-copy],[data-pact],[data-prej],[data-subsre],[data-sset],[data-notify],[data-quick]');if(!b)return;
+  const b=ev.target.closest('[data-gcat],[data-gtopic],[data-gkind],[data-gfree],[data-gplan],[data-pcat],[data-sclose],[data-sopen],[data-svc2],[data-unpref],[data-jitsi],[data-tchat],[data-tab],[data-conv],[data-convback],[data-cf],[data-cenq],[data-cchat],[data-cedit],[data-cfield],[data-csave],[data-cdel],[data-plan],[data-copy],[data-pact],[data-prej],[data-subsre],[data-sset],[data-notify],[data-quick]');if(!b)return;
   const d=b.dataset;
+  if('gcat' in d){chat.sel.cat=d.gcat;drawGate();return}
+  if('gtopic' in d){chat.sel.topic=d.gtopic;drawGate();return}
+  if('gkind' in d){chat.sel.kind=d.gkind;drawGate();const p=$('#cgate');p&&p.scrollIntoView({behavior:'smooth',block:'start'});return}
+  if('gfree' in d){startSess('free');return}
+  if('gplan' in d){startSess('plan');return}
+  if('pcat' in d){chat.sel.cat=d.pcat;chat.sel.kind=d.pkind;location.hash='chat';return}
+  if('sclose' in d){setSess(false);return}
+  if('sopen' in d){setSess(true);return}
+  if('svc2' in d){const id=team.cid;if(!id||!confirm('नया Jitsi Video Call link बनाकर छात्र को Chat में भेजें?'))return;sendVcLink(id).then(l=>pushMsg(id,'t','📹 आपकी Video Call का link: '+l+'\nतय समय पर इस link पर जुड़ें।')).then(()=>toast('Link भेज दिया ✓'),()=>toast('नहीं हो सका'));return}
   if('unpref' in d){form.pref=null;b.closest('.note').innerHTML='किसी ख़ास Consultant से बात करनी है? <a href="#consultants">Consultants खोजें →</a>';return}
-  if('jitsi' in d){const r=[...crypto.getRandomValues(new Uint8Array(4))].map(x=>x.toString(16).padStart(2,'0')).join('');$('#e-meet').value='https://meet.jit.si/'+String(d.jitsi).replace(/[^\w-]/g,'')+'-'+r;toast('Link बन गया, अब सेव करें');return}
+  if('jitsi' in d){$('#e-meet').value=jitsiLink(d.jitsi);toast('Link बन गया, अब सेव करें');return}
   if('tchat' in d){openConv(d.tchat);return}
   if('tab' in d){team.tab=d.tab;if(d.tab!=='chat'){team.cid=null;stopConv()}teamBody();return}
   if('conv' in d){openConv(d.conv);return}
