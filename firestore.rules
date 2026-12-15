@@ -1,0 +1,46 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    function signedIn() { return request.auth != null; }
+    function isAdmin() {
+      return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
+    }
+    function validEnquiry(uid) {
+      let d = request.resource.data;
+      return d.uid == uid
+        && d.rid is string && d.rid.size() <= 20
+        && d.svc in ['career', 'education', 'life']
+        && d.name is string && d.name.size() > 0 && d.name.size() <= 80
+        && d.cls is string && d.cls.size() <= 40
+        && d.need is string && d.need.size() <= 1200
+        && d.phone is string && d.phone.matches('^[6-9][0-9]{9}$')
+        && d.city is string && d.city.size() <= 60
+        && d.ints is list && d.ints.size() <= 12
+        && d.u18 is bool
+        && (!d.u18 || (d.parent is string && d.parent.size() > 0))
+        && d.keys().hasOnly(['rid','svc','name','cls','ints','need','phone','city','mode','u18','parent','created','uid']);
+    }
+
+    // छात्र की Enquiry: छात्र खुद लिखे/पढ़े, टीम पढ़े
+    match /enquiries/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create, update: if signedIn() && request.auth.uid == uid && validEnquiry(uid);
+      allow delete: if isAdmin();
+    }
+    // स्टेटस, सेशन और रिपोर्ट: सिर्फ़ टीम लिखे, छात्र अपनी पढ़े
+    match /reports/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow write: if isAdmin();
+    }
+    // टीम के अंदरूनी नोट्स: सिर्फ़ टीम
+    match /notes/{uid} {
+      allow read, write: if isAdmin();
+    }
+    // टीम सदस्य: Firebase Console से हाथ से जोड़ें
+    match /admins/{uid} {
+      allow read: if signedIn() && request.auth.uid == uid;
+      allow write: if false;
+    }
+  }
+}
