@@ -1,22 +1,93 @@
 {
+  "id": "./",
   "name": "Pathora – Career • Clarity • Direction",
   "short_name": "Pathora",
-  "description": "When all paths are closed, then come here. करियर, शिक्षा और जीवन के फ़ैसलों में मार्गदर्शन।",
-  "lang": "hi",
+  "description": "Career, education and life guidance. Chat or call career experts – first chat free. करियर, शिक्षा और जीवन के फ़ैसलों में मार्गदर्शन।",
+  "lang": "en",
+  "dir": "ltr",
   "start_url": "./?source=pwa",
   "scope": "./",
   "display": "standalone",
   "background_color": "#262421",
   "theme_color": "#262421",
   "orientation": "portrait",
-  "categories": ["education"],
+  "categories": [
+    "education",
+    "productivity"
+  ],
+  "prefer_related_applications": false,
   "icons": [
-    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "store/screenshot-1-home.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Home"
+    },
+    {
+      "src": "store/screenshot-2-experts.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Chat with experts"
+    },
+    {
+      "src": "store/screenshot-3-services.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Services"
+    },
+    {
+      "src": "store/screenshot-4-chat.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Chat"
+    },
+    {
+      "src": "store/screenshot-5-wallet.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Wallet & prices"
+    }
   ],
   "shortcuts": [
-    { "name": "Enquiry करें", "url": "./#enquiry" },
-    { "name": "मेरी Request", "url": "./#my" }
+    {
+      "name": "Chat with experts",
+      "short_name": "Chat",
+      "url": "./#chat"
+    },
+    {
+      "name": "Free enquiry",
+      "short_name": "Enquiry",
+      "url": "./#enquiry"
+    },
+    {
+      "name": "My report",
+      "short_name": "Report",
+      "url": "./#my"
+    }
   ]
 }
