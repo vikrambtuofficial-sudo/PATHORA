@@ -76,7 +76,7 @@ function fieldsFromText(t){
   return out;
 }
 const FLN=k=>{const f=FIELDS.find(x=>x[0]===k);return f?f[1]+' '+L(f[2]):k};
-const linkify=t=>esc(t).replace(/https:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
+const linkify=t=>esc(t).replace(/https?:\/\/[^\s<]+/g,u=>!u.startsWith('https://')&&!u.startsWith(location.origin)?u:u.startsWith(location.origin+location.pathname+'#')?`<a href="${u.slice(u.indexOf('#'))}">${u.includes('#enquiry')?'📝 '+T('Open the Enquiry form','Enquiry form खोलें'):u}</a>`:`<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
 const httpsOk=u=>/^https:\/\/\S+$/.test(u||'');
 const digits=v=>String(v||'').replace(/\D/g,'').slice(-10);
 
@@ -905,7 +905,7 @@ function drawChatHead(){
   if(site.wa)b.push(`<a class="btn s o" href="https://wa.me/91${esc(digits(site.wa))}" target="_blank" rel="noopener">WhatsApp</a>`);
   if(isOpen(c)||c.live)b.push(`<button class="btn s o" data-quick="call">📞 ${T('Request a call-back','मुझे Call-back चाहिए')}</button>`);
   b.push(notifyBtn());
-  const aiNote=isOpen(c)&&!c.live&&!helpOnline(c)&&site.aiOn?(aiFor(c)&&aiUsed()<AI_SESS_MAX?`<p class="note" style="margin:0 0 12px">🤖 ${T('Our team is offline right now, so <b>Pathora AI</b> will answer and ask a few details to make your file. The team will then give you a session slot. AI can make mistakes; check important things with the team.','अभी टीम offline है, इसलिए <b>Pathora AI</b> जवाब देगा और आपकी file बनाने के लिए कुछ details पूछेगा। फिर टीम आपको session का slot देगी। AI से ग़लती हो सकती है; ज़रूरी बातें टीम से पक्की करें।')}</p>`:`<p class="note" style="margin:0 0 12px">⏳ ${T('Our team is offline right now and will reply as soon as possible.','अभी टीम offline है, जल्द से जल्द जवाब देगी।')}</p>`):'';
+  const aiNote=aiUsed()>=AI_SESS_MAX&&!mine.enq?`<div class="note" style="margin:0 0 12px">✅ ${T('Your report is ready. Our expert will contact you soon.','आपकी report तैयार है। हमारा expert जल्द संपर्क करेगा।')}<br><a class="btn s y" href="#enquiry" style="margin-top:8px">📝 ${T('Fill the Enquiry form','Enquiry form भरें')}</a></div>`:isOpen(c)&&!c.live&&!helpOnline(c)&&site.aiOn?(aiFor(c)&&aiUsed()<AI_SESS_MAX?`<p class="note" style="margin:0 0 12px">🤖 ${T('Our team is offline right now, so <b>Pathora AI</b> will answer and ask a few details to make your file. The team will then give you a session slot. AI can make mistakes; check important things with the team.','अभी टीम offline है, इसलिए <b>Pathora AI</b> जवाब देगा और आपकी file बनाने के लिए कुछ details पूछेगा। फिर टीम आपको session का slot देगी। AI से ग़लती हो सकती है; ज़रूरी बातें टीम से पक्की करें।')}</p>`:`<p class="note" style="margin:0 0 12px">⏳ ${T('Our team is offline right now and will reply as soon as possible.','अभी टीम offline है, जल्द से जल्द जवाब देगी।')}</p>`):'';
   H.innerHTML=liveBar(c,mine.wallet,'s')+`<div class="acts2" style="margin-bottom:12px">${b.join('')}</div>${aiNote}${r.sessionAt?`<p class="note" style="margin:0 0 12px">📅 ${T('Your session','आपका सेशन')}: <b>${fmtDT(r.sessionAt)}</b>${httpsOk(r.meet)?T(' · press "Join video call" on time.',' · समय पर "Video Call join करें" दबाएँ।'):''}</p>`:''}`;
   drawGate();
 }
@@ -971,7 +971,7 @@ async function startSess(kind){
 function startChat(){
   drawChatHead();drawFile();
   if(!db||!uid||!$('#msgs'))return;
-  if(!chat.unsub)chat.unsub=db.collection('chats/'+uid+'/msgs').last('at',300,q=>{chat.msgs=q.docs.map(d=>d.data());drawMsgs('s');drawDocs();drawRate();drawGate();if(!document.hidden)markSeen()},()=>{chat.msgs=[];drawMsgs('s')});
+  if(!chat.unsub)chat.unsub=db.collection('chats/'+uid+'/msgs').last('at',300,q=>{chat.msgs=q.docs.map(d=>d.data());drawMsgs('s');drawDocs();drawRate();{const n=aiUsed()>=AI_SESS_MAX;if(n!==chat.aiDone){chat.aiDone=n;drawChatHead()}}drawGate();if(!document.hidden)markSeen()},()=>{chat.msgs=[];drawMsgs('s')});
   else drawMsgs('s');
   markSeen();
   if(chat.sel.want){const g=$('#cgate');g&&setTimeout(()=>g.scrollIntoView({behavior:'smooth',block:'start'}),300)}
@@ -1047,10 +1047,12 @@ async function pushMsg(cid,side,t,file){
   await db.doc('chats/'+cid).set(meta,true);
 }
 /* ---------- Pathora AI: टीम offline हो तो Gemini (Firebase AI Logic, free tier) जवाब देता है ---------- */
-const AI_DAY_MAX=25,AI_SESS_MAX=4;
+const AI_DAY_MAX=25,AI_SESS_MAX=10;
 const aiUsed=()=>{const c=mine.chat||{};return (chat.msgs||[]).filter(m=>m.by==='ai'&&(m.at||0)>=(c.sessAt||0)).length};
-// Google की शर्तों के कारण AI सिर्फ़ 18+ वाली categories (Graduation के बाद / Professional) में
-const aiFor=c=>['grad','pro'].includes(c?.cat);
+// AI सभी छात्रों के लिए (Class 10/12 भी); 10 जवाब के बाद report तैयार, फिर Enquiry form
+const aiFor=c=>!!c;
+const enqUrl=()=>location.origin+location.pathname+'#enquiry';
+const doneMsg=()=>T(`✅ Thank you! Your report is ready. Our expert will contact you soon.\n📝 One last step: please fill the Enquiry form so our expert can reach you: ${enqUrl()}`,`✅ धन्यवाद! आपकी report तैयार है। हमारा expert जल्द आपसे संपर्क करेगा।\n📝 आख़िरी क़दम: Enquiry form ज़रूर भरें, ताकि हमारा expert आप तक पहुँच सके: ${enqUrl()}`);
 function aiCount(add){const k='pathora_ai_'+new Date().toISOString().slice(0,10);const n=+(localStorage.getItem(k)||0)+(add||0);if(add)localStorage.setItem(k,n);return n}
 let aiMod=null;
 async function aiModel(){
@@ -1065,8 +1067,8 @@ Your job: give a short helpful answer AND collect the student's full basic detai
 1) name, class / qualification and city; 2) what they want to do (their interest) and their target exam or course;
 3) their career goal for the next few years; 4) what they want in life (e.g. stable income, family, respect, freedom, service);
 5) preferred day and time for a session, and whether they want chat, phone call or video call.
-Ask 2 or 3 missing details per reply as a short numbered list; do not ask again for details already given. Respond briefly to what they shared before asking.
-${aiUsed()+1>=AI_SESS_MAX?'This is your LAST reply: briefly thank them, say their file is ready, that they can choose the expert they want from the list in the "My file" box above the chat (or add / correct details there), and that the team will give them a slot soon.':''}
+Ask 1 or 2 missing details per reply (about 10 questions in total over the chat); do not ask again for details already given. Respond briefly to what they shared before asking.
+${aiUsed()+1>=AI_SESS_MAX?'This is your LAST reply: briefly answer, then thank them and say their report is ready and our expert will contact them soon. Do not ask any more questions.':''}${c.cat==='school'?'\nThis student is in Class 10 or 12 and may be under 18: keep everything age-appropriate and simple, encourage them to involve their parents in big decisions, and never ask for personal details beyond name, class, city and interests.':''}
 Student: ${who||'unknown'}. Topic: ${c.topic||'general guidance'}.${c.cons?' They asked for the expert '+c.cons+'.':''}
 Reply in ${LANG==='hi'?'simple Hindi (Devanagari; English words for exam and course names are fine)':'simple English'}, unless the student writes in another language; then use theirs (Hinglish is fine).
 Be warm, practical and short (under 120 words): give clear next steps for India (exams, eligibility, coaching vs self-study, colleges, timelines, free resources). Ask one question if you need details.
@@ -1092,11 +1094,12 @@ async function maybeAI(){
     await new Promise(r=>setTimeout(r,700)); // नया संदेश chat.msgs में आ जाए
     const h=aiHistory();if(!h.length||h[h.length-1].role!=='user')return;
     const res=await withTimeout((await aiModel()).generateContent({contents:h}),45000);
-    const t=String(res.response.text()||'').trim();if(!t)throw new Error('empty');
+    let t=String(res.response.text()||'').trim();if(!t)throw new Error('empty');
+    if(aiUsed()+1>=AI_SESS_MAX)t=t.slice(0,600)+'\n\n'+doneMsg();
     aiCount(1);
     await db.collection('chats/'+uid+'/msgs').add({t:t.slice(0,1000),by:'ai',at:Date.now(),from:uid});
     aiBusy=false;drawMsgs('s');
-    setTimeout(()=>{if(aiUsed()>=2)aiFile().catch(e=>console.warn('AI file',e))},900);
+    setTimeout(()=>{const n=aiUsed();if(n>=2&&(n%2===0||n>=AI_SESS_MAX))aiFile().catch(e=>console.warn('AI file',e))},900);
   }catch(e){console.warn('AI',e);toast(T('AI could not answer right now. The team will reply soon.','AI अभी जवाब नहीं दे सका। टीम जल्द जवाब देगी।'))}
   finally{aiBusy=false;drawMsgs('s')}
 }
