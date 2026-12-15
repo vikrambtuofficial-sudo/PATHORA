@@ -62,7 +62,7 @@ async function login(){
   if(!configured){toast('पहले firebase-config.js भरें');return}
   try{await signInWithPopup(auth,new GoogleAuthProvider())}catch(e){if(e.code!=='auth/popup-closed-by-user')toast('Login नहीं हो सका, फिर कोशिश करें')}
 }
-async function logout(){await signOut(auth);location.hash='';toast('Logout हो गया')}
+async function logout(){lockTeam();await signOut(auth);location.hash='';toast('Logout हो गया')}
 const loginBox=t=>`<div class="panel empty"><div style="font-size:40px">🔐</div><p>${t}</p><button class="btn gbtn" data-login>Google से Login करें</button><p class="note" style="margin-top:14px">Login सिर्फ़ इसलिए ताकि आपकी Request और रिपोर्ट सिर्फ़ आपको दिखे।</p></div>`;
 
 /* ---------- routing ---------- */
@@ -77,7 +77,7 @@ function render(){
   const r=route();nav();
   closeEd();
   const v={enquiry:vEnquiry,my:vMy,team:vTeam}[r];
-  if(v){$('#app').innerHTML=v();window.scrollTo(0,0);if(r==='team')loadTeam(false);return}
+  if(v){$('#app').innerHTML=v();window.scrollTo(0,0);if(r==='team'&&teamOpen())loadTeam(false);if($('#pin1'))$('#pin1').focus();return}
   $('#app').innerHTML=vHome();
   if(r==='services'||r==='journey'){const el=document.getElementById('s-'+r);el&&el.scrollIntoView()}else window.scrollTo(0,0);
 }
@@ -242,16 +242,65 @@ function vMy(){
 }
 
 /* ---------- team ---------- */
+/* ---------- टीम डैशबोर्ड PIN ---------- */
+const LOCK_MS=15*60*1000;
+const pinKey=()=>'pathora_pin_'+uid;
+const triesKey=()=>'pathora_pin_tries_'+uid;
+let unlockedAt=0;
+function teamOpen(){return unlockedAt&&Date.now()-unlockedAt<LOCK_MS}
+function lockTeam(){unlockedAt=0;team.rows=null}
+function touchTeam(){if(teamOpen())unlockedAt=Date.now()}
+async function hashPin(pin){const salt=localStorage.getItem(pinKey()+'_s');const b=await crypto.subtle.digest('SHA-256',new TextEncoder().encode(salt+':'+uid+':'+pin));return [...new Uint8Array(b)].map(x=>x.toString(16).padStart(2,'0')).join('')}
+function vPin(head){
+  const has=!!localStorage.getItem(pinKey());
+  return head+`<form class="panel" id="pinf" style="max-width:420px;margin:0 auto;text-align:center">
+   <div style="font-size:40px">🔒</div>
+   <h3>${has?'टीम डैशबोर्ड का PIN डालें':'टीम डैशबोर्ड के लिए नया PIN बनाएँ'}</h3>
+   <p class="note" style="text-align:left">${has?'15 मिनट तक कुछ न करने पर डैशबोर्ड फिर से lock हो जाएगा।':'4 से 8 अंकों का PIN चुनें। यह इसी phone/browser पर याद रखा जाएगा। किसी को न बताएँ।'}</p>
+   <input class="in" id="pin1" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="PIN" style="margin-top:12px;text-align:center;font-size:22px;letter-spacing:.3em">
+   ${has?'':'<input class="in" id="pin2" type="password" inputmode="numeric" autocomplete="off" maxlength="8" placeholder="PIN दोबारा" style="margin-top:10px;text-align:center;font-size:22px;letter-spacing:.3em">'}
+   <div class="err" id="pin-err" style="margin-top:8px"></div>
+   <button class="btn y" type="submit" style="width:100%">${has?'खोलें':'PIN सेव करें'}</button>
+   ${has?'<p style="font-size:14.5px;color:var(--mut);margin-top:14px">PIN भूल गए? <button type="button" class="lg" style="color:var(--tx);border-color:var(--ln)" data-logout>Logout</button> करके अपने Gmail से दोबारा Login करें, फिर नया PIN बनाएँ।</p>':''}
+  </form></div></div>`;
+}
+async function submitPin(){
+  const e=t=>{$('#pin-err').textContent=t};
+  const p1=$('#pin1').value.trim();
+  if(!/^\d{4,8}$/.test(p1))return e('PIN 4 से 8 अंकों का होना चाहिए।');
+  if(!window.crypto?.subtle)return e('यह browser PIN नहीं चला सकता। Chrome या Safari इस्तेमाल करें।');
+  const stored=localStorage.getItem(pinKey());
+  if(!stored){
+    if(p1!==$('#pin2').value.trim())return e('दोनों PIN एक जैसे नहीं हैं।');
+    const salt=[...crypto.getRandomValues(new Uint8Array(16))].map(x=>x.toString(16).padStart(2,'0')).join('');
+    localStorage.setItem(pinKey()+'_s',salt);
+    localStorage.setItem(pinKey(),await hashPin(p1));
+    toast('PIN सेव हो गया ✓');
+  }else{
+    if(await hashPin(p1)!==stored){
+      const n=(+localStorage.getItem(triesKey())||0)+1;localStorage.setItem(triesKey(),n);
+      if(n>=5){localStorage.removeItem(triesKey());localStorage.removeItem(pinKey());localStorage.removeItem(pinKey()+'_s');toast('5 बार ग़लत PIN: सुरक्षा के लिए Logout किया गया');await logout();return}
+      $('#pin1').value='';return e('ग़लत PIN। '+(5-n)+' कोशिश बाक़ी।');
+    }
+    localStorage.removeItem(triesKey());
+  }
+  unlockedAt=Date.now();render();
+}
+setInterval(()=>{if(route()==='team'&&unlockedAt&&!teamOpen()){lockTeam();render();toast('डैशबोर्ड lock हो गया')}},30000);
+['click','keydown','touchstart'].forEach(t=>addEventListener(t,touchTeam,{passive:true}));
+document.addEventListener('visibilitychange',()=>{if(document.hidden)return;if(unlockedAt&&!teamOpen()){lockTeam();if(route()==='team')render()}});
+
 function vTeam(){
   const head=`<div class="pg"><div class="wrap"><h2>टीम डैशबोर्ड</h2><p class="lead">सभी Enquiry यहाँ दिखती हैं। किसी पर क्लिक करके स्टेटस, सेशन और रिपोर्ट भरें।</p>`;
   if(!ready)return head+`<p>लोड हो रहा है…</p></div></div>`;
   if(!uid&&configured)return head+loginBox('टीम डैशबोर्ड के लिए Login करें।')+`</div></div>`;
   if(!isTeam||!db)return head+`<div class="panel empty">यह हिस्सा सिर्फ़ Pathora टीम के लिए है।</div></div></div>`;
+  if(!teamOpen())return vPin(head);
   return head+`<div style="display:flex;gap:10px;flex-wrap:wrap"><input class="in" id="tq" placeholder="नाम, ID, नंबर या शहर से खोजें" style="max-width:360px" value="${esc(team.q)}"><button class="btn s d" data-reload>↻ ताज़ा करें</button></div>
   <div class="stats" id="tstats"></div><div class="list" id="tlist"><p>लोड हो रहा है…</p></div></div></div>`;
 }
 async function loadTeam(force){
-  if(!isTeam||!db)return;
+  if(!isTeam||!db||!teamOpen())return;
   if(team.rows&&!force){drawTeam();return}
   try{
     const [es,rs]=await withTimeout(Promise.all([db.collection('enquiries').get(),db.collection('reports').get()]));
@@ -345,7 +394,7 @@ document.addEventListener('click',ev=>{
 });
 document.addEventListener('change',ev=>{if(ev.target.id==='f-u18')$('#pbox').hidden=!ev.target.checked});
 document.addEventListener('input',ev=>{if(ev.target.id==='tq'){team.q=ev.target.value;drawTeam()}if(ev.target.id==='f-ph')ev.target.value=ev.target.value.replace(/\D/g,'').slice(0,10)});
-document.addEventListener('submit',ev=>{if(ev.target.id==='fm'){ev.preventDefault();submitForm()}});
+document.addEventListener('submit',ev=>{if(ev.target.id==='fm'){ev.preventDefault();submitForm()}if(ev.target.id==='pinf'){ev.preventDefault();submitPin()}});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('#ed').classList.contains('on'))closeEd()});
 render();
 
