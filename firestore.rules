@@ -6,6 +6,24 @@ service cloud.firestore {
     function isAdmin() {
       return signedIn() && exists(/databases/$(database)/documents/admins/$(request.auth.uid));
     }
+    // Expert (consultant) login: टीम experts/{gmail} में consId रखती है
+    function myEmail() { return request.auth.token.get('email', '').lower(); }
+    function expDoc() { return /databases/$(database)/documents/experts/$(myEmail()); }
+    function isExpert() {
+      return signedIn() && request.auth.token.get('email_verified', false) == true
+        && myEmail() != '' && exists(expDoc());
+    }
+    function isExpertOf(cid) { return isExpert() && cid is string && cid != '' && get(expDoc()).data.consId == cid; }
+    function chatCons(uid) {
+      let p = /databases/$(database)/documents/chats/$(uid);
+      return exists(p) ? get(p).data.get('consId', '') : '';
+    }
+    // Chat में phone नंबर / email / WhatsApp link नहीं (छात्र और expert के लिए)
+    function noContact(t) {
+      return !t.matches('(?s).*[0-9]([^0-9a-zA-Z]{0,3}[0-9]){9,}.*')
+        && !t.lower().matches('(?s).*[a-z0-9._%+-]+@[a-z0-9-]+[.][a-z.]{2,}.*')
+        && !t.lower().matches('(?s).*(wa[.]me|whatsapp|telegram|t[.]me/|instagram[.]com).*');
+    }
     function validEnquiry(uid) {
       let d = request.resource.data;
       return d.uid == uid
@@ -32,10 +50,12 @@ service cloud.firestore {
     function validMsg(uid) {
       let d = request.resource.data;
       return d.keys().hasOnly(['t','by','at','from','file'])
-        && (!('file' in d) || (d.by == 't' && validFile(d.file)))
+        && (!('file' in d) || ((d.by == 't' || d.by == 'e') && validFile(d.file)))
+        && ((d.by != 's' && d.by != 'e') || noContact(d.t))
         && d.t is string && d.t.size() > 0 && d.t.size() <= 1000
         && d.at is int && d.from == request.auth.uid
-        && (((d.by == 's' || d.by == 'ai') && request.auth.uid == uid && chatOpen(uid)) || (d.by == 't' && isAdmin()));
+        && (((d.by == 's' || d.by == 'ai') && request.auth.uid == uid && chatOpen(uid)) || (d.by == 't' && isAdmin())
+            || (d.by == 'e' && isExpertOf(chatCons(uid)) && chatOpen(uid)));
     }
     // छात्र सिर्फ़ चालू सेशन में संदेश भेज सकता है (पहली मुफ़्त Chat, Paid या Plan)
     // या Live (मिनट वाला) चालू हो और भुगतान किया समय (+90 सेकंड छूट) बचा हो
@@ -86,7 +106,7 @@ service cloud.firestore {
         && getAfter(walletPath(uid)).data.bal == get(walletPath(uid)).data.bal - o.get('liveRate', 0);
       return (same || freeStart || planStart) && (liveSame || endLive || buyMin)
         && d.keys().hasOnly(['name','last','lastAt','lastBy','seenS','seenT','open','freeUsed','sessKind','sessAt','cat','topic',
-                             'live','liveAt','liveRate','liveKind','paidMin','liveReq','liveReqKind','cons','consId'])
+                             'live','liveAt','liveRate','liveKind','paidMin','liveReq','liveReqKind','cons','consId','seenE'])
         && d.get('cons', '') is string && d.get('cons', '').size() <= 80
         && d.get('consId', '') is string && d.get('consId', '').size() <= 40
         && d.get('liveReq', 0) is int && d.get('liveReqKind', 'chat') in ['chat', 'video']
@@ -96,7 +116,25 @@ service cloud.firestore {
         && d.get('name', '') is string && d.get('name', '').size() <= 80
         && d.get('last', '') is string && d.get('last', '').size() <= 120
         && d.get('lastAt', 0) is int && d.get('seenS', 0) is int && d.get('seenT', 0) is int
-        && d.get('lastBy', 's') in ['s', 't'];
+        && d.get('lastBy', 's') in ['s', 't', 'e'];
+    }
+    // Expert: सिर्फ़ अपने छात्र की chat में Live शुरू / ख़त्म करे और आख़िरी संदेश लिखे (दाम = उनका अपना दाम)
+    function validExpertChat(uid) {
+      let d = request.resource.data;
+      let o = resource.data;
+      let k = d.diff(o).affectedKeys();
+      let c = get(/databases/$(database)/documents/consultants/$(o.consId)).data;
+      let meta = k.hasOnly(['last', 'lastAt', 'lastBy', 'seenE'])
+        && d.get('last', '') is string && d.get('last', '').size() <= 120
+        && d.get('lastBy', 'e') in ['s', 't', 'e'] && d.get('lastAt', 0) is int && d.get('seenE', 0) is int;
+      let start = k.hasOnly(['live', 'liveKind', 'liveAt', 'liveRate', 'paidMin', 'liveReq', 'last', 'lastAt', 'lastBy'])
+        && o.get('live', false) == false && d.live == true && d.paidMin == 0 && d.get('liveReq', 0) == 0
+        && d.liveKind in ['chat', 'video']
+        && d.liveAt is int && d.liveAt > request.time.toMillis() - 60000 && d.liveAt < request.time.toMillis() + 60000
+        && d.liveRate == c.get(d.liveKind == 'video' ? 'rVideo' : 'rChat', -1) && d.liveRate > 0
+        && exists(walletPath(uid)) && get(walletPath(uid)).data.bal >= d.liveRate;
+      let end = k.hasOnly(['live', 'last', 'lastAt', 'lastBy']) && o.get('live', false) == true && d.live == false;
+      return d.consId == o.consId && (meta || start || end);
     }
     // छात्र का payment (UTR) भेजना: status (rejected) सिर्फ़ टीम लिख सकती है
     function validPay() {
@@ -130,11 +168,12 @@ service cloud.firestore {
     }
     // Live Chat: छात्र अपनी Chat, टीम सबकी
     match /chats/{uid} {
-      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin() || isExpertOf(resource.data.get('consId', '')));
       allow create, update: if signedIn() && (isAdmin() || (request.auth.uid == uid && validChatMeta(uid)));
+      allow update: if resource != null && isExpertOf(resource.data.get('consId', '')) && validExpertChat(uid);
       allow delete: if isAdmin();
       match /msgs/{mid} {
-        allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+        allow read: if signedIn() && (request.auth.uid == uid || isAdmin() || isExpertOf(chatCons(uid)));
         allow create: if signedIn() && validMsg(uid);
         allow update: if false;
         allow delete: if isAdmin();
@@ -144,6 +183,15 @@ service cloud.firestore {
     match /consultants/{id} {
       allow read: if true;
       allow write: if isAdmin();
+      // Expert ख़ुद को Live / Offline कर सके (ज़्यादा से ज़्यादा 4 घंटे)
+      allow update: if isExpertOf(id) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['liveUntil'])
+        && request.resource.data.liveUntil is int && request.resource.data.liveUntil <= request.time.toMillis() + 4 * 3600000;
+    }
+    match /experts/{email} {
+      allow read: if isAdmin() || (signedIn() && myEmail() == email);
+      allow write: if isAdmin()
+        && (request.resource == null || (request.resource.data.keys().hasOnly(['consId', 'name', 'at'])
+            && request.resource.data.consId is string && request.resource.data.name is string));
     }
     match /site/{id} {
       allow read: if true;

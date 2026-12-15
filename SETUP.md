@@ -119,6 +119,24 @@ Firebase का free (Spark) plan शुरुआत के लिए काफ�
 - Link `https://` से शुरू होना चाहिए। Link private होगा तो छात्र खोल नहीं पाएगा।
 - (फ़ोन से सीधे file upload के लिए Firebase Storage चाहिए, जो Blaze plan पर ही मिलता है; अभी link वाला तरीका free है।)
 
+## Expert login (expert ख़ुद जवाब दे, पर सब Pathora के ज़रिए)
+**Expert जोड़ना (टीम):** Team dashboard → Experts → expert पर ✏️ Edit (या + Add expert) → **"Expert का Gmail"** में उनका Gmail लिखें → Save। उनका दाम (Chat ₹/मिनट, Video ₹/मिनट) भी ज़रूर भरें, नहीं तो वे Live शुरू नहीं कर पाएँगे।
+
+**Expert कैसे जवाब देगा:**
+1. Expert फ़ोन / laptop पर website खोले → उसी Gmail से **Login**।
+2. ऊपर photo → Profile → **🧑‍🏫 Expert dashboard**।
+3. **"3 घंटे के लिए Live हों"** दबाए → छात्रों को "● Live now" / "⚡ Connect now" दिखेगा।
+4. नीचे उन छात्रों की list आती है जिन्होंने उन्हें चुना या जिन्हें टीम ने सौंपा (Chat → छात्र की chat → "Expert" चुनें → **Assign**)।
+5. छात्र पर tap → जवाब लिखें, **📎 PPT भेजें**, **▶️ Live Chat / 📹 Video Call शुरू करें** (उनके अपने दाम पर, छात्र के Wallet से कटेगा), **⏹ End**।
+
+**पैसा और नंबर सुरक्षित:**
+- छात्र हमेशा Pathora को pay करता है (Wallet / UPI / Razorpay)। Expert को पैसा आप देते हैं (जैसे हर हफ़्ते, उनका हिस्सा)।
+- Expert छात्र का फ़ोन, email, wallet, enquiry या Student File नहीं देख सकता — सिर्फ़ पहला नाम और chat।
+- Chat में फ़ोन नंबर, WhatsApp, email, UPI ID, Instagram वगैरह भेजना **बंद** है (छात्र और expert दोनों के लिए; server rules से भी)। छात्र का "Call-back" नंबर सिर्फ़ टीम की Student File में जाता है।
+- Expert सिर्फ़ चालू (free 5 मिनट / paid / Live) सेशन में लिख सकता है, और Live तभी शुरू होता है जब छात्र के Wallet में पैसे हों।
+- Video Call का link हर बार app ही बनाता है और chat में भेजता है।
+- टीम सारी chats देख सकती है। Expert के साथ लिखित समझौता (नियम तोड़ने पर हटाना) ज़रूर करें।
+
 ## Consultant Live + छात्र अपना expert चुने
 - Team dashboard → **Experts** tab → ऊपर **"🟢 Who is live now?"** → जो consultant अभी बात कर सकता है उसके नाम पर tap करें → 3 घंटे के लिए **● Live** (दोबारा tap = बंद)।
 - Live consultant की card / profile पर **"⚡ Connect now"** बटन दिखता है; उनका card सबसे ऊपर आता है। छात्र tap करे → chat में वही consultant चुना जाता है और AI चुप रहता है (consultant जवाब देगा)।
