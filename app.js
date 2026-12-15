@@ -38,7 +38,7 @@ const linkify=t=>esc(t).replace(/https:\/\/[^\s<]+/g,u=>`<a href="${u}" target="
 const httpsOk=u=>/^https:\/\/\S+$/.test(u||'');
 const digits=v=>String(v||'').replace(/\D/g,'').slice(-10);
 
-let db=null,uid=null,me=null,isTeam=false,ready=false;
+let fbApp=null,db=null,uid=null,me=null,isTeam=false,ready=false;
 let mine={enq:undefined,rep:undefined,chat:null,sub:null,pay:null,wallet:undefined},subbed=[];
 let site={},cons=null,chat={msgs:null,unsub:null,draft:'',sel:{cat:'',topic:'',kind:'',amt:0,cons:null,want:''}},conQ={f:'all',q:''},planSel=-1;
 let team={rows:null,err:null,filter:'all',q:'',tab:'enq',inbox:null,inUnsub:null,cid:null,cmsgs:null,cUnsub:null,wUnsub:null,cwallet:undefined,subs:null,pays:null};
@@ -56,7 +56,8 @@ function makeDb(fs){return {
     get:async()=>{const q=await getDocs(c);return {docs:q.docs.map(wrap)}},
     add:v=>addDoc(c,v),
     onSnapshot:(f,e)=>onSnapshot(c,W(f),e),
-    last:(field,n,f,e)=>onSnapshot(query(c,orderBy(field),limitToLast(n)),W(f),e)}}
+    last:(field,n,f,e)=>onSnapshot(query(c,orderBy(field),limitToLast(n)),W(f),e),
+    getLast:async(field,n)=>{const q=await getDocs(query(c,orderBy(field),limitToLast(n)));return {docs:q.docs.map(wrap)}}}}
 }}
 
 function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
@@ -69,7 +70,7 @@ const rupee=n=>'₹'+Number(n||0).toLocaleString('en-IN');
 
 /* ---------- connect ---------- */
 if(configured){
-  const app=initializeApp(firebaseConfig);
+  const app=fbApp=initializeApp(firebaseConfig);
   auth=getAuth(app);auth.languageCode=LANG;
   db=makeDb(getFirestore(app));
   // सबके लिए खुली जानकारी: सेटिंग्स (फ़ोन, UPI, दाम) और Consultants
@@ -616,6 +617,7 @@ async function liveTick(){
 }
 setInterval(liveTick,4000);
 const meName=()=>String(mine.enq?.name||me?.displayName||T('Student','छात्र')).slice(0,80);
+const meEmail=()=>String(me?.email||'').slice(0,120);
 const consFields=()=>{const c=chat.sel.cons;return c?{cons:String(c.name).slice(0,80),consId:String(c.id).slice(0,40)}:{}};
 async function reqLive(kind){
   const s=chat.sel;if(!s.cat)return toast(T('First choose "Who are you?"','पहले "आप कौन हैं" चुनें'));
@@ -897,7 +899,15 @@ function vPlans(){
 }
 function payBox(it){
   if(!uid)return `<div style="margin-top:18px">${loginBox(T('Please login before paying.','Payment के लिए पहले Login करें।'))}</div>`;
-  if(mine.pay&&mine.pay.status!=='rejected')return `<div class="note" style="margin-top:16px">⏳ ${T('One payment is already being checked','आपका एक payment पहले से जाँच में है')} (${esc(mine.pay.plan)} · ${rupee(mine.pay.amt)}). ${T('Send a new one after it is verified.','उसके verify होने के बाद नया payment भेजें।')}</div>`;
+  const on=!!site.rzpOn,pend=mine.pay&&mine.pay.status!=='rejected';
+  const online=on?`<div class="panel" style="margin-top:16px;border:2px solid var(--yd)"><h3>${esc(it.label)}: ${rupee(it.amt)}</h3>
+   <button class="btn y" style="width:100%;justify-content:center" data-rzp ${rzpBusy?'disabled':''}>${rzpLabel(it)}</button>
+   <p class="note" style="margin-top:10px">🔒 ${T('UPI, card, net banking or wallet, via Razorpay. It activates automatically right after payment.','UPI, Card, Net Banking या Wallet से, Razorpay के ज़रिए। Payment होते ही अपने-आप चालू हो जाएगा।')}</p></div>`:'';
+  if(pend)return online+`<div class="note" style="margin-top:16px">⏳ ${T('One payment is already being checked','आपका एक payment पहले से जाँच में है')} (${esc(mine.pay.plan)} · ${rupee(mine.pay.amt)}). ${T('Send a new one after it is verified.','उसके verify होने के बाद नया payment भेजें।')}</div>`;
+  const man=manualPay(it);
+  return on?online+(site.upi?`<details class="panel" style="margin-top:12px"><summary>${T('Or pay to our UPI ID and send the UTR','या हमारी UPI ID पर pay करके UTR भेजें')}</summary>${man}</details>`:''):man;
+}
+function manualPay(it){
   const upi=site.upi,nm=site.upiName||'Pathora';
   if(!upi)return `<div class="panel" style="margin-top:16px"><h3>${esc(it.label)}: ${rupee(it.amt)}</h3><p class="note">${T('Online payment is starting soon. For now,','Online payment जल्द शुरू होगा। अभी के लिए')} ${site.wa?`<a href="https://wa.me/91${esc(digits(site.wa))}" target="_blank" rel="noopener">${T('message us on WhatsApp','WhatsApp करें')}</a>`:T('contact the team','टीम से संपर्क करें')}.</p></div>`;
   const link=`upi://pay?pa=${encodeURIComponent(upi)}&pn=${encodeURIComponent(nm)}&am=${encodeURIComponent(it.amt)}&cu=INR&tn=${encodeURIComponent('Pathora '+it.label)}`;
@@ -908,6 +918,45 @@ function payBox(it){
    <form id="payf" class="acts2"><input class="in" id="p-utr" maxlength="30" placeholder="${T('e.g. 412345678901','जैसे 412345678901')}" style="flex:1;min-width:200px" autocomplete="off"><button class="btn d" type="submit">${T('Send','भेजें')}</button></form>
    <div class="err" id="p-err" style="margin-top:8px"></div>
    <p class="note">${it.kind==='topup'?T('The team will check the payment and add the money to your wallet.','टीम payment जाँचकर पैसे आपके Wallet में जोड़ेगी।'):it.kind==='plan'?T('The team will check the payment and start your plan.','टीम payment जाँचकर आपका Plan चालू करेगी।'):T('The team will check the payment and open your session','टीम payment जाँचकर आपका सेशन चालू करेगी')+(it.kind==='video'?T(', and send the video call link in chat.',' और Video Call का link Chat में भेजेगी।'):'.')}</p></div>`;
+}
+/* Razorpay: online payment (Cloud Functions order बनाते और payment जाँचते हैं) */
+let rzpBusy=false,fnMod=null;
+const rzpLabel=it=>rzpBusy?T('Please wait…','रुकिए…'):`💳 ${T('Pay','Pay करें')} ${rupee(it.amt)} online`;
+async function callFn(name,data){
+  if(!fnMod){const m=await import('https://www.gstatic.com/firebasejs/13.5.1/firebase-functions.js');fnMod={m,f:m.getFunctions(fbApp,'asia-south1')}}
+  return (await fnMod.m.httpsCallable(fnMod.f,name,{timeout:30000})(data)).data;
+}
+function loadRzp(){
+  if(window.Razorpay)return Promise.resolve();
+  return new Promise((ok,no)=>{const s=document.createElement('script');s.src='https://checkout.razorpay.com/v1/checkout.js';s.onload=ok;s.onerror=no;document.head.appendChild(s)});
+}
+function rzpReq(it){
+  const r={kind:it.kind,lang:LANG};
+  if(it.kind==='topup')r.amt=+it.amt;
+  else if(it.kind==='plan')r.plan=it.label;
+  else{r.cat=it.cat;r.topic=it.topic;Object.assign(r,consFields())}
+  return r;
+}
+async function rzpPay(){
+  const it=payItem;if(!it||!uid||rzpBusy)return;
+  const busy=v=>{rzpBusy=v;$$('[data-rzp]').forEach(b=>{b.disabled=v;b.textContent=rzpLabel(it)})};
+  busy(true);
+  try{
+    const [o]=await Promise.all([callFn('rzpOrder',rzpReq(it)),loadRzp()]);
+    const rz=new window.Razorpay({key:o.keyId,amount:o.amount,currency:o.currency,order_id:o.orderId,name:'Pathora',description:o.label,
+      prefill:{name:meName(),email:meEmail()},theme:{color:'#ffcf3f'},
+      handler:async r=>{
+        busy(true);toast(T('Checking payment…','Payment जाँच रहे हैं…'));
+        try{await callFn('rzpVerify',{orderId:r.razorpay_order_id,paymentId:r.razorpay_payment_id,signature:r.razorpay_signature});
+          planSel=-1;chat.sel.kind='';chat.sel.amt=0;busy(false);
+          toast(T('✅ Payment successful!','✅ Payment हो गया!'));
+          if(it.kind==='chat'||it.kind==='video')location.hash='chat';render(true);
+        }catch(e){busy(false);toast(T('Payment received but not confirmed yet. It will update in a minute; if not, message us in chat.','Payment मिला पर अभी confirm नहीं हुआ। एक मिनट में अपडेट होगा, न हो तो Chat में बताएँ।'))}
+      },
+      modal:{ondismiss:()=>busy(false)}});
+    rz.on('payment.failed',r=>{busy(false);toast(T('Payment failed: ','Payment नहीं हुआ: ')+(r?.error?.description||''))});
+    rz.open();
+  }catch(e){busy(false);toast(e?.code==='functions/failed-precondition'?T('Online payment is off right now.','Online payment अभी बंद है।'):T('Could not start payment, try again.','Payment शुरू नहीं हो सका, फिर कोशिश करें।'))}
 }
 async function submitPay(){
   const it=payItem;if(!it||!uid)return;
@@ -922,6 +971,7 @@ async function drawSubs(force){
   const B=$('#tbody');if(!B)return;
   if(!team.pays||force){
     B.innerHTML=`<p>${T('Loading…','लोड हो रहा है…')}</p>`;
+    team.rzp=[];db.collection('rzp').getLast('paidAt',30).then(q=>{team.rzp=q.docs.map(d=>({id:d.id,...d.data()})).reverse();if(route()==='team'&&team.tab==='subs'&&$('#rzpl'))$('#rzpl').innerHTML=rzpList()}).catch(()=>{});
     try{const [ps,ss]=await withTimeout(Promise.all([db.collection('payreq').get(),db.collection('subs').get()]));
       team.pays=ps.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0));team.subs=Object.fromEntries(ss.docs.map(d=>[d.id,d.data()]))}
     catch(e){if($('#tbody'))$('#tbody').innerHTML=`<div class="panel empty">${T('Could not load.','लोड नहीं हो सका।')} <button class="btn s d" data-subsre>${T('Try again','फिर कोशिश करें')}</button></div>`;return}
@@ -935,8 +985,15 @@ async function drawSubs(force){
   <div class="list" style="margin:10px 0 24px">${pend.length?pend.map(p=>`<div class="row" style="cursor:default"><span class="id">${rupee(p.amt)}</span><span><b>${esc(p.name||T('Student','छात्र'))}</b> · ${L(KINDN[p.kind||'plan']).split(' ')[0]} ${esc(p.plan)}<br>
    <span class="m">UTR: <b>${esc(p.utr)}</b> · ${fmtDT(p.at)}${p.topic?' · '+esc(topicN(p.topic)):''}</span>${exp(p)!=null&&exp(p)!==p.amt?`<br><b style="color:var(--red)">⚠ ${T('Price should be','दाम होना चाहिए')} ${rupee(exp(p))}</b>`:''}</span>
    <span class="acts2"><button class="btn s y" data-pact="${esc(p.id)}">✅ Activate</button><button class="btn s o" data-prej="${esc(p.id)}" aria-label="Reject">❌</button></span></div>`).join(''):`<div class="panel empty">${T('No pending payments.','कोई pending payment नहीं।')}</div>`}</div>
+  <h3>💳 ${T('Online payments (Razorpay), latest','Online payments (Razorpay), हाल के')}</h3><p class="note">${T('These activate automatically. Nothing to do here.','ये अपने-आप चालू हो जाते हैं, यहाँ कुछ नहीं करना।')}</p>
+  <div class="list" id="rzpl" style="margin:10px 0 24px">${rzpList()}</div>
   <h3>✅ ${T('Active plans','चालू Plans')} (${act.length})</h3>
   <div class="list" style="margin-top:10px">${act.length?act.map(([id,s])=>`<div class="row" style="cursor:default"><span class="id">${esc(s.plan)}</span><span><b>${esc(s.name||T('Student','छात्र'))}</b><br><span class="m">${T('till','तक')} ${fmtD(s.until)} · ${rupee(s.amt)}</span></span><button class="btn s o" data-tchat="${esc(id)}">💬 Chat</button></div>`).join(''):`<div class="panel empty">${T('No active plans.','अभी कोई चालू Plan नहीं।')}</div>`}</div>`;
+}
+function rzpList(){
+  const a=team.rzp||[];
+  return a.length?a.map(p=>`<div class="row" style="cursor:default"><span class="id">${rupee(p.amt)}</span><span><b>${esc(p.name||T('Student','छात्र'))}</b> · ${L(KINDN[p.kind]||['',''])} ${p.kind==='plan'?esc(p.plan):p.topic?'· '+esc(topicN(p.topic)):''}<br><span class="m">${fmtDT(p.paidAt)} · ${esc(p.paymentId||'')}</span></span><button class="btn s o" data-tchat="${esc(p.uid)}">💬 Chat</button></div>`).join('')
+   :`<div class="panel empty">${T('No online payments yet.','अभी कोई online payment नहीं।')}</div>`;
 }
 async function payAct(id){
   const p=(team.pays||[]).find(x=>x.id===id);if(!p)return;
@@ -980,6 +1037,7 @@ function drawSettings(){
    <div><label class="f" for="s-wa">${T('WhatsApp number','WhatsApp नंबर')}</label><input class="in" id="s-wa" inputmode="numeric" maxlength="10" value="${esc(site.wa)}"></div>
    <div><label class="f" for="s-upi">UPI ID <small>(${T('for payments','payment के लिए')})</small></label><input class="in" id="s-upi" maxlength="60" placeholder="pathora@okaxis" value="${esc(site.upi)}"></div>
    <div><label class="f" for="s-upn">${T('Name shown on UPI','UPI पर दिखने वाला नाम')}</label><input class="in" id="s-upn" maxlength="60" value="${esc(site.upiName)}"></div>
+   <div class="full"><label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" id="s-rzp" style="width:20px;height:20px" ${site.rzpOn?'checked':''}> 💳 ${T('Online payment (Razorpay) on','Online payment (Razorpay) चालू')}</label><p class="note" style="margin-top:6px">${T('Turn on only after the Razorpay keys and Cloud Functions are set up (see SETUP.md). Students then pay online and everything activates automatically; the UPI + UTR option stays as a backup.','Razorpay keys और Cloud Functions सेट होने के बाद ही चालू करें (SETUP.md देखें)। फिर छात्र online pay करेंगे और सब अपने-आप चालू होगा; UPI + UTR वाला तरीका backup में रहेगा।')}</p></div>
    <div class="full"><label class="f">⏱ ${T('Live price (₹ per minute, from wallet)','Live का दाम (₹ प्रति मिनट, Wallet से कटता है)')}</label>${grid('rt',rate,5)}</div>
    <div class="full"><label class="f">📦 ${T('Full session price (₹)','पूरे सेशन का दाम (₹)')} <small>(${T('first chat is always free','पहली Chat हमेशा मुफ़्त')})</small></label>${grid('pr',price,6)}</div>
    <div class="full"><label class="f" for="s-pl">💳 ${T('Long-term plans','लंबे समय के Plans')} <small>(${T('optional. Each line: name | price | days | benefits separated by ;','ज़रूरी नहीं। हर लाइन: नाम | दाम | दिन | फ़ायदे, ; से अलग')})</small></label>
@@ -1003,7 +1061,7 @@ async function saveSettings(btn){
   }
   if(new Set(P.map(p=>p.n)).size!==P.length)return err(T('Two plans cannot have the same name.','दो Plans का नाम एक जैसा नहीं हो सकता।'));
   btn.disabled=true;
-  try{await withTimeout(db.doc('site/settings').set({phone:ph,wa,upi,upiName:v('s-upn'),prices,rates,plans:P.slice(0,6),updated:Date.now()}));toast(T('Saved ✓','सेव हो गया ✓'))}catch(e){err(T('Could not save.','सेव नहीं हो सका।'))}
+  try{await withTimeout(db.doc('site/settings').set({phone:ph,wa,upi,upiName:v('s-upn'),rzpOn:!!$('#s-rzp')?.checked,prices,rates,plans:P.slice(0,6),updated:Date.now()}));toast(T('Saved ✓','सेव हो गया ✓'))}catch(e){err(T('Could not save.','सेव नहीं हो सका।'))}
   btn.disabled=false;
 }
 
@@ -1033,7 +1091,7 @@ document.addEventListener('click',ev=>{
   if(t.id==='ed'){closeEd();return}
   if(t.closest('[data-login]')){login();return}
   if(t.closest('[data-logout]')){logout();return}
-  const b=t.closest('[data-lang],[data-hf],[data-callgo],[data-ccall],[data-uncons],[data-lreq],[data-lcancel],[data-lend],[data-tlend],[data-tlive],[data-topup],[data-gcat],[data-gtopic],[data-gkind],[data-gfree],[data-gplan],[data-pcat],[data-sclose],[data-sopen],[data-svc2],[data-unpref],[data-jitsi],[data-tchat],[data-tab],[data-conv],[data-convback],[data-cf],[data-cchat],[data-cedit],[data-cfield],[data-csave],[data-cdel],[data-plan],[data-copy],[data-pact],[data-prej],[data-subsre],[data-sset],[data-notify],[data-quick],[data-svc],[data-pick],[data-int],[data-print],[data-reload],[data-f],[data-open],[data-close],[data-save]');if(!b)return;
+  const b=t.closest('[data-lang],[data-hf],[data-callgo],[data-ccall],[data-uncons],[data-lreq],[data-lcancel],[data-lend],[data-tlend],[data-tlive],[data-topup],[data-gcat],[data-gtopic],[data-gkind],[data-gfree],[data-gplan],[data-pcat],[data-sclose],[data-sopen],[data-svc2],[data-unpref],[data-jitsi],[data-tchat],[data-tab],[data-conv],[data-convback],[data-cf],[data-cchat],[data-cedit],[data-cfield],[data-csave],[data-cdel],[data-plan],[data-copy],[data-rzp],[data-pact],[data-prej],[data-subsre],[data-sset],[data-notify],[data-quick],[data-svc],[data-pick],[data-int],[data-print],[data-reload],[data-f],[data-open],[data-close],[data-save]');if(!b)return;
   const d=b.dataset,has=k=>k in d;
   if(has('lang')){setLang(d.lang);return}
   if(has('hf')){conQ.f=d.hf;conQ.q='';location.hash='experts';return}
@@ -1071,6 +1129,7 @@ document.addEventListener('click',ev=>{
   if(has('csave')){saveCons(b);return}
   if(has('cdel')){delCons();return}
   if(has('plan')){planSel=+d.plan;chat.sel.kind='';render(true);const p=$('#paybox');p&&p.scrollIntoView({behavior:'smooth',block:'start'});return}
+  if(has('rzp')){rzpPay();return}
   if(has('copy')){navigator.clipboard?.writeText(d.copy).then(()=>toast(T('Copied ✓','Copy हो गया ✓')),()=>toast(d.copy));return}
   if(has('pact')){payAct(d.pact);return}
   if(has('prej')){payRej(d.prej);return}

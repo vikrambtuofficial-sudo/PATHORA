@@ -58,6 +58,36 @@ Firebase का free (Spark) plan शुरुआत के लिए काफ�
 - Profile: My request, Wallet, Support chat, Explore, Language, notifications, Privacy, Logout, टीम dashboard।
 - नोट: privacy.html अभी सिर्फ़ हिंदी में है।
 
+## Razorpay online payment (automatic)
+
+छात्र UPI / Card / Net Banking से pay करता है → Razorpay पैसा लेता है → हमारा server (Cloud Functions) payment की signature जाँचता है → Wallet में पैसा / Chat-Video सेशन / Plan **अपने-आप** चालू, छात्र को Chat में संदेश। टीम को कुछ नहीं करना। UPI + UTR वाला manual तरीका backup में रहता है।
+
+फ़ाइलें: `functions/` (server code), `firebase.json`, `.firebaserc`। दाम हमेशा server पर site settings से लिया जाता है, browser से नहीं, इसलिए कोई दाम बदलकर कम pay नहीं कर सकता।
+
+**एक बार का setup:**
+1. **Razorpay account:** razorpay.com पर sign up → KYC (PAN, bank account) पूरा करें। पहले **Test mode** में चलाएँ।
+2. **Keys:** Razorpay Dashboard → Account & Settings → **API Keys** → Generate. Key ID (`rzp_test_...`) और Key Secret सँभाल कर रखें (Secret किसी को न भेजें, code में न डालें)।
+3. **Firebase Blaze plan:** Firebase Console → ⚙️ → Usage and billing → **Blaze** (card जोड़ना होता है; इतने छोटे इस्तेमाल पर आम तौर पर free limit में ही रहता है। Budget alert ₹100 का लगा दें)।
+4. **कंप्यूटर पर** (Node.js 20 + Firebase CLI):
+   ```
+   npm install -g firebase-tools
+   firebase login
+   cd PATHORA            (यह repo)
+   cd functions && npm install && cd ..
+   firebase functions:secrets:set RAZORPAY_KEY_ID        (Key ID paste करें)
+   firebase functions:secrets:set RAZORPAY_KEY_SECRET    (Key Secret paste करें)
+   firebase functions:secrets:set RAZORPAY_WEBHOOK_SECRET  (अपना बनाया कोई लंबा password, step 5 में यही डालें)
+   firebase deploy --only functions,firestore:rules
+   ```
+   Deploy के बाद `rzpWebhook` का URL दिखेगा, जैसे `https://asia-south1-pathora-fac91.cloudfunctions.net/rzpWebhook`।
+5. **Webhook:** Razorpay Dashboard → Account & Settings → **Webhooks** → Add → URL ऊपर वाला → Secret वही जो step 4 में `RAZORPAY_WEBHOOK_SECRET` रखा → events: **payment.captured** और **order.paid** → Save। (इससे छात्र payment के तुरंत बाद app बंद कर दे तो भी पैसा जुड़ जाता है।)
+6. Razorpay → Settings → **Payment capture** = Automatic रखें (default यही है)।
+7. **चालू करें:** Team dashboard → ⚙️ Settings → **"Online payment (Razorpay) चालू"** ✔ → Save।
+8. **Test:** Test mode keys से ₹10 का Top-up करें (Razorpay के test card / test UPI `success@razorpay`)। Wallet में ₹10 आए, और Payments tab में "Online payments" में दिखे।
+9. सब ठीक हो तो Razorpay में **Live mode** keys बनाएँ, step 4 की दोनों key वाली `secrets:set` फिर चलाएँ (Live keys के साथ), Live mode में भी webhook जोड़ें, और फिर `firebase deploy --only functions`।
+
+**ध्यान दें:** Razorpay हर payment पर लगभग 2% fee काटता है। Refund Razorpay Dashboard से करें और फिर Wallet ठीक करने के लिए Firestore में `wallet/<UID>` का `bal` हाथ से घटाएँ।
+
 ## नए features (Consultants, Chat, Video Call, Subscription)
 इन्हें चालू करने के लिए **नई firestore.rules ज़रूर publish करें**: Firebase Console → Firestore Database → Rules → `firestore.rules` की पूरी फ़ाइल चिपकाएँ → Publish (या `firebase deploy --only firestore:rules`)। इसके बिना नए features "permission" error देंगे।
 
@@ -85,7 +115,7 @@ Firebase का free (Spark) plan शुरुआत के लिए काफ�
 - **Jitsi (meet.jit.si)** पर meeting शुरू करने वाले को (टीम) एक बार Google से login करना पड़ सकता है; छात्र सीधे जुड़ जाता है।
 - **Top-up अभी manual है** (छात्र UTR भेजता है, टीम verify करती है)। Razorpay से अपने-आप Top-up के लिए Blaze plan + server + Razorpay KYC चाहिए।
 - Live का पैसा काटना और समय बढ़ाना database rules से सुरक्षित है: छात्र न balance बढ़ा सकता है, न बिना पैसे कटे समय ले सकता है।
-- **Payment** अभी manual (UPI + टीम activate) है। Automatic payment (Razorpay) के लिए server (Blaze plan) और Razorpay KYC चाहिए। Play Store पर app डालने से पहले Google Play की payment policy देख लें।
+- **Payment:** Razorpay से automatic (ऊपर "Razorpay online payment" देखें), साथ में UPI + UTR manual तरीका backup में। Play Store पर app डालने से पहले Google Play की payment policy देख लें।
 
 
 Play Store के लिए यही PWA, Bubblewrap/TWA से Android app बनेगा (Google Play Console: एक बार की फ़ीस)।

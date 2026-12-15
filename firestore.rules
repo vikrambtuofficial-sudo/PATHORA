@@ -156,6 +156,11 @@ service cloud.firestore {
         && request.resource.data.bal == resource.data.bal - getAfter(chatPath(uid)).data.get('liveRate', 0)
         && getAfter(chatPath(uid)).data.get('paidMin', 0) == get(chatPath(uid)).data.get('paidMin', 0) + 1);
     }
+    // Razorpay orders: सिर्फ़ server (Cloud Functions) लिखता है, टीम देख सकती है
+    match /rzp/{id} {
+      allow read: if isAdmin();
+      allow write: if false;
+    }
     // टीम सदस्य: Firebase Console से हाथ से जोड़ें
     match /admins/{uid} {
       allow read: if signedIn() && request.auth.uid == uid;
