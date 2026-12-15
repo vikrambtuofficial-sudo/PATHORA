@@ -112,6 +112,13 @@ Firebase का free (Spark) plan शुरुआत के लिए काफ�
 - Home या Experts page पर "doctor", "NEET", "IAS", "bank", "डॉक्टर", "सेना" जैसे शब्द लिखें → उसी field के experts खुलते हैं।
 - किसी expert के नाम / फ़ोटो पर tap करें → उनकी पूरी profile (अनुभव, भाषा, शहर, about, दाम) और Chat / Call बटन।
 
+## Consultant Live + छात्र अपना expert चुने
+- Team dashboard → **Experts** tab → ऊपर **"🟢 Who is live now?"** → जो consultant अभी बात कर सकता है उसके नाम पर tap करें → 3 घंटे के लिए **● Live** (दोबारा tap = बंद)।
+- Live consultant की card / profile पर **"⚡ Connect now"** बटन दिखता है; उनका card सबसे ऊपर आता है। छात्र tap करे → chat में वही consultant चुना जाता है और AI चुप रहता है (consultant जवाब देगा)।
+- छात्र की **My file** बनते ही (AI या form से) नीचे **"Experts for you"** list आती है — उसके field के consultants। छात्र **Choose** करे → team को file में **"Student chose: नाम"** और Inbox में 👩‍🏫 नाम दिखता है।
+- Slot देते समय message में "with <consultant>" अपने-आप लिखा जाता है।
+- नई rules ज़रूर publish करें (consultant चुनना / live इन्हीं से चलता है)।
+
 ## नए features (Consultants, Chat, Video Call, Subscription)
 इन्हें चालू करने के लिए **नई firestore.rules ज़रूर publish करें**: Firebase Console → Firestore Database → Rules → `firestore.rules` की पूरी फ़ाइल चिपकाएँ → Publish (या `firebase deploy --only firestore:rules`)। इसके बिना नए features "permission" error देंगे।
 
