@@ -24,25 +24,19 @@ const SVC=[
 ];
 const SVCN=Object.fromEntries(SVC.map(s=>[s.id,s.t]));
 const CLS=[['Class 9','9वीं'],['Class 10','10वीं'],['Class 11','11वीं'],['Class 12','12वीं'],['Passed Class 12','12वीं पास'],['In graduation','Graduation चल रहा है'],['Graduate','Graduate'],['Working','नौकरी में'],['Other','अन्य']];
-const INT=[['Science / Maths','Science / Maths'],['Biology / Medical','Biology / Medical'],['Commerce / Business','Commerce / Business'],['Arts / Humanities','Arts / Humanities'],['Computer / IT','Computer / IT'],['UPSC / State PCS','UPSC / State PCS'],['SSC / Railways','SSC / रेलवे'],['Banking','बैंकिंग'],['Other government jobs','दूसरी सरकारी नौकरी'],['Defence','Defence'],['Design / Creative','Design / Creative'],['Law','Law'],['Teaching','Teaching'],['Sports','Sports'],['Not decided yet','अभी तय नहीं']];
+const INT=[['Science / Maths','Science / Maths'],['Biology / Medical','Biology / Medical'],['Commerce / Business','Commerce / Business'],['Arts / Humanities','Arts / Humanities'],['Computer / IT','Computer / IT'],['Government jobs','सरकारी नौकरी'],['Defence','Defence'],['Design / Creative','Design / Creative'],['Law','Law'],['Teaching','Teaching'],['Sports','Sports'],['Not decided yet','अभी तय नहीं']];
 const ST=[['new',['New','नया']],['contacted',['Contacted','संपर्क किया']],['scheduled',['Session fixed','सेशन तय']],['done',['Session done','सेशन हुआ']],['report',['Report sent','रिपोर्ट भेजी']]];
 const STN=k=>L((ST.find(s=>s[0]===k)||[0,k])[1]);
 const MODE={online:['Online','ऑनलाइन'],offline:['Offline','ऑफ़लाइन'],any:['Any','कोई भी']};
 const CMODE={online:['Online','ऑनलाइन'],offline:['Offline','ऑफ़लाइन'],any:['Online & offline','ऑनलाइन और ऑफ़लाइन']};
 /* Consultants के field (field-wise search इन्हीं से होता है) */
-const FIELDS=[['eng','⚙️',['Engineering / JEE','Engineering / JEE']],['med','🩺',['Medical / NEET','Medical / NEET']],['upsc','🏛️',['Civil services (UPSC, State PCS)','सिविल सेवा (UPSC, State PCS)']],['ssc','📝',['SSC (CGL, CHSL, MTS, GD)','SSC (CGL, CHSL, MTS, GD)']],['bank','🏦',['Banking (IBPS, SBI PO / Clerk, RBI)','बैंकिंग (IBPS, SBI PO / Clerk, RBI)']],
- ['rail','🚆',['Railways (RRB NTPC, Group D)','रेलवे (RRB NTPC, Group D)']],['teach','🧑‍🏫',['Teaching (CTET, TET, B.Ed)','टीचिंग (CTET, TET, B.Ed)']],['govt','👮',['Other govt jobs (Police, State exams)','दूसरी सरकारी नौकरी (Police, राज्य परीक्षाएँ)']],['com','📊',['Commerce / CA / Business','Commerce / CA / Business']],
+const FIELDS=[['eng','⚙️',['Engineering / JEE','Engineering / JEE']],['med','🩺',['Medical / NEET','Medical / NEET']],['govt','🏛️',['Govt jobs (UPSC, SSC, Bank)','सरकारी नौकरी (UPSC, SSC, Bank)']],['com','📊',['Commerce / CA / Business','Commerce / CA / Business']],
  ['arts','📚',['Arts / Humanities','Arts / Humanities']],['it','💻',['Computer / IT','Computer / IT']],['law','⚖️',['Law / CLAT','Law / CLAT']],['def','🎖️',['Defence (NDA, CDS)','Defence (NDA, CDS)']],['design','🎨',['Design / Creative','Design / Creative']],
  ['abroad','✈️',['Study abroad','विदेश में पढ़ाई']],['skill','🛠️',['Skill / Vocational','Skill / Vocational']],['life','🎯',['Life guidance / Motivation','Life Guidance / Motivation']]];
 /* खोज में ये शब्द लिखने पर सही field के experts खुलते हैं */
 const FKEYS={eng:'jee iit nit engineer engineering btech b.tech polytechnic gate इंजीनियर इंजीनियरिंग',
  med:'neet doctor mbbs medical nursing pharmacy bams bds bhms aiims डॉक्टर मेडिकल नर्सिंग',
- upsc:'upsc ias ips ifs irs civil services civil service pcs ras uppsc bpsc mppsc rpsc hpsc psc prelims mains sdm आईएएस यूपीएससी सिविल',
- ssc:'ssc cgl chsl mts gd cpo stenographer selection एसएससी',
- bank:'bank banking ibps sbi po clerk rbi nabard lic बैंक बैंकिंग',
- rail:'railway railways rrb ntpc group-d alp रेलवे',
- teach:'teacher teaching ctet tet reet htet b.ed bed kvs dsssb शिक्षक टीचर',
- govt:'govt government sarkari job jobs police constable si patwari state exam सरकारी नौकरी पुलिस',
+ govt:'upsc ssc bank banking railway rrb ias ips pcs ras police sarkari government govt job cgl chsl tet ctet सरकारी नौकरी आईएएस पुलिस बैंक',
  com:'commerce ca cs cma business bcom b.com mba accounts finance कॉमर्स बिज़नेस',
  arts:'arts humanities ba history political psychology sociology literature आर्ट्स',
  it:'computer it software coding programming developer bca mca data ai कंप्यूटर कोडिंग',
@@ -58,8 +52,6 @@ function fieldFromQ(q){
     if(words.some(w=>w===q||w.startsWith(q)&&q.length>=3||q.split(/\s+/).includes(w)))return f[0]}
   return '';
 }
-const GOVT=['upsc','ssc','bank','rail','teach','govt'];
-const hasField=(c,f)=>{const fs=c.fields||[];return fs.includes(f)||(GOVT.includes(f)&&fs.includes('govt'))||(f==='govt'&&fs.some(x=>GOVT.includes(x)))};
 const FLN=k=>{const f=FIELDS.find(x=>x[0]===k);return f?f[1]+' '+L(f[2]):k};
 const linkify=t=>esc(t).replace(/https:\/\/[^\s<]+/g,u=>`<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
 const httpsOk=u=>/^https:\/\/\S+$/.test(u||'');
@@ -211,8 +203,6 @@ function vHome(){
    <p>${T('Chat with a career expert','Career expert से Chat करें')} <b class="big">${freeLeft?T('FREE','मुफ़्त'):'@ '+rupee(minRate)+T('/min','/मिनट')}</b></p></div><a class="btn y" href="#experts">${T('Chat Now','अभी Chat करें')}</a></div>
   <div class="ban ban-y"><div><h3>${T('Recharge your wallet','Wallet Recharge करें')}</h3><p>${T('Pay by UPI, talk by the minute: chat or video call.','UPI से pay करें, मिनट के हिसाब से बात करें: Chat या Video Call।')}</p></div><a class="btn d" href="#plans">${T('RECHARGE NOW','अभी Recharge करें')}</a></div>
   <div id="hsess"></div>
-  <div class="shead"><h2>🏛️ ${T('Govt exams','सरकारी परीक्षाएँ')}</h2><button class="lg xs" style="color:var(--tx);border-color:var(--ln)" data-hf="govt">${T('All','सभी')}</button></div>
-  <div class="gx">${[['upsc','🏛️','UPSC / PCS',['Civil services','सिविल सेवा']],['ssc','📝','SSC',['CGL, CHSL, MTS','CGL, CHSL, MTS']],['bank','🏦',T('Banking','बैंकिंग'),['IBPS, SBI, RBI','IBPS, SBI, RBI']],['rail','🚆',T('Railways','रेलवे'),['RRB NTPC, Group D','RRB NTPC, Group D']],['teach','🧑‍🏫',T('Teaching','टीचिंग'),['CTET, TET','CTET, TET']],['def','🎖️',T('Defence','डिफ़ेंस'),['NDA, CDS, AFCAT','NDA, CDS, AFCAT']]].map(([k,i,n,sub])=>`<button class="gxi" data-hf="${k}"><i>${i}</i><b>${n}</b><small>${L(sub)}</small></button>`).join('')}</div>
   <div class="shead"><h2>${T('Our experts','हमारे Experts')}</h2><a href="#experts">${T('View all','सभी देखें')}</a></div>
   <div class="hscroll" id="hcons"></div>
   <div class="shead"><h2>${T('Browse by field','Field से खोजें')}</h2></div>
@@ -590,13 +580,13 @@ function drawCons(){
   const call=route()==='call';
   if(!configured){G.innerHTML=`<div class="panel empty">${T('The site is not connected to Firebase yet.','वेबसाइट अभी Firebase से जुड़ी नहीं है।')}</div>`;return}
   if(!cons){G.innerHTML=`<p>${T('Loading…','लोड हो रहा है…')}</p>`;return}
-  const all=consActive(),cnt=k=>all.filter(c=>hasField(c,k)).length;
+  const all=consActive(),cnt=k=>all.filter(c=>(c.fields||[]).includes(k)).length;
   $('#cfl').innerHTML=`<button class="chip ${conQ.f==='all'?'on':''}" data-cf="all">▦ ${T('All','सभी')} (${all.length})</button>`+
     FIELDS.map(f=>`<button class="chip ${conQ.f===f[0]?'on':''}" data-cf="${f[0]}" ${cnt(f[0])?'':'style="opacity:.6"'}>${f[1]} ${esc(L(f[2]))} (${cnt(f[0])})</button>`).join('');
   const team1=`<div class="ec"><div class="el"><span class="av">P</span></div><div class="em"><b>${T('Pathora team','Pathora टीम')} <i class="tick">✓</i></b><div class="tonl">${onlineTag()}</div><div class="m">${T('All fields · career, education & life guidance','सभी field · करियर, शिक्षा और जीवन मार्गदर्शन')}</div><div class="m">English, हिंदी</div>
     <div class="rate">${rupee(consRate(null,call?'video':'chat'))}${T('/min','/मिनट')}</div></div><button class="btn ok" data-${call?'ccall':'cchat'}="">${call?T('Call','Call'):T('Chat','Chat')}</button>${!mine.chat?.freeUsed&&!call?`<div class="offer">🎁 ${T('First chat FREE','पहली Chat मुफ़्त')}</div>`:''}</div>`;
   const q=conQ.q.trim().toLowerCase(),qf=fieldFromQ(q);
-  const show=all.filter(c=>(conQ.f==='all'||hasField(c,conQ.f))&&(!q||(qf&&hasField(c,qf))||[c.name,c.title,c.langs,c.about,c.city,...(c.fields||[]).map(FLN)].join(' ').toLowerCase().includes(q)));
+  const show=all.filter(c=>(conQ.f==='all'||(c.fields||[]).includes(conQ.f))&&(!q||(qf&&(c.fields||[]).includes(qf))||[c.name,c.title,c.langs,c.about,c.city,...(c.fields||[]).map(FLN)].join(' ').toLowerCase().includes(q)));
   const hint=qf&&conQ.f==='all'?`<p class="m" style="margin:0 0 4px">${T('Showing experts for','इनके experts दिखा रहे हैं:')} <b>${esc(FLN(qf))}</b></p>`:'';
   G.innerHTML=hint+(conQ.f==='all'&&!q?team1:'')+(show.length?show.map(c=>consCard(c,call)).join('')
     :all.length?`<div class="panel empty">${T('No expert found for this field / search. Chat with the Pathora team and we will connect you to the right person.','इस field / खोज में अभी कोई Consultant नहीं है। Pathora टीम से Chat कीजिए, हम आपको सही व्यक्ति से जोड़ेंगे।')}</div>${conQ.f!=='all'||q?team1:''}`:'');
@@ -1255,7 +1245,7 @@ document.addEventListener('click',ev=>{
   if(has('quick')){quickMsg();return}
   if(has('svc')){form.svc=d.svc;location.hash='enquiry';return}
   if(has('pick')){form.svc=d.pick;$$('[data-pick]').forEach(o=>o.classList.toggle('on',o===b));return}
-  if(has('int')){const c=d.int,i=form.ints.indexOf(c);if(i<0&&form.ints.length>=12)return toast(T('Choose up to 12','12 तक चुनें'));i<0?form.ints.push(c):form.ints.splice(i,1);b.classList.toggle('on',i<0);return}
+  if(has('int')){const c=d.int,i=form.ints.indexOf(c);i<0?form.ints.push(c):form.ints.splice(i,1);b.classList.toggle('on',i<0);return}
   if(has('print')){window.print();return}
   if(has('reload')){$('#tlist').innerHTML=`<p>${T('Loading…','लोड हो रहा है…')}</p>`;loadTeam(true);return}
   if(has('f')){team.filter=d.f;drawTeam();return}

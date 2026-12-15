@@ -107,8 +107,6 @@ Firebase का free (Spark) plan शुरुआत के लिए काफ�
 
 ## Experts की खोज
 - Home या Experts page पर "doctor", "NEET", "IAS", "bank", "डॉक्टर", "सेना" जैसे शब्द लिखें → उसी field के experts खुलते हैं।
-- सरकारी परीक्षाओं की अलग categories: **सिविल सेवा (UPSC, State PCS)**, **SSC**, **बैंकिंग**, **रेलवे**, **टीचिंग (CTET/TET)**, और **दूसरी सरकारी नौकरी (Police, राज्य परीक्षाएँ)**। Home पर "🏛️ सरकारी परीक्षाएँ" के बड़े बटन हैं।
-- पुराने experts जिन पर "Govt jobs" लगा था, वे हर सरकारी परीक्षा में दिखते हैं। Team dashboard → Experts में उन्हें edit करके सही category (UPSC / SSC / बैंकिंग…) चुन दें, तो सिर्फ़ वहीं दिखेंगे।
 - किसी expert के नाम / फ़ोटो पर tap करें → उनकी पूरी profile (अनुभव, भाषा, शहर, about, दाम) और Chat / Call बटन।
 
 ## नए features (Consultants, Chat, Video Call, Subscription)
