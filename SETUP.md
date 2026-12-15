@@ -112,6 +112,13 @@ Firebase का free (Spark) plan शुरुआत के लिए काफ�
 - Home या Experts page पर "doctor", "NEET", "IAS", "bank", "डॉक्टर", "सेना" जैसे शब्द लिखें → उसी field के experts खुलते हैं।
 - किसी expert के नाम / फ़ोटो पर tap करें → उनकी पूरी profile (अनुभव, भाषा, शहर, about, दाम) और Chat / Call बटन।
 
+## Expert → छात्र को PPT / PDF भेजना
+1. PPT / PDF को Google Drive (या Google Slides / OneDrive / Canva) पर डालें → **Share** → General access: **"Anyone with the link"** → **Copy link**।
+2. Team dashboard → **Chat** → छात्र की chat खोलें → **"📎 Send PPT / file"** → File का नाम + link paste करें (चाहें तो संदेश) → **Send to student**।
+3. छात्र को chat में file का card दिखता है (tap करके खुलती है) और Chat page पर **"📂 Files from your expert"** में सारी files एक जगह मिलती हैं।
+- Link `https://` से शुरू होना चाहिए। Link private होगा तो छात्र खोल नहीं पाएगा।
+- (फ़ोन से सीधे file upload के लिए Firebase Storage चाहिए, जो Blaze plan पर ही मिलता है; अभी link वाला तरीका free है।)
+
 ## Consultant Live + छात्र अपना expert चुने
 - Team dashboard → **Experts** tab → ऊपर **"🟢 Who is live now?"** → जो consultant अभी बात कर सकता है उसके नाम पर tap करें → 3 घंटे के लिए **● Live** (दोबारा tap = बंद)।
 - Live consultant की card / profile पर **"⚡ Connect now"** बटन दिखता है; उनका card सबसे ऊपर आता है। छात्र tap करे → chat में वही consultant चुना जाता है और AI चुप रहता है (consultant जवाब देगा)।
