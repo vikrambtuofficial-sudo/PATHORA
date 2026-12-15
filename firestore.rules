@@ -39,9 +39,16 @@ service cloud.firestore {
     }
     // छात्र सिर्फ़ चालू सेशन में संदेश भेज सकता है (पहली मुफ़्त Chat, Paid या Plan)
     // या Live (मिनट वाला) चालू हो और भुगतान किया समय (+90 सेकंड छूट) बचा हो
+    // पहली मुफ़्त Chat सिर्फ़ freeMin मिनट (default 5) + 1 मिनट छूट
+    function freeMin() {
+      let p = /databases/$(database)/documents/site/settings;
+      return exists(p) ? get(p).data.get('freeMin', 5) : 5;
+    }
     function chatOpen(uid) {
       let m = get(/databases/$(database)/documents/chats/$(uid)).data;
-      return m.get('open', false) == true
+      return (m.get('open', false) == true
+            && (m.get('sessKind', '') != 'free'
+                || request.time.toMillis() < m.get('sessAt', 0) + freeMin() * 60000 + 60000))
         || (m.get('live', false) == true
             && request.time.toMillis() < m.get('liveAt', 0) + m.get('paidMin', 0) * 60000 + 90000);
     }
@@ -54,10 +61,13 @@ service cloud.firestore {
       let o = resource == null ? {} : resource.data;
       let same = d.get('open', false) == o.get('open', false)
         && d.get('freeUsed', false) == o.get('freeUsed', false)
-        && d.get('sessKind', '') == o.get('sessKind', '');
+        && d.get('sessKind', '') == o.get('sessKind', '')
+        && d.get('sessAt', 0) == o.get('sessAt', 0);
       let opening = o.get('open', false) == false && d.get('open', false) == true;
       let freeStart = opening && o.get('freeUsed', false) == false
-        && d.get('freeUsed', false) == true && d.get('sessKind', '') == 'free';
+        && d.get('freeUsed', false) == true && d.get('sessKind', '') == 'free'
+        && d.get('sessAt', 0) > request.time.toMillis() - 60000
+        && d.get('sessAt', 0) < request.time.toMillis() + 60000;
       let planStart = opening && d.get('freeUsed', false) == o.get('freeUsed', false)
         && d.get('sessKind', '') == 'plan'
         && exists(/databases/$(database)/documents/subs/$(uid))
