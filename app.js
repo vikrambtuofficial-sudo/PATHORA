@@ -34,7 +34,7 @@ const FIELDS=[['eng','⚙️',['Engineering / JEE','Engineering / JEE']],['med',
  ['arts','📚',['Arts / Humanities','Arts / Humanities']],['it','💻',['Computer / IT','Computer / IT']],['law','⚖️',['Law / CLAT','Law / CLAT']],['def','🎖️',['Defence (NDA, CDS)','Defence (NDA, CDS)']],['design','🎨',['Design / Creative','Design / Creative']],
  ['abroad','✈️',['Study abroad','विदेश में पढ़ाई']],['skill','🛠️',['Skill / Vocational','Skill / Vocational']],['life','🎯',['Life guidance / Motivation','Life Guidance / Motivation']],['love','💞',['Love & relationship','प्रेम और रिश्ते']],['well','🧘',['Wellness','Wellness / सेहत']]];
 /* Pathora के विभाग (Categories): हर विभाग में कुछ fields */
-const DEPTS=[['edu','🎓',['Education & Career','शिक्षा और करियर'],['Stream, courses, colleges, career planning','Stream, कोर्स, कॉलेज, करियर प्लानिंग'],['eng','med','com','arts','it','design','skill']],
+const DEPTS=[['edu','🎓',['Education & Career','शिक्षा और करियर'],['Stream, courses, colleges, coaching, career planning','Stream, कोर्स, कॉलेज, Coaching, करियर प्लानिंग'],['eng','med','com','arts','it','design','skill']],
  ['adm','🏫',['Admission & Coaching','Admission और Coaching'],['Entrance exams, coaching, study abroad','प्रवेश परीक्षा, Coaching, विदेश में पढ़ाई'],['eng','med','law','def','abroad']],
  ['gov','🏛️',['Govt Jobs & Civil Services','सरकारी नौकरी और सिविल सेवा'],['SSC, Banking, Railways, UPSC, State PCS','SSC, Banking, Railways, UPSC, State PCS'],['govt','def']],
  ['love','💞',['Love & Relationship','प्रेम और रिश्ते'],['Relationships, marriage, family','रिश्ते, शादी, परिवार'],['love']],
@@ -226,7 +226,7 @@ const STEPS=[[['Open Pathora','Pathora खोलें'],['On the app or website
  [['Rate your expert','Expert को rating दें'],['Your feedback keeps quality high.','आपका feedback quality बनाए रखता है।']]];
 function vHome(){
   const freeLeft=!mine.chat?.freeUsed,minRate=Math.min(...CATS.map(c=>rate(c[0],'chat')));
-  const circ=[['#enquiry','📝',['Free Enquiry','मुफ़्त Enquiry']],['#services','🧭',['Career Guidance','करियर मार्गदर्शन']],['#experts','👩‍🏫',['Our Experts','हमारे Experts']],['#my','📄',['My Report','मेरी रिपोर्ट']],FREE()?['#experts','🌱',['Life & Personal Growth','जीवन और व्यक्तित्व'],'life']:['#plans','💰',['Recharge','Recharge']]];
+  const circ=[['#enquiry','📝',['Free Enquiry','मुफ़्त Enquiry']],['#services','🧭',['Career Guidance','करियर मार्गदर्शन']],['#experts','👩‍🏫',['Our Experts','हमारे Experts']],['#my','📄',['My Report','मेरी रिपोर्ट']],FREE()?['#experts','🎯',['Life & Personal Growth','जीवन और व्यक्तित्व'],'life']:['#plans','💰',['Recharge','Recharge']]];
   if(FREE())circ.splice(2,0,circ.pop());
   return `<div class="wrap home">
   <form class="hsearch" id="hsf" role="search"><input class="in" id="hq" type="search" placeholder="${T('Search experts, fields, exams…','Experts, field या exam खोजें…')}"><button type="submit" aria-label="${T('Search','खोजें')}">🔍</button></form>
