@@ -1190,8 +1190,22 @@ function aiCount(add){const k='pathora_ai_'+new Date().toISOString().slice(0,10)
 let aiMod=null;
 async function aiModel(){
   if(!aiMod){const m=await import('https://www.gstatic.com/firebasejs/13.5.1/firebase-ai.js');aiMod={m,ai:m.getAI(fbApp,{backend:new m.GoogleAIBackend()})}}
-  return aiMod.m.getGenerativeModel(aiMod.ai,{model:site.aiModel||'gemini-2.5-flash',systemInstruction:aiSystem(),generationConfig:{maxOutputTokens:700,temperature:0.6}});
+  return aiMod.m.getGenerativeModel(aiMod.ai,{model:aiName(),systemInstruction:aiSystem(),generationConfig:{maxOutputTokens:700,temperature:0.6}});
 }
+/* Google पुराने models बंद कर देता है: जो model चले उसे याद रखो, न चले तो अगला आज़माओ */
+const AI_NAMES=()=>[...new Set([site.aiModel,localStorage.getItem('pathora_aim'),'gemini-flash-latest','gemini-2.5-flash','gemini-flash-lite-latest','gemini-2.5-flash-lite','gemini-3-flash-preview'].filter(Boolean))];
+let aiTry=0;
+const aiName=()=>AI_NAMES()[aiTry]||AI_NAMES()[0];
+const aiGone=e=>/not.?found|404|not supported|deprecat|no longer|retired|unknown model|invalid.*model/i.test(String(e&&(e.message||e)));
+async function aiGen(mk,req){
+  const n=AI_NAMES().length;let last;
+  for(aiTry=0;aiTry<n;aiTry++){
+    try{const r=await withTimeout((await mk()).generateContent(req),45000);localStorage.setItem('pathora_aim',aiName());aiTry=0;return r}
+    catch(e){last=e;if(!aiGone(e))break}
+  }
+  aiTry=0;throw last;
+}
+const aiWhy=e=>{const s=String(e&&(e.message||e)||'');return /quota|429|exhaust/i.test(s)?'quota':/api.*(not|has not).*(enabled|used)|SERVICE_DISABLED|firebasevertexai|PERMISSION_DENIED|403/i.test(s)?'API off':/app.?check/i.test(s)?'App Check':/timeout|time out/i.test(s)?'timeout':aiGone(e)?'model':/network|fetch/i.test(s)?'network':s.slice(0,60)};
 function aiSystem(){
   const c=mine.chat||{},who=L((CATS.find(x=>x[0]===c.cat)||[0,0,['','']])[2]);
   return `You are "Pathora AI", the assistant of Pathora, an Indian career-guidance service for students and young people (tagline: Career • Clarity • Direction).
@@ -1226,14 +1240,14 @@ async function maybeAI(){
   try{
     await new Promise(r=>setTimeout(r,700)); // नया संदेश chat.msgs में आ जाए
     const h=aiHistory();if(!h.length||h[h.length-1].role!=='user')return;
-    const res=await withTimeout((await aiModel()).generateContent({contents:h}),45000);
+    const res=await aiGen(aiModel,{contents:h});
     let t=String(res.response.text()||'').trim();if(!t)throw new Error('empty');
     if(aiUsed()+1>=AI_SESS_MAX){const {list,matched}=matchCons(mine.intake||{});t=t.slice(0,520)+'\n\n'+doneMsg()+(matched&&list.length?'\n\n👩‍🏫 '+T('Experts suggested for you','आपके लिए सुझाए गए experts')+': '+list.slice(0,3).map(c=>c.name).join(', ')+'. '+T('Choose one in "Experts for you" above the chat.','Chat के ऊपर "आपके लिए Experts" में से चुनें।'):'')}
     aiCount(1);
     await db.collection('chats/'+uid+'/msgs').add({t:t.slice(0,1000),by:'ai',at:Date.now(),from:uid});
     aiBusy=false;drawMsgs('s');
     setTimeout(()=>{const n=aiUsed();if(n>=2&&(n%2===0||n>=AI_SESS_MAX))aiFile().catch(e=>console.warn('AI file',e))},900);
-  }catch(e){console.warn('AI',e);toast(T('AI could not answer right now. The team will reply soon.','AI अभी जवाब नहीं दे सका। टीम जल्द जवाब देगी।'))}
+  }catch(e){console.warn('AI',e);toast(T('AI could not answer right now. The team will reply soon.','AI अभी जवाब नहीं दे सका। टीम जल्द जवाब देगी।')+' ['+aiWhy(e)+']')}
   finally{aiBusy=false;drawMsgs('s')}
 }
 /* बातचीत से Student file (JSON) बनाना; छात्र ने form में जो भरा है वह नहीं बदलता */
@@ -1241,14 +1255,14 @@ async function aiFile(){
   const c=mine.chat||{},msgs=(chat.msgs||[]).filter(m=>(m.at||0)>=(c.sessAt||0)).slice(-20);
   const conv=msgs.map(m=>(m.by==='s'?'Student: ':m.by==='ai'?'AI: ':'Team: ')+String(m.t||'')).join('\n');
   if(!aiMod)await aiModel();
-  const model=aiMod.m.getGenerativeModel(aiMod.ai,{model:site.aiModel||'gemini-2.5-flash',generationConfig:{responseMimeType:'application/json',maxOutputTokens:600,temperature:0.1}});
+  const mk=async()=>aiMod.m.getGenerativeModel(aiMod.ai,{model:aiName(),generationConfig:{responseMimeType:'application/json',maxOutputTokens:600,temperature:0.1}});
   const prompt=`From this chat between an Indian student and a career-guidance assistant, extract the student's details for the team. Use only what the student said; use "" when unknown.
 Return JSON with string keys: name, cls (one of: ${CLS.map(x=>x[0]).join(', ')}; or ""), goal (target exam or course), want (what they want to do), career (career goal), life (what they want in life), city, q (main question, max 200 chars), day (preferred date as YYYY-MM-DD if a clear date was given, else ""), time (preferred time of day in words), mode ("chat", "call", "video" or ""), fields (array of up to 3 matching area keys from: ${FIELDS.map(f=>f[0]+'='+f[2][0]).join('; ')}), summary (3-5 short lines in English for the team: who they are, what they want in career and life, what they need, what to prepare for the session).
 Today is ${new Date().toISOString().slice(0,10)}.
 
 Chat:
 ${conv}`;
-  const res=await withTimeout(model.generateContent(prompt),45000);
+  const res=await aiGen(mk,prompt);
   let j;try{j=JSON.parse(String(res.response.text()).replace(/^```(json)?|```$/g,'').trim())}catch(e){return}
   const S=(x,n)=>String(x==null?'':x).trim().slice(0,n);
   const g={name:S(j.name,80),cls:CLS.some(x=>x[0]===j.cls)?j.cls:'',goal:S(j.goal,120),want:S(j.want,200),career:S(j.career,200),life:S(j.life,200),city:S(j.city,60),q:S(j.q,600),day:/^\d{4}-\d{2}-\d{2}$/.test(j.day)?j.day:'',time:S(j.time,40),mode:['chat','call','video'].includes(j.mode)?j.mode:'',summary:S(j.summary,1200)};
