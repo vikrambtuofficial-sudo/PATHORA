@@ -203,6 +203,8 @@ async function submitForm(){
 }
 
 /* ---------- my request ---------- */
+function parseFiles(t){return lines(t).map(l=>{const i=l.lastIndexOf('|');let n=i>0?l.slice(0,i).trim():'',u=(i>0?l.slice(i+1):l).trim();return {t:n||'फ़ाइल',u}}).filter(f=>/^https:\/\/\S+$/.test(f.u)).slice(0,10)}
+function filesHtml(fs){if(!fs||!fs.length)return'';return `<div class="files"><b>📎 आपके लिए फ़ाइलें / PPT</b>${fs.filter(f=>/^https:\/\//.test(f.u)).map(f=>`<a class="btn s y" href="${esc(f.u)}" target="_blank" rel="noopener noreferrer">📄 ${esc(f.t)} देखें</a>`).join('')}</div>`}
 function timeline(st){const i=ST.findIndex(s=>s[0]===st);return `<div class="tl">${ST.map((s,k)=>`<div class="${k<=i?'on':''} ${k===i?'cur':''}">${s[1]}</div>`).join('')}</div>`}
 function reportHtml(e,r){
   const R=r.report||{};const L=t=>{const a=lines(t);return a.length?`<ul>${a.map(x=>`<li>${esc(x)}</li>`).join('')}</ul>`:'<p>—</p>'};
@@ -232,6 +234,7 @@ function vMy(){
    ${r.mentor?`<dt>मार्गदर्शक</dt><dd>${esc(r.mentor)}</dd>`:''}
    ${r.sessionAt?`<dt>सेशन</dt><dd>${fmtDT(r.sessionAt)} · ${esc(MODE[r.sessionMode]||'')}</dd>`:''}</dl>
    ${r.message?`<div class="msg"><b>Pathora टीम का संदेश:</b>\n${esc(r.message)}</div>`:''}
+   ${filesHtml(r.files)}
    ${st==='new'?`<p class="note" style="margin-top:16px">आपकी Enquiry टीम तक पहुँच गई है। जल्द ही आपसे संपर्क किया जाएगा।</p>`:''}
   </div>
   ${st==='report'&&r.report?reportHtml(e,r)+`<div class="noprint" style="margin-top:14px"><button class="btn d" data-print>रिपोर्ट प्रिंट / PDF करें</button></div>`:''}
@@ -299,6 +302,8 @@ async function openEd(id){
    <div><label class="f" for="e-co">सुझाए गए कोर्स / कॉलेज / परीक्षाएँ</label><textarea class="in" id="e-co" maxlength="1500">${esc(R.courses)}</textarea></div>
    <div class="full"><label class="f" for="e-sp">अगले क़दम</label><textarea class="in" id="e-sp" maxlength="1500">${esc(R.steps)}</textarea></div>
   </div>
+  <hr><h3>📎 PPT / फ़ाइलें भेजें</h3><p class="note">PPT या PDF को Google Drive पर रखें → Share → "Anyone with the link" → Copy link। फिर हर फ़ाइल एक नई लाइन में ऐसे लिखें:<br><b>नाम | link</b> &nbsp;जैसे: <i>Career Options PPT | https://drive.google.com/...</i><br>छात्र को "मेरी Request" में बटन दिखेगा।</p>
+  <textarea class="in" id="e-fl" maxlength="3000" style="margin-top:10px;min-height:80px" placeholder="Career Options PPT | https://drive.google.com/...">${esc((r.files||[]).map(f=>f.t+' | '+f.u).join('\n'))}</textarea>
   <hr><label class="f" for="e-nt">टीम के अंदरूनी नोट्स <small>(छात्र को नहीं दिखेंगे)</small></label><textarea class="in" id="e-nt" maxlength="2000">${esc(note)}</textarea>
   <div class="err" id="e-err" style="margin-top:10px"></div>
   <div style="display:flex;gap:10px;flex-wrap:wrap"><button class="btn y" data-save>सेव करें</button><button class="btn o" data-close>बंद करें</button></div>`;
@@ -310,7 +315,9 @@ async function saveEd(btn){
   const v=id=>$('#'+id).value.trim();
   const st=v('e-st'),rep={summary:v('e-sum'),options:v('e-op'),courses:v('e-co'),steps:v('e-sp')};
   if(st==='report'&&!rep.summary&&!lines(rep.options).length){$('#e-err').textContent='"रिपोर्ट भेजी" से पहले रिपोर्ट में सार या विकल्प लिखें।';return}
-  const r={rid:x.e.rid,status:st,mentor:v('e-mt'),sessionAt:v('e-dt'),sessionMode:v('e-md'),message:v('e-msg'),report:rep,updated:Date.now(),reportAt:st==='report'?(x.r.reportAt||Date.now()):null};
+  const flRaw=lines(v('e-fl')),files=parseFiles(v('e-fl'));
+  if(flRaw.length!==files.length){$('#e-err').textContent='कुछ फ़ाइल links सही नहीं हैं: हर link https:// से शुरू होना चाहिए (नाम | link)।';return}
+  const r={rid:x.e.rid,status:st,files,mentor:v('e-mt'),sessionAt:v('e-dt'),sessionMode:v('e-md'),message:v('e-msg'),report:rep,updated:Date.now(),reportAt:st==='report'?(x.r.reportAt||Date.now()):null};
   btn.disabled=true;btn.textContent='सेव हो रहा है…';
   try{
     await withTimeout(db.doc('reports/'+edId).set(r));
