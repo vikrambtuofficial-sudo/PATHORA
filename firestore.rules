@@ -93,18 +93,50 @@ service cloud.firestore {
     // अभी "Chat पूरी तरह free" mode (site/settings.freeChat, default true): समय की कोई सीमा नहीं
     function siteFree() {
       let p = /databases/$(database)/documents/site/settings;
-      return exists(p) ? get(p).data.get('freeChat', true) == true : true;
+      return exists(p) ? get(p).data.get('freeChat', false) == true : false;
     }
+    // प्रति मिनट दाम category से (Settings में बदल सकते हैं): 10/12 ₹2, Graduate ₹5, बाकी ₹7
+    function catRate(cat, kind) {
+      let p = /databases/$(database)/documents/site/settings;
+      let def = {'school': {'chat': 2, 'video': 8}, 'grad': {'chat': 5, 'video': 15}, 'pro': {'chat': 7, 'video': 30}};
+      return exists(p) && get(p).data.get('rates', null) is map
+        ? get(p).data.rates.get(cat, def[cat]).get(kind, def[cat][kind]) : def[cat][kind];
+    }
+    function consPath(id) { return /databases/$(database)/documents/consultants/$(id); }
     function chatOpen(uid) {
       let m = get(/databases/$(database)/documents/chats/$(uid)).data;
       return (m.get('open', false) == true
             && (m.get('sessKind', '') != 'free' || siteFree()
-                || request.time.toMillis() < m.get('sessAt', 0) + freeMin() * 60000 + 60000))
+                || request.time.toMillis() < m.get('sessAt', 0) + freeMin() * 60000 + 60000)
+            && (m.get('sessKind', '') != 'sess'
+                || request.time.toMillis() < m.get('sessAt', 0) + m.get('sessMin', 0) * 60000 + 120000))
         || (m.get('live', false) == true
             && request.time.toMillis() < m.get('liveAt', 0) + m.get('paidMin', 0) * 60000 + 90000);
     }
     function walletPath(uid) { return /databases/$(database)/documents/wallet/$(uid); }
     function chatPath(uid) { return /databases/$(database)/documents/chats/$(uid); }
+    // Expert का पूरा सेशन book: उसी समय wallet से ठीक उस expert की fee कटे और booking का record बने
+    function sessStartOk(uid, d, o) {
+      let canReplace = o.get('open', false) == false || o.get('sessKind', '') in ['free', 'gift']
+        || (o.get('sessKind', '') == 'sess' && request.time.toMillis() > o.get('sessAt', 0) + o.get('sessMin', 0) * 60000);
+      return canReplace && o.get('live', false) == false
+        && d.get('open', false) == true && d.get('sessKind', '') == 'sess'
+        && d.get('freeUsed', false) == o.get('freeUsed', false)
+        && d.get('sessAt', 0) > request.time.toMillis() - 60000 && d.get('sessAt', 0) < request.time.toMillis() + 60000
+        && d.get('consId', '') != '' && exists(consPath(d.get('consId', '')))
+        && d.get('sessFee', 0) == get(consPath(d.consId)).data.get('sFee', 0) && d.get('sessFee', 0) > 0
+        && d.get('sessMin', 0) == get(consPath(d.consId)).data.get('sMin', 30)
+        && exists(walletPath(uid)) && getAfter(walletPath(uid)).data.bal == get(walletPath(uid)).data.bal - d.sessFee
+        && existsAfter(/databases/$(database)/documents/book/$(uid + '_' + string(d.sessAt)));
+    }
+    // छात्र ख़ुद मिनट वाली Live Chat शुरू करे (category का दाम); पहला मिनट तुरंत wallet से कटता है
+    function selfLiveOk(uid, d, o) {
+      return o.get('live', false) == false && d.get('live', false) == true && d.get('liveKind', '') == 'chat'
+        && d.get('paidMin', -1) == 0 && d.get('liveReq', 0) == 0
+        && d.get('liveAt', 0) > request.time.toMillis() - 60000 && d.get('liveAt', 0) < request.time.toMillis() + 60000
+        && d.get('cat', '') in ['school', 'grad', 'pro'] && d.get('liveRate', 0) == catRate(d.get('cat', ''), 'chat')
+        && exists(walletPath(uid)) && get(walletPath(uid)).data.bal >= d.get('liveRate', 0);
+    }
     // Chat की सूची वाली जानकारी (आख़िरी संदेश, कब देखा)
     // छात्र सेशन ख़ुद नहीं खोल सकता, सिवाय: (1) पहली मुफ़्त Chat, एक ही बार  (2) चालू Plan हो तो
     function validChatMeta(uid) {
@@ -113,7 +145,8 @@ service cloud.firestore {
       let same = d.get('open', false) == o.get('open', false)
         && d.get('freeUsed', false) == o.get('freeUsed', false)
         && d.get('sessKind', '') == o.get('sessKind', '')
-        && d.get('sessAt', 0) == o.get('sessAt', 0);
+        && d.get('sessAt', 0) == o.get('sessAt', 0)
+        && d.get('sessFee', 0) == o.get('sessFee', 0) && d.get('sessMin', 0) == o.get('sessMin', 0);
       let opening = o.get('open', false) == false && d.get('open', false) == true;
       let freeStart = opening && (o.get('freeUsed', false) == false || siteFree())
         && d.get('freeUsed', false) == true && d.get('sessKind', '') == 'free'
@@ -123,6 +156,7 @@ service cloud.firestore {
         && d.get('sessKind', '') == 'plan'
         && exists(/databases/$(database)/documents/subs/$(uid))
         && get(/databases/$(database)/documents/subs/$(uid)).data.until > request.time.toMillis();
+      let sessStart = sessStartOk(uid, d, o);
       // Live: सिर्फ़ टीम शुरू करे; छात्र ख़त्म कर सकता है, या 1 मिनट ख़रीद सकता है (उसी समय wallet से ठीक liveRate कटे)
       let liveSame = d.get('live', false) == o.get('live', false)
         && d.get('liveAt', 0) == o.get('liveAt', 0) && d.get('liveRate', 0) == o.get('liveRate', 0)
@@ -135,9 +169,10 @@ service cloud.firestore {
         && d.get('liveKind', '') == o.get('liveKind', '') && d.get('paidMin', 0) == o.get('paidMin', 0) + 1
         && exists(walletPath(uid))
         && getAfter(walletPath(uid)).data.bal == get(walletPath(uid)).data.bal - o.get('liveRate', 0);
-      return (same || freeStart || planStart) && (liveSame || endLive || buyMin)
+      let selfLive = selfLiveOk(uid, d, o);
+      return (same || freeStart || planStart || sessStart) && (liveSame || endLive || buyMin || selfLive)
         && d.keys().hasOnly(['name','last','lastAt','lastBy','seenS','seenT','open','freeUsed','sessKind','sessAt','cat','topic',
-                             'live','liveAt','liveRate','liveKind','paidMin','liveReq','liveReqKind','cons','consId','seenE'])
+                             'live','liveAt','liveRate','liveKind','paidMin','liveReq','liveReqKind','cons','consId','seenE','sessFee','sessMin'])
         && d.get('cons', '') is string && d.get('cons', '').size() <= 80
         && d.get('consId', '') is string && d.get('consId', '').size() <= 40
         && d.get('liveReq', 0) is int && d.get('liveReqKind', 'chat') in ['chat', 'video']
@@ -154,7 +189,6 @@ service cloud.firestore {
       let d = request.resource.data;
       let o = resource.data;
       let k = d.diff(o).affectedKeys();
-      let c = get(/databases/$(database)/documents/consultants/$(o.consId)).data;
       let meta = k.hasOnly(['last', 'lastAt', 'lastBy', 'seenE'])
         && d.get('last', '') is string && d.get('last', '').size() <= 120
         && d.get('lastBy', 'e') in ['s', 't', 'e'] && d.get('lastAt', 0) is int && d.get('seenE', 0) is int;
@@ -162,7 +196,7 @@ service cloud.firestore {
         && o.get('live', false) == false && d.live == true && d.paidMin == 0 && d.get('liveReq', 0) == 0
         && d.liveKind in ['chat', 'video']
         && d.liveAt is int && d.liveAt > request.time.toMillis() - 60000 && d.liveAt < request.time.toMillis() + 60000
-        && d.liveRate == c.get(d.liveKind == 'video' ? 'rVideo' : 'rChat', -1) && d.liveRate > 0
+        && o.get('cat', '') in ['school', 'grad', 'pro'] && d.liveRate == catRate(o.get('cat', ''), d.liveKind) && d.liveRate > 0
         && exists(walletPath(uid)) && get(walletPath(uid)).data.bal >= d.liveRate;
       let end = k.hasOnly(['live', 'last', 'lastAt', 'lastBy']) && o.get('live', false) == true && d.live == false;
       return d.consId == o.consId && (meta || start || end);
@@ -215,7 +249,9 @@ service cloud.firestore {
       allow read: if true;
       allow write: if isAdmin();
       // Expert ख़ुद को Live / Offline कर सके (ज़्यादा से ज़्यादा 4 घंटे)
-      allow update: if isExpertOf(id) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['liveUntil', 'busyUntil'])
+      allow update: if isExpertOf(id) && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['liveUntil', 'busyUntil', 'sFee', 'sMin'])
+        && request.resource.data.get('sFee', 0) is int && request.resource.data.get('sFee', 0) >= 0 && request.resource.data.get('sFee', 0) <= 50000
+        && request.resource.data.get('sMin', 30) in [15, 20, 30, 45, 60]
         && request.resource.data.get('liveUntil', 0) is int && request.resource.data.get('liveUntil', 0) <= request.time.toMillis() + 4 * 3600000
         && request.resource.data.get('busyUntil', 0) is int && request.resource.data.get('busyUntil', 0) <= request.time.toMillis() + 30 * 60000;
     }
@@ -273,7 +309,27 @@ service cloud.firestore {
         && request.resource.data.bal is int && request.resource.data.bal >= 0
         && getAfter(chatPath(uid)).data.get('live', false) == true
         && request.resource.data.bal == resource.data.bal - getAfter(chatPath(uid)).data.get('liveRate', 0)
-        && getAfter(chatPath(uid)).data.get('paidMin', 0) == get(chatPath(uid)).data.get('paidMin', 0) + 1);
+        && getAfter(chatPath(uid)).data.get('paidMin', 0) == get(chatPath(uid)).data.get('paidMin', 0) + 1)
+        || (signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['bal','updated'])
+        && request.resource.data.bal is int && request.resource.data.bal >= 0
+        && getAfter(chatPath(uid)).data.get('sessKind', '') == 'sess'
+        && getAfter(chatPath(uid)).data.get('sessAt', 0) != get(chatPath(uid)).data.get('sessAt', 0)
+        && request.resource.data.bal == resource.data.bal - getAfter(chatPath(uid)).data.get('sessFee', 0));
+    }
+    // Expert session की booking: Pathora के हिसाब (expert का हिस्सा) के लिए
+    match /book/{id} {
+      allow read: if isAdmin() || (signedIn() && (resource.data.uid == request.auth.uid || isExpertOf(resource.data.consId)));
+      allow create: if signedIn() && request.resource.data.keys().hasOnly(['uid','consId','cons','fee','min','at','name'])
+        && request.resource.data.uid == request.auth.uid && id == request.auth.uid + '_' + string(request.resource.data.at)
+        && getAfter(chatPath(request.auth.uid)).data.get('sessKind', '') == 'sess'
+        && getAfter(chatPath(request.auth.uid)).data.get('sessAt', 0) == request.resource.data.at
+        && getAfter(chatPath(request.auth.uid)).data.get('consId', '') == request.resource.data.consId
+        && getAfter(chatPath(request.auth.uid)).data.get('sessFee', 0) == request.resource.data.fee
+        && getAfter(chatPath(request.auth.uid)).data.get('sessMin', 0) == request.resource.data.min
+        && request.resource.data.cons is string && request.resource.data.cons.size() <= 80
+        && request.resource.data.name is string && request.resource.data.name.size() <= 80;
+      allow update, delete: if isAdmin();
     }
     // Razorpay orders: सिर्फ़ server (Cloud Functions) लिखता है, टीम देख सकती है
     match /rzp/{id} {
