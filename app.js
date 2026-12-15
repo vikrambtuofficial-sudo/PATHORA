@@ -239,9 +239,12 @@ function vServices(){
  <div class="svcs">
   ${SVC.map(s=>`<div class="svc"><div class="n">${s.n} · ${L(s.h)}</div><h3>${s.t}</h3><ul>${s.pts.map(p=>`<li>${L(p)}</li>`).join('')}</ul><button class="btn d" data-svc="${s.id}">${T('Enquire for this service →','इस सेवा के लिए Enquiry →')}</button></div>`).join('')}
  </div>
+ <h3 style="margin-top:26px">${T('Coming soon','जल्द आ रही सेवाएँ')}</h3>
  <div class="soon">
-  <div class="svc"><span class="tag">${T('Coming soon','जल्द आ रहा है')}</span><div><h3 style="margin:0">Business Consulting</h3><span style="color:var(--mut)">${T('Startup awareness and starting a business','Startup awareness और व्यवसाय की शुरुआत')}</span></div></div>
-  <div class="svc"><span class="tag">${T('Coming soon','जल्द आ रहा है')}</span><div><h3 style="margin:0">Professional Consulting</h3><span style="color:var(--mut)">${T('Jobs, career change and professional growth','नौकरी, करियर बदलाव और प्रोफ़ेशनल विकास')}</span></div></div>
+  <div class="svc"><span class="tag">${T('Coming soon','जल्द आ रहा है')}</span><div><h3 style="margin:0">💼 Professional Consulting</h3><span style="color:var(--mut)">${T('Jobs, career change and professional growth','नौकरी, करियर बदलाव और प्रोफ़ेशनल विकास')}</span></div></div>
+  <div class="svc"><span class="tag">${T('Coming soon','जल्द आ रहा है')}</span><div><h3 style="margin:0">🌾 Agriculture Consulting</h3><span style="color:var(--mut)">${T('Modern farming, agri careers and government schemes','आधुनिक खेती, कृषि में करियर और सरकारी योजनाएँ')}</span></div></div>
+  <div class="svc"><span class="tag">${T('Coming soon','जल्द आ रहा है')}</span><div><h3 style="margin:0">🗳️ Political Consulting</h3><span style="color:var(--mut)">${T('Public life, campaigns and political careers','सार्वजनिक जीवन, चुनाव अभियान और राजनीति में करियर')}</span></div></div>
+  <div class="svc"><span class="tag">${T('Coming soon','जल्द आ रहा है')}</span><div><h3 style="margin:0">📈 Business Consulting</h3><span style="color:var(--mut)">${T('Startup awareness and starting a business','Startup awareness और व्यवसाय की शुरुआत')}</span></div></div>
  </div>
  <div class="band" style="margin-top:26px"><div><h2>${T('Can\'t see the way forward?','रास्ता नहीं सूझ रहा?')}</h2><div>${T('Just send an enquiry, and we will find the way together.','बस एक Enquiry भेजिए, आगे का रास्ता हम साथ ढूँढेंगे।')}</div></div><a class="btn d" href="#enquiry">${T('Enquire →','Enquiry करें →')}</a></div>
 </div>`;
