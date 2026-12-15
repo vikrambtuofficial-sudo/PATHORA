@@ -29,7 +29,7 @@ service cloud.firestore {
       return d.keys().hasOnly(['t','by','at','from'])
         && d.t is string && d.t.size() > 0 && d.t.size() <= 1000
         && d.at is int && d.from == request.auth.uid
-        && ((d.by == 's' && request.auth.uid == uid && chatOpen(uid)) || (d.by == 't' && isAdmin()));
+        && (((d.by == 's' || d.by == 'ai') && request.auth.uid == uid && chatOpen(uid)) || (d.by == 't' && isAdmin()));
     }
     // छात्र सिर्फ़ चालू सेशन में संदेश भेज सकता है (पहली मुफ़्त Chat, Paid या Plan)
     // या Live (मिनट वाला) चालू हो और भुगतान किया समय (+90 सेकंड छूट) बचा हो
@@ -160,6 +160,11 @@ service cloud.firestore {
     match /rzp/{id} {
       allow read: if isAdmin();
       allow write: if false;
+    }
+    // टीम Online है या नहीं: dashboard खुला हो तो टीम हर मिनट समय लिखती है, सब पढ़ सकते हैं
+    match /presence/{id} {
+      allow read: if true;
+      allow write: if isAdmin() && request.resource.data.keys().hasOnly(['at']) && request.resource.data.at is int;
     }
     // टीम सदस्य: Firebase Console से हाथ से जोड़ें
     match /admins/{uid} {

@@ -88,6 +88,27 @@ Firebase का free (Spark) plan शुरुआत के लिए काफ�
 
 **ध्यान दें:** Razorpay हर payment पर लगभग 2% fee काटता है। Refund Razorpay Dashboard से करें और फिर Wallet ठीक करने के लिए Firestore में `wallet/<UID>` का `bal` हाथ से घटाएँ।
 
+## Pathora AI (टीम offline हो तो AI जवाब दे) + Online status
+
+- आप Team dashboard खोलकर (PIN से unlock) रखते हैं तो छात्रों को **"● Online"** दिखता है। Dashboard बंद / lock हो तो "Offline"।
+- टीम offline हो और Settings में AI चालू हो, तो छात्र के हर संदेश पर **🤖 Pathora AI** (Google Gemini) तुरंत जवाब देता है। Team inbox में AI के जवाब भी दिखते हैं; आप कभी भी बीच में आकर जवाब दे सकते हैं।
+- AI सिर्फ़ चालू सेशन (पहली free chat / paid / plan) में जवाब देता है, Live (मिनट वाले) में नहीं।
+- AI सिर्फ़ **"Graduation के बाद"** और **"Professional"** वाले छात्रों को जवाब देता है (Google की शर्तें 18 साल से कम उम्र वालों के लिए सेवा की अनुमति नहीं देतीं)। 10वीं/12वीं वालों को टीम खुद जवाब देगी।
+- हर छात्र को दिन में 25 AI जवाब तक।
+
+**चालू करने के steps (free, कोई card नहीं):**
+1. Firebase Console → बाएँ menu **AI Logic** (Build → AI Logic) → **Get started**।
+2. **Gemini Developer API** चुनें (free / Spark plan) → आगे बढ़ें → Enable। (अपनी तरफ़ से API key कहीं डालनी नहीं है, Firebase ख़ुद सँभालता है।)
+3. Team dashboard → ⚙️ Settings → **"टीम offline हो तो Pathora AI जवाब दे"** ✔ → Save। AI model ख़ाली छोड़ें (default `gemini-2.5-flash`)। अगर कभी Google यह model बंद करे तो वहाँ नया नाम लिखें (Firebase AI Logic के page पर दिखता है)।
+4. Test: Dashboard बंद करके किसी दूसरे account से "Graduation के बाद" चुनकर free chat शुरू करें → कुछ सेकंड में AI का जवाब आना चाहिए।
+5. (सलाह) Firebase → **App Check** चालू करें ताकि कोई और आपकी AI limit इस्तेमाल न कर सके।
+
+**ध्यान दें:** Free tier में रोज़ की limit होती है; ज़्यादा इस्तेमाल पर AI कुछ देर के लिए जवाब नहीं देगा और छात्र को "टीम जल्द जवाब देगी" दिखेगा। Free tier में Google डेटा को अपने products सुधारने में इस्तेमाल कर सकता है (Privacy Policy में लिखा है)।
+
+## Experts की खोज
+- Home या Experts page पर "doctor", "NEET", "IAS", "bank", "डॉक्टर", "सेना" जैसे शब्द लिखें → उसी field के experts खुलते हैं।
+- किसी expert के नाम / फ़ोटो पर tap करें → उनकी पूरी profile (अनुभव, भाषा, शहर, about, दाम) और Chat / Call बटन।
+
 ## नए features (Consultants, Chat, Video Call, Subscription)
 इन्हें चालू करने के लिए **नई firestore.rules ज़रूर publish करें**: Firebase Console → Firestore Database → Rules → `firestore.rules` की पूरी फ़ाइल चिपकाएँ → Publish (या `firebase deploy --only firestore:rules`)। इसके बिना नए features "permission" error देंगे।
 
