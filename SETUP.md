@@ -54,22 +54,27 @@ Firebase का free (Spark) plan शुरुआत के लिए काफ�
 ### छात्र का रास्ता
 1. **पहली Chat मुफ़्त:** छात्र चुनता है "आप कौन हैं" (10वीं/12वीं · Graduation के बाद · Professional) और "किस बारे में" (कौनसी Coaching join करूँ · सरकारी नौकरी की तैयारी · वैसे ही), फिर Chat शुरू।
 2. टीम बात पूरी होने पर सेशन बंद करती है।
-3. **उसके बाद हर सेशन paid:** Chat या Video Call, शुरुआती दाम ₹19 / ₹49 / ₹99 (सेटिंग्स में बदल सकते हैं)। छात्र UPI से pay करके UTR भेजता है, टीम Activate करती है।
+3. **Wallet + मिनट के हिसाब से Live (AstroTalk जैसा):** छात्र UPI से Wallet Top-up करता है (₹50 / 100 / 200 / 500 या कोई भी रक़म) → टीम Payments tab में Activate करती है → छात्र "⏱ Live Chat" या "📹 Live Video Call" की request भेजता है (कम से कम 3 मिनट का balance चाहिए) → टीम Chat में **"▶️ शुरू"** दबाती है → हर मिनट Wallet से पैसा कटता है, टाइमर दोनों तरफ़ दिखता है → कोई भी "⏹ ख़त्म करें" दबाए, या balance ख़त्म हो तो Live अपने-आप रुक जाता है।
+   - टीम के "शुरू" दबाने से पहले कोई पैसा नहीं कटता।
+   - Video Call में छात्र का app पीछे चला जाता है, इसलिए टीम के "ख़त्म" दबाने पर बाक़ी मिनटों का हिसाब (जितना wallet में है) अपने-आप हो जाता है।
+   - शुरुआती दाम प्रति मिनट: 10वीं/12वीं Chat ₹5 / Video ₹8 · Graduation के बाद ₹10 / ₹15 · Professional ₹20 / ₹30। **ये सिर्फ़ उदाहरण हैं, सेटिंग्स में अपने दाम रखें।**
+4. **या पूरा सेशन एक दाम में:** Chat या Video Call, शुरुआती दाम ₹19 / ₹49 / ₹99 (सेटिंग्स में बदल सकते हैं)। छात्र UPI से pay करके UTR भेजता है, टीम Activate करती है।
 मुफ़्त Chat एक छात्र को एक ही बार मिलती है। यह नियम database के rules में भी लागू है, इसलिए कोई छेड़छाड़ करके दोबारा मुफ़्त नहीं ले सकता।
 
 सब कुछ **टीम डैशबोर्ड** के tabs से संभलता है:
 | Tab | काम |
 |---|---|
 | 📋 Enquiry | पहले जैसा। Editor में अब **📹 Video Call link** (Google Meet / Zoom डालें या "Jitsi link बनाएँ" दबाएँ) और "💬 इस छात्र से Chat करें" बटन है। |
-| 💬 Chat | सभी छात्रों की Live Chat; 🔴 = नया संदेश, 🟢 = सेशन चालू। बात पूरी होने पर **"✅ सेशन पूरा करें"** दबाएँ, फिर छात्र को आगे बात के लिए Pay करना होगा। "🔓 सेशन खोलें" से बिना payment भी खोल सकते हैं। "📹 Video link भेजें" से Jitsi link सीधे Chat में जाता है। |
+| 💬 Chat | सभी छात्रों की Chat; 🔔 = Live की request, ⏱ = Live चल रहा है, 🔴 = नया संदेश, 🟢 = सेशन चालू। छात्र का Wallet balance और "▶️ Live Chat / Video शुरू", "⏹ Live ख़त्म करें" बटन यहीं हैं। बात पूरी होने पर **"✅ सेशन पूरा करें"** दबाएँ, फिर छात्र को आगे बात के लिए Pay करना होगा। "🔓 सेशन खोलें" से बिना payment भी खोल सकते हैं। "📹 Video link भेजें" से Jitsi link सीधे Chat में जाता है। |
 | 👩‍🏫 Consultants | Consultant जोड़ें/बदलें: नाम, field (एक से ज़्यादा), अनुभव, भाषा, फ़ोटो link। छात्र "Consultants" पेज पर field-wise खोजते हैं और वहीं से Enquiry या Chat करते हैं। |
-| 💳 Payments | छात्र UPI से pay करके UTR भेजता है → यहाँ bank से मिलाकर **Activate** करें। Chat / Video का सेशन अपने-आप खुलता है और छात्र को संदेश जाता है (Video के लिए link के साथ)। ग़लत हो तो ❌ Reject। |
-| ⚙️ सेटिंग्स | Call नंबर, WhatsApp नंबर, UPI ID, **हर सेशन का दाम** (10वीं/12वीं, Graduation के बाद, Professional; Chat और Video अलग) और ज़रूरत हो तो लंबे Plans। |
+| 💳 Payments | छात्र UPI से pay करके UTR भेजता है (Top-up / सेशन / Plan) → यहाँ bank से मिलाकर **Activate** करें। Top-up का पैसा Wallet में जुड़ जाता है। Chat / Video का सेशन अपने-आप खुलता है और छात्र को संदेश जाता है (Video के लिए link के साथ)। ग़लत हो तो ❌ Reject। |
+| ⚙️ सेटिंग्स | Call नंबर, WhatsApp नंबर, UPI ID, **Live का प्रति मिनट दाम**, **हर सेशन का दाम** (10वीं/12वीं, Graduation के बाद, Professional; Chat और Video अलग) और ज़रूरत हो तो लंबे Plans। |
 
 ध्यान दें:
 - **Chat notification** तभी आती है जब app/website खुली हो (या background tab में हो)। App बंद होने पर भी notification (push) के लिए Firebase Blaze plan + Cloud Functions चाहिए।
 - **Jitsi (meet.jit.si)** पर meeting शुरू करने वाले को (टीम) एक बार Google से login करना पड़ सकता है; छात्र सीधे जुड़ जाता है।
-- **AstroTalk जैसा प्रति-मिनट दाम और अपने-आप कटने वाला wallet** नहीं है: अभी प्रति-सेशन दाम है। प्रति-मिनट के लिए automatic payment और server (Blaze plan) चाहिए।
+- **Top-up अभी manual है** (छात्र UTR भेजता है, टीम verify करती है)। Razorpay से अपने-आप Top-up के लिए Blaze plan + server + Razorpay KYC चाहिए।
+- Live का पैसा काटना और समय बढ़ाना database rules से सुरक्षित है: छात्र न balance बढ़ा सकता है, न बिना पैसे कटे समय ले सकता है।
 - **Payment** अभी manual (UPI + टीम activate) है। Automatic payment (Razorpay) के लिए server (Blaze plan) और Razorpay KYC चाहिए। Play Store पर app डालने से पहले Google Play की payment policy देख लें।
 
 

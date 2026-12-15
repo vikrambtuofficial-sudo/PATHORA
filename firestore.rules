@@ -32,9 +32,15 @@ service cloud.firestore {
         && ((d.by == 's' && request.auth.uid == uid && chatOpen(uid)) || (d.by == 't' && isAdmin()));
     }
     // छात्र सिर्फ़ चालू सेशन में संदेश भेज सकता है (पहली मुफ़्त Chat, Paid या Plan)
+    // या Live (मिनट वाला) चालू हो और भुगतान किया समय (+90 सेकंड छूट) बचा हो
     function chatOpen(uid) {
-      return get(/databases/$(database)/documents/chats/$(uid)).data.get('open', false) == true;
+      let m = get(/databases/$(database)/documents/chats/$(uid)).data;
+      return m.get('open', false) == true
+        || (m.get('live', false) == true
+            && request.time.toMillis() < m.get('liveAt', 0) + m.get('paidMin', 0) * 60000 + 90000);
     }
+    function walletPath(uid) { return /databases/$(database)/documents/wallet/$(uid); }
+    function chatPath(uid) { return /databases/$(database)/documents/chats/$(uid); }
     // Chat की सूची वाली जानकारी (आख़िरी संदेश, कब देखा)
     // छात्र सेशन ख़ुद नहीं खोल सकता, सिवाय: (1) पहली मुफ़्त Chat, एक ही बार  (2) चालू Plan हो तो
     function validChatMeta(uid) {
@@ -50,8 +56,22 @@ service cloud.firestore {
         && d.get('sessKind', '') == 'plan'
         && exists(/databases/$(database)/documents/subs/$(uid))
         && get(/databases/$(database)/documents/subs/$(uid)).data.until > request.time.toMillis();
-      return (same || freeStart || planStart)
-        && d.keys().hasOnly(['name','last','lastAt','lastBy','seenS','seenT','open','freeUsed','sessKind','sessAt','cat','topic'])
+      // Live: सिर्फ़ टीम शुरू करे; छात्र ख़त्म कर सकता है, या 1 मिनट ख़रीद सकता है (उसी समय wallet से ठीक liveRate कटे)
+      let liveSame = d.get('live', false) == o.get('live', false)
+        && d.get('liveAt', 0) == o.get('liveAt', 0) && d.get('liveRate', 0) == o.get('liveRate', 0)
+        && d.get('liveKind', '') == o.get('liveKind', '') && d.get('paidMin', 0) == o.get('paidMin', 0);
+      let endLive = o.get('live', false) == true && d.get('live', false) == false
+        && d.get('liveAt', 0) == o.get('liveAt', 0) && d.get('liveRate', 0) == o.get('liveRate', 0)
+        && d.get('liveKind', '') == o.get('liveKind', '') && d.get('paidMin', 0) == o.get('paidMin', 0);
+      let buyMin = o.get('live', false) == true && d.get('live', false) == true
+        && d.get('liveAt', 0) == o.get('liveAt', 0) && d.get('liveRate', 0) == o.get('liveRate', 0)
+        && d.get('liveKind', '') == o.get('liveKind', '') && d.get('paidMin', 0) == o.get('paidMin', 0) + 1
+        && exists(walletPath(uid))
+        && getAfter(walletPath(uid)).data.bal == get(walletPath(uid)).data.bal - o.get('liveRate', 0);
+      return (same || freeStart || planStart) && (liveSame || endLive || buyMin)
+        && d.keys().hasOnly(['name','last','lastAt','lastBy','seenS','seenT','open','freeUsed','sessKind','sessAt','cat','topic',
+                             'live','liveAt','liveRate','liveKind','paidMin','liveReq','liveReqKind'])
+        && d.get('liveReq', 0) is int && d.get('liveReqKind', 'chat') in ['chat', 'video']
         && d.get('cat', '') in ['', 'school', 'grad', 'pro']
         && d.get('topic', '') is string && d.get('topic', '').size() <= 60
         && d.get('sessAt', 0) is int
@@ -64,7 +84,7 @@ service cloud.firestore {
     function validPay() {
       let d = request.resource.data;
       return d.keys().hasOnly(['kind','plan','amt','days','cat','topic','utr','at','name'])
-        && d.get('kind', 'plan') in ['plan', 'chat', 'video']
+        && d.get('kind', 'plan') in ['plan', 'chat', 'video', 'topup']
         && d.get('cat', '') in ['', 'school', 'grad', 'pro']
         && d.get('topic', '') is string && d.get('topic', '').size() <= 60
         && d.plan is string && d.plan.size() > 0 && d.plan.size() <= 60
@@ -121,6 +141,18 @@ service cloud.firestore {
       allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
       allow create, update: if signedIn() && (isAdmin() || (request.auth.uid == uid && validPay()));
       allow delete: if isAdmin();
+    }
+    // Wallet: पैसा सिर्फ़ टीम जोड़े (Top-up verify करके)। छात्र का balance सिर्फ़ Live के 1 मिनट ख़रीदने पर
+    // ठीक liveRate घटे, और उसी batch में chat का paidMin 1 बढ़े
+    match /wallet/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create, delete: if isAdmin();
+      allow update: if isAdmin() || (signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['bal','updated'])
+        && request.resource.data.bal is int && request.resource.data.bal >= 0
+        && getAfter(chatPath(uid)).data.get('live', false) == true
+        && request.resource.data.bal == resource.data.bal - getAfter(chatPath(uid)).data.get('liveRate', 0)
+        && getAfter(chatPath(uid)).data.get('paidMin', 0) == get(chatPath(uid)).data.get('paidMin', 0) + 1);
     }
     // टीम सदस्य: Firebase Console से हाथ से जोड़ें
     match /admins/{uid} {
