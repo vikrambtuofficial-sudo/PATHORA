@@ -18,7 +18,7 @@ function setLang(l){
 }
 
 const SVC=[
- {id:'career',ic:'🧭',n:'01',t:'Career Consulting',h:['Career direction','करियर की दिशा'],pts:[['Choosing a career after Class 10 & 12','10वीं और 12वीं के बाद करियर चयन'],['Science, Commerce & Arts explained','Science, Commerce, Arts की जानकारी'],['Colleges and courses','कॉलेज और कोर्स की जानकारी'],['NEET, JEE & other entrance exams','NEET, JEE एवं अन्य प्रवेश परीक्षाओं की जानकारी']]},
+ {id:'career',ic:'🧭',n:'01',t:'Career Consulting',h:['Career direction','करियर की दिशा'],pts:[['Choosing a career after Class 10 & 12','10वीं और 12वीं के बाद करियर चयन'],['Science, Commerce & Arts explained','Science, Commerce, Arts की जानकारी'],['Colleges and courses','कॉलेज और कोर्स की जानकारी'],['NEET, JEE & other entrance exams','NEET, JEE एवं अन्य प्रवेश परीक्षाओं की जानकारी'],['Govt job preparation (SSC, Banking, Railways)','सरकारी नौकरी की तैयारी (SSC, Banking, Railways)'],['Civil services (UPSC, State PCS)','सिविल सेवा (UPSC, State PCS)']]},
  {id:'education',ic:'🎓',n:'02',t:'Education Consulting',h:['Education options','शिक्षा के विकल्प'],pts:[['College admission guidance','कॉलेज एडमिशन की जानकारी'],['University comparison','यूनिवर्सिटी की तुलना'],['Scholarships & government schemes','स्कॉलरशिप और सरकारी योजनाएँ'],['Studying abroad: the basics','विदेश में पढ़ाई की सामान्य जानकारी']]},
  {id:'life',ic:'🎯',n:'03',t:'Personal Development & Life Guidance',h:['Goals & decisions','लक्ष्य एवं निर्णय'],pts:['Goal setting','Time management','Decision making','Communication skills','Confidence building']}
 ];
