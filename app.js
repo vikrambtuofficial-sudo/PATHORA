@@ -226,10 +226,11 @@ const STEPS=[[['Open Pathora','Pathora खोलें'],['On the app or website
  [['Rate your expert','Expert को rating दें'],['Your feedback keeps quality high.','आपका feedback quality बनाए रखता है।']]];
 function vHome(){
   const freeLeft=!mine.chat?.freeUsed,minRate=Math.min(...CATS.map(c=>rate(c[0],'chat')));
-  const circ=[['#enquiry','📝',['Free Enquiry','मुफ़्त Enquiry']],['#services','🧭',['Career Guidance','करियर मार्गदर्शन']],['#experts','👩‍🏫',['Our Experts','हमारे Experts']],['#my','📄',['My Report','मेरी रिपोर्ट']],['#plans','💰',['Recharge','Recharge']]];
+  const circ=[['#enquiry','📝',['Free Enquiry','मुफ़्त Enquiry']],['#services','🧭',['Career Guidance','करियर मार्गदर्शन']],['#experts','👩‍🏫',['Our Experts','हमारे Experts']],['#my','📄',['My Report','मेरी रिपोर्ट']],FREE()?['#experts','🌱',['Life & Personal Growth','जीवन और व्यक्तित्व'],'life']:['#plans','💰',['Recharge','Recharge']]];
+  if(FREE())circ.splice(2,0,circ.pop());
   return `<div class="wrap home">
   <form class="hsearch" id="hsf" role="search"><input class="in" id="hq" type="search" placeholder="${T('Search experts, fields, exams…','Experts, field या exam खोजें…')}"><button type="submit" aria-label="${T('Search','खोजें')}">🔍</button></form>
-  <div class="circles">${circ.map(([h,i,t])=>`<a href="${h}" class="circ"><i>${i}</i><span>${L(t)}</span></a>`).join('')}</div>
+  <div class="circles">${circ.map(([h,i,t,dp])=>`<a href="${h}" class="circ"${dp?` data-dept="${dp}"`:''}><i>${i}</i><span>${L(t)}</span></a>`).join('')}</div>
   <div class="ways"><a class="way" href="#experts"><i>👩‍🏫</i><b>${T('Choose an expert','Expert चुनें')}</b><span>${T('See profiles, experience & ratings, then chat or call','Profile, अनुभव और rating देखें, फिर Chat या Call करें')}</span></a>
    <button class="way" data-tellus><i>📝</i><b>${T('Tell us your problem','अपनी समस्या बताएँ')}</b><span>${T('Pathora will find the right expert for you','Pathora आपके लिए सही expert चुनेगा')}</span></button></div>
   <div class="shead"><h2>${T('Categories','Categories')}</h2><a href="#services">${T('Services','सेवाएँ')}</a></div>
