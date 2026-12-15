@@ -102,14 +102,19 @@ service cloud.firestore {
       return exists(p) && get(p).data.get('rates', null) is map
         ? get(p).data.rates.get(cat, def[cat]).get(kind, def[cat][kind]) : def[cat][kind];
     }
+    // Booked session: expert "Start" दबाए तब से sessMin मिनट; शुरू न हो तो booking से 7 दिन तक बात (समय तय करने को)
+    function sessDone(m, grace) {
+      return m.get('sessGo', 0) == 0
+        ? request.time.toMillis() > m.get('sessAt', 0) + 7 * 86400000
+        : request.time.toMillis() > m.get('sessGo', 0) + m.get('sessMin', 0) * 60000 + grace;
+    }
     function consPath(id) { return /databases/$(database)/documents/consultants/$(id); }
     function chatOpen(uid) {
       let m = get(/databases/$(database)/documents/chats/$(uid)).data;
       return (m.get('open', false) == true
             && (m.get('sessKind', '') != 'free' || siteFree()
                 || request.time.toMillis() < m.get('sessAt', 0) + freeMin() * 60000 + 60000)
-            && (m.get('sessKind', '') != 'sess'
-                || request.time.toMillis() < m.get('sessAt', 0) + m.get('sessMin', 0) * 60000 + 120000))
+            && (m.get('sessKind', '') != 'sess' || !sessDone(m, 120000)))
         || (m.get('live', false) == true
             && request.time.toMillis() < m.get('liveAt', 0) + m.get('paidMin', 0) * 60000 + 90000);
     }
@@ -118,9 +123,9 @@ service cloud.firestore {
     // Expert का पूरा सेशन book: उसी समय wallet से ठीक उस expert की fee कटे और booking का record बने
     function sessStartOk(uid, d, o) {
       let canReplace = o.get('open', false) == false || o.get('sessKind', '') in ['free', 'gift']
-        || (o.get('sessKind', '') == 'sess' && request.time.toMillis() > o.get('sessAt', 0) + o.get('sessMin', 0) * 60000);
+        || (o.get('sessKind', '') == 'sess' && sessDone(o, 0));
       return canReplace && o.get('live', false) == false
-        && d.get('open', false) == true && d.get('sessKind', '') == 'sess'
+        && d.get('open', false) == true && d.get('sessKind', '') == 'sess' && d.get('sessGo', 0) == 0
         && d.get('freeUsed', false) == o.get('freeUsed', false)
         && d.get('sessAt', 0) > request.time.toMillis() - 60000 && d.get('sessAt', 0) < request.time.toMillis() + 60000
         && d.get('consId', '') != '' && exists(consPath(d.get('consId', '')))
@@ -146,7 +151,8 @@ service cloud.firestore {
         && d.get('freeUsed', false) == o.get('freeUsed', false)
         && d.get('sessKind', '') == o.get('sessKind', '')
         && d.get('sessAt', 0) == o.get('sessAt', 0)
-        && d.get('sessFee', 0) == o.get('sessFee', 0) && d.get('sessMin', 0) == o.get('sessMin', 0);
+        && d.get('sessFee', 0) == o.get('sessFee', 0) && d.get('sessMin', 0) == o.get('sessMin', 0)
+        && d.get('sessGo', 0) == o.get('sessGo', 0);
       let opening = o.get('open', false) == false && d.get('open', false) == true;
       let freeStart = opening && (o.get('freeUsed', false) == false || siteFree())
         && d.get('freeUsed', false) == true && d.get('sessKind', '') == 'free'
@@ -172,7 +178,7 @@ service cloud.firestore {
       let selfLive = selfLiveOk(uid, d, o);
       return (same || freeStart || planStart || sessStart) && (liveSame || endLive || buyMin || selfLive)
         && d.keys().hasOnly(['name','last','lastAt','lastBy','seenS','seenT','open','freeUsed','sessKind','sessAt','cat','topic',
-                             'live','liveAt','liveRate','liveKind','paidMin','liveReq','liveReqKind','cons','consId','seenE','sessFee','sessMin'])
+                             'live','liveAt','liveRate','liveKind','paidMin','liveReq','liveReqKind','cons','consId','seenE','sessFee','sessMin','sessGo'])
         && d.get('cons', '') is string && d.get('cons', '').size() <= 80
         && d.get('consId', '') is string && d.get('consId', '').size() <= 40
         && d.get('liveReq', 0) is int && d.get('liveReqKind', 'chat') in ['chat', 'video']
@@ -199,7 +205,11 @@ service cloud.firestore {
         && o.get('cat', '') in ['school', 'grad', 'pro'] && d.liveRate == catRate(o.get('cat', ''), d.liveKind) && d.liveRate > 0
         && exists(walletPath(uid)) && get(walletPath(uid)).data.bal >= d.liveRate;
       let end = k.hasOnly(['live', 'last', 'lastAt', 'lastBy']) && o.get('live', false) == true && d.live == false;
-      return d.consId == o.consId && (meta || start || end);
+      // Booked session का समय expert शुरू करे (एक ही बार)
+      let go = k.hasOnly(['sessGo', 'last', 'lastAt', 'lastBy']) && o.get('sessKind', '') == 'sess' && o.get('open', false) == true
+        && o.get('sessGo', 0) == 0 && d.sessGo is int
+        && d.sessGo > request.time.toMillis() - 60000 && d.sessGo < request.time.toMillis() + 60000;
+      return d.consId == o.consId && (meta || start || end || go);
     }
     // छात्र का payment (UTR) भेजना: status (rejected) सिर्फ़ टीम लिख सकती है
     function validPay() {
@@ -314,7 +324,7 @@ service cloud.firestore {
         && request.resource.data.keys().hasOnly(['bal','updated'])
         && request.resource.data.bal is int && request.resource.data.bal >= 0
         && getAfter(chatPath(uid)).data.get('sessKind', '') == 'sess'
-        && getAfter(chatPath(uid)).data.get('sessAt', 0) != get(chatPath(uid)).data.get('sessAt', 0)
+        && (!exists(chatPath(uid)) || getAfter(chatPath(uid)).data.get('sessAt', 0) != get(chatPath(uid)).data.get('sessAt', 0))
         && request.resource.data.bal == resource.data.bal - getAfter(chatPath(uid)).data.get('sessFee', 0));
     }
     // Expert session की booking: Pathora के हिसाब (expert का हिस्सा) के लिए
@@ -329,7 +339,29 @@ service cloud.firestore {
         && getAfter(chatPath(request.auth.uid)).data.get('sessMin', 0) == request.resource.data.min
         && request.resource.data.cons is string && request.resource.data.cons.size() <= 80
         && request.resource.data.name is string && request.resource.data.name.size() <= 80;
-      allow update, delete: if isAdmin();
+      // Expert (या टीम) session का समय और meeting link (Zoom / Google Meet / Teams) रखे; सिर्फ़ pay करने वाला छात्र देखे
+      allow update: if isAdmin() || (isExpertOf(resource.data.consId)
+        && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['slotAt', 'link', 'note'])
+        && request.resource.data.get('slotAt', 0) is int
+        && request.resource.data.get('link', '') is string && request.resource.data.get('link', '').size() <= 300
+        && (request.resource.data.get('link', '') == ''
+            || request.resource.data.link.matches('^https://([a-z0-9-]+[.])*(zoom[.]us|meet[.]google[.]com|teams[.]microsoft[.]com|teams[.]live[.]com)/[^ ]*$'))
+        && request.resource.data.get('note', '') is string && request.resource.data.get('note', '').size() <= 200
+        && noContact(request.resource.data.get('note', '')));
+      allow delete: if isAdmin();
+    }
+    // App के अंदर Video call (WebRTC): सिर्फ़ छात्र, उसका expert और टीम; सेशन चालू हो तभी
+    match /calls/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin() || isExpertOf(chatCons(uid)));
+      allow write: if signedIn() && (isAdmin() || ((request.auth.uid == uid || isExpertOf(chatCons(uid))) && chatOpen(uid)))
+        && request.resource.data.keys().hasOnly(['offer', 'answer', 'from', 'at', 'end', 'by'])
+        && request.resource.data.get('offer', '').size() <= 20000 && request.resource.data.get('answer', '').size() <= 20000;
+      match /c/{cid} {
+        allow read: if signedIn() && (request.auth.uid == uid || isAdmin() || isExpertOf(chatCons(uid)));
+        allow create: if signedIn() && (isAdmin() || ((request.auth.uid == uid || isExpertOf(chatCons(uid))) && chatOpen(uid)))
+          && request.resource.data.keys().hasOnly(['r', 'k', 'c']) && request.resource.data.c is string && request.resource.data.c.size() <= 2000;
+        allow delete: if isAdmin();
+      }
     }
     // Razorpay orders: सिर्फ़ server (Cloud Functions) लिखता है, टीम देख सकती है
     match /rzp/{id} {

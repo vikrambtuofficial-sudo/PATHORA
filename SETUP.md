@@ -125,6 +125,10 @@ Firebase का free (Spark) plan शुरुआत के लिए काफ�
 - **प्रति मिनट दाम (Chat):** Class 10/12 = ₹2, Graduation के बाद = ₹5, Professional/बाकी = ₹7। Settings की "Live rate" table में यही भरें (पहले से 5/10/20 भरा हो तो बदलकर 2/5/7 करें) → Save।
 - 5 मिनट ख़त्म होने पर student को "⏱ Chat जारी रखें ₹2/min" का button दिखता है। Yes करते ही हर मिनट wallet से पैसे कटते हैं; student कभी भी रोक सकता है।
 - **Expert session:** हर expert अपनी session fee और मिनट (15–60) ख़ुद अपने Expert dashboard में रखता है (या आप Experts → Edit में भरें)। Student profile पर "Book session ₹X" दबाता है → Yes → wallet से पूरी fee तुरंत कटती है और chat सीधे उसी expert से जुड़ जाती है, उतने मिनट के लिए।
+- **Booked session कैसे चलता है:** pay होते ही chat उसी expert से जुड़ जाती है (7 दिन तक बात कर सकते हैं, समय तय करने के लिए)। Expert अपने dashboard में:
+  - **🕒 Set time / meeting link:** सेशन की तारीख़-समय और (चाहें तो) Zoom / Google Meet / Teams link डालता है। यह सिर्फ़ pay करने वाले छात्र को chat के ऊपर दिखता है। WhatsApp या दूसरे link नहीं डल सकते।
+  - **▶️ Start session now:** दबाते ही दोनों के लिए 30 (या जितने) मिनट का timer शुरू।
+  - **📹 Video call in app:** Pathora app के अंदर ही video call (कोई Zoom ज़रूरी नहीं)। छात्र या expert कोई भी call कर सकता है, दूसरे को "Join" आता है। कुछ mobile network पर app वाली video न जुड़े तो Zoom/Meet link काम आएगा।
 - **हिसाब:** Team → Experts → **💰 Session bookings**: किस expert के कितने session और कितने रुपये। इसी से expert को उसका हिस्सा दें। Expert अपने dashboard में अपनी bookings देखता है।
 - **AI:** अब team online हो तब भी AI जवाब देता है, जब तक student ने कोई ख़ास expert नहीं चुना। Expert Available/Busy हो, booked session चल रहा हो, या team/expert ने पिछले 15 मिनट में जवाब दिया हो तो AI चुप रहता है। AI की report और Enquiry के हिसाब से "आपके लिए Experts" सुझाए जाते हैं (chat में और "My request" page पर), वहीं से Choose या Book करें।
 - Rules बदले हैं: merge के बाद `firestore.rules` फिर से Publish करें।
