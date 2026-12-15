@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Pathora – Career • Clarity • Direction</title>
-<meta name="description" content="Pathora: 10वीं-12वीं के बाद करियर, शिक्षा और जीवन के फ़ैसलों में मार्गदर्शन। When all paths are closed, then come here.">
+<meta name="description" content="Pathora: career, education and life guidance after Class 10 & 12. Chat or call career experts. When all paths are closed, then come here.">
 <meta name="theme-color" content="#262421">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
@@ -211,22 +211,101 @@ details.panel summary{cursor:pointer}
 .prices label{display:grid;grid-template-columns:70px 1fr;align-items:center;gap:6px;font-weight:600}@media(max-width:700px){.prices{grid-template-columns:1fr}}
 .paysteps{padding-left:20px;margin:10px 0 14px}.paysteps li{margin-bottom:10px}
 @media print{header,footer,.noprint{display:none!important}body{background:#fff;color:#000}.pg{padding:0}.rep{border-color:#000}}
+/* ---------- App layout (header, bottom tabs, home) ---------- */
+header .wrap{flex-wrap:nowrap;gap:10px;min-height:60px}
+header .logo{flex:1;min-width:0}header .logo b{font-size:17px}
+.avbtn{width:40px;height:40px;border-radius:50%;background:#3a3732;color:#fff;display:grid;place-items:center;text-decoration:none;font-size:20px;flex-shrink:0;overflow:hidden}
+.avbtn img{width:100%;height:100%;object-fit:cover}
+.hright{display:flex;align-items:center;gap:8px;flex-shrink:0}
+.lang{display:inline-flex;background:#3a3732;border-radius:99px;padding:3px}
+.lang button{border:0;background:transparent;color:#ddd7cb;font-weight:700;border-radius:99px;padding:4px 10px;cursor:pointer;font-size:14px}
+.lang button.on{background:var(--y);color:var(--ink)}
+.lang.inl{background:var(--soft);margin-left:auto}.lang.inl button{color:var(--tx)}.lang.inl button.on{color:var(--ink)}
+.wchip{display:inline-flex;align-items:center;gap:5px;background:#3a3732;color:#fff;text-decoration:none;border-radius:99px;padding:6px 6px 6px 11px;font-weight:700;font-size:15px}
+.wchip i{font-style:normal;background:var(--y);color:var(--ink);border-radius:50%;width:22px;height:22px;display:grid;place-items:center}
+.hicon{width:40px;height:40px;border-radius:50%;background:#3a3732;display:grid;place-items:center;text-decoration:none;font-size:19px;position:relative}
+.hicon.dot2:after{content:"";position:absolute;top:6px;right:6px;width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid var(--ink)}
+@media(max-width:420px){header .logo b{display:none}.wchip{font-size:14px;padding-left:9px}}
+body{padding-bottom:84px}
+.bnav[hidden]{display:none!important}
+.bnav{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:35;width:min(560px,calc(100% - 20px));display:grid;grid-template-columns:repeat(4,1fr);gap:4px;padding:6px;background:var(--card);border:1px solid var(--ln);border-radius:26px;box-shadow:0 10px 30px #0003}
+.bnav a{display:flex;flex-direction:column;align-items:center;gap:1px;text-decoration:none;color:var(--mut);font-weight:700;font-size:13.5px;padding:7px 4px;border-radius:20px}
+.bnav a i{font-style:normal;font-size:21px;filter:grayscale(1);opacity:.75}
+.bnav a.on{background:var(--soft);color:var(--tx)}.bnav a.on i{filter:none;opacity:1}
+.inst{bottom:100px}
+.wrap.pg{padding:24px 16px 20px}
+.toast{bottom:100px;opacity:0;transform:translateX(-50%) translateY(30px)}.toast.on{opacity:1;transform:translateX(-50%)}
+body.noBnav{padding-bottom:0}body.noBnav .inst{bottom:16px}
+.home{padding-top:16px}
+.hsearch{display:flex;gap:6px;background:var(--card);border:1.5px solid var(--ln);border-radius:16px;padding:4px 4px 4px 6px}
+.hsearch .in{border:0;background:transparent;box-shadow:none!important}
+.hsearch button{border:0;background:var(--y);border-radius:12px;width:48px;font-size:18px;cursor:pointer}
+.circles{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:18px 0}
+.circ{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;text-align:center;font-size:14px;font-weight:600;line-height:1.2}
+.circ i{font-style:normal;width:min(64px,16vw);height:min(64px,16vw);border-radius:50%;background:var(--y);display:grid;place-items:center;font-size:min(28px,7vw)}
+.ban{display:flex;align-items:center;justify-content:space-between;gap:14px;border-radius:20px;padding:18px 20px;margin:14px 0;flex-wrap:wrap}
+.ban h3{margin:0;font-size:clamp(18px,4.6vw,24px)}.ban p{margin:4px 0 0}
+.ban-d{background:var(--ink);color:#fff}.ban-d .bk{display:inline-block;background:#1d7a46;color:#fff;font-size:12px;font-weight:800;letter-spacing:.06em;border-radius:6px;padding:2px 8px;margin-bottom:6px}
+.ban-d .big{color:var(--y);font-family:Poppins;font-size:22px}
+.ban-y{background:light-dark(#fff3c4,#3a3215);border:1.5px solid var(--yd)}
+.shead{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 10px}.shead h2{font-size:21px;margin:0}.shead a{color:var(--mut);font-weight:600;text-decoration:none}
+.hscroll{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory}
+.hscroll>*{scroll-snap-align:start;flex-shrink:0}
+.mini{width:150px;background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
+.mini .av{width:64px;height:64px;border:2px solid var(--y)}.mini .rate{font-weight:800;color:var(--red)}
+.ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.sess{width:min(320px,82vw);display:flex;gap:12px;background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:14px;color:inherit}
+.sess .av{width:52px;height:52px}
+.brand{display:flex;gap:16px;align-items:center;background:var(--ink);color:#fff;border-radius:20px;padding:20px;margin-top:26px}
+.brand svg{width:72px;height:72px;flex-shrink:0}.brand h3{margin:6px 0;font-size:20px}.brand em{font-style:normal;color:var(--y)}.brand p{margin:0;color:#e6e0d4;font-size:15.5px}
+.home .steps{grid-template-columns:repeat(3,1fr)}
+@media(max-width:700px){.home .steps{grid-template-columns:1fr 1fr}}
+.btn.ok{background:transparent;border:2px solid var(--ok);color:var(--ok);padding:7px 18px;border-radius:12px}
+.chips.hs{flex-wrap:nowrap;overflow-x:auto;padding-bottom:6px}.chips.hs .chip{white-space:nowrap}
+.rstrip{display:flex;justify-content:space-between;align-items:center;gap:10px;background:light-dark(#fff3c4,#3a3215);border-radius:14px;padding:10px 14px;margin-bottom:12px;font-weight:600}
+.cont{display:block;background:var(--soft);border:1.5px solid var(--yd);border-radius:14px;padding:11px 14px;margin:10px 0;font-weight:700;text-decoration:none}
+.elist{display:grid;gap:12px;margin-top:14px}
+@media(min-width:900px){.elist{grid-template-columns:1fr 1fr}}
+.ec{display:grid;grid-template-columns:auto 1fr auto;gap:6px 14px;align-items:center;background:var(--card);border:1px solid var(--ln);border-radius:20px;padding:16px;position:relative;overflow:hidden}
+.ec .el{display:flex;flex-direction:column;align-items:center;gap:4px;align-self:start}
+.ec .av{width:76px;height:76px;border:2px solid var(--y);font-size:24px}
+.ec .em b{font-size:18px;font-family:Poppins}.ec .tick{font-style:normal;display:inline-grid;place-items:center;width:20px;height:20px;border-radius:50%;background:#1d7a46;color:#fff;font-size:12px;vertical-align:middle}
+.ec .em .m{font-size:14.5px}.ec .rate{color:var(--red);font-weight:800;font-size:18px;margin-top:4px}
+.ec .about{grid-column:1/-1;margin:4px 0 0;font-size:14.5px}
+.ec .offer{grid-column:1/-1;border-top:1px dashed var(--ln);margin-top:6px;padding-top:8px;text-align:center;color:var(--mut);font-size:14.5px;font-weight:600}
+@media(max-width:420px){.ec{grid-template-columns:auto 1fr}.ec>.btn{grid-column:1/-1}}
+.pcard{display:flex;gap:14px;align-items:center}.pcard .av{width:64px;height:64px;font-size:22px}
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.tiles a{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:14px;text-decoration:none;font-weight:700;display:flex;flex-direction:column;gap:8px;position:relative;font-size:15px}
+.tiles i{font-style:normal;width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:20px}
+.tiles em{position:absolute;top:10px;right:10px;font-style:normal;background:#1d7a4622;color:var(--ok);border-radius:8px;padding:1px 8px;font-size:13.5px}
+.sec{margin:20px 4px 8px;color:var(--mut);font-weight:700;letter-spacing:.06em;font-size:14px}
+.list2{background:var(--card);border:1px solid var(--ln);border-radius:18px;overflow:hidden}
+.li{display:flex;align-items:center;gap:14px;padding:13px 16px;border:0;border-bottom:1px solid var(--ln);background:transparent;width:100%;text-align:left;text-decoration:none;cursor:pointer;font-size:16.5px}
+.li:last-child{border-bottom:0}.li i{font-style:normal;width:38px;height:38px;border-radius:50%;background:var(--soft);display:grid;place-items:center;flex-shrink:0}
+.li span{flex:1}.li>b{color:var(--mut);font-weight:400;font-size:20px}
+.wcard .wbig{font-family:Poppins;font-weight:800;font-size:28px}
+.lg.xs{padding:0 6px;margin-left:4px;color:var(--tx);border-color:var(--ln)}
+footer{margin-top:30px}
 </style>
 </head>
 <body>
 <header><div class="wrap">
+  <a class="avbtn" href="#me" id="hav" aria-label="Profile">☰</a>
   <a class="logo" href="#"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#mk"/></svg><b>PATHORA</b></a>
-  <nav id="nav"></nav>
+  <div class="hright">
+    <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="hi">हिं</button></div>
+    <a class="wchip" href="#plans" id="wchip" hidden>👛 <b>₹0</b> <i>+</i></a>
+    <a class="hicon" href="#chat" id="hchat" aria-label="Chat">💬</a>
+  </div>
 </div></header>
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="mk" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#262421"/><path d="M40 98 V46 Q40 24 62 24 Q86 24 86 46 Q86 68 62 68" fill="none" stroke="#ffcf3f" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 94 V46 Q40 24 62 24 Q86 24 86 46 Q86 68 62 68" fill="none" stroke="#262421" stroke-width="2.6" stroke-dasharray="6 6" stroke-linecap="round"/><circle cx="58" cy="68" r="10" fill="#d9402a"/><circle cx="58" cy="68" r="3.6" fill="#fff"/></symbol></defs></svg>
 <main id="app"></main>
-<footer><div class="wrap">
-  <div><b class="en">PATHORA</b><br>CAREER • CLARITY • DIRECTION<br>"When all paths are closed, then come here."</div>
-  <div style="max-width:520px">Pathora मार्गदर्शन और जानकारी देता है; अंतिम निर्णय छात्र और परिवार का होता है। आपकी जानकारी सिर्फ़ Pathora टीम देखती है और सिर्फ़ आपसे संपर्क करने के लिए इस्तेमाल होती है। <a href="privacy.html">Privacy Policy</a><br>संपर्क: <a href="mailto:indiavikram2000@gmail.com">indiavikram2000@gmail.com</a> · दिल्ली</div>
-</div></footer>
+<footer><div class="wrap" id="foot"></div></footer>
+<nav class="bnav" id="bnav" aria-label="Main"></nav>
 <div class="ed" id="ed"><div class="panel" id="edp"></div></div>
 <div class="toast" id="toast"></div>
-<button class="btn y inst" id="inst" hidden>📲 App इंस्टॉल करें</button>
+<button class="btn y inst" id="inst" hidden>📲 Install app</button>
 <script type="module" src="app.js"></script>
 </body>
 </html>

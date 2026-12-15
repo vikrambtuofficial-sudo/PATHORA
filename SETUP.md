@@ -48,6 +48,16 @@
 Firebase का free (Spark) plan शुरुआत के लिए काफ़ी है। ज़्यादा traffic पर ही Blaze (pay-as-you-go) की ज़रूरत पड़ेगी। Domain का खर्च अलग।
 (ये बातें अनुमान हैं, Firebase की pricing page पर ताज़ा सीमाएँ देख लें।)
 
+## App जैसा layout + English / हिंदी
+
+- ऊपर header में: ☰ (प्रोफ़ाइल), Pathora logo, **EN | हिं** बटन, 👛 wallet बैलेंस (+ दबाकर recharge), 💬 chat।
+- App खुलते ही **English** में रहता है। हिं दबाने पर पूरा app हिंदी में हो जाता है और यह पसंद फ़ोन में याद रहती है (Profile → Language में भी बदल सकते हैं)।
+- नीचे tab bar: **Home · Chat · Call · Services**।
+- Home: search, गोल shortcuts (Enquiry, Guidance, Experts, Report, Recharge), "पहली Chat मुफ़्त" banner, recharge banner, My sessions, top experts, field से खोजें।
+- Chat / Call tab: experts की list (फ़ोटो, field, भाषा, अनुभव, ₹/मिनट, Chat या Call बटन)। किसी expert पर Chat दबाने से उनका नाम chat में जुड़ जाता है और टीम inbox में दिखता है।
+- Profile: My request, Wallet, Support chat, Explore, Language, notifications, Privacy, Logout, टीम dashboard।
+- नोट: privacy.html अभी सिर्फ़ हिंदी में है।
+
 ## नए features (Consultants, Chat, Video Call, Subscription)
 इन्हें चालू करने के लिए **नई firestore.rules ज़रूर publish करें**: Firebase Console → Firestore Database → Rules → `firestore.rules` की पूरी फ़ाइल चिपकाएँ → Publish (या `firebase deploy --only firestore:rules`)। इसके बिना नए features "permission" error देंगे।
 

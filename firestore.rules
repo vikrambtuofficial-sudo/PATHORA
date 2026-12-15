@@ -70,7 +70,9 @@ service cloud.firestore {
         && getAfter(walletPath(uid)).data.bal == get(walletPath(uid)).data.bal - o.get('liveRate', 0);
       return (same || freeStart || planStart) && (liveSame || endLive || buyMin)
         && d.keys().hasOnly(['name','last','lastAt','lastBy','seenS','seenT','open','freeUsed','sessKind','sessAt','cat','topic',
-                             'live','liveAt','liveRate','liveKind','paidMin','liveReq','liveReqKind'])
+                             'live','liveAt','liveRate','liveKind','paidMin','liveReq','liveReqKind','cons','consId'])
+        && d.get('cons', '') is string && d.get('cons', '').size() <= 80
+        && d.get('consId', '') is string && d.get('consId', '').size() <= 40
         && d.get('liveReq', 0) is int && d.get('liveReqKind', 'chat') in ['chat', 'video']
         && d.get('cat', '') in ['', 'school', 'grad', 'pro']
         && d.get('topic', '') is string && d.get('topic', '').size() <= 60
