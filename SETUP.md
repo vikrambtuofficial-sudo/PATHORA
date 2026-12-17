@@ -104,7 +104,15 @@ Firebase का free (Spark) plan शुरुआत के लिए काफ�
 2. **Gemini Developer API** चुनें (free / Spark plan) → आगे बढ़ें → Enable। (अपनी तरफ़ से API key कहीं डालनी नहीं है, Firebase ख़ुद सँभालता है।)
 3. Team dashboard → ⚙️ Settings → **"टीम offline हो तो Pathora AI जवाब दे"** ✔ → Save। AI model ख़ाली छोड़ें (default `gemini-2.5-flash`)। अगर कभी Google यह model बंद करे तो वहाँ नया नाम लिखें (Firebase AI Logic के page पर दिखता है)।
 4. Test: Dashboard बंद करके किसी दूसरे account से "Graduation के बाद" चुनकर free chat शुरू करें → कुछ सेकंड में AI का जवाब आना चाहिए।
-5. (सलाह) Firebase → **App Check** चालू करें ताकि कोई और आपकी AI limit इस्तेमाल न कर सके।
+5. (सलाह) Firebase → **App Check** चालू करें ताकि कोई और आपकी AI limit इस्तेमाल न कर सके। **पहले key भरें, फिर Enforce करें** (नीचे देखें), वरना AI बिल्कुल जवाब नहीं देगा।
+
+**AI जवाब नहीं दे रहा ("AI अभी जवाब नहीं दे सका")?** सबसे आम वजह: Firebase → App Check → APIs में **Firebase AI Logic "Enforced"** है, पर app में App Check key नहीं भरी। दो में से एक करें:
+- **तुरंत ठीक:** Firebase Console → Build → **App Check** → **APIs** tab → **Firebase AI Logic** → **Unenforce**। कुछ मिनट में AI फिर जवाब देने लगेगा।
+- **सुरक्षित तरीका (App Check चालू रखें):**
+  1. Google Cloud Console (project `pathora-fac91`) → **Security → reCAPTCHA** → **Create key** → Platform: Website → Domains में `pathora-fac91.web.app`, `pathora-fac91.firebaseapp.com` और अपना domain (जैसे `askpathora.com`) डालें → Create → **Key ID** कॉपी करें।
+  2. Firebase → App Check → **Apps** → अपना Web app → **reCAPTCHA Enterprise** → वही Key ID डालें → Save।
+  3. `firebase-config.js` में `appCheckKey = "यहाँ Key ID"` भरें → `firebase deploy`।
+  4. App Check → APIs → Firebase AI Logic के "Requests" में verified requests दिखने लगें, तब **Enforce** करें।
 
 **ध्यान दें:** Free tier में रोज़ की limit होती है; ज़्यादा इस्तेमाल पर AI कुछ देर के लिए जवाब नहीं देगा और छात्र को "टीम जल्द जवाब देगी" दिखेगा। Free tier में Google डेटा को अपने products सुधारने में इस्तेमाल कर सकता है (Privacy Policy में लिखा है)।
 

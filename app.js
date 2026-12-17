@@ -1,7 +1,9 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { getFirestore, doc as fdoc, collection as fcol, getDoc, getDocs, setDoc, deleteDoc, addDoc, onSnapshot, query, where, orderBy, limitToLast, writeBatch, increment } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
-import { firebaseConfig } from "./firebase-config.js";
+import * as cfg from "./firebase-config.js";
+const firebaseConfig=cfg.firebaseConfig,appCheckKey=String(cfg.appCheckKey||"").trim();
+let appCheckReady=null;
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -116,6 +118,10 @@ const rupee=n=>'₹'+Number(n||0).toLocaleString('en-IN');
 /* ---------- connect ---------- */
 if(configured){
   const app=fbApp=initializeApp(firebaseConfig);
+  // App Check: Firebase में AI Logic पर App Check "Enforce" हो तो इसके बिना AI जवाब नहीं देता (401)
+  if(appCheckKey)appCheckReady=import('https://www.gstatic.com/firebasejs/13.5.1/firebase-app-check.js')
+    .then(m=>m.initializeAppCheck(app,{provider:new m.ReCaptchaEnterpriseProvider(appCheckKey),isTokenAutoRefreshEnabled:true}))
+    .catch(e=>console.warn('App Check',e));
   auth=getAuth(app);auth.languageCode=LANG;
   db=makeDb(getFirestore(app));
   // सबके लिए खुली जानकारी: सेटिंग्स (फ़ोन, UPI, दाम) और Consultants
@@ -1189,7 +1195,7 @@ const doneMsg=()=>T(`✅ Thank you! Your report is ready. Our expert will contac
 function aiCount(add){const k='pathora_ai_'+new Date().toISOString().slice(0,10);const n=+(localStorage.getItem(k)||0)+(add||0);if(add)localStorage.setItem(k,n);return n}
 let aiMod=null;
 async function aiModel(){
-  if(!aiMod){const m=await import('https://www.gstatic.com/firebasejs/13.5.1/firebase-ai.js');aiMod={m,ai:m.getAI(fbApp,{backend:new m.GoogleAIBackend()})}}
+  if(!aiMod){await appCheckReady;const m=await import('https://www.gstatic.com/firebasejs/13.5.1/firebase-ai.js');aiMod={m,ai:m.getAI(fbApp,{backend:new m.GoogleAIBackend()})}}
   return aiMod.m.getGenerativeModel(aiMod.ai,{model:site.aiModel||'gemini-2.5-flash',systemInstruction:aiSystem(),generationConfig:{maxOutputTokens:700,temperature:0.6}});
 }
 function aiSystem(){
