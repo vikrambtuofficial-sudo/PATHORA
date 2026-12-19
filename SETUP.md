@@ -104,7 +104,17 @@ Firebase का free (Spark) plan शुरुआत के लिए काफ�
 2. **Gemini Developer API** चुनें (free / Spark plan) → आगे बढ़ें → Enable। (अपनी तरफ़ से API key कहीं डालनी नहीं है, Firebase ख़ुद सँभालता है।)
 3. Team dashboard → ⚙️ Settings → **"टीम offline हो तो Pathora AI जवाब दे"** ✔ → Save। AI model ख़ाली छोड़ें (default `gemini-2.5-flash`)। अगर कभी Google यह model बंद करे तो वहाँ नया नाम लिखें (Firebase AI Logic के page पर दिखता है)।
 4. Test: Dashboard बंद करके किसी दूसरे account से "Graduation के बाद" चुनकर free chat शुरू करें → कुछ सेकंड में AI का जवाब आना चाहिए।
-5. (सलाह) Firebase → **App Check** चालू करें ताकि कोई और आपकी AI limit इस्तेमाल न कर सके।
+5. (सलाह) Firebase → **App Check** चालू करें ताकि कोई और आपकी AI limit इस्तेमाल न कर सके। **ध्यान:** App Check में AI Logic को *Enforce* करने से पहले नीचे वाला "App Check जोड़ें" ज़रूर करें, वरना AI बिल्कुल जवाब नहीं देगा ("App Check token is invalid")।
+
+**AI जवाब नहीं दे रहा? (App Check)**
+- **तुरंत ठीक करें:** Firebase Console → **App Check** → **APIs** tab → **Firebase AI Logic** → **Unenforce**। कुछ मिनट में AI फिर चलने लगेगा।
+- **पक्का तरीक़ा (App Check चालू रखते हुए):**
+  1. https://www.google.com/recaptcha/admin/create → type **reCAPTCHA v3** → domains में `askpathora.com`, अपना `*.web.app` / GitHub Pages domain और `localhost` डालें → Submit → **Site key** और **Secret key** मिलेंगी।
+  2. Firebase Console → App Check → **Apps** → अपनी web app → **reCAPTCHA** → Secret key paste → Save।
+  3. `firebase-config.js` में `appCheckKey: "..."` में **Site key** डालें → deploy।
+  4. App Check → Metrics में "Verified requests" दिखने लगें, तभी Firebase AI Logic को **Enforce** करें।
+- Team account से login होने पर AI fail हो तो toast में असली वजह दिखती है (App Check / API बंद / limit / model)।
+- अगर Settings वाला model Google बंद कर दे, तो app अपने-आप `gemini-3.5-flash-lite` आज़माता है।
 
 **ध्यान दें:** Free tier में रोज़ की limit होती है; ज़्यादा इस्तेमाल पर AI कुछ देर के लिए जवाब नहीं देगा और छात्र को "टीम जल्द जवाब देगी" दिखेगा। Free tier में Google डेटा को अपने products सुधारने में इस्तेमाल कर सकता है (Privacy Policy में लिखा है)।
 
