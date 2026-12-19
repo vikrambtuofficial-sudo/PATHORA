@@ -109,10 +109,12 @@ Firebase का free (Spark) plan शुरुआत के लिए काफ�
 **AI जवाब नहीं दे रहा? (App Check)**
 - **तुरंत ठीक करें:** Firebase Console → **App Check** → **APIs** tab → **Firebase AI Logic** → **Unenforce**। कुछ मिनट में AI फिर चलने लगेगा।
 - **पक्का तरीक़ा (App Check चालू रखते हुए):**
-  1. https://www.google.com/recaptcha/admin/create → type **reCAPTCHA v3** → domains में `askpathora.com`, अपना `*.web.app` / GitHub Pages domain और `localhost` डालें → Submit → **Site key** और **Secret key** मिलेंगी।
-  2. Firebase Console → App Check → **Apps** → अपनी web app → **reCAPTCHA** → Secret key paste → Save।
-  3. `firebase-config.js` में `appCheckKey: "..."` में **Site key** डालें → deploy।
-  4. App Check → Metrics में "Verified requests" दिखने लगें, तभी Firebase AI Logic को **Enforce** करें।
+  (पुराना "reCAPTCHA Classic / v3" अब Firebase में नहीं जुड़ता, इसलिए **Fraud Defense** (reCAPTCHA Enterprise) इस्तेमाल होता है।)
+  1. https://console.cloud.google.com/security/recaptcha?project=pathora-fac91 → **Keys** → **Create key** → type **Web** → domains: `vikrambtuofficial-sudo.github.io`, `localhost` (बाद में `askpathora.com`) → Create key → **Key ID** copy करें।
+  2. Firebase Console → App Check → **Apps** → PATHORA web app → **Fraud Defense** → वही key paste → Save (status *Registered*)।
+  3. `firebase-config.js` में `appCheckKey` में वही key और `appCheckEnterprise: true` → deploy।
+  4. नया domain (जैसे `askpathora.com`) जोड़ें तो Fraud Defense key के Domain list में भी जोड़ें, वरना उस domain पर AI नहीं चलेगा।
+  5. App Check → Metrics में "Verified requests" दिखने लगें, तभी Firebase AI Logic को **Enforce** करें।
 - Team account से login होने पर AI fail हो तो toast में असली वजह दिखती है (App Check / API बंद / limit / model)।
 - अगर Settings वाला model Google बंद कर दे, तो app अपने-आप `gemini-3.5-flash-lite` आज़माता है।
 

@@ -6,8 +6,8 @@ export const firebaseConfig = {
   storageBucket: "pathora-fac91.firebasestorage.app",
   messagingSenderId: "18492793635",
   appId: "1:18492793635:web:1fc08bcaa522909d8f6296",
-  // App Check (reCAPTCHA v3) की "site key" यहाँ डालें, तभी AI चलेगा अगर App Check में AI Logic enforce है (SETUP.md देखें)
-  appCheckKey: "6LcvD0wuAAAAALX--BWHhTAQobDvURDsoLkYwj3o",
-  // Fraud Defense (reCAPTCHA Enterprise) की key हो तो true करें
-  appCheckEnterprise: false
+  // App Check: Fraud Defense (reCAPTCHA Enterprise) की site key; इसके बिना AI नहीं चलेगा क्योंकि AI Logic पर App Check enforce है (SETUP.md देखें)
+  appCheckKey: "6LdECEwuAAAAAJgP-RKlJeah0qlqTvBeF-G8_fry",
+  // true = Fraud Defense (reCAPTCHA Enterprise) key; false = पुरानी reCAPTCHA v3 key
+  appCheckEnterprise: true
 };
