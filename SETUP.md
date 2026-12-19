@@ -213,3 +213,7 @@ Firebase का free (Spark) plan शुरुआत के लिए काफ�
 
 
 Play Store के लिए यही PWA, Bubblewrap/TWA से Android app बनेगा (Google Play Console: एक बार की फ़ीस)।
+
+## Feedback (Help & support / Home)
+छात्र "Pathora को बेहतर बनाने में मदद करें" box से feedback भेजते हैं; टीम Team dashboard → **📣 Feedback** tab में देखती है।
+इसके लिए एक बार नए rules deploy करें: `firebase deploy --only firestore:rules` (वरना feedback सेव नहीं होगा)।

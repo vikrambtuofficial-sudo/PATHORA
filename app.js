@@ -195,7 +195,7 @@ function nav(){
   $$('button[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===LANG));
   document.body.classList.toggle('freeMode',FREE());
   const w=$('#wchip');if(w){w.hidden=!uid||FREE();w.querySelector('b').textContent=rupee(mine.wallet?.bal||0)}
-  const hv=$('#hav');if(hv)hv.innerHTML=me&&me.photoURL?`<img src="${esc(me.photoURL)}" alt="" referrerpolicy="no-referrer">`:'☰';
+  const hv=$('#hav');if(hv){hv.innerHTML=me&&me.photoURL?`<img src="${esc(me.photoURL)}" alt="" referrerpolicy="no-referrer">`:'☰';hv.classList.toggle('pic',!!(me&&me.photoURL))}
 }
 function render(soft,force){
   const r=route();nav();
@@ -203,12 +203,14 @@ function render(soft,force){
   if(r!=='chat')stopChat();
   if(r!=='team')stopTeamChat();
   if(r!=='xp')stopXp();
-  const v={enquiry:vEnquiry,my:vMy,team:vTeam,experts:vCons,call:vCons,expert:vExpert,chat:vChat,book:vBook,news:vNews,plans:vPlans,services:vServices,me:vMe,xp:vXp,join:vJoin}[r]||vHome;
+  const v={enquiry:vEnquiry,my:vMy,team:vTeam,experts:vCons,call:vCons,expert:vExpert,chat:vChat,book:vBook,news:vNews,help:vHelp,plans:vPlans,services:vServices,me:vMe,xp:vXp,join:vJoin}[r]||vHome;
   if(soft&&r==='team'&&!force)return;
   $('#app').innerHTML=v();if(!soft)window.scrollTo(0,0);
   if(r==='team'&&teamOpen())teamBody();
   if(r==='experts'||r==='call')drawCons();
   if(r==='')drawHomeCons();
+  if(r==='')loadNews();
+  document.body.classList.toggle('onHome',r==='');
   if(r==='chat')startChat();
   if(r==='book')drawFile();
   if(r==='news')loadNews();
@@ -221,7 +223,7 @@ function staticText(){
   $('#foot').innerHTML=`<div><b class="en">PATHORA</b><br>CAREER • CLARITY • DIRECTION<br>"When all paths are closed, then come here."</div>
   <div style="max-width:520px">${T('Pathora offers guidance and information; the final decision is always the student\'s and the family\'s. Your details are seen only by the Pathora team and used only to contact you.','Pathora मार्गदर्शन और जानकारी देता है; अंतिम निर्णय छात्र और परिवार का होता है। आपकी जानकारी सिर्फ़ Pathora टीम देखती है और सिर्फ़ आपसे संपर्क करने के लिए इस्तेमाल होती है।')} <a href="privacy.html">Privacy Policy</a><br>${T('Contact','संपर्क')}: <a href="mailto:indiavikram2000@gmail.com">indiavikram2000@gmail.com</a> · ${T('Delhi','दिल्ली')}</div>`;
   $('#inst').textContent=T('📲 Install app','📲 App इंस्टॉल करें');
-  $('#wchip').title=T('Wallet','Wallet');$('#hav').title=T('My profile','मेरी Profile');
+  $('#wchip').title=T('Wallet','Wallet');$('#hav').title=T('My profile','मेरी Profile');$('#hhelp').title=T('Help & support','मदद और Support');
 }
 
 /* ---------- Home (app जैसा) ---------- */
@@ -253,7 +255,13 @@ function vNews(){
    <div id="nlist"><p class="m">${T('Loading…','लोड हो रहा है…')}</p></div>
    <div class="band" style="margin-top:20px"><div><h2>${T('Confused which one to apply for?','कौनसी भर्ती चुनें, उलझन है?')}</h2><div>${T('Ask a Pathora expert or Pathora AI in chat.','Pathora expert या Pathora AI से Chat में पूछें।')}</div></div><a class="btn d" href="#chat">💬 ${T('Ask now','अभी पूछें')}</a></div></div></div>`;
 }
+function drawHomeNews(){
+  const H=$('#hnews');if(!H||!news)return;
+  const it=(news.items||[]).filter(x=>x.c==='job'||x.c==='result'||x.c==='admit').slice(0,8);
+  H.innerHTML=it.length?`<div class="shead"><h2>📰 ${T('Latest jobs & results','ताज़ा भर्ती और रिज़ल्ट')}</h2><a href="#news">${T('View all','सभी देखें')}</a></div><div class="hscroll">${it.map(x=>`<a class="panel ncard" href="${esc(/^https:\/\//.test(x.l)?x.l:'#news')}" target="_blank" rel="noopener noreferrer"><span class="badge">${L(NCAT[x.c])}</span><b>${esc(x.t)}</b><span class="m">${esc(x.s||'')}</span></a>`).join('')}</div>`:'';
+}
 function drawNews(){
+  drawHomeNews();
   const E=$('#nlist');if(!E||!news)return;
   const it=(news.items||[]).filter(x=>newsF==='all'||x.c===newsF);
   const ago=d=>{const m=Math.max(1,Math.round((Date.now()-d)/60000));return m<60?m+T(' min ago',' मिनट पहले'):m<1440?Math.round(m/60)+T(' h ago',' घंटे पहले'):Math.round(m/1440)+T(' d ago',' दिन पहले')};
@@ -262,6 +270,39 @@ function drawNews(){
    +(news.updated?`<p class="m" style="margin-top:10px">${T('Updated','अपडेट')}: ${ago(news.updated)}</p>`:'')
    :`<div class="panel empty">${news.err?T('News could not load. Check your internet and try again.','खबरें लोड नहीं हो सकीं। इंटरनेट देखकर फिर कोशिश करें।'):T('No news in this section right now.','इस हिस्से में अभी कोई खबर नहीं है।')}</div>`;
 }
+/* ---------- मदद और Support (header में दाएँ 🎧) ---------- */
+const FAQ=[[['Is my chat private?','क्या मेरी Chat निजी है?'],['Yes. Only you, the Pathora team and the expert you talk to can see it. Phone numbers and other contact details are blocked in chat for your safety.','हाँ। इसे सिर्फ़ आप, Pathora टीम और वह expert देख सकते हैं जिनसे आप बात करते हैं। आपकी सुरक्षा के लिए chat में फ़ोन नंबर और दूसरे contact details बंद हैं।']],
+ [['How do I book a session?','Session कैसे book करें?'],['Tap Book Session on Home, choose your day, time and chat / call / video. The team confirms your slot in chat.','Home पर Session Booking दबाएँ, दिन, समय और Chat / Call / Video चुनें। टीम chat में आपका slot पक्का करेगी।']],
+ [['Who are the experts?','Experts कौन हैं?'],['Teachers, counsellors and mentors checked by the Pathora team before they join.','शिक्षक, counsellor और mentor, जिन्हें जोड़ने से पहले Pathora टीम जाँचती है।']],
+ [['Payment issue or refund?','Payment में दिक्कत या refund?'],['Write to us in Support chat with the date and amount. The team will check and reply.','Support chat में तारीख़ और रक़म लिखकर बताएँ। टीम जाँचकर जवाब देगी।']]];
+function vHelp(){
+  return `<div class="wrap pg" style="max-width:720px"><a class="back" href="#">← ${T('Home','होम')}</a><h2>🎧 ${T('Help & support','मदद और Support')}</h2>
+  <div class="tiles"><a href="#chat"><i>💬</i>${T('Chat with the team','टीम से Chat')}</a><a href="#book"><i>📅</i>${T('Book a session','Session Booking')}</a><a href="#my"><i>📄</i>${T('My request','मेरी Request')}</a></div>
+  <div class="sec">${T('COMMON QUESTIONS','आम सवाल')}</div>
+  <div class="list2">${FAQ.map(([q,a])=>`<details class="li helpq"><summary>${L(q)}</summary><p>${L(a)}</p></details>`).join('')}</div>
+  ${fbBox()}
+  <p class="note" style="margin-top:16px">${T('Email','Email')}: <a href="mailto:indiavikram2000@gmail.com">indiavikram2000@gmail.com</a></p></div>`;
+}
+/* Feedback: छात्र अपनी राय भेजें, टीम dashboard के "Feedback" tab में देखे */
+function fbBox(){
+  return `<form class="panel fbbox" id="fbf"><h3 style="margin:0">💡 ${T('Help us improve Pathora','Pathora को बेहतर बनाने में मदद करें')}</h3><div class="m">${T('Tell us what you like or what we should change. It goes straight to the Pathora team.','बताइए क्या अच्छा लगा या क्या बदलना चाहिए। यह सीधे Pathora टीम तक जाता है।')}</div>
+   <textarea class="in" id="fbt" maxlength="1000" placeholder="${T('Start typing here…','यहाँ लिखें…')}"></textarea><button class="btn y" type="submit" style="width:100%">${T('Send feedback','Feedback भेजें')}</button></form>`;
+}
+async function sendFb(){
+  const t=($('#fbt')?.value||'').trim();
+  if(!uid)return toast(T('Please login first','पहले Login करें'));
+  if(t.length<3)return toast(T('Please write a little more','थोड़ा और लिखें'));
+  if(hasContact(t))return toast(noContactMsg());
+  try{await withTimeout(db.doc('feedback/'+uid).set({t:t.slice(0,1000),name:meName().slice(0,80),at:Date.now()}));$('#fbt').value='';toast(T('Thank you! Feedback sent ✓','धन्यवाद! Feedback भेज दिया ✓'))}
+  catch(e){toast(T('Could not send, try again','भेजा नहीं जा सका, फिर कोशिश करें'))}
+}
+function drawFb(){
+  const B=$('#tbody');if(!B)return;B.innerHTML=`<p>${T('Loading…','लोड हो रहा है…')}</p>`;
+  db.collection('feedback').get().then(q=>{const a=q.docs.map(d=>({id:d.id,...d.data()})).sort((x,y)=>(y.at||0)-(x.at||0));
+    if(route()!=='team'||team.tab!=='fb')return;
+    B.innerHTML=a.length?`<div class="list" style="margin-top:12px">${a.map(f=>`<div class="panel"><b>${esc(f.name||'')}</b> <span class="m">· ${fmtDT(f.at)}</span><p style="margin:6px 0 0;white-space:pre-wrap">${esc(f.t||'')}</p></div>`).join('')}</div>`:`<div class="panel empty" style="margin-top:12px">${T('No feedback yet.','अभी कोई feedback नहीं।')}</div>`})
+  .catch(()=>{B.innerHTML=`<div class="panel empty" style="margin-top:12px">${T('Could not load feedback. Deploy the new firestore.rules (see SETUP.md).','Feedback लोड नहीं हुआ। नए firestore.rules deploy करें (SETUP.md देखें)।')}</div>`});
+}
 function vHome(){
   const freeLeft=!mine.chat?.freeUsed,minRate=Math.min(...CATS.map(c=>rate(c[0],'chat')));
   const circ=[['#enquiry','📝',['Free Enquiry','मुफ़्त Enquiry']],['#book','📅',['Book Session','Session Booking']],['#services','🧭',['Career Guidance','करियर मार्गदर्शन']],['#experts','👩‍🏫',['Our Experts','हमारे Experts']],['#my','📄',['My Report','मेरी रिपोर्ट']],FREE()?['#experts','🎯',['Life & Personal Growth','जीवन और व्यक्तित्व'],'life']:['#plans','💰',['Recharge','Recharge']]];
@@ -269,8 +310,7 @@ function vHome(){
   return `<div class="wrap home">
   <form class="hsearch" id="hsf" role="search"><input class="in" id="hq" type="search" placeholder="${T('Search experts, fields, exams…','Experts, field या exam खोजें…')}"><button type="submit" aria-label="${T('Search','खोजें')}">🔍</button></form>
   <div class="circles">${circ.map(([h,i,t,dp])=>`<a href="${h}" class="circ"${dp?` data-dept="${dp}"`:''}><i>${i}</i><span>${L(t)}</span></a>`).join('')}</div>
-  <div class="ways"><a class="way" href="#experts"><i>👩‍🏫</i><b>${T('Choose an expert','Expert चुनें')}</b><span>${T('See profiles, experience & ratings, then chat or call','Profile, अनुभव और rating देखें, फिर Chat या Call करें')}</span></a>
-   <button class="way" data-tellus><i>📝</i><b>${T('Tell us your problem','अपनी समस्या बताएँ')}</b><span>${T('Pathora will find the right expert for you','Pathora आपके लिए सही expert चुनेगा')}</span></button></div>
+  <div class="ways" style="grid-template-columns:1fr"><button class="way" data-tellus><i>📝</i><b>${T('Tell us your problem','अपनी समस्या बताएँ')}</b><span>${T('Pathora will find the right expert for you','Pathora आपके लिए सही expert चुनेगा')}</span></button></div>
   <div class="shead"><h2>${T('Categories','Categories')}</h2><a href="#services">${T('Services','सेवाएँ')}</a></div>
   <div class="depts">${DEPTS.map(d=>d[4]?`<button class="dept" data-dept="${d[0]}"><i>${d[1]}</i><b>${esc(L(d[2]))}</b><span>${esc(L(d[3]))}</span></button>`:`<a class="dept soon" href="#services"><i>${d[1]}</i><b>${esc(L(d[2]))}</b><span>${T('Coming soon','जल्द आ रहा है')}</span></a>`).join('')}</div>
   <div class="ban ban-d"><div><div class="bk">${FREE()?T('CHAT FREE','CHAT मुफ़्त'):freeLeft?T('NEW · FIRST CHAT FREE','नया · पहली CHAT मुफ़्त'):'LIVE CHAT'}</div><h3>${T('Confused about your career?','करियर को लेकर उलझन है?')}</h3>
@@ -279,6 +319,7 @@ function vHome(){
   <div id="hsess"></div>
   <div class="shead"><h2>${T('Our experts','हमारे Experts')}</h2><a href="#experts">${T('View all','सभी देखें')}</a></div>
   <div class="hscroll" id="hcons"></div>
+  <div id="hnews"></div>
   <div class="shead"><h2>${T('Browse by field','Field से खोजें')}</h2></div>
   <div class="chips">${FIELDS.map(f=>`<button class="chip" data-hf="${f[0]}">${f[1]} ${esc(L(f[2]))}</button>`).join('')}</div>
   <div class="brand">${MK}<div><div class="kick">CAREER • CLARITY • DIRECTION</div><h3>"When all paths are closed, <em>then come here.</em>"</h3>
@@ -286,7 +327,10 @@ function vHome(){
   <a class="ban ban-y" href="#join" style="text-decoration:none;color:inherit"><div><h3>🧑‍🏫 ${T('Are you an expert?','क्या आप expert हैं?')}</h3><p>${T('Teachers, counsellors, doctors, mentors: join Pathora and guide students.','शिक्षक, counsellor, डॉक्टर, mentor: Pathora से जुड़ें और छात्रों का मार्गदर्शन करें।')}</p></div><span class="btn d">${T('Join now','अभी जुड़ें')}</span></a>
   <div class="shead"><h2>${T('How it works','कैसे काम करता है')}</h2><a href="#services">${T('Services','सेवाएँ')}</a></div>
   <div class="steps">${STEPS.map((s,i)=>`<div class="st"><div class="no">${i+1}</div><h3>${L(s[0])}</h3><p>${L(s[1])}</p></div>`).join('')}</div>
-  </div>`;
+  ${uid?fbBox():''}
+  <div class="trust"><div><i>🔒</i>${T('Private & confidential','निजी और गोपनीय')}</div><div><i>✅</i>${T('Verified experts','Verified experts')}</div><div><i>🛡️</i>${T('Safe payments','सुरक्षित payment')}</div></div>
+  </div>
+  <div class="hcta"><a class="btn y" href="#experts">💬 ${T('Chat with expert','Expert से Chat')}</a><a class="btn y" href="#call">📞 ${T('Call with expert','Expert से Call')}</a></div>`;
 }
 function drawSessions(){
   const H=$('#hsess');if(!H)return;
@@ -331,9 +375,9 @@ function vMe(){
   const btn=(d,i,t,x='')=>`<button class="li" ${d}><i>${i}</i><span>${t}</span>${x}<b>›</b></button>`;
   const ini=esc(String(me?.displayName||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase());
   return `<div class="wrap pg" style="max-width:720px"><h2>${T('Profile & settings','Profile और Settings')}</h2>
-  <div class="panel pcard">${me?`<span class="av">${ini}${me.photoURL?`<img src="${esc(me.photoURL)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span><div><h3 style="margin:0">${esc(me.displayName||T('Student','छात्र'))}</h3><div class="m">${esc(me.email||'')}</div></div>`
+  <div class="panel pcard${me?' pcard2':''}">${me?`<div class="top"><span class="av">${ini}${me.photoURL?`<img src="${esc(me.photoURL)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span><div style="min-width:0"><h3 style="margin:0">${esc(me.displayName||T('Student','छात्र'))}</h3><div class="m ell">${esc(me.email||'')}</div></div></div>${FREE()?'':`<div class="wcard"><div><div class="m">${T('Wallet & recharge','Wallet और Recharge')}</div><b>${rupee(mine.wallet?.bal||0)}</b></div><a class="btn s y" href="#plans">${T('Recharge','Recharge')}</a></div>`}`
     :`<span class="av">🙂</span><div style="flex:1"><h3 style="margin:0">${T('Welcome to Pathora','Pathora में स्वागत है')}</h3><div class="m">${T('Login to chat, recharge and see your report.','Chat, Recharge और रिपोर्ट के लिए Login करें।')}</div></div>${configured?`<button class="btn s y" data-login>Login</button>`:''}`}</div>
-  <div class="tiles"><a href="#my"><i>📄</i>${T('My request','मेरी Request')}</a><a href="#plans"><i>👛</i>${T('Wallet','Wallet')}${uid?`<em>${rupee(mine.wallet?.bal||0)}</em>`:''}</a><a href="#chat"><i>🎧</i>${T('Support chat','Support Chat')}</a></div>
+  <div class="tiles"><a href="#my"><i>📄</i>${T('My request','मेरी Request')}</a><a href="#plans"><i>👛</i>${T('Wallet','Wallet')}${uid?`<em>${rupee(mine.wallet?.bal||0)}</em>`:''}</a><a href="#help"><i>🎧</i>${T('Help & support','मदद और Support')}</a></div>
   <div class="sec">${T('EXPLORE','EXPLORE')}</div><div class="list2">
    ${row('#experts','💬',T('Chat with experts','Experts से Chat'))}${row('#call','📞',T('Call with experts','Experts से Call'))}${row('#','🏠',T('Home','होम'))}
    ${row('#services','🧭',T('Services','सेवाएँ'))}${row('#enquiry','📝',T('Free enquiry','मुफ़्त Enquiry'))}${row('#plans','💳',T('Prices & wallet','दाम और Wallet'))}</div>
@@ -1876,7 +1920,7 @@ async function saveSettings(btn){
 }
 
 /* ---------- टीम डैशबोर्ड के tabs ---------- */
-const TT=[['enq',['📋 Enquiries','📋 Enquiry']],['chat',['💬 Chat','💬 Chat']],['cons',['👩‍🏫 Experts','👩‍🏫 Consultants']],['subs',['💳 Payments','💳 Payments']],['set',['⚙️ Settings','⚙️ सेटिंग्स']]];
+const TT=[['enq',['📋 Enquiries','📋 Enquiry']],['chat',['💬 Chat','💬 Chat']],['cons',['👩‍🏫 Experts','👩‍🏫 Consultants']],['subs',['💳 Payments','💳 Payments']],['fb',['📣 Feedback','📣 Feedback']],['set',['⚙️ Settings','⚙️ सेटिंग्स']]];
 function teamBody(){
   const B=$('#tbody');if(!B||!teamOpen())return;
   $$('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===team.tab));
@@ -1891,6 +1935,7 @@ function teamBody(){
     if(team.tab==='chat')team.cid?drawConv():drawInbox();
     else if(team.tab==='cons')drawConsAdmin();
     else if(team.tab==='subs')drawSubs();
+    else if(team.tab==='fb')drawFb();
     else drawSettings();
   }
 }
@@ -1994,14 +2039,15 @@ document.addEventListener('input',ev=>{const t=ev.target;
   if(t.id==='tq'){team.q=t.value;drawTeam()}
   if(t.id==='f-ph')t.value=t.value.replace(/\D/g,'').slice(0,10)});
 document.addEventListener('submit',ev=>{const id=ev.target.id;
-  if(['fm','pinf','cinf','payf','hsf','filef','slotf','sendff','ratef','joinf','xslotform'].includes(id))ev.preventDefault();
+  if(['fbf','fm','pinf','cinf','payf','hsf','filef','slotf','sendff','ratef','joinf','xslotform'].includes(id))ev.preventDefault();
+  if(id==='fbf')sendFb();
   if(id==='filef')saveFile();if(id==='slotf')giveSlot();if(id==='sendff')sendFile();if(id==='ratef')saveRate();if(id==='xslotform')saveXSlot();if(id==='joinf')saveJoin();
   if(id==='fm')submitForm();if(id==='pinf')submitPin();if(id==='cinf')sendChat();if(id==='payf')submitPay();
   if(id==='hsf'){const q=$('#hq').value.trim(),f=fieldFromQ(q);conQ.f=f||'all';conQ.q=f?'':q;location.hash='experts'}});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('#ed').classList.contains('on'))closeEd();if(ev.target.id==='cin'&&ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing&&!matchMedia('(pointer:coarse)').matches){ev.preventDefault();sendChat()}});
 document.documentElement.lang=LANG;
 // पहली बार खुलने पर Home (browser पिछला page, जैसे किसी expert की profile, फिर से खोल देता है)
-if(['expert','experts','call','services','me','news','book'].includes(route()))history.replaceState(null,'',location.pathname+location.search);
+if(['expert','experts','call','services','me','news','book','help'].includes(route()))history.replaceState(null,'',location.pathname+location.search);
 staticText();
 render();
 
