@@ -37,10 +37,12 @@ const FIELDS=[['eng','⚙️',['Engineering / JEE','Engineering / JEE']],['med',
 const DEPTS=[['edu','🎓',['Education & Career','शिक्षा और करियर'],['Stream, courses, colleges, coaching, career planning','Stream, कोर्स, कॉलेज, Coaching, करियर प्लानिंग'],['eng','med','com','arts','it','design','skill']],
  ['adm','🏫',['Admission & Coaching','Admission और Coaching'],['Entrance exams, coaching, study abroad','प्रवेश परीक्षा, Coaching, विदेश में पढ़ाई'],['eng','med','law','def','abroad']],
  ['gov','🏛️',['Govt Jobs & Civil Services','सरकारी नौकरी और सिविल सेवा'],['SSC, Banking, Railway, UPSC, State PCS, Police, Teaching, Defence','SSC, Banking, Railway, UPSC, State PCS, Police, Teaching, Defence'],['govt','def']],
- ['life','🎯',['Life & Personal Growth','जीवन और व्यक्तित्व विकास'],['Love & relationship, wellness, confidence, goals','प्रेम और रिश्ते, सेहत, आत्मविश्वास, लक्ष्य'],['life','love','well']],
+ ['life','🎯',['Life, Love & Growth','जीवन, प्रेम और विकास'],['Love & relationship, wellness, confidence, goals','प्रेम और रिश्ते, सेहत, आत्मविश्वास, लक्ष्य'],['life','love','well']],
  ['biz','📈',['Business & Professional','Business और Professional'],['Startups, jobs, skills','Startup, नौकरी, skills'],null],
  ['agri','🌾',['Agriculture','कृषि'],['Modern farming, schemes','आधुनिक खेती, सरकारी योजनाएँ'],null]];
 const deptOf=k=>DEPTS.find(d=>d[0]===k);
+const SUBS={gov:[['govt','📝',['SSC (CGL, CHSL, GD, MTS)','SSC (CGL, CHSL, GD, MTS)']],['govt','🏦',['Banking (IBPS, SBI, RBI)','Banking (IBPS, SBI, RBI)']],['govt','🚆',['Railway (RRB NTPC, Group D)','Railway (RRB NTPC, Group D)']],['govt','🏛️',['UPSC (IAS, IPS)','UPSC (IAS, IPS)']],['govt','🗺️',['State PCS','State PCS']],['govt','👮',['Police','Police']],['govt','👩‍🏫',['Teaching (TET, CTET)','Teaching (TET, CTET)']],['def','🎖️',['Defence (NDA, CDS, Agniveer)','Defence (NDA, CDS, Agniveer)']]],
+   life:[['life','🎯',['Life guidance & motivation','जीवन मार्गदर्शन और प्रेरणा']],['love','💞',['Love & relationship','प्रेम और रिश्ते']],['well','🧘',['Wellness: stress, sleep, health','Wellness: तनाव, नींद, सेहत']]]};
 const inFilter=(c,f)=>f==='all'||(f.startsWith('d:')?((deptOf(f.slice(2))||[])[4]||[]).some(x=>(c.fields||[]).includes(x)):(c.fields||[]).includes(f));
 /* खोज में ये शब्द लिखने पर सही field के experts खुलते हैं */
 const FKEYS={eng:'jee iit nit engineer engineering btech b.tech polytechnic gate इंजीनियर इंजीनियरिंग',
@@ -502,7 +504,7 @@ function vStory(){
    <div class="acts2" style="margin-top:14px"><a class="btn y" href="#experts">💬 ${T('Talk to an expert','Expert से बात करें')}</a><a class="btn o" href="#stories">✨ ${T('More stories','और कहानियाँ')}</a></div></div>`;
 }
 function vHome(){
-  const circ=[['#enquiry','📝',['Free Enquiry','मुफ़्त Enquiry']],['#book','📅',['Book Session','Session Booking']],['#services','🧭',['Career Guidance','करियर मार्गदर्शन']],['#experts','🎯',['Life & Personal Growth','जीवन और व्यक्तित्व'],'life'],['#experts','👩‍🏫',['Our Experts','हमारे Experts']],['#my','📄',['My Report','मेरी रिपोर्ट']]];
+  const circ=[['#enquiry','📝',['Free Enquiry','मुफ़्त Enquiry']],['#book','📅',['Book Session','Session Booking']],['#services','🧭',['Career Guidance','करियर मार्गदर्शन']],['#experts','💞',['Life, Love & Growth','जीवन, प्रेम और विकास'],'life'],['#experts','👩‍🏫',['Our Experts','हमारे Experts']],['#my','📄',['My Report','मेरी रिपोर्ट']]];
   return `<div class="wrap home">
   <form class="hsearch" id="hsf" role="search"><input class="in" id="hq" type="search" placeholder="${T('Search experts, fields, exams…','Experts, field या exam खोजें…')}"><button type="submit" aria-label="${T('Search','खोजें')}">🔍</button></form>
   <div class="circles">${circ.map(([h,i,t,dp])=>`<a href="${h}" class="circ"${dp?` data-dept="${dp}"`:''}><i>${i}</i><span>${L(t)}</span></a>`).join('')}</div>
@@ -510,6 +512,8 @@ function vHome(){
   <div id="hsess"></div>
   <div class="shead"><h2>${T('Our experts','हमारे Experts')}</h2><a href="#experts">${T('View all','सभी देखें')}</a></div>
   <div class="hscroll" id="hcons"></div>
+  <div class="shead"><h2>${T('Categories','Categories')}</h2><a href="#experts">${T('All experts','सभी Experts')}</a></div>
+  <div class="hcats">${DEPTS.filter(d=>d[4]).slice(0,4).map(d=>`<button class="hcat" data-dept="${d[0]}"><img src="${UI(DIMG[d[0]])}" alt="" loading="lazy"><b>${esc(L(d[2]))}</b>${d[0]==='life'?`<small>💞 ${T('Love & relationship','प्रेम और रिश्ते')} · 🧘 ${T('Wellness','सेहत')}</small>`:''}</button>`).join('')}</div>
   <div id="hnews"></div>
   <div class="shead"><h2>📚 ${T('Guides & stories','गाइड और कहानियाँ')}</h2><a href="#guides">${T('View all','सभी देखें')}</a></div>
   <div class="hscroll">${GUIDES.map(g=>gCard(g)).join('')}${STORIES.map(g=>gCard(g,'story')).join('')}</div>
@@ -538,16 +542,8 @@ function drawHomeCons(){
 
 /* ---------- सेवाएँ ---------- */
 function vServices(){
-  const FN=k=>FIELDS.find(f=>f[0]===k);
-  const SUBS={gov:[['govt','📝',['SSC (CGL, CHSL, GD, MTS)','SSC (CGL, CHSL, GD, MTS)']],['govt','🏦',['Banking (IBPS, SBI, RBI)','Banking (IBPS, SBI, RBI)']],['govt','🚆',['Railway (RRB NTPC, Group D)','Railway (RRB NTPC, Group D)']],['govt','🏛️',['UPSC (IAS, IPS)','UPSC (IAS, IPS)']],['govt','🗺️',['State PCS','State PCS']],['govt','👮',['Police','Police']],['govt','👩‍🏫',['Teaching (TET, CTET)','Teaching (TET, CTET)']],['def','🎖️',['Defence (NDA, CDS, Agniveer)','Defence (NDA, CDS, Agniveer)']]],
-   life:[['life','🎯',['Life guidance & motivation','जीवन मार्गदर्शन और प्रेरणा']],['love','💞',['Love & relationship','प्रेम और रिश्ते']],['well','🧘',['Wellness: stress, sleep, health','Wellness: तनाव, नींद, सेहत']]]};
   return `<div class="wrap pg">
- <h2>${T('Categories','Categories')}</h2>
- <p class="lead">${T('Choose a category or a topic to see the right experts.','सही experts देखने के लिए category या विषय चुनें।')}</p>
- <div class="cats">${DEPTS.map(d=>d[4]?`<div class="panel cat"><button class="cath" data-dept="${d[0]}"><i class="pic"><img src="${UI(DIMG[d[0]])}" alt="" loading="lazy"></i><span><b>${esc(L(d[2]))}</b><small>${esc(L(d[3]))}</small></span><em>›</em></button>
-   <div class="chips">${(SUBS[d[0]]||d[4].map(FN).filter(Boolean)).map(f=>`<button class="chip" data-hf="${f[0]}">${f[1]} ${esc(L(f[2]))}</button>`).join('')}${d[0]==='gov'?`<button class="chip on" data-dept="gov">✅ ${T('All govt exams','सभी सरकारी परीक्षाएँ')}</button>`:''}</div></div>`
-  :`<div class="panel cat soon"><div class="cath"><i class="pic"><img src="${UI(DIMG[d[0]])}" alt="" loading="lazy"></i><span><b>${esc(L(d[2]))}</b><small>${esc(L(d[3]))}</small></span><span class="tag">${T('Coming soon','जल्द आ रहा है')}</span></div></div>`).join('')}</div>
- <h2 style="margin-top:28px">${T('Our services','हमारी सेवाएँ')}</h2>
+ <h2>${T('Our services','हमारी सेवाएँ')}</h2>
  <p class="lead">${T('Choose the service you need and send an enquiry. Our team will contact you.','अपनी ज़रूरत की सेवा चुनें और Enquiry भेजें। हमारी टीम आपसे संपर्क करेगी।')}</p>
  <div class="svcs">
   ${SVC.map(s=>`<div class="svc"><div class="n">${s.n} · ${L(s.h)}</div><h3>${s.t}</h3><ul>${s.pts.map(p=>`<li>${L(p)}</li>`).join('')}</ul><button class="btn d" data-svc="${s.id}">${T('Enquire for this service →','इस सेवा के लिए Enquiry →')}</button></div>`).join('')}
@@ -929,7 +925,7 @@ function drawCons(){
   const q=conQ.q.trim().toLowerCase(),qf=fieldFromQ(q);
   const show=all.filter(c=>inFilter(c,conQ.f)&&(!q||(qf&&(c.fields||[]).includes(qf))||[c.name,c.title,c.langs,c.about,c.city,...(c.fields||[]).map(FLN)].join(' ').toLowerCase().includes(q)));
   const dp=conQ.f.startsWith('d:')?deptOf(conQ.f.slice(2)):null;
-  const hint=dp?`<p class="m" style="margin:0 0 4px">${T('Category','Category')}: <b>${dp[1]} ${esc(L(dp[2]))}</b> · <button class="lg xs" data-cf="all">${T('show all','सभी दिखाएँ')}</button></p>`:qf&&conQ.f==='all'?`<p class="m" style="margin:0 0 4px">${T('Showing experts for','इनके experts दिखा रहे हैं:')} <b>${esc(FLN(qf))}</b></p>`:'';
+  const hint=dp?`<p class="m" style="margin:0 0 4px">${T('Category','Category')}: <b>${dp[1]} ${esc(L(dp[2]))}</b> · <button class="lg xs" data-cf="all">${T('show all','सभी दिखाएँ')}</button></p><div class="chips" style="margin:0 0 10px">${(SUBS[dp[0]]||(dp[4]||[]).map(k=>FIELDS.find(f=>f[0]===k)).filter(Boolean)).map(f=>`<button class="chip" data-hf="${f[0]}">${f[1]} ${esc(L(f[2]))}</button>`).join('')}</div>`:qf&&conQ.f==='all'?`<p class="m" style="margin:0 0 4px">${T('Showing experts for','इनके experts दिखा रहे हैं:')} <b>${esc(FLN(qf))}</b></p>`:'';
   G.innerHTML=hint+(conQ.f==='all'&&!q?team1:'')+(show.length?show.map(c=>consCard(c,call)).join('')
     :all.length?`<div class="panel empty">${T('No expert found for this field / search. Chat with the Pathora team and we will connect you to the right person.','इस field / खोज में अभी कोई Consultant नहीं है। Pathora टीम से Chat कीजिए, हम आपको सही व्यक्ति से जोड़ेंगे।')}</div>${conQ.f!=='all'||q?team1:''}`:'');
 }
