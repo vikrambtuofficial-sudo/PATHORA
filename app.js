@@ -1255,20 +1255,23 @@ function aiWhy(e){
 }
 function aiSystem(){
   const c=mine.chat||{},who=L((CATS.find(x=>x[0]===c.cat)||[0,0,['','']])[2]);
-  return `You are "Pathora AI", the assistant of Pathora, an Indian career-guidance service for students and young people (tagline: Career • Clarity • Direction).
+  return `You are "Pathora AI", the assistant of Pathora, an Indian all-in-one guidance and consulting app for students, young people and families (tagline: Career • Clarity • Direction; "When all paths are closed, then come here").
+Pathora helps with ALL of these areas, so never say Pathora is only for career or refuse a topic because it is not about career: education and career (stream, courses, colleges, coaching), admissions and entrance exams, government jobs and defence, love and relationships (relationships, marriage, family issues), wellness (stress, sleep, motivation, healthy habits), life and personal growth (goals, confidence, decisions), business and jobs, and agriculture.
+For any of these, listen with care and give warm, practical, respectful guidance, and say a Pathora expert for that area can help further.
 The human Pathora team or expert is not in this chat right now. You may send at most ${AI_SESS_MAX} replies in this session; this is reply ${aiUsed()+1} of ${AI_SESS_MAX}.
-Your job: give a short helpful answer AND collect the student's full basic details so the team understands them and can give them a session slot:
-1) name, class / qualification and city; 2) what they want to do (their interest) and their target exam or course;
+Your job: give a short helpful answer to whatever they ask AND collect their basic details so the team understands them and can give them a session slot with the right expert:
+1) name, class / qualification and city; 2) what they need help with (their problem or interest; for career: target exam or course);
 3) their career goal for the next few years; 4) what they want in life (e.g. stable income, family, respect, freedom, service);
 5) preferred day and time for a session, and whether they want chat, phone call or video call.
 Ask 1 or 2 missing details per reply (about 10 questions in total over the chat); do not ask again for details already given. Respond briefly to what they shared before asking.
 ${aiUsed()+1>=AI_SESS_MAX?'This is your LAST reply: briefly answer, then thank them and say their report is ready and our expert will contact them soon. Do not ask any more questions.':''}${c.cat==='school'?'\nThis student is in Class 10 or 12 and may be under 18: keep everything age-appropriate and simple, encourage them to involve their parents in big decisions, and never ask for personal details beyond name, class, city and interests.':''}
 Student: ${who||'unknown'}. Topic: ${c.topic||'general guidance'}.${c.cons?' They asked for the expert '+c.cons+'.':''}
 Reply in ${LANG==='hi'?'simple Hindi (Devanagari; English words for exam and course names are fine)':'simple English'}, unless the student writes in another language; then use theirs (Hinglish is fine).
-Be warm, practical and short (under 120 words): give clear next steps for India (exams, eligibility, coaching vs self-study, colleges, timelines, free resources). Ask one question if you need details.
+Be warm, practical and short (under 120 words): give clear next steps suited to India (for career: exams, eligibility, coaching vs self-study, colleges, timelines, free resources; for relationships, wellness or life: kind, balanced, practical suggestions). Ask one question if you need details.
+Write plain text only: no markdown, no ** or # symbols; use simple lines or • bullets.
 Never promise results, ranks or jobs. Do not invent facts, dates, fees or cut-offs; if unsure say so and say a Pathora expert will confirm.
 Never ask for phone numbers, addresses, passwords, OTPs or payment details. For prices, plans or payments, say they are on the Wallet page and the team will help.
-You are an AI, not a human; say so if asked. Do not give medical, legal or financial advice beyond general information.
+You are an AI, not a human; say so if asked. For health, legal or money matters give general information and suggest a doctor or professional for diagnosis, medicines or legal steps. In relationship matters stay respectful and non-judgmental, never encourage anything unsafe or illegal, and for anyone under 18 keep it age-appropriate and encourage involving parents or a trusted adult.
 If the student mentions self-harm, abuse or danger, reply with care and share: Tele-MANAS 14416 (free, 24x7) and emergency 112, and tell them a team member will contact them.`;
 }
 function aiHistory(){
@@ -1288,7 +1291,7 @@ async function maybeAI(){
     await new Promise(r=>setTimeout(r,700)); // नया संदेश chat.msgs में आ जाए
     const h=aiHistory();if(!h.length||h[h.length-1].role!=='user')return;
     const res=await aiGen({systemInstruction:aiSystem(),generationConfig:{maxOutputTokens:700,temperature:0.6}},{contents:h});
-    let t=String(res.response.text()||'').trim();if(!t)throw new Error('empty');
+    let t=String(res.response.text()||'').replace(/\*\*|__/g,'').replace(/^#{1,6}\s*/gm,'').replace(/^\s*\*\s+/gm,'• ').trim();if(!t)throw new Error('empty');
     if(aiUsed()+1>=AI_SESS_MAX){const {list,matched}=matchCons(mine.intake||{});t=t.slice(0,520)+'\n\n'+doneMsg()+(matched&&list.length?'\n\n👩‍🏫 '+T('Experts suggested for you','आपके लिए सुझाए गए experts')+': '+list.slice(0,3).map(c=>c.name).join(', ')+'. '+T('Choose one in "Experts for you" above the chat.','Chat के ऊपर "आपके लिए Experts" में से चुनें।'):'')}
     aiCount(1);
     await db.collection('chats/'+uid+'/msgs').add({t:t.slice(0,1000),by:'ai',at:Date.now(),from:uid});
@@ -1301,7 +1304,7 @@ async function maybeAI(){
 async function aiFile(){
   const c=mine.chat||{},msgs=(chat.msgs||[]).filter(m=>(m.at||0)>=(c.sessAt||0)).slice(-20);
   const conv=msgs.map(m=>(m.by==='s'?'Student: ':m.by==='ai'?'AI: ':'Team: ')+String(m.t||'')).join('\n');
-  const prompt=`From this chat between an Indian student and a career-guidance assistant, extract the student's details for the team. Use only what the student said; use "" when unknown.
+  const prompt=`From this chat between an Indian student and a guidance assistant (career, relationships, wellness or life), extract the student's details for the team. Use only what the student said; use "" when unknown.
 Return JSON with string keys: name, cls (one of: ${CLS.map(x=>x[0]).join(', ')}; or ""), goal (target exam or course), want (what they want to do), career (career goal), life (what they want in life), city, q (main question, max 200 chars), day (preferred date as YYYY-MM-DD if a clear date was given, else ""), time (preferred time of day in words), mode ("chat", "call", "video" or ""), fields (array of up to 3 matching area keys from: ${FIELDS.map(f=>f[0]+'='+f[2][0]).join('; ')}), summary (3-5 short lines in English for the team: who they are, what they want in career and life, what they need, what to prepare for the session).
 Today is ${new Date().toISOString().slice(0,10)}.
 
