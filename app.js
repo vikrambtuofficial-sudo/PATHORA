@@ -240,16 +240,36 @@ const STEPS=[[['Open Pathora','Pathora खोलें'],['On the app or website
  [['Rate your expert','Expert को rating दें'],['Your feedback keeps quality high.','आपका feedback quality बनाए रखता है।']]];
 /* ---------- Session / slot booking: अलग page ---------- */
 function vBook(){
-  const head=`<div class="pg"><div class="wrap" style="max-width:860px"><a class="back" href="#">← ${T('Home','होम')}</a><h2>📅 ${T('Book a session','Session Booking')}</h2>
-   <p class="note" style="margin:0 0 14px">${T('First choose an expert (or let Pathora choose), then tell us your day, time and how you want to talk. The team will confirm your slot here and in your chat.','पहले expert चुनें (या Pathora को चुनने दें), फिर अपना दिन, समय और बात करने का तरीका बताएँ। टीम आपका slot यहीं और आपकी Chat में पक्का करेगी।')}</p><div id="bcons"></div>`;
+  const head=`<div class="pg"><div class="wrap" style="max-width:860px"><a class="back" href="#">← ${T('Home','होम')}</a><div class="phead"><div><h2>📅 ${T('Book a session','Session Booking')}</h2></div><img src="${UI('booking')}" alt=""></div>
+   <p class="note" style="margin:0 0 14px">${T('Choose an expert, then pick a day and time. We confirm in chat.','Expert चुनें, फिर दिन और समय। टीम Chat में पक्का करेगी।')}</p><div id="bcons"></div>`;
   if(configured&&ready&&!uid)return head+loginBox(T('Please login to book a session.','Session book करने के लिए पहले Login करें।'))+`</div></div>`;
   if(uid&&mine.intake!==undefined&&!mine.intake?.slotAt&&!mine.intake?.day)chat.fileEd=true;
   return head+`<div id="cfile"></div></div></div>`;
 }
+/* ---------- तस्वीरें (img/u) ---------- */
+const UI=n=>`img/u/${n}.svg`;
+const pastel=bg=>String(bg).split(',').map(c=>c.trim()+'30').join(',');
+const GIMG={stream10:'right-direction',nda:'goals',govt:'hiring',after12:'graduation',stress:'mindfulness',rel:'together',biz:'business-plan',agri:'watering-plants',
+ kalam:'science',ansar:'studying',marykom:'athletes-training',kalpana:'astronaut',manjhi:'journey',lijjat:'business-shop',kurien:'farming'};
+const NIMG={job:'hiring',result:'success',admit:'booking',exam:'exam-prep',edu:'education',career:'right-direction',love:'couple',well:'meditation',life:'personal-goals',biz:'startup-life',agri:'farm-girl',all:'newspaper'};
+const DIMG={edu:'education',adm:'exam-prep',gov:'job-hunt',love:'couple',well:'meditation',life:'personal-goals',biz:'startup-life',agri:'farm-girl'};
+/* ---------- App install: Android पर सीधा, iPhone पर तरीका बताओ; install होने पर छिप जाए ---------- */
+function isApp(){return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||localStorage.getItem('pInst')==='1'}
+const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+async function doInstall(){
+  if(window._defInst){const d=window._defInst;window._defInst=null;d.prompt();const r=await d.userChoice.catch(()=>null);if(r&&r.outcome==='accepted'){localStorage.setItem('pInst','1');render(true)}return}
+  const box=document.createElement('div');box.className='ibox';box.innerHTML=`<div class="panel"><img src="${UI('app-installation')}" alt=""><h3>📲 ${T('Install Pathora','Pathora इंस्टॉल करें')}</h3>
+   ${isIOS()?`<ol><li>${T('Open this page in <b>Safari</b>','यह पेज <b>Safari</b> में खोलें')}</li><li>${T('Tap the <b>Share</b> button ⬆️ at the bottom','नीचे <b>Share</b> बटन ⬆️ दबाएँ')}</li><li>${T('Tap <b>Add to Home Screen</b>','<b>Add to Home Screen</b> दबाएँ')}</li></ol>`
+   :`<ol><li>${T('Tap the browser menu <b>⋮</b> (top right)','Browser का menu <b>⋮</b> (ऊपर दाएँ) दबाएँ')}</li><li>${T('Tap <b>Install app</b> or <b>Add to Home screen</b>','<b>Install app</b> या <b>Add to Home screen</b> दबाएँ')}</li></ol>`}
+   <button class="btn y" style="width:100%" data-iclose>${T('OK','ठीक है')}</button></div>`;
+  box.addEventListener('click',e=>{if(e.target===box||e.target.closest('[data-iclose]'))box.remove()});document.body.appendChild(box);
+}
+const instBan=()=>isApp()?'':`<button class="iban" data-install><img src="${UI('app-installation')}" alt=""><span><b>${T('Install the Pathora app','Pathora App इंस्टॉल करें')}</b><small>${T('Free · opens in one tap','मुफ़्त · एक tap में खुलेगा')}</small></span><em>📲</em></button>`;
 /* ---------- नौकरी व खबरें: news.json हर कुछ घंटे में GitHub Action Google News से अपने-आप बनाता है ---------- */
 let news=null,newsF='all';
 const NCOV={job:['💼','#2f6fdc,#7aa7ff'],result:['🏆','#1f5f3a,#5fae7a'],admit:['🎫','#8a4b12,#e0a050'],exam:['📝','#6b2fa8,#b07ae0'],edu:['🎓','#0f7a7a,#5cc4c4'],career:['🚀','#c2410c,#fb923c'],love:['💞','#be185d,#f9a8d4'],well:['🧘','#0e7490,#67e8f9'],life:['🎯','#7c3aed,#c4b5fd'],biz:['📈','#1e3a8a,#93c5fd'],agri:['🌾','#3f6212,#bef264'],all:['📰','#444,#888']};
-const nCov=(c,lbl)=>{const v=NCOV[c]||NCOV.all;return `<div class="ncov" style="background:linear-gradient(135deg,${v[1]})"><i>${v[0]}</i><span>${lbl}</span></div>`};
+const nCov=(c,lbl)=>{const v=NCOV[c]||NCOV.all;return `<div class="ncov pic" style="background:linear-gradient(135deg,${pastel(v[1])})"><img src="${UI(NIMG[c]||NIMG.all)}" alt="" loading="lazy">${lbl?`<span>${lbl}</span>`:''}</div>`};
+const nLang=x=>x.g||(/[\u0900-\u097F]/.test(x.t)?'hi':'en');let newsLg='all';
 const NCAT={all:['All','सभी'],job:['Vacancies','भर्ती'],result:['Results','रिज़ल्ट'],admit:['Admit cards','एडमिट कार्ड'],exam:['Exams','परीक्षा'],edu:['Admissions','एडमिशन'],career:['Career','करियर'],love:['Relationships','रिश्ते'],well:['Wellness','सेहत'],life:['Life & growth','जीवन और प्रेरणा'],biz:['Business','Business'],agri:['Agriculture','कृषि']};
 function loadNews(force){
   if(news&&!force&&Date.now()-news._at<10*60000)return drawNews();
@@ -296,8 +316,9 @@ function drawNewsItem(){
 }
 const nRow=x=>`<a class="panel nitem" href="#n/${nid(x)}">${nCov(x.c,'')}<div class="ntx"><span class="badge">${L(NCAT[x.c]||NCAT.all)}</span><b>${esc(x.t)}</b><span class="m">${esc(x.s||'')}${x.d?' · '+nAgo(x.d):''}</span></div></a>`;
 function vNews(){
-  return `<div class="pg"><div class="wrap" style="max-width:860px"><a class="back" href="#">← ${T('Home','होम')}</a><h2>📰 ${T('Latest news','ताज़ा खबरें')}</h2>
-   <p class="note" style="margin:0 0 12px">${T('News for every Pathora category: vacancies, forms (like IIT JEE, NEET), results, relationships, wellness, inspiring stories, business and agriculture. Updated automatically from Google News every hour. Always check the official website before applying.','Pathora की हर category की खबरें: भर्ती, फ़ॉर्म (जैसे IIT JEE, NEET), रिज़ल्ट, रिश्ते, सेहत, प्रेरक कहानियाँ, business और कृषि। Google News से हर घंटे अपने-आप। Apply करने से पहले हमेशा official website ज़रूर देखें।')}</p>
+  return `<div class="pg"><div class="wrap" style="max-width:860px"><a class="back" href="#">← ${T('Home','होम')}</a><div class="phead"><div><h2>📰 ${T('Latest news','ताज़ा खबरें')}</h2><p class="m" style="margin:0">${T('Updated every hour','हर घंटे नई खबरें')}</p></div><img src="${UI('newspaper')}" alt=""></div>
+   <p class="m" style="margin:0 0 12px;display:none">${T('News for every Pathora category: vacancies, forms (like IIT JEE, NEET), results, relationships, wellness, inspiring stories, business and agriculture. Updated automatically from Google News every hour. Always check the official website before applying.','Pathora की हर category की खबरें: भर्ती, फ़ॉर्म (जैसे IIT JEE, NEET), रिज़ल्ट, रिश्ते, सेहत, प्रेरक कहानियाँ, business और कृषि। Google News से हर घंटे अपने-आप। Apply करने से पहले हमेशा official website ज़रूर देखें।')}</p>
+   <div class="chips" style="margin-bottom:8px">${[['all',T('Both languages','दोनों भाषा')],['hi','हिंदी'],['en','English']].map(([k,t])=>`<button class="chip ${newsLg===k?'on':''}" data-nlg="${k}">${t}</button>`).join('')}</div>
    <div class="chips" style="margin-bottom:12px">${Object.keys(NCAT).map(k=>`<button class="chip ${newsF===k?'on':''}" data-ncat="${k}">${L(NCAT[k])}</button>`).join('')}</div>
    <div id="nlist"><p class="m">${T('Loading…','लोड हो रहा है…')}</p></div>
    <div class="band" style="margin-top:20px"><div><h2>${T('Confused which one to apply for?','कौनसी भर्ती चुनें, उलझन है?')}</h2><div>${T('Ask a Pathora expert or Pathora AI in chat.','Pathora expert या Pathora AI से Chat में पूछें।')}</div></div><a class="btn d" href="#chat">💬 ${T('Ask now','अभी पूछें')}</a></div></div></div>`;
@@ -310,7 +331,7 @@ function drawHomeNews(){
 function drawNews(){
   drawHomeNews();drawNewsItem();
   const E=$('#nlist');if(!E||!news)return;
-  const it=(news.items||[]).filter(x=>newsF==='all'||x.c===newsF);
+  const it=(news.items||[]).filter(x=>(newsF==='all'||x.c===newsF)&&(newsLg==='all'||nLang(x)===newsLg));
   const ago=d=>{const m=Math.max(1,Math.round((Date.now()-d)/60000));return m<60?m+T(' min ago',' मिनट पहले'):m<1440?Math.round(m/60)+T(' h ago',' घंटे पहले'):Math.round(m/1440)+T(' d ago',' दिन पहले')};
   const safe=u=>/^https:\/\//.test(String(u||''))?u:'#news';
   E.innerHTML=it.length?`<div class="nlist">${it.slice(0,60).map(nRow).join('')}</div>`
@@ -416,7 +437,7 @@ const GUIDES=[
      ['Your nearest Krishi Vigyan Kendra (KVK) gives free training on new crops, dairy, poultry and drip irrigation.','नज़दीकी कृषि विज्ञान केंद्र (KVK) नई फ़सल, डेयरी, मुर्गी पालन और drip सिंचाई की मुफ़्त training देता है।'],
      ['Careers in agriculture: B.Sc Agriculture, food processing, agri business and government agriculture officer posts.','कृषि में करियर: B.Sc Agriculture, food processing, agri business और सरकारी कृषि अधिकारी के पद।']]}
 ];
-const gCover=(g,big)=>`<div class="gcov${big?' big':''}" style="background:linear-gradient(135deg,${g.bg})"><i>${g.ic}</i><b>${esc(L(g.t))}</b></div>`;
+const gCover=(g,big)=>GIMG[g.id]?`<div class="gcov pic${big?' big':''}" style="background:linear-gradient(135deg,${pastel(g.bg)})"><img src="${UI(GIMG[g.id])}" alt="" loading="lazy"></div>`:`<div class="gcov${big?' big':''}" style="background:linear-gradient(135deg,${g.bg})"><i>${g.ic}</i><b>${esc(L(g.t))}</b></div>`;
 const gCard=(g,k='guide')=>`<a class="panel gcard" href="#${k}/${g.id}">${gCover(g)}<div class="gtx"><b>${esc(L(g.t))}</b><span class="m">${k==='story'?'✨ '+T('Inspiring story','प्रेरक कहानी')+' · ':'📚 '+T('Guide','गाइड')+' · '}${esc(L(g.s))}</span></div></a>`;
 function vGuides(){
   return `<div class="wrap pg" style="max-width:860px"><a class="back" href="#">← ${T('Home','होम')}</a><h2>📚 ${T('Guides & stories','गाइड और कहानियाँ')}</h2><div class="glist">${GUIDES.map(g=>gCard(g)).join('')}</div>
@@ -469,7 +490,7 @@ const STORIES=[
      ['India went on to become the world\'s largest milk producer, and millions of small farmers earned more.','भारत दुनिया का सबसे बड़ा दूध उत्पादक बना, और लाखों छोटे किसानों की कमाई बढ़ी।']],
   l:['When people join hands, even small farmers can build something huge.','जब लोग हाथ मिलाते हैं, तो छोटे किसान भी कुछ बहुत बड़ा बना सकते हैं।']}
 ];
-const sCard=g=>`<a class="panel scard" href="#story/${g.id}"><span class="sic" style="background:linear-gradient(135deg,${g.bg})">${g.ic}</span><div><b>${esc(L(g.t))}</b><span class="m">${esc(L(g.s))}</span></div></a>`;
+const sCard=g=>`<a class="panel scard" href="#story/${g.id}"><span class="sic" style="background:linear-gradient(135deg,${GIMG[g.id]?pastel(g.bg):g.bg})">${GIMG[g.id]?`<img src="${UI(GIMG[g.id])}" alt="" loading="lazy">`:g.ic}</span><div><b>${esc(L(g.t))}</b><span class="m">${esc(L(g.s))}</span></div></a>`;
 function vStories(){
   return `<div class="wrap pg" style="max-width:760px"><a class="back" href="#">← ${T('Home','होम')}</a><h2>✨ ${T('Inspiring stories','प्रेरक कहानियाँ')}</h2><div class="slist">${STORIES.map(sCard).join('')}</div></div>`;
 }
@@ -483,29 +504,20 @@ function vStory(){
    <div class="acts2" style="margin-top:14px"><a class="btn y" href="#experts">💬 ${T('Talk to an expert','Expert से बात करें')}</a><a class="btn o" href="#stories">✨ ${T('More stories','और कहानियाँ')}</a></div></div>`;
 }
 function vHome(){
-  const freeLeft=!mine.chat?.freeUsed,minRate=Math.min(...CATS.map(c=>rate(c[0],'chat')));
-  const circ=[['#enquiry','📝',['Free Enquiry','मुफ़्त Enquiry']],['#book','📅',['Book Session','Session Booking']],['#services','🧭',['Career Guidance','करियर मार्गदर्शन']],['#experts','👩‍🏫',['Our Experts','हमारे Experts']],['#my','📄',['My Report','मेरी रिपोर्ट']],FREE()?['#experts','🎯',['Life & Personal Growth','जीवन और व्यक्तित्व'],'life']:['#plans','💰',['Recharge','Recharge']]];
-  if(FREE())circ.splice(3,0,circ.pop());
+  const circ=[['#enquiry','📝',['Free Enquiry','मुफ़्त Enquiry']],['#book','📅',['Book Session','Session Booking']],['#services','🧭',['Categories','Categories']],['#experts','👩‍🏫',['Our Experts','हमारे Experts']],['#my','📄',['My Report','मेरी रिपोर्ट']],FREE()?['#news','📰',['Latest news','ताज़ा खबरें']]:['#plans','💰',['Recharge','Recharge']]];
   return `<div class="wrap home">
   <form class="hsearch" id="hsf" role="search"><input class="in" id="hq" type="search" placeholder="${T('Search experts, fields, exams…','Experts, field या exam खोजें…')}"><button type="submit" aria-label="${T('Search','खोजें')}">🔍</button></form>
-  <div class="circles">${circ.map(([h,i,t,dp])=>`<a href="${h}" class="circ"${dp?` data-dept="${dp}"`:''}><i>${i}</i><span>${L(t)}</span></a>`).join('')}</div>
-  <div class="ways" style="grid-template-columns:1fr"><button class="way" data-tellus><i>📝</i><b>${T('Tell us your problem','अपनी समस्या बताएँ')}</b><span>${T('Pathora will find the right expert for you','Pathora आपके लिए सही expert चुनेगा')}</span></button></div>
-  <a class="ban ban-y" href="#join" style="text-decoration:none;color:inherit"><div><h3>🧑‍🏫 ${T('Are you an expert?','क्या आप expert हैं?')}</h3><p>${T('Teachers, counsellors, doctors, mentors: join Pathora and guide students.','शिक्षक, counsellor, डॉक्टर, mentor: Pathora से जुड़ें और छात्रों का मार्गदर्शन करें।')}</p></div><span class="btn d">${T('Join now','अभी जुड़ें')}</span></a>
-  <div class="ban ban-d"><div><div class="bk">${FREE()?T('CHAT FREE','CHAT मुफ़्त'):freeLeft?T('NEW · FIRST CHAT FREE','नया · पहली CHAT मुफ़्त'):'LIVE CHAT'}</div><h3>${T('Confused about your career?','करियर को लेकर उलझन है?')}</h3>
-   <p>${T('Chat with a career expert','Career expert से Chat करें')} <b class="big">${freeLeft||FREE()?T('FREE','मुफ़्त'):'@ '+rupee(minRate)+T('/min','/मिनट')}</b></p></div><a class="btn y" href="#experts">${T('Chat Now','अभी Chat करें')}</a></div>
-  <div class="ban ban-y paid"><div><h3>${T('Recharge your wallet','Wallet Recharge करें')}</h3><p>${T('Pay by UPI, talk by the minute: chat or video call.','UPI से pay करें, मिनट के हिसाब से बात करें: Chat या Video Call।')}</p></div><a class="btn d" href="#plans">${T('RECHARGE NOW','अभी Recharge करें')}</a></div>
+  <div class="circles">${circ.map(([h,i,t])=>`<a href="${h}" class="circ"><i>${i}</i><span>${L(t)}</span></a>`).join('')}</div>
+  <button class="hero" data-tellus><span><small>${FREE()||!mine.chat?.freeUsed?T('FREE','मुफ़्त'):''}</small><b>${T('Tell us your problem','अपनी समस्या बताएँ')}</b><em>${T('We will find the right expert for you','हम आपके लिए सही expert ढूँढेंगे')} →</em></span><img src="${UI('questions')}" alt=""></button>
+  ${instBan()}
   <div id="hsess"></div>
   <div class="shead"><h2>${T('Our experts','हमारे Experts')}</h2><a href="#experts">${T('View all','सभी देखें')}</a></div>
   <div class="hscroll" id="hcons"></div>
   <div id="hnews"></div>
   <div class="shead"><h2>📚 ${T('Guides & stories','गाइड और कहानियाँ')}</h2><a href="#guides">${T('View all','सभी देखें')}</a></div>
   <div class="hscroll">${GUIDES.map(g=>gCard(g)).join('')}${STORIES.map(g=>gCard(g,'story')).join('')}</div>
-  <div class="brand">${MK}<div><div class="kick">CAREER • CLARITY • DIRECTION</div><h3>"When all paths are closed, <em>then come here.</em>"</h3>
-   <p>${T('<b>Our idea:</b> a platform where students and young people get the right direction, information and guidance for their future.','<b>हमारा मूल विचार:</b> एक ऐसा प्लेटफ़ॉर्म जहाँ विद्यार्थियों और युवाओं को अपने भविष्य के लिए सही दिशा, जानकारी और मार्गदर्शन मिल सके।')}</p></div></div>
-  <div class="shead"><h2>${T('How it works','कैसे काम करता है')}</h2><a href="#services">${T('Services','सेवाएँ')}</a></div>
-  <div class="steps">${STEPS.map((s,i)=>`<div class="st"><div class="no">${i+1}</div><h3>${L(s[0])}</h3><p>${L(s[1])}</p></div>`).join('')}</div>
-  ${uid?fbBox():''}
-  <div class="trust"><div><i>🔒</i>${T('Private & confidential','निजी और गोपनीय')}</div><div><i>✅</i>${T('Verified experts','Verified experts')}</div><div><i>🛡️</i>${T('Safe payments','सुरक्षित payment')}</div></div>
+  <a class="jban" href="#join"><img src="${UI('teacher')}" alt=""><span><b>${T('Are you an expert?','क्या आप expert हैं?')}</b><small>${T('Teachers, counsellors, mentors: join Pathora','शिक्षक, counsellor, mentor: Pathora से जुड़ें')}</small></span><em>${T('Join','जुड़ें')} →</em></a>
+  <div class="trust"><div><i>🔒</i>${T('Private & safe','निजी और सुरक्षित')}</div><div><i>✅</i>${T('Verified experts','Verified experts')}</div><div><i>🛡️</i>${T('Safe payments','सुरक्षित payment')}</div></div>
   </div>
   <div class="hcta"><a class="btn y" href="#experts">💬 ${T('Chat with expert','Expert से Chat')}</a><a class="btn y" href="#call">📞 ${T('Call with expert','Expert से Call')}</a></div>`;
 }
@@ -533,9 +545,9 @@ function vServices(){
   return `<div class="wrap pg">
  <h2>${T('Categories','Categories')}</h2>
  <p class="lead">${T('Choose a category or a topic to see the right experts.','सही experts देखने के लिए category या विषय चुनें।')}</p>
- <div class="cats">${DEPTS.map(d=>d[4]?`<div class="panel cat"><button class="cath" data-dept="${d[0]}"><i>${d[1]}</i><span><b>${esc(L(d[2]))}</b><small>${esc(L(d[3]))}</small></span><em>›</em></button>
+ <div class="cats">${DEPTS.map(d=>d[4]?`<div class="panel cat"><button class="cath" data-dept="${d[0]}"><i class="pic"><img src="${UI(DIMG[d[0]])}" alt="" loading="lazy"></i><span><b>${esc(L(d[2]))}</b><small>${esc(L(d[3]))}</small></span><em>›</em></button>
    <div class="chips">${d[4].map(FN).filter(Boolean).map(f=>`<button class="chip" data-hf="${f[0]}">${f[1]} ${esc(L(f[2]))}</button>`).join('')}</div></div>`
-  :`<div class="panel cat soon"><div class="cath"><i>${d[1]}</i><span><b>${esc(L(d[2]))}</b><small>${esc(L(d[3]))}</small></span><span class="tag">${T('Coming soon','जल्द आ रहा है')}</span></div></div>`).join('')}</div>
+  :`<div class="panel cat soon"><div class="cath"><i class="pic"><img src="${UI(DIMG[d[0]])}" alt="" loading="lazy"></i><span><b>${esc(L(d[2]))}</b><small>${esc(L(d[3]))}</small></span><span class="tag">${T('Coming soon','जल्द आ रहा है')}</span></div></div>`).join('')}</div>
  <h2 style="margin-top:28px">${T('Our services','हमारी सेवाएँ')}</h2>
  <p class="lead">${T('Choose the service you need and send an enquiry. Our team will contact you.','अपनी ज़रूरत की सेवा चुनें और Enquiry भेजें। हमारी टीम आपसे संपर्क करेगी।')}</p>
  <div class="svcs">
@@ -566,6 +578,7 @@ function vMe(){
    ${FREE()?'':row('#plans','💳',T('Prices & wallet','दाम और Wallet'))}</div>
   <div class="sec">${T('ACCOUNT','ACCOUNT')}</div><div class="list2">
    ${row('#help','🎧',T('Help & support','मदद और Support'))}
+   ${isApp()?'':btn('data-install','📲',T('Install the app','App इंस्टॉल करें'))}
    <div class="li"><i>🌐</i><span>${T('Language','भाषा')}</span><span class="lang inl"><button data-lang="en" class="${LANG==='en'?'on':''}">English</button><button data-lang="hi" class="${LANG==='hi'?'on':''}">हिंदी</button></span></div>
    ${'Notification' in window&&Notification.permission!=='granted'?btn('data-notify','🔔',T('Turn on notifications','Notification चालू करें')):''}
    ${myX?row('#xp','🧑‍🏫',T('Expert dashboard','Expert डैशबोर्ड')):''}
@@ -2150,9 +2163,11 @@ document.addEventListener('click',ev=>{
   if(t.closest('[data-login]')){login();return}
   if(t.closest('[data-logout]')){logout();return}
   if(t.closest('[data-sback]')){ev.preventDefault();location.hash=backHash||'';return}
-  const b=t.closest('button[data-lang],[data-vcall],[data-vend],[data-vmic],[data-vcam],[data-vjoin],[data-xgo],[data-xslot],[data-gcont],[data-book],[data-xfee],[data-tellus],[data-dept],[data-rs],[data-jf],[data-jedit],[data-ast],[data-aok],[data-sfile],[data-xconv],[data-xback],[data-xstart],[data-xend],[data-xlive],[data-assign],[data-hf],[data-callgo],[data-ccall],[data-uncons],[data-lreq],[data-lcancel],[data-lend],[data-tlend],[data-tlive],[data-topup],[data-gcat],[data-gtopic],[data-gkind],[data-gfree],[data-gplan],[data-pcat],[data-sclose],[data-sopen],[data-svc2],[data-unpref],[data-jitsi],[data-tchat],[data-tab],[data-conv],[data-convback],[data-cf],[data-cchat],[data-cedit],[data-cfield],[data-csave],[data-cdel],[data-plan],[data-copy],[data-rzp],[data-fpick],[data-clive],[data-fileed],[data-filecancel],[data-fdl],[data-pact],[data-prej],[data-subsre],[data-sset],[data-notify],[data-quick],[data-svc],[data-pick],[data-int],[data-print],[data-reload],[data-f],[data-open],[data-close],[data-save]');if(!b)return;
+  const b=t.closest('button[data-lang],[data-nlg],[data-install],[data-vcall],[data-vend],[data-vmic],[data-vcam],[data-vjoin],[data-xgo],[data-xslot],[data-gcont],[data-book],[data-xfee],[data-tellus],[data-dept],[data-rs],[data-jf],[data-jedit],[data-ast],[data-aok],[data-sfile],[data-xconv],[data-xback],[data-xstart],[data-xend],[data-xlive],[data-assign],[data-hf],[data-callgo],[data-ccall],[data-uncons],[data-lreq],[data-lcancel],[data-lend],[data-tlend],[data-tlive],[data-topup],[data-gcat],[data-gtopic],[data-gkind],[data-gfree],[data-gplan],[data-pcat],[data-sclose],[data-sopen],[data-svc2],[data-unpref],[data-jitsi],[data-tchat],[data-tab],[data-conv],[data-convback],[data-cf],[data-cchat],[data-cedit],[data-cfield],[data-csave],[data-cdel],[data-plan],[data-copy],[data-rzp],[data-fpick],[data-clive],[data-fileed],[data-filecancel],[data-fdl],[data-pact],[data-prej],[data-subsre],[data-sset],[data-notify],[data-quick],[data-svc],[data-pick],[data-int],[data-print],[data-reload],[data-f],[data-open],[data-close],[data-save]');if(!b)return;
   const d=b.dataset,has=k=>k in d;
   if(has('lang')){setLang(d.lang);return}
+  if(has('nlg')){newsLg=d.nlg;render(true);return}
+  if(has('install')){doInstall();return}
   if(has('hf')){conQ.f=d.hf;conQ.q='';location.hash='experts';return}
   if(has('callgo')){chat.sel.want='video';location.hash='chat';return}
   if(has('cchat')||has('ccall')){
@@ -2264,6 +2279,6 @@ if('serviceWorker' in navigator&&location.protocol==='https:'){
 }
 let deferred=null;
 const standalone=matchMedia('(display-mode: standalone)').matches||navigator.standalone===true;
-addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;if(!standalone)$('#inst').hidden=false});
-$('#inst').addEventListener('click',async()=>{if(!deferred)return;deferred.prompt();await deferred.userChoice;deferred=null;$('#inst').hidden=true});
-addEventListener('appinstalled',()=>{$('#inst').hidden=true;toast(T('Pathora installed ✓','Pathora इंस्टॉल हो गया ✓'))});
+addEventListener('beforeinstallprompt',e=>{e.preventDefault();deferred=e;window._defInst=e;if(!standalone)$('#inst').hidden=false});
+$('#inst').addEventListener('click',async()=>{if(!deferred)return doInstall();window._defInst=null;deferred.prompt();const r=await deferred.userChoice.catch(()=>null);deferred=null;$('#inst').hidden=true;if(r&&r.outcome==='accepted'){localStorage.setItem('pInst','1');render(true)}});
+addEventListener('appinstalled',()=>{$('#inst').hidden=true;localStorage.setItem('pInst','1');window._defInst=null;render(true);toast(T('Pathora installed ✓','Pathora इंस्टॉल हो गया ✓'))});

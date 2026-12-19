@@ -11,6 +11,11 @@ const Q = [
   [`recruitment ${Y} notification apply online`, 'en'],
   ['result declared exam', 'en'],
   ['admit card released', 'en'],
+  ['एडमिट कार्ड जारी', 'hi'],
+  ['रिजल्ट जारी परीक्षा', 'hi'],
+  ['नीट जेईई सीयूईटी फॉर्म आवेदन', 'hi'],
+  ['यूपीएससी एसएससी रेलवे नोटिफिकेशन', 'hi'],
+  ['सेना भर्ती अग्निवीर', 'hi'],
   ['SSC OR UPSC OR railway OR bank exam notification', 'en'],
   ['JEE Main OR IIT OR JEE Advanced application form', 'en'],
   ['NEET OR CUET OR CLAT application form admission', 'en'],
@@ -22,6 +27,7 @@ const Q = [
   ['student mental health OR exam stress OR study tips', 'en', 'well'],
   ['छात्र तनाव स्वास्थ्य पढ़ाई', 'hi', 'well'],
   ['youth fitness OR sleep OR mental wellbeing India', 'en', 'well'],
+  ['योग फिटनेस नींद मानसिक स्वास्थ्य', 'hi', 'well'],
   // Love & relationship
   ['relationship advice OR marriage OR family India', 'en', 'love'],
   ['रिश्ते शादी परिवार सलाह', 'hi', 'love'],
@@ -90,10 +96,11 @@ async function main() {
     if (FOREIGN.test(i.t)) continue;
     // खोज की अपनी category का विषय headline में हो तो वही, वरना headline से पहचानो
     const c = i.def && TOPIC[i.def]?.test(i.t) ? i.def : cat(i.t) || (i.def && RELEVANT.test(i.t) ? i.def : '');
-    if (c && (per[c] = (per[c] || 0) + 1) > 25) continue;   // हर category से ज़्यादा से ज़्यादा 25
+    const g = /[\u0900-\u097F]/.test(i.t) ? 'hi' : 'en';
+    if (c && (per[c + g] = (per[c + g] || 0) + 1) > 15) continue;   // हर category, हर भाषा से ज़्यादा से ज़्यादा 15
     if (!c || seen.has(k)) continue;
-    seen.add(k); const { def, ...it } = i; items.push({ ...it, c });
-    if (items.length >= 160) break;
+    seen.add(k); const { def, ...it } = i; items.push({ ...it, c, g: /[\u0900-\u097F]/.test(i.t) ? 'hi' : 'en' });
+    if (items.length >= 220) break;
   }
   if (!items.length) { console.warn('no items, keeping old news.json'); return; }
   const old = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : null;
