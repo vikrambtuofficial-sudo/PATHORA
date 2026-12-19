@@ -37,7 +37,7 @@ const FIELDS=[['eng','⚙️',['Engineering / JEE','Engineering / JEE']],['med',
 const DEPTS=[['edu','🎓',['Education & Career','शिक्षा और करियर'],['Stream, courses, colleges, coaching, career planning','Stream, कोर्स, कॉलेज, Coaching, करियर प्लानिंग'],['eng','med','com','arts','it','design','skill']],
  ['adm','🏫',['Admission & Coaching','Admission और Coaching'],['Entrance exams, coaching, study abroad','प्रवेश परीक्षा, Coaching, विदेश में पढ़ाई'],['eng','med','law','def','abroad']],
  ['gov','🏛️',['Govt Jobs & Civil Services','सरकारी नौकरी और सिविल सेवा'],['SSC, Banking, Railway, UPSC, State PCS, Police, Teaching, Defence','SSC, Banking, Railway, UPSC, State PCS, Police, Teaching, Defence'],['govt','def']],
- ['life','🎯',['Life & Personal Growth','जीवन और व्यक्तित्व विकास'],['Love & relationship, wellness, confidence, goals','प्रेम और रिश्ते, सेहत, आत्मविश्वास, लक्ष्य'],['life','love','well']],
+ ['life','🎯',['Life, Love & Growth','जीवन, प्रेम और विकास'],['Love & relationship, wellness, confidence, goals','प्रेम और रिश्ते, सेहत, आत्मविश्वास, लक्ष्य'],['life','love','well']],
  ['biz','📈',['Business & Professional','Business और Professional'],['Startups, jobs, skills','Startup, नौकरी, skills'],null],
  ['agri','🌾',['Agriculture','कृषि'],['Modern farming, schemes','आधुनिक खेती, सरकारी योजनाएँ'],null]];
 const deptOf=k=>DEPTS.find(d=>d[0]===k);
@@ -504,7 +504,7 @@ function vStory(){
    <div class="acts2" style="margin-top:14px"><a class="btn y" href="#experts">💬 ${T('Talk to an expert','Expert से बात करें')}</a><a class="btn o" href="#stories">✨ ${T('More stories','और कहानियाँ')}</a></div></div>`;
 }
 function vHome(){
-  const circ=[['#enquiry','📝',['Free Enquiry','मुफ़्त Enquiry']],['#book','📅',['Book Session','Session Booking']],['#services','🧭',['Career Guidance','करियर मार्गदर्शन']],['#experts','🎯',['Life & Personal Growth','जीवन और व्यक्तित्व'],'life'],['#experts','👩‍🏫',['Our Experts','हमारे Experts']],['#my','📄',['My Report','मेरी रिपोर्ट']]];
+  const circ=[['#enquiry','📝',['Free Enquiry','मुफ़्त Enquiry']],['#book','📅',['Book Session','Session Booking']],['#services','🧭',['Career Guidance','करियर मार्गदर्शन']],['#experts','💞',['Life, Love & Growth','जीवन, प्रेम और विकास'],'life'],['#experts','👩‍🏫',['Our Experts','हमारे Experts']],['#my','📄',['My Report','मेरी रिपोर्ट']]];
   return `<div class="wrap home">
   <form class="hsearch" id="hsf" role="search"><input class="in" id="hq" type="search" placeholder="${T('Search experts, fields, exams…','Experts, field या exam खोजें…')}"><button type="submit" aria-label="${T('Search','खोजें')}">🔍</button></form>
   <div class="circles">${circ.map(([h,i,t,dp])=>`<a href="${h}" class="circ"${dp?` data-dept="${dp}"`:''}><i>${i}</i><span>${L(t)}</span></a>`).join('')}</div>
@@ -513,7 +513,7 @@ function vHome(){
   <div class="shead"><h2>${T('Our experts','हमारे Experts')}</h2><a href="#experts">${T('View all','सभी देखें')}</a></div>
   <div class="hscroll" id="hcons"></div>
   <div class="shead"><h2>${T('Categories','Categories')}</h2><a href="#experts">${T('All experts','सभी Experts')}</a></div>
-  <div class="hcats">${DEPTS.filter(d=>d[4]).slice(0,4).map(d=>`<button class="hcat" data-dept="${d[0]}"><img src="${UI(DIMG[d[0]])}" alt="" loading="lazy"><b>${esc(L(d[2]))}</b></button>`).join('')}</div>
+  <div class="hcats">${DEPTS.filter(d=>d[4]).slice(0,4).map(d=>`<button class="hcat" data-dept="${d[0]}"><img src="${UI(DIMG[d[0]])}" alt="" loading="lazy"><b>${esc(L(d[2]))}</b>${d[0]==='life'?`<small>💞 ${T('Love & relationship','प्रेम और रिश्ते')} · 🧘 ${T('Wellness','सेहत')}</small>`:''}</button>`).join('')}</div>
   <div id="hnews"></div>
   <div class="shead"><h2>📚 ${T('Guides & stories','गाइड और कहानियाँ')}</h2><a href="#guides">${T('View all','सभी देखें')}</a></div>
   <div class="hscroll">${GUIDES.map(g=>gCard(g)).join('')}${STORIES.map(g=>gCard(g,'story')).join('')}</div>
