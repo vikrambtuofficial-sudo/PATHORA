@@ -207,7 +207,7 @@ function render(soft,force){
   if(r!=='chat')stopChat();
   if(r!=='team')stopTeamChat();
   if(r!=='xp')stopXp();
-  const v={enquiry:vEnquiry,my:vMy,team:vTeam,experts:vCons,call:vCons,expert:vExpert,chat:vChat,book:vBook,news:vNews,help:vHelp,guides:vGuides,guide:vGuide,stories:vStories,story:vStory,plans:vPlans,services:vServices,me:vMe,xp:vXp,join:vJoin}[r]||vHome;
+  const v={enquiry:vEnquiry,my:vMy,team:vTeam,experts:vCons,call:vCons,expert:vExpert,chat:vChat,book:vBook,news:vNews,help:vHelp,guides:vGuides,guide:vGuide,n:vNewsItem,stories:vStories,story:vStory,plans:vPlans,services:vServices,me:vMe,xp:vXp,join:vJoin}[r]||vHome;
   if(soft&&r==='team'&&!force)return;
   $('#app').innerHTML=v();if(!soft)window.scrollTo(0,0);
   if(r==='team'&&teamOpen())teamBody();
@@ -218,7 +218,7 @@ function render(soft,force){
   document.body.classList.toggle('sheet',r==='me'||r==='help');document.body.classList.toggle('sheetR',r==='help');
   if(r==='chat')startChat();
   if(r==='book')drawFile();
-  if(r==='news')loadNews();
+  if(r==='news'||r==='n')loadNews();
   if(r==='xp')xpBody();
   if($('#pin1'))$('#pin1').focus();
 }
@@ -241,7 +241,7 @@ const STEPS=[[['Open Pathora','Pathora खोलें'],['On the app or website
 /* ---------- Session / slot booking: अलग page ---------- */
 function vBook(){
   const head=`<div class="pg"><div class="wrap" style="max-width:860px"><a class="back" href="#">← ${T('Home','होम')}</a><h2>📅 ${T('Book a session','Session Booking')}</h2>
-   <p class="note" style="margin:0 0 14px">${T('Tell us your preferred day, time and how you want to talk (chat, call or video). The team will confirm your slot here and in your chat. To book a paid session with a specific expert, use the 📅 button next to their name.','अपना पसंद का दिन, समय और बात करने का तरीका (Chat, Call या Video) बताएँ। टीम आपका slot यहीं और आपकी Chat में पक्का करेगी। किसी ख़ास expert के साथ paid session के लिए उनके नाम के आगे 📅 बटन दबाएँ।')}</p>`;
+   <p class="note" style="margin:0 0 14px">${T('First choose an expert (or let Pathora choose), then tell us your day, time and how you want to talk. The team will confirm your slot here and in your chat.','पहले expert चुनें (या Pathora को चुनने दें), फिर अपना दिन, समय और बात करने का तरीका बताएँ। टीम आपका slot यहीं और आपकी Chat में पक्का करेगी।')}</p><div id="bcons"></div>`;
   if(configured&&ready&&!uid)return head+loginBox(T('Please login to book a session.','Session book करने के लिए पहले Login करें।'))+`</div></div>`;
   if(uid&&mine.intake!==undefined&&!mine.intake?.slotAt&&!mine.intake?.day)chat.fileEd=true;
   return head+`<div id="cfile"></div></div></div>`;
@@ -255,6 +255,45 @@ function loadNews(force){
   if(news&&!force&&Date.now()-news._at<10*60000)return drawNews();
   fetch('news.json?'+Math.floor(Date.now()/600000)).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{news={...j,_at:Date.now()};drawNews()}).catch(()=>{news=news||{items:[],_at:0,err:1};drawNews()});
 }
+const nid=x=>{let h=7;for(const ch of String(x.l||x.t))h=(h*31+ch.charCodeAt(0))|0;return (h>>>0).toString(36)};
+/* परीक्षा पहचानकर official website दिखाओ */
+const OFFS=[[/\bupsc\b|यूपीएससी|civil services|सिविल सेवा|\bnda\b|\bcds\b|epfo/i,'UPSC','https://upsc.gov.in'],
+ [/\bssc\b|एसएससी|delhi police/i,'SSC','https://ssc.gov.in'],
+ [/\bneet\b|नीट/i,'NEET (NTA)','https://neet.nta.nic.in'],
+ [/jee adv/i,'JEE Advanced','https://jeeadv.ac.in'],
+ [/\bjee\b|जेईई/i,'JEE Main (NTA)','https://jeemain.nta.nic.in'],
+ [/\bcuet\b/i,'CUET (NTA)','https://cuet.nta.nic.in'],
+ [/ugc.?net|csir.?net|\bnta\b/i,'NTA','https://nta.ac.in'],
+ [/\bibps\b/i,'IBPS','https://www.ibps.in'],
+ [/\bsbi\b/i,'SBI Careers','https://sbi.co.in/web/careers'],
+ [/\brrb\b|railway|रेलवे/i,'Indian Railways','https://indianrailways.gov.in'],
+ [/agniveer|अग्निवीर|indian army/i,'Join Indian Army','https://joinindianarmy.nic.in'],
+ [/\bnavy\b|नौसेना/i,'Join Indian Navy','https://www.joinindiannavy.gov.in'],
+ [/air force|वायुसेना/i,'Indian Air Force (Agnipath Vayu)','https://agnipathvayu.cdac.in'],
+ [/\bclat\b/i,'CLAT (Consortium of NLUs)','https://consortiumofnlus.ac.in'],
+ [/\bctet\b/i,'CTET','https://ctet.nic.in'],
+ [/\bukpsc\b/i,'UKPSC','https://psc.uk.gov.in'],[/\buksssc\b/i,'UKSSSC','https://sssc.uk.gov.in'],
+ [/\btnpsc\b/i,'TNPSC','https://www.tnpsc.gov.in'],[/\bbpsc\b/i,'BPSC','https://bpsc.bih.nic.in'],
+ [/\buppsc\b/i,'UPPSC','https://uppsc.up.nic.in'],[/\brpsc\b/i,'RPSC','https://rpsc.rajasthan.gov.in'],[/\bhssc\b/i,'HSSC','https://hssc.gov.in']];
+const offOf=x=>OFFS.filter(o=>o[0].test(x.t)).slice(0,2);
+const nAgo=d=>{const m=Math.max(1,Math.round((Date.now()-d)/60000));return m<60?m+T(' min ago',' मिनट पहले'):m<1440?Math.round(m/60)+T(' h ago',' घंटे पहले'):Math.round(m/1440)+T(' d ago',' दिन पहले')};
+function vNewsItem(){
+  return `<div class="wrap pg" style="max-width:760px"><a class="back" href="#news">← ${T('All news','सभी खबरें')}</a><div id="nitem"><p class="m">${T('Loading…','लोड हो रहा है…')}</p></div></div>`;
+}
+function drawNewsItem(){
+  const E=$('#nitem');if(!E||!news)return;
+  const id=decodeURIComponent(location.hash.split('/')[1]||''),all=news.items||[],x=all.find(i=>nid(i)===id);
+  if(!x){E.innerHTML=`<div class="panel empty">${T('This news is no longer available.','यह खबर अब उपलब्ध नहीं है।')} <a href="#news">${T('See latest news →','ताज़ा खबरें देखें →')}</a></div>`;return}
+  const off=offOf(x),ok=/^https:\/\//.test(String(x.l||''));
+  const rel=all.filter(i=>i!==x&&(off.length?off.some(o=>o[0].test(i.t)):i.c===x.c)).slice(0,5);
+  E.innerHTML=`<div class="nbig">${nCov(x.c,L(NCAT[x.c]||NCAT.all))}</div>
+   <h2 style="margin:16px 0 6px;line-height:1.35">${esc(x.t)}</h2><p class="m" style="margin:0 0 14px">${esc(x.s||'')}${x.d?' · '+nAgo(x.d):''}</p>
+   <div class="acts2">${ok?`<a class="btn y" href="${esc(x.l)}" target="_blank" rel="noopener noreferrer">📰 ${T('Read full news','पूरी खबर पढ़ें')} ↗</a>`:''}${off.map(o=>`<a class="btn o" href="${o[2]}" target="_blank" rel="noopener noreferrer">🏛️ ${esc(o[1])} ${T('official website','official website')} ↗</a>`).join('')}</div>
+   <p class="note" style="margin-top:14px">${T('This is a news headline from Google News. Dates, fees and eligibility can change: always confirm on the official website before you apply.','यह Google News से ली गई खबर है। तारीख़, फ़ीस और योग्यता बदल सकती है: apply करने से पहले official website पर ज़रूर जाँचें।')}</p>
+   <div class="band" style="margin-top:16px"><div><h2>${T('Need help with this?','इसमें मदद चाहिए?')}</h2><div>${T('Ask a Pathora expert: eligibility, preparation, form filling.','Pathora expert से पूछें: योग्यता, तैयारी, फ़ॉर्म भरना।')}</div></div><a class="btn d" href="#book">📅 ${T('Book a session','Session Booking')}</a></div>
+   ${rel.length?`<div class="shead"><h2>${T('Related news','इससे जुड़ी खबरें')}</h2></div><div class="nlist">${rel.map(nRow).join('')}</div>`:''}`;
+}
+const nRow=x=>`<a class="panel nitem" href="#n/${nid(x)}">${nCov(x.c,'')}<div class="ntx"><span class="badge">${L(NCAT[x.c]||NCAT.all)}</span><b>${esc(x.t)}</b><span class="m">${esc(x.s||'')}${x.d?' · '+nAgo(x.d):''}</span></div></a>`;
 function vNews(){
   return `<div class="pg"><div class="wrap" style="max-width:860px"><a class="back" href="#">← ${T('Home','होम')}</a><h2>📰 ${T('Latest news: career & lifestyle','ताज़ा खबरें: करियर और लाइफ़स्टाइल')}</h2>
    <p class="note" style="margin:0 0 12px">${T('New vacancies, forms (like IIT JEE, NEET), results, career and lifestyle news, updated automatically from Google News every few hours. Always check the official website before applying.','नई भर्तियाँ, फ़ॉर्म (जैसे IIT JEE, NEET), रिज़ल्ट, करियर और लाइफ़स्टाइल की खबरें, Google News से हर कुछ घंटे में अपने-आप। Apply करने से पहले हमेशा official website ज़रूर देखें।')}</p>
@@ -265,15 +304,15 @@ function vNews(){
 function drawHomeNews(){
   const H=$('#hnews');if(!H||!news)return;
   const it=(news.items||[]).slice(0,10);
-  H.innerHTML=it.length?`<div class="shead"><h2>📰 ${T('Latest news: career & lifestyle','ताज़ा खबरें: करियर और लाइफ़स्टाइल')}</h2><a href="#news">${T('View all','सभी देखें')}</a></div><div class="hscroll">${it.map(x=>`<a class="panel ncard" href="${esc(/^https:\/\//.test(x.l)?x.l:'#news')}" target="_blank" rel="noopener noreferrer">${nCov(x.c,L(NCAT[x.c]))}<div class="gtx"><b>${esc(x.t)}</b><span class="m">${esc(x.s||'')}</span></div></a>`).join('')}</div>`:'';
+  H.innerHTML=it.length?`<div class="shead"><h2>📰 ${T('Latest news: career & lifestyle','ताज़ा खबरें: करियर और लाइफ़स्टाइल')}</h2><a href="#news">${T('View all','सभी देखें')}</a></div><div class="hscroll">${it.map(x=>`<a class="panel ncard" href="#n/${nid(x)}">${nCov(x.c,L(NCAT[x.c]))}<div class="gtx"><b>${esc(x.t)}</b><span class="m">${esc(x.s||'')}</span></div></a>`).join('')}</div>`:'';
 }
 function drawNews(){
-  drawHomeNews();
+  drawHomeNews();drawNewsItem();
   const E=$('#nlist');if(!E||!news)return;
   const it=(news.items||[]).filter(x=>newsF==='all'||x.c===newsF);
   const ago=d=>{const m=Math.max(1,Math.round((Date.now()-d)/60000));return m<60?m+T(' min ago',' मिनट पहले'):m<1440?Math.round(m/60)+T(' h ago',' घंटे पहले'):Math.round(m/1440)+T(' d ago',' दिन पहले')};
   const safe=u=>/^https:\/\//.test(String(u||''))?u:'#news';
-  E.innerHTML=it.length?`<div class="nlist">${it.slice(0,60).map(x=>`<a class="panel nitem" href="${esc(safe(x.l))}" target="_blank" rel="noopener noreferrer">${nCov(x.c,'')}<div class="ntx"><span class="badge">${L(NCAT[x.c]||NCAT.all)}</span><b>${esc(x.t)}</b><span class="m">${esc(x.s||'')}${x.d?' · '+ago(x.d):''}</span></div></a>`).join('')}</div>`
+  E.innerHTML=it.length?`<div class="nlist">${it.slice(0,60).map(nRow).join('')}</div>`
    +(news.updated?`<p class="m" style="margin-top:10px">${T('Updated','अपडेट')}: ${ago(news.updated)}</p>`:'')
    :`<div class="panel empty">${news.err?T('News could not load. Check your internet and try again.','खबरें लोड नहीं हो सकीं। इंटरनेट देखकर फिर कोशिश करें।'):T('No news in this section right now.','इस हिस्से में अभी कोई खबर नहीं है।')}</div>`;
 }
@@ -1060,6 +1099,7 @@ const fileRows=f=>[[T('Name','नाम'),f.name],[T('Class / qualification','�
   [T('Main question','मुख्य सवाल'),f.q],[T('Preferred day','पसंद का दिन'),f.day?fmtD(new Date(f.day+'T00:00').getTime()):''],[T('Preferred time','पसंद का समय'),f.time],[T('Talk by','बात का तरीका'),f.mode?L(FMODE[f.mode]):''],
   [T('Phone','फ़ोन'),f.phone],[T('Note','नोट'),f.note]].filter(r=>r[1]);
 function drawFile(){
+  drawBookCons();
   const E=$('#cfile');if(!E)return;
   if(!uid||mine.intake===undefined){E.innerHTML='';return}
   const f=mine.intake;
@@ -1070,6 +1110,18 @@ function drawFile(){
    ${slot}<dl class="fdl">${fileRows(f).map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
    <button class="btn s o" data-fileed>✏️ ${T('Edit / add details','Details बदलें / जोड़ें')}</button></details>${matchHtml(f)}`;
 }
+function drawBookCons(){
+  const E=$('#bcons');if(!E)return;
+  const all=cons?consActive():[];
+  if(!all.length){E.innerHTML='';return}
+  const ch=mine.intake?.consId||'';
+  const any=`<div class="panel bkc ${ch?'':'on'}"><span class="av">P</span><b>${T('Any expert','कोई भी Expert')}</b><span class="m">${T('Pathora picks the right one','Pathora सही expert चुनेगा')}</span>${ch?'':`<span class="badge b-report">✓ ${T('Selected','चुना')}</span>`}</div>`;
+  E.innerHTML=`<div class="shead" style="margin-top:6px"><h2>1. ${T('Choose an expert','Expert चुनें')}</h2><a href="#experts">${T('View all','सभी देखें')}</a></div>
+   <div class="hscroll">${any}${all.map(c=>`<div class="panel bkc ${ch===c.id?'on':''}"><a href="#expert/${esc(c.id)}" style="text-decoration:none;color:inherit;display:contents">${avatar(c)}<b>${esc(c.name)}</b></a><span class="m ell">${esc((c.fields||[]).map(FLN).join(', ')||c.title||'')}</span>
+    ${ch===c.id?`<span class="badge b-report">✓ ${T('Selected','चुना')}</span>`:`<button class="btn s o" ${uid?`data-fpick="${esc(c.id)}"`:'data-login'}>${T('Choose','चुनें')}</button>`}
+    ${+c.sFee>0&&!FREE()?`<button class="btn s y" data-book="${esc(c.id)}">📅 ${rupee(+c.sFee)} · ${+c.sMin||30} ${T('min','मिनट')}</button>`:''}</div>`).join('')}</div>
+   <div class="shead" style="margin-top:14px"><h2>2. ${T('Day, time & how to talk','दिन, समय और बात का तरीका')}</h2></div>`;
+}
 function matchCons(f){
   const e=mine.enq||{},txt=[f.goal,f.want,f.career,f.q,mine.chat?.topic,e.need,...(e.ints||[])].join(' ');
   const want=new Set([...(f.fields||[]),...fieldsFromText(txt)]);
@@ -1079,7 +1131,7 @@ function matchCons(f){
   return {list:(m.length?m:all).slice(0,6),matched:!!m.length,want};
 }
 function matchHtml(f){
-  if(!cons||!consActive().length)return '';
+  if(!cons||!consActive().length||route()==='book')return '';
   const {list,matched,want}=matchCons(f),ch=f.consId;
   return `<div class="panel" style="margin-bottom:14px"><b>👩‍🏫 ${matched?T('Experts for you','आपके लिए Experts'):T('Our experts','हमारे Experts')}</b>${matched?`<span class="m"> · ${[...want].slice(0,3).map(FLN).map(esc).join(', ')}</span>`:''}
    <p class="m" style="margin:4px 0 10px">${T('Choose who you want to talk to. The team will give you a slot with them.','चुनें आप किससे बात करना चाहते हैं। टीम आपको उन्हीं के साथ slot देगी।')}</p>
@@ -1094,7 +1146,7 @@ async function pickCons(id){
     const m=mine.chat;
     if(m)await db.doc('chats/'+uid).set({cons:String(c.name).slice(0,80),consId:c.id},true).catch(()=>{});
     if(m&&(m.open||m.live))await pushMsg(uid,'s',T(`I have chosen ${c.name} as my expert.`,`मैंने ${c.name} को अपना expert चुना है।`)).catch(()=>{});
-    toast(T(`${c.name} chosen ✓`,`${c.name} चुने गए ✓`));if(route()==='my')render(true);
+    toast(T(`${c.name} chosen ✓`,`${c.name} चुने गए ✓`));if(route()==='my')render(true);if(route()==='book'){mine.intake={...(mine.intake||{}),consId:c.id,consName:c.name};drawBookCons()}
     if(consLive(c)&&!(m&&(m.open||m.live))){chat.sel.want='chat';drawChatHead();const g=$('#cgate');g&&g.scrollIntoView({behavior:'smooth',block:'start'})}
   }catch(e){toast(T('Could not save, try again','सेव नहीं हो सका, फिर कोशिश करें'))}
 }
@@ -2168,7 +2220,7 @@ document.addEventListener('submit',ev=>{const id=ev.target.id;
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('#ed').classList.contains('on'))closeEd();if(ev.target.id==='cin'&&ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing&&!matchMedia('(pointer:coarse)').matches){ev.preventDefault();sendChat()}});
 document.documentElement.lang=LANG;
 // पहली बार खुलने पर Home (browser पिछला page, जैसे किसी expert की profile, फिर से खोल देता है)
-if(['expert','experts','call','services','me','news','book','help','guides','guide','stories','story'].includes(route()))history.replaceState(null,'',location.pathname+location.search);
+if(['expert','experts','call','services','me','news','book','help','guides','guide','stories','story','n'].includes(route()))history.replaceState(null,'',location.pathname+location.search);
 staticText();
 render();
 
