@@ -1117,7 +1117,19 @@ function walletHtml(){
 }
 
 /* ---------- Chat ---------- */
-const chatInput=()=>`<form class="cin" id="cinf"><textarea class="in" id="cin" maxlength="1000" rows="1" placeholder="${T('Type a message…','संदेश लिखें…')}" enterkeyhint="send"></textarea><button class="btn y" type="submit" aria-label="${T('Send','भेजें')}">➤</button></form>`;
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;let rec=null;
+function speak(b){
+  if(rec){try{rec.stop()}catch(e){}return}
+  const i=$('#cin');if(!SR||!i)return;
+  rec=new SR();rec.lang=LANG==='hi'?'hi-IN':'en-IN';rec.interimResults=true;rec.continuous=false;
+  const base=i.value?i.value.replace(/\s*$/,' '):'';
+  b.classList.add('on');toast(T('Listening… speak now','सुन रहे हैं… अब बोलिए'),2500);
+  rec.onresult=e=>{let t='';for(const r of e.results)t+=r[0].transcript;i.value=(base+t).slice(0,1000);i.dispatchEvent(new Event('input'))};
+  rec.onerror=e=>{if(e.error==='not-allowed'||e.error==='service-not-allowed')toast(T('Please allow microphone','कृपया माइक की अनुमति दें'),3500);else if(e.error==='no-speech')toast(T('Could not hear you, try again','आवाज़ नहीं आई, फिर से बोलें'),3000)};
+  rec.onend=()=>{rec=null;b.classList.remove('on');i.focus()};
+  try{rec.start()}catch(e){rec=null;b.classList.remove('on')}
+}
+const chatInput=()=>`<form class="cin" id="cinf"><textarea class="in" id="cin" maxlength="1000" rows="1" placeholder="${T('Type a message…','संदेश लिखें…')}" enterkeyhint="send"></textarea>${SR?`<button type="button" class="btn o mic" data-spk aria-label="${T('Speak','बोलें')}" title="${T('Tap and speak','दबाकर बोलें')}">🎤</button>`:''}<button class="btn y" type="submit" aria-label="${T('Send','भेजें')}">➤</button></form>`;
 let payItem=null;
 function vChat(){
   const head=`<div class="pg"><div class="wrap" style="max-width:860px"><a class="back" href="#experts">← ${T('Experts','Experts')}</a><h2>💬 ${T('Chat with Pathora','Pathora टीम से Chat')}</h2>`;
@@ -2185,13 +2197,14 @@ document.addEventListener('click',ev=>{
   if(t.closest('[data-login]')){login();return}
   if(t.closest('[data-logout]')){logout();return}
   if(t.closest('[data-sback]')){ev.preventDefault();location.hash=backHash||'';return}
-  const b=t.closest('button[data-lang],[data-nlg],[data-install],[data-oldchat],[data-delchat],[data-aigo],[data-vcall],[data-vend],[data-vmic],[data-vcam],[data-vjoin],[data-xgo],[data-xslot],[data-gcont],[data-book],[data-xfee],[data-tellus],[data-dept],[data-rs],[data-jf],[data-jedit],[data-ast],[data-aok],[data-sfile],[data-xconv],[data-xback],[data-xstart],[data-xend],[data-xlive],[data-assign],[data-hf],[data-callgo],[data-ccall],[data-uncons],[data-lreq],[data-lcancel],[data-lend],[data-tlend],[data-tlive],[data-topup],[data-gcat],[data-gtopic],[data-gkind],[data-gfree],[data-gplan],[data-pcat],[data-sclose],[data-sopen],[data-svc2],[data-unpref],[data-jitsi],[data-tchat],[data-tab],[data-conv],[data-convback],[data-cf],[data-cchat],[data-cedit],[data-cfield],[data-csave],[data-cdel],[data-plan],[data-copy],[data-rzp],[data-fpick],[data-clive],[data-fileed],[data-filecancel],[data-fdl],[data-pact],[data-prej],[data-subsre],[data-sset],[data-notify],[data-quick],[data-svc],[data-pick],[data-int],[data-print],[data-reload],[data-f],[data-open],[data-close],[data-save]');if(!b)return;
+  const b=t.closest('button[data-lang],[data-spk],[data-nlg],[data-install],[data-oldchat],[data-delchat],[data-aigo],[data-vcall],[data-vend],[data-vmic],[data-vcam],[data-vjoin],[data-xgo],[data-xslot],[data-gcont],[data-book],[data-xfee],[data-tellus],[data-dept],[data-rs],[data-jf],[data-jedit],[data-ast],[data-aok],[data-sfile],[data-xconv],[data-xback],[data-xstart],[data-xend],[data-xlive],[data-assign],[data-hf],[data-callgo],[data-ccall],[data-uncons],[data-lreq],[data-lcancel],[data-lend],[data-tlend],[data-tlive],[data-topup],[data-gcat],[data-gtopic],[data-gkind],[data-gfree],[data-gplan],[data-pcat],[data-sclose],[data-sopen],[data-svc2],[data-unpref],[data-jitsi],[data-tchat],[data-tab],[data-conv],[data-convback],[data-cf],[data-cchat],[data-cedit],[data-cfield],[data-csave],[data-cdel],[data-plan],[data-copy],[data-rzp],[data-fpick],[data-clive],[data-fileed],[data-filecancel],[data-fdl],[data-pact],[data-prej],[data-subsre],[data-sset],[data-notify],[data-quick],[data-svc],[data-pick],[data-int],[data-print],[data-reload],[data-f],[data-open],[data-close],[data-save]');if(!b)return;
   const d=b.dataset,has=k=>k in d;
   if(has('lang')){setLang(d.lang);return}
   if(has('nlg')){newsLg=d.nlg;render(true);return}
   if(has('install')){doInstall();return}
   if(has('oldchat')){chat.showOld=!chat.showOld;drawMsgs('s');return}
   if(has('delchat')){delChat();return}
+  if(has('spk')){speak(b);return}
   if(has('aigo')){chat.sel.cons=null;chat.sel.want='chat';const go=()=>{const i=$('#cfoot textarea,#cfoot input[type=text],#cfoot .in');i&&i.focus();toast(T('Type your question: Pathora AI / team will answer','अपना सवाल लिखें: Pathora AI / टीम जवाब देगी'),3500)};if(route()==='chat'){drawChatHead();go()}else{location.hash='chat';setTimeout(go,700)}return}
   if(has('hf')){conQ.f=d.hf;conQ.q='';location.hash='experts';return}
   if(has('callgo')){chat.sel.want='video';location.hash='chat';return}
