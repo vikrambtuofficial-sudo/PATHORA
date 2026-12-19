@@ -58,7 +58,9 @@ export function parse(xml) {
 }
 
 // भारत से बाहर की या बेमतलब खबरें हटाओ
-const FOREIGN = /kenya|\bkdf\b|nigeria|ghana|uganda|zambia|tanzania|pakistan|maryland|texas|california|washington|federal|britain|australia|canada/i;
+const FOREIGN = /kenya|\bkdf\b|nigeria|ghana|uganda|zambia|tanzania|pakistan|maryland|texas|california|washington|federal|vietnam|वियतनाम|डोंग नाई|china|चीन|britain|australia|canada/i;
+// अपराध / हिंसा / दुखद खबरें बच्चों के app में नहीं
+const DARK = /murder|हत्या|rape|बलात्कार|दुष्कर्म|शोषण|abuse|suicide|आत्महत्या|सुसाइड|killed|death|मौत|मृत्यु|crime|अपराध|गिरफ्तार|arrest|हमला|attack|accident|हादसा|दहेज|dowry|घर से भाग|जहर|poison|खौफनाक|झांसा/i;
 // default category वाली खबर तभी लो जब वह छात्र / करियर / सेहत से जुड़ी हो
 const RELEVANT = /student|छात्र|विद्यार्थी|career|करियर|exam|परीक्षा|youth|युवा|job|नौकरी|study|पढ़ाई|college|कॉलेज|school|स्कूल|skill/i;
 // Pathora की consulting categories से मिलते विषय
@@ -93,7 +95,7 @@ async function main() {
   const seen = new Set(), items = [], per = {};
   for (const i of all.sort((a, b) => b.d - a.d)) {
     const k = i.t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim().slice(0, 80);
-    if (FOREIGN.test(i.t)) continue;
+    if (FOREIGN.test(i.t) || DARK.test(i.t)) continue;
     // खोज की अपनी category का विषय headline में हो तो वही, वरना headline से पहचानो
     const c = i.def && TOPIC[i.def]?.test(i.t) ? i.def : cat(i.t) || (i.def && RELEVANT.test(i.t) ? i.def : '');
     const g = /[\u0900-\u097F]/.test(i.t) ? 'hi' : 'en';
