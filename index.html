@@ -225,9 +225,26 @@ header .logo{flex:1;min-width:0}header .logo b{font-size:17px}
 .wchip[hidden]{display:none}.wchip i{font-style:normal;background:var(--y);color:var(--ink);border-radius:50%;width:22px;height:22px;display:grid;place-items:center}
 .hicon{width:40px;height:40px;border-radius:50%;background:#3a3732;display:grid;place-items:center;text-decoration:none;font-size:19px;position:relative}
 .hicon.dot2:after{content:"";position:absolute;top:6px;right:6px;width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid var(--ink)}
-@media(max-width:420px){header .logo b{display:none}.wchip{font-size:14px;padding-left:9px}}
+@media(max-width:420px){header .logo b{font-size:15px;letter-spacing:.1em}.wchip{font-size:14px;padding-left:9px}}
+@media(max-width:350px){header .logo b{display:none}}
+.avbtn{border:2px solid var(--y);position:relative;overflow:visible}.avbtn img{border-radius:50%}
+.avbtn.pic:after{content:"☰";position:absolute;right:-5px;bottom:-4px;width:19px;height:19px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;display:grid;place-items:center;border:1.5px solid var(--y)}
+.pcard2{padding:0;overflow:hidden}.pcard2 .top{display:flex;gap:14px;align-items:center;padding:18px}
+.pcard2 .av{width:64px;height:64px;font-size:22px}
+.wcard{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;background:#fbf6dc;border-top:1px solid var(--ln)}.wcard b{font-size:24px}
+.fbbox{margin-top:26px}.fbbox textarea{min-height:110px;margin:10px 0}
+.helpq summary{cursor:pointer;font-weight:700;padding:4px 0}.helpq p{margin:6px 0 0;color:var(--mut)}
+.bnav a{position:relative}.bnav a.dot2:after{content:"";position:absolute;top:5px;right:calc(50% - 18px);width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid var(--card)}
 body{padding-bottom:84px}
 .bnav[hidden]{display:none!important}
+.hcta{display:none}
+body.onHome .hcta{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:34;width:min(600px,calc(100% - 24px))}
+body.onHome .hcta .btn{box-shadow:0 8px 20px #0003;padding:12px 8px;font-size:15.5px;white-space:nowrap}
+body.onHome .home{padding-bottom:80px}
+body.onHome .inst{bottom:160px}
+.trust{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:26px 0 10px;text-align:center;font-weight:600;font-size:14px;color:var(--mut)}
+.trust div{display:flex;flex-direction:column;align-items:center;gap:6px}.trust i{font-style:normal;font-size:26px;width:58px;height:58px;border-radius:50%;background:var(--soft);display:grid;place-items:center}
+.ncard{flex:0 0 250px;display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;padding:14px}.ncard b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;line-height:1.35}.ncard .badge{align-self:flex-start;background:var(--soft)}
 .bnav{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:35;width:min(600px,calc(100% - 16px));display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:6px;background:var(--card);border:1px solid var(--ln);border-radius:26px;box-shadow:0 10px 30px #0003}
 .bnav a{display:flex;flex-direction:column;align-items:center;gap:1px;text-decoration:none;color:var(--mut);font-weight:700;font-size:12.5px;line-height:1.15;text-align:center;padding:7px 2px;border-radius:20px}
 .bnav a i{font-style:normal;font-size:21px;filter:grayscale(1);opacity:.75}
@@ -244,7 +261,6 @@ body.noBnav{padding-bottom:0}body.noBnav .inst{bottom:16px}
 @media(max-width:560px){.circles{grid-template-columns:repeat(3,1fr);row-gap:14px}}
 [hidden]{display:none!important}
 .nlist{display:grid;gap:10px}.nitem{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;padding:14px 16px}.nitem b{line-height:1.35}.nitem .badge{align-self:flex-start;background:var(--soft)}
-.chip.on{background:var(--y);border-color:var(--y)}
 .circ{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;text-align:center;font-size:14px;font-weight:600;line-height:1.2}
 .circ i{font-style:normal;width:min(64px,16vw);height:min(64px,16vw);border-radius:50%;background:var(--y);display:grid;place-items:center;font-size:min(28px,7vw)}
 .ban{display:flex;align-items:center;justify-content:space-between;gap:14px;border-radius:20px;padding:18px 20px;margin:14px 0;flex-wrap:wrap}
@@ -284,7 +300,7 @@ body.incall{overflow:hidden}.vring{position:fixed;left:12px;right:12px;top:12px;
 .ec .bookb{grid-column:1/-1;width:100%}
 .ec .about{grid-column:1/-1;margin:4px 0 0;font-size:14.5px}
 .ec .offer{grid-column:1/-1;border-top:1px dashed var(--ln);margin-top:6px;padding-top:8px;text-align:center;color:var(--mut);font-size:14.5px;font-weight:600}
-@media(max-width:420px){.ec{grid-template-columns:auto 1fr}.ec>.btn{grid-column:1/-1}}
+@media(max-width:420px){.ec{grid-template-columns:auto 1fr}.ec>.btn{grid-column:2;justify-self:end;padding:9px 28px;border-radius:12px}.ec .av{width:66px;height:66px}}
 .pcard{display:flex;gap:14px;align-items:center}.pcard .av{width:64px;height:64px;font-size:22px}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
 .tiles a{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:14px;text-decoration:none;font-weight:700;display:flex;flex-direction:column;gap:8px;position:relative;font-size:15px}
@@ -327,7 +343,7 @@ footer{margin-top:30px}
   <div class="hright">
     <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="hi">हिं</button></div>
     <a class="wchip" href="#plans" id="wchip" hidden>👛 <b>₹0</b> <i>+</i></a>
-    <a class="hicon" href="#chat" id="hchat" aria-label="Chat">💬</a>
+    <a class="hicon" href="#help" id="hhelp" aria-label="Help & support">🎧</a>
   </div>
 </div></header>
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="mk" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#262421"/><path d="M40 98 V46 Q40 24 62 24 Q86 24 86 46 Q86 68 62 68" fill="none" stroke="#ffcf3f" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 94 V46 Q40 24 62 24 Q86 24 86 46 Q86 68 62 68" fill="none" stroke="#262421" stroke-width="2.6" stroke-dasharray="6 6" stroke-linecap="round"/><circle cx="58" cy="68" r="10" fill="#d9402a"/><circle cx="58" cy="68" r="3.6" fill="#fff"/></symbol></defs></svg>
