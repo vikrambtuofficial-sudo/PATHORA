@@ -218,6 +218,7 @@ function render(soft,force){
   document.body.classList.toggle('sheet',r==='me'||r==='help');document.body.classList.toggle('sheetR',r==='help');
   if(r==='chat')startChat();
   if(r==='book')drawFile();
+  if(r==='chat')drawCexp();
   if(r==='news'||r==='n')loadNews();
   if(r==='xp')xpBody();
   if($('#pin1'))$('#pin1').focus();
@@ -884,6 +885,7 @@ function vCons(){
   ${(!c?.freeUsed||FREE())&&!call?`<div class="ban ban-d" style="margin-top:0"><div><div class="bk">🎁 ${T('SPECIAL OFFER FOR NEW USERS','नए users के लिए ख़ास')}</div><h3 style="margin:4px 0 0">${(FREE()?T('Chat with experts FREE','Experts से Chat मुफ़्त'):T(`First ${FM()} min chat FREE`,`पहले ${FM()} मिनट की Chat मुफ़्त`))}</h3></div></div>`:''}
   ${c?`<a class="cont" href="#chat">💬 ${T('Continue your chat with Pathora','Pathora के साथ अपनी Chat जारी रखें')}${c.live?' · 🔴 Live':''} →</a>`:''}
   <h2 style="margin-top:6px">${call?T('📞 Call with experts','📞 Experts से Call'):T('💬 Chat with experts','💬 Experts से Chat')}</h2>
+  ${site.aiOn?'':'<!--'}<button class="aicard" data-aigo><span>🤖</span><div><b>Pathora AI</b><small>${T('Ask anything, get an answer right away · free','कुछ भी पूछें, तुरंत जवाब · मुफ़्त')}</small></div><em>${T('Ask','पूछें')} →</em></button>${site.aiOn?'':'-->'}
   <input class="in" id="cq" type="search" placeholder="🔍 ${T('Search name, field, language or city…','नाम, field, भाषा या शहर से खोजें…')}" value="${esc(conQ.q)}">
   <div class="chips hs" id="cfl" style="margin-top:12px"></div>
   <div class="elist" id="cgrid"><p>${T('Loading…','लोड हो रहा है…')}</p></div></div>`;
@@ -1120,14 +1122,15 @@ let payItem=null;
 function vChat(){
   const head=`<div class="pg"><div class="wrap" style="max-width:860px"><a class="back" href="#experts">← ${T('Experts','Experts')}</a><h2>💬 ${T('Chat with Pathora','Pathora टीम से Chat')}</h2>`;
   if(!ready)return head+`<p class="lead">${T('Loading…','लोड हो रहा है…')}</p></div></div>`;
-  if(!db||!uid)return head+(configured?loginBox(T((FREE()?'Login to chat. <b>Chat is free.</b>':`Login to chat. <b>Your first ${FM()} minutes are free.</b>`)+' Only you and the Pathora team can see your conversation.',(FREE()?'Chat करने के लिए Login करें। <b>Chat मुफ़्त है।</b>':`Chat करने के लिए Login करें। <b>पहले ${FM()} मिनट मुफ़्त हैं।</b>`)+' आपकी बातचीत सिर्फ़ आप और Pathora टीम देख सकेंगे।')):`<div class="panel empty">${T('The site is not connected to Firebase yet.','वेबसाइट अभी Firebase से जुड़ी नहीं है।')}</div>`)+'</div></div>';
+  if(!db||!uid)return head+'<div id="cexp"></div>'+(configured?loginBox(T((FREE()?'Login to chat. <b>Chat is free.</b>':`Login to chat. <b>Your first ${FM()} minutes are free.</b>`)+' Only you and the Pathora team can see your conversation.',(FREE()?'Chat करने के लिए Login करें। <b>Chat मुफ़्त है।</b>':`Chat करने के लिए Login करें। <b>पहले ${FM()} मिनट मुफ़्त हैं।</b>`)+' आपकी बातचीत सिर्फ़ आप और Pathora टीम देख सकेंगे।')):`<div class="panel empty">${T('The site is not connected to Firebase yet.','वेबसाइट अभी Firebase से जुड़ी नहीं है।')}</div>`)+'</div></div>';
   if(!chat.sel.cat)chat.sel.cat=mine.chat?.cat||guessCat();
   const mr=Math.min(...CATS.map(c=>rate(c[0],'chat')));
   return head+`<p class="lead">${FREE()?T('Talk to an expert. Chat is free.','Expert से बात करें। Chat मुफ़्त है।'):T(`Talk to a career expert. Your first ${FM()} minutes are free.`,`करियर expert से बात करें। पहले ${FM()} मिनट मुफ़्त हैं।`)}</p><div id="chathead"></div>
+  <div id="cexp"></div>
   <div id="cfile"></div>
   <div id="cdocs"></div>
   <div id="crate"></div>
-  <div id="chatwrap" class="chat"><div class="msgs" id="msgs"></div><div id="cfoot"></div></div>
+  <div id="chatwrap" class="chat"><div class="cbar" id="cbar"></div><div class="msgs" id="msgs"></div><div id="cfoot"></div></div>
   <div id="cgate"></div>
   <p class="note" style="margin-top:12px">${T('Please do not share passwords, OTPs or bank details in chat.','कृपया पासवर्ड, OTP या बैंक की जानकारी Chat में न लिखें।')}</p></div></div>`;
 }
@@ -1220,6 +1223,7 @@ async function saveFile(){
   catch(e){err(T('Could not save, try again.','सेव नहीं हो सका, फिर कोशिश करें।'))}
 }
 function drawChatHead(){
+  drawCexp();
   const H=$('#chathead');if(!H)return;
   const r=mine.rep||{},c=mine.chat||{},b=[];
   if(isOpen(c))b.push(`<span class="badge b-report">🟢 ${T('Session open','सेशन चालू')} · ${esc(L(SESSN[c.sessKind])||'')}${((c.sessKind==='free'&&!FREE())||(c.sessKind==='sess'&&c.sessGo))&&!c.live?` · ⏳ <b id="freecd">${freeLeftTxt(c)}</b> ${T('left','बाकी')}`:''}</span>`);
@@ -1328,11 +1332,34 @@ function whoLbl(m,my,side){
   if(m.by==='s'&&side==='e')return `<b class="who2">${T('Student','छात्र')}</b>`;
   return '';
 }
+/* ---------- Chat: ऊपर experts + AI; पुरानी Chat छिपी; "मेरे लिए हटाएँ" ---------- */
+const delKey=()=>'pDel_'+uid;
+const chatDelAt=()=>+(localStorage.getItem(delKey())||0);
+const chatActive=c=>!!c&&(isOpen(c)||c.live||c.liveReq);
+function drawCexp(){
+  const E=$('#cexp');if(!E)return;
+  const all=cons?consActive():[],sel=chat.sel.cons?.id||mine.chat?.consId||'';
+  E.innerHTML=`<div class="hscroll cxs">
+   <button class="cx ai" data-aigo><span class="av">🤖</span><b>Pathora AI</b><small>${site.aiOn?`<span class="onl on">● ${T('Always on','हमेशा चालू')}</span>`:`<span class="onl">${T('Off','बंद')}</span>`}</small></button>
+   <button class="cx ${!sel?'on':''}" data-cchat=""><span class="av">P</span><b>${T('Pathora team','Pathora टीम')}</b><small>${teamOnline()?`<span class="onl on">● Online</span>`:`<span class="onl">${T('Offline','Offline')}</span>`}</small></button>
+   ${all.map(c=>`<button class="cx ${sel===c.id?'on':''}" data-cchat="${esc(c.id)}">${avatar(c)}<b>${esc(String(c.name).split(/\s+/).slice(0,2).join(' '))}</b><small>${consLive(c)&&!consBusy(c)?`<span class="onl on">● Online</span>`:consBusy(c)?`<span class="onl">${T('Busy','Busy')}</span>`:`<span class="onl">${T('Offline','Offline')}</span>`}</small></button>`).join('')}
+  </div>`;
+}
+function drawCbar(old){
+  const B=$('#cbar');if(!B)return;
+  B.innerHTML=`${old?`<button class="lg xs" data-oldchat>🕘 ${chat.showOld?T('Hide old chat','पुरानी Chat छिपाएँ'):T('Old chat','पुरानी Chat')} (${old})</button>`:'<span></span>'}${(chat.msgs||[]).some(m=>(m.at||0)>chatDelAt())?`<button class="lg xs" data-delchat>🗑️ ${T('Delete chat','Chat हटाएँ')}</button>`:''}`;
+}
+function delChat(){
+  if(!confirm(T('Delete this chat from your app? (For safety, the Pathora team keeps a copy.)','यह Chat आपके app से हटा दें? (सुरक्षा के लिए Pathora टीम के पास एक copy रहती है।)')))return;
+  localStorage.setItem(delKey(),String(Date.now()));chat.showOld=false;drawMsgs('s');toast(T('Chat deleted ✓','Chat हटा दी ✓'));
+}
 function drawMsgs(side){
   const M=$('#msgs');if(!M)return;
-  const arr=side==='s'?chat.msgs:side==='e'?xp.cmsgs:team.cmsgs;
+  let arr=side==='s'?chat.msgs:side==='e'?xp.cmsgs:team.cmsgs;
+  let oldN=0;
+  if(side==='s'&&arr){const c=mine.chat,del=chatDelAt(),from=chatActive(c)?(c.sessAt||0):Date.now()+1e12;const vis=arr.filter(m=>(m.at||0)>del),now=Date.now(),cur=m=>(m.at||0)>=from||(m.at||0)>now-30*60000;oldN=vis.filter(m=>!cur(m)).length;arr=chat.showOld?vis:vis.filter(cur);drawCbar(oldN)}
   if(!arr){M.innerHTML=`<p style="text-align:center;color:var(--mut)">${T('Loading…','लोड हो रहा है…')}</p>`;return}
-  if(!arr.length){M.innerHTML=`<div class="empty" style="padding:30px 10px">${side==='s'?T('👋 Hello! The Pathora team is here to help you.','👋 नमस्ते! Pathora टीम आपकी मदद के लिए यहाँ है।'):T('No messages yet. Send the first one.','अभी कोई संदेश नहीं। पहला संदेश भेजें।')}</div>`;return}
+  if(!arr.length){M.innerHTML=`<div class="empty" style="padding:30px 10px">${side==='s'?T('👋 Hello! Choose an expert above, or just type your question below.','👋 नमस्ते! ऊपर से expert चुनें, या नीचे अपना सवाल लिखें।'):T('No messages yet. Send the first one.','अभी कोई संदेश नहीं। पहला संदेश भेजें।')}</div>`;return}
   const near=!M._init||M.scrollHeight-M.scrollTop-M.clientHeight<120;let day='';
   M.innerHTML=arr.map(m=>{
     const dt=new Date(m.at||0),d=dt.toLocaleDateString(LOC(),{day:'numeric',month:'short'}),dh=d!==day?(day=d,`<div class="day">${d}</div>`):'',my=m.by===side;
@@ -2158,11 +2185,14 @@ document.addEventListener('click',ev=>{
   if(t.closest('[data-login]')){login();return}
   if(t.closest('[data-logout]')){logout();return}
   if(t.closest('[data-sback]')){ev.preventDefault();location.hash=backHash||'';return}
-  const b=t.closest('button[data-lang],[data-nlg],[data-install],[data-vcall],[data-vend],[data-vmic],[data-vcam],[data-vjoin],[data-xgo],[data-xslot],[data-gcont],[data-book],[data-xfee],[data-tellus],[data-dept],[data-rs],[data-jf],[data-jedit],[data-ast],[data-aok],[data-sfile],[data-xconv],[data-xback],[data-xstart],[data-xend],[data-xlive],[data-assign],[data-hf],[data-callgo],[data-ccall],[data-uncons],[data-lreq],[data-lcancel],[data-lend],[data-tlend],[data-tlive],[data-topup],[data-gcat],[data-gtopic],[data-gkind],[data-gfree],[data-gplan],[data-pcat],[data-sclose],[data-sopen],[data-svc2],[data-unpref],[data-jitsi],[data-tchat],[data-tab],[data-conv],[data-convback],[data-cf],[data-cchat],[data-cedit],[data-cfield],[data-csave],[data-cdel],[data-plan],[data-copy],[data-rzp],[data-fpick],[data-clive],[data-fileed],[data-filecancel],[data-fdl],[data-pact],[data-prej],[data-subsre],[data-sset],[data-notify],[data-quick],[data-svc],[data-pick],[data-int],[data-print],[data-reload],[data-f],[data-open],[data-close],[data-save]');if(!b)return;
+  const b=t.closest('button[data-lang],[data-nlg],[data-install],[data-oldchat],[data-delchat],[data-aigo],[data-vcall],[data-vend],[data-vmic],[data-vcam],[data-vjoin],[data-xgo],[data-xslot],[data-gcont],[data-book],[data-xfee],[data-tellus],[data-dept],[data-rs],[data-jf],[data-jedit],[data-ast],[data-aok],[data-sfile],[data-xconv],[data-xback],[data-xstart],[data-xend],[data-xlive],[data-assign],[data-hf],[data-callgo],[data-ccall],[data-uncons],[data-lreq],[data-lcancel],[data-lend],[data-tlend],[data-tlive],[data-topup],[data-gcat],[data-gtopic],[data-gkind],[data-gfree],[data-gplan],[data-pcat],[data-sclose],[data-sopen],[data-svc2],[data-unpref],[data-jitsi],[data-tchat],[data-tab],[data-conv],[data-convback],[data-cf],[data-cchat],[data-cedit],[data-cfield],[data-csave],[data-cdel],[data-plan],[data-copy],[data-rzp],[data-fpick],[data-clive],[data-fileed],[data-filecancel],[data-fdl],[data-pact],[data-prej],[data-subsre],[data-sset],[data-notify],[data-quick],[data-svc],[data-pick],[data-int],[data-print],[data-reload],[data-f],[data-open],[data-close],[data-save]');if(!b)return;
   const d=b.dataset,has=k=>k in d;
   if(has('lang')){setLang(d.lang);return}
   if(has('nlg')){newsLg=d.nlg;render(true);return}
   if(has('install')){doInstall();return}
+  if(has('oldchat')){chat.showOld=!chat.showOld;drawMsgs('s');return}
+  if(has('delchat')){delChat();return}
+  if(has('aigo')){chat.sel.cons=null;chat.sel.want='chat';const go=()=>{const i=$('#cfoot textarea,#cfoot input[type=text],#cfoot .in');i&&i.focus();toast(T('Type your question: Pathora AI / team will answer','अपना सवाल लिखें: Pathora AI / टीम जवाब देगी'),3500)};if(route()==='chat'){drawChatHead();go()}else{location.hash='chat';setTimeout(go,700)}return}
   if(has('hf')){conQ.f=d.hf;conQ.q='';location.hash='experts';return}
   if(has('callgo')){chat.sel.want='video';location.hash='chat';return}
   if(has('cchat')||has('ccall')){
