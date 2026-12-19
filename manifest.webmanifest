@@ -80,6 +80,11 @@
       "url": "./#chat"
     },
     {
+      "name": "Jobs & career news",
+      "short_name": "Jobs",
+      "url": "./#news"
+    },
+    {
       "name": "Free enquiry",
       "short_name": "Enquiry",
       "url": "./#enquiry"

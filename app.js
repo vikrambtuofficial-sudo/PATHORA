@@ -127,7 +127,7 @@ if(configured){
   db.collection('reviews').onSnapshot(q=>{const R={};q.docs.forEach(d=>{const x=d.data();(R[x.consId]=R[x.consId]||[]).push(x)});Object.values(R).forEach(a=>a.sort((x,y)=>(y.at||0)-(x.at||0)));reviews=R;if(['experts','call'].includes(route()))drawCons();if(route()==='expert')softRender();if(route()==='chat')drawRate()},()=>{});
   db.doc('presence/team').onSnapshot(s=>{teamAt=+(s.exists&&s.data().at)||0;updOnline()},()=>{});
   db.doc('site/settings').onSnapshot(s=>{site=s.exists?s.data():{};nav();if(['plans','chat','my','','experts','call'].includes(route()))softRender()},()=>{});
-  db.collection('consultants').onSnapshot(q=>{cons=q.docs.map(d=>({id:d.id,...d.data()}));if(route()==='xp'){const e=$('#xstat');if(e)e.innerHTML=xStatHtml();if(xp.cid)drawXHead()}if(['experts','call'].includes(route()))drawCons();if(route()==='expert')softRender();if(route()==='chat'){drawFile();drawChatHead()}if(route()==='')drawHomeCons();if(route()==='team'&&team.tab==='cons')teamBody()},()=>{cons=[]});
+  db.collection('consultants').onSnapshot(q=>{cons=q.docs.map(d=>({id:d.id,...d.data()}));if(route()==='xp'){const e=$('#xstat');if(e)e.innerHTML=xStatHtml();if(xp.cid)drawXHead()}if(['experts','call'].includes(route()))drawCons();if(route()==='expert')softRender();if(route()==='chat'){drawFile();drawChatHead()}if(route()==='book')drawFile();if(route()==='')drawHomeCons();if(route()==='team'&&team.tab==='cons')teamBody()},()=>{cons=[]});
   onAuthStateChanged(auth,async u=>{
     subbed.forEach(f=>f());subbed=[];mine={enq:undefined,rep:undefined,chat:null,sub:null,pay:null,wallet:undefined};team.rows=null;stopChat();stopTeamChat();
     me=u;uid=u?u.uid:null;isTeam=false;myX=null;myApp=undefined;if(appMine){appMine();appMine=null}jSel=[];apps=null;if(appsUnsub){appsUnsub();appsUnsub=null}stopXp();
@@ -145,7 +145,7 @@ function subMine(){
   subbed.push(db.doc('reports/'+uid).onSnapshot(s=>{mine.rep=s.exists?s.data():null;upd()},()=>{mine.rep=null;upd()}));
   subbed.push(db.doc('subs/'+uid).onSnapshot(s=>{mine.sub=s.exists?s.data():null;upP()},()=>{mine.sub=null}));
   subbed.push(db.doc('wallet/'+uid).onSnapshot(s=>{mine.wallet=s.exists?s.data():null;nav();if(route()==='chat')drawChatHead();else if(['plans','me'].includes(route())&&!$('#p-utr'))softRender()},()=>{mine.wallet=null}));
-  subbed.push(db.doc('intake/'+uid).onSnapshot(s=>{mine.intake=s.exists?s.data():null;if(route()==='chat')drawFile();if(route()==='my')softRender()},()=>{mine.intake=null}));
+  subbed.push(db.doc('intake/'+uid).onSnapshot(s=>{mine.intake=s.exists?s.data():null;if(['chat','book'].includes(route()))drawFile();if(route()==='my')softRender()},()=>{mine.intake=null}));
   subbed.push(db.collection('book').whereSnap('uid',uid,q=>{mine.books=q.docs.map(d=>d.data());if(route()==='chat')drawChatHead()},()=>{mine.books=[]}));
   subbed.push(db.doc('payreq/'+uid).onSnapshot(s=>{mine.pay=s.exists?s.data():null;upP()},()=>{mine.pay=null}));
   let first=true;
@@ -186,7 +186,7 @@ const loginBox=t=>`<div class="panel empty"><div style="font-size:40px">🔐</di
 
 /* ---------- routing, ऊपर का header और नीचे का tab bar ---------- */
 const route=()=>{const r=location.hash.replace('#','').split('/')[0];return r==='consultants'?'experts':r};
-const BTABS=[['','🏠',['Home','होम']],['experts','💬',['Chat','Chat']],['call','📞',['Call','Call']],['services','🧭',['Services','सेवाएँ']]];
+const BTABS=[['','🏠',['Home','होम']],['chat','💬',['Chat','Chat']],['call','📞',['Call','Call']],['news','📰',['Jobs & News','नौकरी व खबरें']],['services','🧭',['Services','सेवाएँ']]];
 function nav(){
   const r=route(),c=mine.chat,unread=c&&c.lastBy==='t'&&(c.lastAt||0)>(c.seenS||0);
   const rt=r==='expert'?'experts':r;
@@ -204,13 +204,15 @@ function render(soft,force){
   if(r!=='chat')stopChat();
   if(r!=='team')stopTeamChat();
   if(r!=='xp')stopXp();
-  const v={enquiry:vEnquiry,my:vMy,team:vTeam,experts:vCons,call:vCons,expert:vExpert,chat:vChat,plans:vPlans,services:vServices,me:vMe,xp:vXp,join:vJoin}[r]||vHome;
+  const v={enquiry:vEnquiry,my:vMy,team:vTeam,experts:vCons,call:vCons,expert:vExpert,chat:vChat,book:vBook,news:vNews,plans:vPlans,services:vServices,me:vMe,xp:vXp,join:vJoin}[r]||vHome;
   if(soft&&r==='team'&&!force)return;
   $('#app').innerHTML=v();if(!soft)window.scrollTo(0,0);
   if(r==='team'&&teamOpen())teamBody();
   if(r==='experts'||r==='call')drawCons();
   if(r==='')drawHomeCons();
   if(r==='chat')startChat();
+  if(r==='book')drawFile();
+  if(r==='news')loadNews();
   if(r==='xp')xpBody();
   if($('#pin1'))$('#pin1').focus();
 }
@@ -230,10 +232,41 @@ const STEPS=[[['Open Pathora','Pathora खोलें'],['On the app or website
  [['Chat, call or video','Chat, Call या Video'],['Talk only inside Pathora: safe and private.','सिर्फ़ Pathora के अंदर बात: सुरक्षित और निजी।']],
  [['Get guidance','मार्गदर्शन पाएँ'],['Clear next steps, PPTs, plans and your report.','साफ़ अगले क़दम, PPT, plan और आपकी report।']],
  [['Rate your expert','Expert को rating दें'],['Your feedback keeps quality high.','आपका feedback quality बनाए रखता है।']]];
+/* ---------- Session / slot booking: अलग page ---------- */
+function vBook(){
+  const head=`<div class="pg"><div class="wrap" style="max-width:860px"><a class="back" href="#">← ${T('Home','होम')}</a><h2>📅 ${T('Book a session','Session Booking')}</h2>
+   <p class="note" style="margin:0 0 14px">${T('Tell us your preferred day, time and how you want to talk (chat, call or video). The team will confirm your slot here and in your chat. To book a paid session with a specific expert, use the 📅 button next to their name.','अपना पसंद का दिन, समय और बात करने का तरीका (Chat, Call या Video) बताएँ। टीम आपका slot यहीं और आपकी Chat में पक्का करेगी। किसी ख़ास expert के साथ paid session के लिए उनके नाम के आगे 📅 बटन दबाएँ।')}</p>`;
+  if(configured&&ready&&!uid)return head+loginBox(T('Please login to book a session.','Session book करने के लिए पहले Login करें।'))+`</div></div>`;
+  if(uid&&mine.intake!==undefined&&!mine.intake?.slotAt&&!mine.intake?.day)chat.fileEd=true;
+  return head+`<div id="cfile"></div></div></div>`;
+}
+/* ---------- नौकरी व खबरें: news.json हर कुछ घंटे में GitHub Action Google News से अपने-आप बनाता है ---------- */
+let news=null,newsF='all';
+const NCAT={all:['All','सभी'],job:['Vacancies','भर्ती'],result:['Results','रिज़ल्ट'],admit:['Admit cards','एडमिट कार्ड'],exam:['Exams','परीक्षा'],edu:['Admissions','एडमिशन']};
+function loadNews(force){
+  if(news&&!force&&Date.now()-news._at<10*60000)return drawNews();
+  fetch('news.json?'+Math.floor(Date.now()/600000)).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{news={...j,_at:Date.now()};drawNews()}).catch(()=>{news=news||{items:[],_at:0,err:1};drawNews()});
+}
+function vNews(){
+  return `<div class="pg"><div class="wrap" style="max-width:860px"><h2>📰 ${T('Jobs & career news','नौकरी व करियर खबरें')}</h2>
+   <p class="note" style="margin:0 0 12px">${T('New vacancies, results, admit cards and exam news, updated automatically from Google News every few hours. Always check the official website before applying.','नई भर्तियाँ, रिज़ल्ट, एडमिट कार्ड और परीक्षा की खबरें, Google News से हर कुछ घंटे में अपने-आप। Apply करने से पहले हमेशा official website ज़रूर देखें।')}</p>
+   <div class="chips" style="margin-bottom:12px">${Object.keys(NCAT).map(k=>`<button class="chip ${newsF===k?'on':''}" data-ncat="${k}">${L(NCAT[k])}</button>`).join('')}</div>
+   <div id="nlist"><p class="m">${T('Loading…','लोड हो रहा है…')}</p></div>
+   <div class="band" style="margin-top:20px"><div><h2>${T('Confused which one to apply for?','कौनसी भर्ती चुनें, उलझन है?')}</h2><div>${T('Ask a Pathora expert or Pathora AI in chat.','Pathora expert या Pathora AI से Chat में पूछें।')}</div></div><a class="btn d" href="#chat">💬 ${T('Ask now','अभी पूछें')}</a></div></div></div>`;
+}
+function drawNews(){
+  const E=$('#nlist');if(!E||!news)return;
+  const it=(news.items||[]).filter(x=>newsF==='all'||x.c===newsF);
+  const ago=d=>{const m=Math.max(1,Math.round((Date.now()-d)/60000));return m<60?m+T(' min ago',' मिनट पहले'):m<1440?Math.round(m/60)+T(' h ago',' घंटे पहले'):Math.round(m/1440)+T(' d ago',' दिन पहले')};
+  const safe=u=>/^https:\/\//.test(String(u||''))?u:'#news';
+  E.innerHTML=it.length?`<div class="nlist">${it.slice(0,60).map(x=>`<a class="panel nitem" href="${esc(safe(x.l))}" target="_blank" rel="noopener noreferrer"><span class="badge">${L(NCAT[x.c]||NCAT.all)}</span><b>${esc(x.t)}</b><span class="m">${esc(x.s||'')}${x.d?' · '+ago(x.d):''}</span></a>`).join('')}</div>`
+   +(news.updated?`<p class="m" style="margin-top:10px">${T('Updated','अपडेट')}: ${ago(news.updated)}</p>`:'')
+   :`<div class="panel empty">${news.err?T('News could not load. Check your internet and try again.','खबरें लोड नहीं हो सकीं। इंटरनेट देखकर फिर कोशिश करें।'):T('No news in this section right now.','इस हिस्से में अभी कोई खबर नहीं है।')}</div>`;
+}
 function vHome(){
   const freeLeft=!mine.chat?.freeUsed,minRate=Math.min(...CATS.map(c=>rate(c[0],'chat')));
-  const circ=[['#enquiry','📝',['Free Enquiry','मुफ़्त Enquiry']],['#services','🧭',['Career Guidance','करियर मार्गदर्शन']],['#experts','👩‍🏫',['Our Experts','हमारे Experts']],['#my','📄',['My Report','मेरी रिपोर्ट']],FREE()?['#experts','🎯',['Life & Personal Growth','जीवन और व्यक्तित्व'],'life']:['#plans','💰',['Recharge','Recharge']]];
-  if(FREE())circ.splice(2,0,circ.pop());
+  const circ=[['#enquiry','📝',['Free Enquiry','मुफ़्त Enquiry']],['#book','📅',['Book Session','Session Booking']],['#services','🧭',['Career Guidance','करियर मार्गदर्शन']],['#experts','👩‍🏫',['Our Experts','हमारे Experts']],['#my','📄',['My Report','मेरी रिपोर्ट']],FREE()?['#experts','🎯',['Life & Personal Growth','जीवन और व्यक्तित्व'],'life']:['#plans','💰',['Recharge','Recharge']]];
+  if(FREE())circ.splice(3,0,circ.pop());
   return `<div class="wrap home">
   <form class="hsearch" id="hsf" role="search"><input class="in" id="hq" type="search" placeholder="${T('Search experts, fields, exams…','Experts, field या exam खोजें…')}"><button type="submit" aria-label="${T('Search','खोजें')}">🔍</button></form>
   <div class="circles">${circ.map(([h,i,t,dp])=>`<a href="${h}" class="circ"${dp?` data-dept="${dp}"`:''}><i>${i}</i><span>${L(t)}</span></a>`).join('')}</div>
@@ -1901,6 +1934,7 @@ document.addEventListener('click',ev=>{
   if(has('gcont')){selfLive();return}
   if(has('book')){bookSess(d.book);return}
   if(has('xfee')){saveXFee();return}
+  if(has('ncat')){newsF=d.ncat;$$('[data-ncat]').forEach(b=>b.classList.toggle('on',b.dataset.ncat===newsF));drawNews();return}
   if(has('tellus')){chat.fileEd=true;location.hash='chat';return}
   if(has('dept')){conQ.f='d:'+d.dept;conQ.q='';location.hash='experts';return}
   if(has('rs')){chat.rs=+d.rs;$$('[data-rs]').forEach(x=>x.classList.toggle('on',+x.dataset.rs<=chat.rs));return}
@@ -1931,7 +1965,7 @@ document.addEventListener('click',ev=>{
   if(has('fpick')){pickCons(d.fpick);return}
   if(has('clive')){toggleLive(d.clive);return}
   if(has('fileed')){chat.fileEd=true;drawFile();$('#cfile')?.scrollIntoView({behavior:'smooth',block:'start'});return}
-  if(has('filecancel')){chat.fileEd=false;drawFile();return}
+  if(has('filecancel')){chat.fileEd=false;if(route()==='book'&&!mine.intake){location.hash='';return}drawFile();return}
   if(has('fdl')){downloadFile();return}
   if(has('rzp')){rzpPay();return}
   if(has('copy')){navigator.clipboard?.writeText(d.copy).then(()=>toast(T('Copied ✓','Copy हो गया ✓')),()=>toast(d.copy));return}
@@ -1964,6 +1998,8 @@ document.addEventListener('submit',ev=>{const id=ev.target.id;
   if(id==='hsf'){const q=$('#hq').value.trim(),f=fieldFromQ(q);conQ.f=f||'all';conQ.q=f?'':q;location.hash='experts'}});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('#ed').classList.contains('on'))closeEd();if(ev.target.id==='cin'&&ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing&&!matchMedia('(pointer:coarse)').matches){ev.preventDefault();sendChat()}});
 document.documentElement.lang=LANG;
+// पहली बार खुलने पर Home (browser पिछला page, जैसे किसी expert की profile, फिर से खोल देता है)
+if(['expert','experts','call','services','me','news','book'].includes(route()))history.replaceState(null,'',location.pathname+location.search);
 staticText();
 render();
 
