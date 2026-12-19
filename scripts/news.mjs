@@ -19,7 +19,7 @@ const Q = [
   ['करियर छात्र युवा', 'hi', 'career'],
   ['scholarship OR internship OR skill course students', 'en', 'career'],
   ['student mental health OR exam stress OR study tips', 'en', 'life'],
-  ['युवा स्वास्थ्य जीवनशैली फिटनेस', 'hi', 'life'],
+  ['छात्र तनाव स्वास्थ्य पढ़ाई', 'hi', 'life'],
 ];
 const feed = (q, hl) => `https://news.google.com/rss/search?q=${encodeURIComponent(q + ' when:7d')}&hl=${hl === 'hi' ? 'hi&gl=IN&ceid=IN:hi' : 'en-IN&gl=IN&ceid=IN:en'}`;
 
@@ -36,6 +36,10 @@ export function parse(xml) {
   }).filter(i => i.t && /^https:\/\//.test(i.l));
 }
 
+// भारत से बाहर की या बेमतलब खबरें हटाओ
+const FOREIGN = /kenya|\bkdf\b|nigeria|ghana|uganda|zambia|tanzania|pakistan|maryland|texas|california|washington|federal|britain|australia|canada/i;
+// default category वाली खबर तभी लो जब वह छात्र / करियर / सेहत से जुड़ी हो
+const RELEVANT = /student|छात्र|विद्यार्थी|career|करियर|exam|परीक्षा|youth|युवा|job|नौकरी|study|पढ़ाई|college|कॉलेज|school|स्कूल|skill|scholarship|छात्रवृत्ति|internship|health|स्वास्थ्य|stress|तनाव|mental|sleep|fitness/i;
 export function cat(t) {
   const x = t.toLowerCase();
   if (/admit card|एडमिट|प्रवेश पत्र|hall ticket/.test(x)) return 'admit';
@@ -60,7 +64,8 @@ async function main() {
   const seen = new Set(), items = [];
   for (const i of all.sort((a, b) => b.d - a.d)) {
     const k = i.t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim().slice(0, 80);
-    const c = cat(i.t) || i.def;
+    if (FOREIGN.test(i.t)) continue;
+    const c = cat(i.t) || (i.def && RELEVANT.test(i.t) ? i.def : '');
     if (!c || seen.has(k)) continue;
     seen.add(k); const { def, ...it } = i; items.push({ ...it, c });
     if (items.length >= 100) break;
