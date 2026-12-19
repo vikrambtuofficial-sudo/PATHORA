@@ -207,7 +207,7 @@ function render(soft,force){
   if(r!=='chat')stopChat();
   if(r!=='team')stopTeamChat();
   if(r!=='xp')stopXp();
-  const v={enquiry:vEnquiry,my:vMy,team:vTeam,experts:vCons,call:vCons,expert:vExpert,chat:vChat,book:vBook,news:vNews,help:vHelp,guides:vGuides,guide:vGuide,n:vNewsItem,stories:vStories,story:vStory,plans:vPlans,services:vServices,me:vMe,xp:vXp,join:vJoin}[r]||vHome;
+  const v={enquiry:vEnquiry,my:vMy,team:vTeam,experts:vCons,call:vCons,expert:vExpert,chat:vChat,book:vBook,news:vNews,help:vHelp,guides:vGuides,guide:vGuide,n:vNewsItem,stories:vStories,story:vStory,plans:vPlans,services:vServices,me:vMe,xp:vXp,join:vJoin,test:vTest}[r]||vHome;
   if(soft&&r==='team'&&!force)return;
   $('#app').innerHTML=v();if(!soft)window.scrollTo(0,0);
   if(r==='team'&&teamOpen())teamBody();
@@ -221,6 +221,7 @@ function render(soft,force){
   if(r==='chat')drawCexp();
   if(r==='news'||r==='n')loadNews();
   if(r==='xp')xpBody();
+  if(r==='test')drawTest();
   if($('#pin1'))$('#pin1').focus();
 }
 addEventListener('hashchange',()=>render());
@@ -451,6 +452,7 @@ function vGuide(){
    <h2 style="margin-top:16px">${esc(L(g.t))}</h2><p class="m" style="margin-top:-6px">${esc(L(g.s))}</p>
    <ul class="gul">${g.b.map(x=>`<li>${esc(L(x))}</li>`).join('')}</ul>
    <p class="note">${T('This is general guidance. Always check the latest official notification for dates and rules.','यह सामान्य जानकारी है। तारीख़ और नियमों के लिए हमेशा नया official notification देखें।')}</p>
+   ${g.id==='stream10'?`<a class="btn y" style="width:100%;margin-top:10px" href="#test">📝 ${T('Take the free 10-question stream test','10 सवालों का मुफ़्त Stream Test दें')}</a>`:''}
    <div class="acts2" style="margin-top:14px"><a class="btn y" href="#experts">💬 ${T('Ask an expert','Expert से पूछें')}</a><a class="btn o" href="#book">📅 ${T('Book a session','Session Booking')}</a></div></div>`;
 }
 /* ---------- प्रेरक कहानियाँ (Home पर नीचे छोटा हिस्सा, #stories) ---------- */
@@ -504,6 +506,121 @@ function vStory(){
    <div class="note">💡 <b>${T('Lesson for you','आपके लिए सीख')}:</b> ${esc(L(g.l))}</div>
    <div class="acts2" style="margin-top:14px"><a class="btn y" href="#experts">💬 ${T('Talk to an expert','Expert से बात करें')}</a><a class="btn o" href="#stories">✨ ${T('More stories','और कहानियाँ')}</a></div></div>`;
 }
+/* ---------- Stream चयन Test (10वीं के बाद), #test ; Expert/टीम चैट से live भेज सकते हैं ---------- */
+const ST_INV='📝 Stream Test';
+const SINFO={
+ M:{c:'#2563eb',n:['Science (Maths): PCM','साइंस (गणित): PCM'],j:['Engineering, computers, defence, architecture, research','इंजीनियरिंग, कंप्यूटर, डिफ़ेंस, आर्किटेक्चर, रिसर्च'],
+  ok:['Comfortable with about 70%+ in both Maths and Science','गणित व विज्ञान दोनों में लगभग 70%+'],w:['Class 11 maths is much harder than Class 10; JEE needs 6–8 hours of study a day','11वीं का गणित 10वीं से काफ़ी कठिन होता है; JEE के लिए रोज़ 6–8 घंटे पढ़ाई']},
+ B:{c:'#16a34a',n:['Science (Bio): PCB','साइंस (बायो): PCB'],j:['Doctor, nursing, pharmacy, biotech, agriculture','डॉक्टर, नर्सिंग, फ़ार्मेसी, बायोटेक, कृषि'],
+  ok:['About 70%+ in Science and a good memory','विज्ञान में लगभग 70%+, याद करने की अच्छी क्षमता'],w:['NEET is very competitive; plan a Plan B (nursing, pharmacy, BSc) early','NEET में बहुत प्रतियोगिता; Plan B (नर्सिंग, फ़ार्मेसी, BSc) पहले से सोचें']},
+ C:{c:'#f59e0b',n:['Commerce','कॉमर्स'],j:['CA, banking, business, BBA, finance','CA, बैंकिंग, बिज़नेस, BBA, फ़ाइनेंस'],
+  ok:['With 60%+ in Maths, take Commerce with Maths','गणित में 60%+ हो तो गणित के साथ कॉमर्स लें'],w:['Maths helps a lot for CA and finance','CA/फ़ाइनेंस के लिए गणित बहुत मदद करता है']},
+ A:{c:'#9333ea',n:['Arts / Humanities','आर्ट्स / ह्यूमैनिटीज़'],j:['IAS-IPS, lawyer, teacher, journalist, design','IAS-IPS, वकील, शिक्षक, पत्रकार, डिज़ाइन'],
+  ok:['Good marks in languages and social science','भाषा और सामाजिक विज्ञान में अच्छे अंक'],w:['Not a stream for weak students: excellent for UPSC, law and design','कमज़ोर बच्चों की स्ट्रीम नहीं: UPSC, क़ानून, डिज़ाइन के लिए बेहतरीन']}};
+const q_=(e,h,o)=>({q:[e,h],o:o.map(([k,oe,oh])=>({k,t:[oe,oh]}))});
+const STQ=[
+ q_('What do you enjoy most in your free time?','खाली समय में आपको सबसे ज़्यादा क्या करना अच्छा लगता है?',[['M','Opening up a mobile or machine to understand it, coding or making games','मोबाइल/मशीन खोलकर समझना, कोडिंग या गेम बनाना'],['B','Reading about plants, animals or the human body','पेड़-पौधे, जानवर या मानव शरीर के बारे में पढ़ना'],['A','Reading stories and books, debating, drawing or music','कहानी-किताबें पढ़ना, बहस करना, ड्रॉइंग या संगीत'],['C','Keeping money accounts, helping in a shop or business','पैसों का हिसाब, दुकान/बिज़नेस में हाथ बँटाना']]),
+ q_('Which subject did you like most and find easy in Class 10?','10वीं में कौन-सा विषय सबसे पसंद और आसान लगा?',[['B','The biology / chemistry part of science','विज्ञान का जीव-विज्ञान/रसायन वाला भाग'],['M','Maths','गणित'],['C','Economics in social science, and everyday money sums','सामाजिक विज्ञान में अर्थशास्त्र, और रोज़ के हिसाब वाले सवाल'],['A','History, political science, Hindi / English','इतिहास, राजनीति विज्ञान, हिंदी/अंग्रेज़ी']]),
+ q_('Sitting 1–2 hours to solve long, hard maths problems…','गणित के लंबे, कठिन सवाल 1–2 घंटे बैठकर हल करना…',[['A','I prefer to stay away from maths','मुझे गणित से दूर रहना पसंद है'],['M','Is fun, I like the challenge','मज़ा आता है, चुनौती अच्छी लगती है'],['C','I like percentage, interest, profit-loss sums','प्रतिशत, ब्याज, लाभ-हानि वाले सवाल पसंद हैं'],['B','Is okay, but I prefer subjects I understand and remember','ठीक है, पर समझकर याद करने वाले विषय ज़्यादा पसंद']]),
+ q_('How do you see yourself 10–12 years from now?','10–12 साल बाद आप खुद को किस रूप में देखते हैं?',[['C','CA, bank officer, business owner or manager','CA, बैंक अधिकारी, बिज़नेस मालिक या मैनेजर'],['A','IAS/IPS, lawyer, teacher, journalist or designer','IAS/IPS, वकील, शिक्षक, पत्रकार या डिज़ाइनर'],['M','Engineer, software developer, pilot or army officer','इंजीनियर, सॉफ़्टवेयर डेवलपर, पायलट या आर्मी ऑफ़िसर'],['B','Doctor, nurse, pharmacist or scientist','डॉक्टर, नर्स, फ़ार्मासिस्ट या वैज्ञानिक']]),
+ q_('What do you watch most on YouTube / TV?','यूट्यूब/टीवी पर आप सबसे ज़्यादा क्या देखते हैं?',[['B','Health, nature and animal documentaries','स्वास्थ्य, प्रकृति, जानवरों की डॉक्यूमेंट्री'],['M','Gadgets, rockets / space, technology','गैजेट, रॉकेट/स्पेस, टेक्नोलॉजी'],['A','News, history, films, art','समाचार, इतिहास, फ़िल्में, कला'],['C','Share market, business, startup stories','शेयर बाज़ार, बिज़नेस, स्टार्टअप की कहानियाँ']]),
+ q_('Which job would you take in a school project?','स्कूल प्रोजेक्ट में आप कौन-सा काम लेना चाहेंगे?',[['C','Running a fair stall and keeping the cost-income account','मेले का स्टॉल चलाना, खर्च-कमाई का हिसाब रखना'],['A','A speech, play, poster or writing an article','भाषण, नाटक, पोस्टर या लेख लिखना'],['B','Lab experiments, growing plants, a model of the body','लैब प्रयोग, पौधे उगाना, शरीर का मॉडल'],['M','Making a circuit, robot or machine model','सर्किट, रोबोट या मशीन का मॉडल बनाना']]),
+ q_('Which way of studying suits you best?','पढ़ाई का कौन-सा तरीका आपको सबसे ठीक लगता है?',[['M','Understanding formulas and logic to solve problems','फ़ॉर्मूले और लॉजिक समझकर सवाल हल करना'],['B','Remembering many names, diagrams and processes','बहुत सारे नाम, चित्र, प्रक्रियाएँ याद रखना'],['A','Writing my own opinion, arguments and ideas','अपनी राय, तर्क और विचार लिखना'],['C','Learning rules, laws and ways of accounting','नियम-क़ानून और हिसाब के तरीके सीखना']]),
+ q_('Which long preparation are you ready for?','लंबी तैयारी के लिए आप किसके लिए तैयार हैं?',[['C','A professional course like CA Foundation along with Class 12','12वीं के साथ CA फ़ाउंडेशन जैसा प्रोफ़ेशनल कोर्स'],['M','2 years of coaching for an exam like JEE','2 साल JEE जैसी परीक्षा की कोचिंग'],['A','Preparing for govt jobs / UPSC along with graduation','ग्रेजुएशन के साथ सरकारी नौकरी/UPSC की तैयारी'],['B','Steady NEET preparation, then 5.5 years of study','NEET की लगातार तैयारी, फिर 5.5 साल की पढ़ाई']]),
+ q_('How would you like to help someone?','किसी की मदद आप किस तरह करना पसंद करेंगे?',[['B','By caring for a sick or injured person','बीमार या घायल की देखभाल करके'],['A','By speaking up for their rights or teaching them','उसके हक़ के लिए बोलकर या उसे पढ़ाकर'],['C','By advising them to save money or grow their business','पैसे बचाने/कारोबार बढ़ाने की सलाह देकर'],['M','By fixing a broken thing or making an app / method for it','टूटी चीज़ ठीक करके या उसके लिए ऐप/तरीका बनाकर']]),
+ q_('What is usually your role in a group of friends?','दोस्तों के ग्रुप में आपकी भूमिका अक्सर क्या होती है?',[['M','The one who finds the technical solution','समस्या का तकनीकी हल निकालने वाला'],['C','The one who handles accounts and planning','हिसाब और प्लानिंग संभालने वाला'],['A','The one who explains and leads','बोलकर समझाने वाला, लीडर'],['B','The one who observes carefully, careful and patient','ध्यान से देखने वाला, सावधान और धैर्यवान']])];
+const ST_FAQ=[[['Does only Science make a good career?','क्या साइंस लेने से ही अच्छा करियर बनता है?'],['No. In the 2024 UPSC selections 29% were from humanities, and commerce graduates\' employability in 2026 was 62.8%, above science (61%). The right stream is the one the child can stick with and work hard in.','नहीं। 2024 के UPSC चयन में 29% उम्मीदवार ह्यूमैनिटीज़ से थे, और कॉमर्स ग्रेजुएट की रोज़गार-योग्यता 2026 में 62.8% रही, जो साइंस (61%) से ज़्यादा है। सही स्ट्रीम वही है जिसमें बच्चा टिक कर मेहनत कर सके।']],
+ [['My child says friends are taking Science, so they will too?','बच्चा कहता है दोस्त साइंस ले रहे हैं, तो वह भी लेगा?'],['Most children who fall behind in Class 11 chose the stream because of friends. Show the test score and the child\'s goal, and let them decide.','दोस्तों की वजह से चुनी स्ट्रीम में 11वीं में सबसे ज़्यादा बच्चे पिछड़ते हैं। टेस्ट के अंक और बच्चे का लक्ष्य दिखाकर उसे खुद फ़ैसला करने दें।']],
+ [['Can the stream be changed later?','क्या बाद में स्ट्रीम बदली जा सकती है?'],['Yes. A science student can do commerce / arts courses (BCom, BA, BBA, LLB) after Class 12. But an arts / commerce student cannot later become an engineer or doctor, so decide on science carefully.','हाँ। साइंस वाला 12वीं के बाद कॉमर्स/आर्ट्स के कोर्स (BCom, BA, BBA, LLB) कर सकता है। पर आर्ट्स/कॉमर्स वाला बाद में इंजीनियरिंग या डॉक्टर नहीं बन सकता, इसलिए साइंस का फ़ैसला सोच-समझकर लें।']],
+ [['How accurate is this test?','यह टेस्ट कितना पक्का है?'],['It is a simple tool to know interest, not a psychological exam. Read the result together with marks, the child\'s wish and the family\'s situation.','यह रुचि जानने का सरल टूल है, मनोवैज्ञानिक परीक्षा नहीं। इसके नतीजे को अंक, बच्चे की इच्छा और परिवार की स्थिति के साथ मिलाकर देखें।']]];
+const KH=['क','ख','ग','घ'];
+let tst={step:'intro',i:0,ans:[],m:'',s:'',inv:false,sent:false};
+const stLast=()=>{try{return JSON.parse(localStorage.getItem('pStream')||'null')}catch(e){return null}};
+function stScore(ans){const sc={M:0,B:0,C:0,A:0};ans.forEach((a,i)=>{const o=STQ[i]?.o[a];if(o)sc[o.k]++});return sc}
+function stRead(sc){
+  const N=STQ.length,ar=Object.entries(sc).sort((a,b)=>b[1]-a[1]),[k1,n1]=ar[0],[k2,n2]=ar[1],strong=Math.ceil(N/2);
+  if(n1>=strong)return {top:k1,ks:[k1],t:T(`Strong sign: ${L(SINFO[k1].n)} (${n1} of ${N} answers).`,`मज़बूत संकेत: ${L(SINFO[k1].n)} (${N} में से ${n1} जवाब)।`)};
+  if(sc.M>=3&&sc.M<=4&&sc.B>=3&&sc.B<=4)return {top:'MB',ks:['M','B'],t:T('Maths and Bio are both 3–4: consider PCMB (Maths + Bio). Both paths stay open, but the study load is higher.','M और B दोनों 3–4: PCMB (गणित + बायो) पर विचार करें। दोनों रास्ते खुले रहते हैं, पर पढ़ाई का बोझ ज़्यादा।')};
+  if(n1===n2)return {top:k1+k2,ks:[k1,k2],t:T(`Two streams are equal (${L(SINFO[k1].n)} and ${L(SINFO[k2].n)}): decide with Class 10 marks and the child's goal.`,`दो स्ट्रीम बराबर (${L(SINFO[k1].n)} और ${L(SINFO[k2].n)}): 10वीं के अंकों और बच्चे के लक्ष्य से तय करें।`)};
+  if(n1<=3)return {top:'X',ks:[k1],t:T('The scores are scattered: let the child meet 2–3 people from different careers, then take the test again.','अंक बिखरे हुए हैं: बच्चे को 2–3 करियर के लोगों से मिलवाएँ, फिर दोबारा टेस्ट लें।')};
+  return {top:k1,ks:[k1],t:T(`Leaning towards ${L(SINFO[k1].n)}. Check it with Class 10 marks.`,`झुकाव ${L(SINFO[k1].n)} की तरफ़ है। 10वीं के अंकों से मिलाकर देखें।`)};
+}
+function stMarks(k,m,s){
+  if(m===''&&s==='')return '';m=+m;s=+s;
+  const good=k==='M'?(m>=70&&s>=70):k==='B'?s>=70:k==='C'?true:true;
+  const extra=k==='C'&&m>=60?T(' Take Commerce with Maths.',' गणित के साथ कॉमर्स लें।'):'';
+  return good?`✅ ${T('Your marks suit this stream.','आपके अंक इस स्ट्रीम के लिए ठीक हैं।')}${extra}`:`⚠️ ${T('This stream usually needs','इस स्ट्रीम के लिए आमतौर पर')}: ${L(SINFO[k].ok)}. ${T('It will need extra effort: talk to an expert.','ज़्यादा मेहनत लगेगी: expert से बात करें।')}`;
+}
+function stMsg(r){
+  const sc=stScore(r.ans),rd=stRead(sc),ks=rd.ks.map(k=>L(SINFO[k].n)).join(' + ');
+  return [`📊 ${T('Stream Test result','Stream Test नतीजा')}: ${ks}`,
+   `M ${sc.M} · B ${sc.B} · C ${sc.C} · A ${sc.A}`,
+   (r.m!==''||r.s!=='')?`${T('Class 10','10वीं')}: ${T('Maths','गणित')} ${r.m||'—'}% · ${T('Science','विज्ञान')} ${r.s||'—'}%`:'',
+   `${T('Answers','जवाब')}: ${r.ans.map(a=>KH[a]).join(' ')}`,rd.t].filter(Boolean).join('\n').slice(0,1000);
+}
+const stCanSend=()=>!!(uid&&mine.chat&&chatActive(mine.chat));
+async function stSend(r){
+  if(!stCanSend())return toast(T('Open a chat session to send the result to your expert','नतीजा expert को भेजने के लिए चैट सेशन चालू करें'),3500);
+  try{await pushMsg(uid,'s',stMsg(r));tst.sent=true;toast(T('Result sent to your expert ✓','नतीजा आपके expert को भेज दिया ✓'));drawTest()}
+  catch(e){toast(T('Could not send. Is your session open?','नहीं भेज सके। क्या आपका सेशन चालू है?'),3500)}
+}
+function vTest(){return `<div class="wrap pg st" style="max-width:640px"><a class="back" href="#">← ${T('Home','होम')}</a><div id="stbox"></div></div>`}
+function drawTest(){
+  const B=$('#stbox');if(!B)return;const N=STQ.length;
+  if(tst.step==='q'){
+    const q=STQ[tst.i],cur=tst.ans[tst.i];
+    B.innerHTML=`<div class="stbar"><span>${T('Question','सवाल')} ${tst.i+1}/${N}</span><i style="width:${Math.round(tst.i/N*100)}%"></i></div>
+     <h2 class="stq">${esc(L(q.q))}</h2><div class="stopts">${q.o.map((o,j)=>`<button class="stopt${cur===j?' on':''}" data-st="o${j}"><b>${KH[j]}</b><span>${esc(L(o.t))}</span></button>`).join('')}</div>
+     <div class="acts2" style="margin-top:14px">${tst.i?`<button class="btn s o" data-st="back">← ${T('Previous','पिछला')}</button>`:''}<button class="btn s o" data-st="quit">✕ ${T('Stop','रोकें')}</button></div>
+     <p class="note">${T('Choose what you really like, not what "should" look good.','जो सच में पसंद है वह चुनें, जो "अच्छा लगना चाहिए" वह नहीं।')}</p>`;return;
+  }
+  if(tst.step==='marks'){
+    B.innerHTML=`<div class="stbar"><span>${T('Almost done','बस हो गया')}</span><i style="width:100%"></i></div><h2 class="stq">${T('Class 10 marks (optional)','10वीं के अंक (ज़रूरी नहीं)')}</h2>
+     <div class="form"><div><label class="f" for="st-m">${T('Maths %','गणित %')}</label><input class="in" id="st-m" inputmode="numeric" maxlength="3" value="${esc(tst.m)}"></div>
+     <div><label class="f" for="st-s">${T('Science %','विज्ञान %')}</label><input class="in" id="st-s" inputmode="numeric" maxlength="3" value="${esc(tst.s)}"></div></div>
+     <div class="acts2" style="margin-top:14px"><button class="btn y" data-st="res">✅ ${T('See result','नतीजा देखें')}</button><button class="btn s o" data-st="skip">${T('Skip','छोड़ें')}</button></div>`;return;
+  }
+  if(tst.step==='res'){
+    const r=stLast()||{ans:tst.ans,m:tst.m,s:tst.s},sc=stScore(r.ans),rd=stRead(sc),k=rd.ks[0],I=SINFO[k],mx=Math.max(1,...Object.values(sc));
+    B.innerHTML=`<div class="stres" style="--c:${I.c}"><small>${T('Your stream','आपकी स्ट्रीम')}</small><h2>${rd.ks.map(x=>esc(L(SINFO[x].n))).join(' + ')}</h2><p>${esc(L(I.j))}</p></div>
+     <p class="stread">${esc(rd.t)}</p>
+     <div class="stbars">${Object.keys(SINFO).map(x=>`<div><span>${esc(L(SINFO[x].n))}</span><i><em style="width:${sc[x]/mx*100}%;background:${SINFO[x].c}"></em></i><b>${sc[x]}</b></div>`).join('')}</div>
+     ${rd.ks.map(x=>`<div class="panel sttip"><b>${esc(L(SINFO[x].n))}</b><div>📘 ${esc(L(SINFO[x].ok))}</div><div>⚠️ ${esc(L(SINFO[x].w))}</div>${stMarks(x,r.m??'',r.s??'')?`<div class="stmk">${stMarks(x,r.m??'',r.s??'')}</div>`:''}</div>`).join('')}
+     ${tst.sent?`<p class="stok">✅ ${T('Sent to your expert in chat','चैट में आपके expert को भेज दिया')}</p>`:stCanSend()?`<button class="btn y" style="width:100%;margin:6px 0" data-st="send">📤 ${T('Send result to my expert','नतीजा मेरे expert को भेजें')}</button>`:''}
+     <div class="acts2" style="margin-top:10px">${tst.sent||stCanSend()?`<a class="btn o" href="#chat">💬 ${T('Back to chat','चैट पर वापस')}</a>`:`<a class="btn y" href="#experts">💬 ${T('Talk to an expert','Expert से बात करें')}</a><a class="btn o" href="#book">📅 ${T('Book a session','Session Booking')}</a>`}<button class="btn s o" data-st="again">🔁 ${T('Take again','दोबारा दें')}</button></div>
+     <details class="panel stfaq"><summary><b>👨‍👩‍👧 ${T('Parents often ask','पेरेंट्स अक्सर पूछते हैं')}</b></summary>${ST_FAQ.map(([q,a])=>`<p><b>${esc(L(q))}</b><br>${esc(L(a))}</p>`).join('')}</details>
+     <p class="note">${T('This is a guidance tool; the final decision belongs to the family.','यह मार्गदर्शन टूल है, अंतिम फ़ैसला परिवार का है।')}</p>`;return;
+  }
+  const last=stLast();
+  B.innerHTML=`<div class="stint"><img src="${UI('right-direction')}" alt=""><div><small>${T('FREE · 10 questions · 10 min','मुफ़्त · 10 सवाल · 10 मिनट')}</small><h2>${T('Which stream after Class 10?','10वीं के बाद कौन-सी स्ट्रीम?')}</h2></div></div>
+   <div class="stfour">${Object.values(SINFO).map(I=>`<div style="--c:${I.c}"><b>${esc(L(I.n))}</b><span>${esc(L(I.j))}</span></div>`).join('')}</div>
+   <ul class="gul"><li>${T('Pick one option in each question.','हर सवाल में एक विकल्प चुनें।')}</li><li>${T('The child answers honestly, parents do not tell the answers.','बच्चा खुद, ईमानदारी से जवाब दे, माता-पिता बीच में न बताएँ।')}</li></ul>
+   <button class="btn y" style="width:100%;font-size:18px" data-st="start">▶️ ${T('Start the test','टेस्ट शुरू करें')}</button>
+   ${last?`<button class="btn s o" style="width:100%;margin-top:10px" data-st="last">📊 ${T('See my last result','मेरा पिछला नतीजा देखें')}</button>`:''}`;
+}
+function stClick(a){
+  const N=STQ.length;
+  if(a==='start'||a==='again'){tst={step:'q',i:0,ans:[],m:'',s:'',inv:a==='again'&&tst.inv,sent:false};if(location.hash!=='#test')location.hash='test';else drawTest();scrollTo(0,0);return}
+  if(a==='last'){tst.step='res';drawTest();return}
+  if(a==='quit'){tst.step='intro';drawTest();return}
+  if(a==='back'){if(tst.i)tst.i--;drawTest();return}
+  if(a[0]==='o'){tst.ans[tst.i]=+a.slice(1);drawTest();setTimeout(()=>{if(tst.i<N-1)tst.i++;else tst.step='marks';drawTest();scrollTo(0,0)},220);return}
+  if(a==='res'||a==='skip'){
+    const cl=v=>{v=String(v||'').replace(/\D/g,'');return v===''?'':String(Math.min(100,+v))};
+    tst.m=a==='skip'?'':cl($('#st-m')?.value);tst.s=a==='skip'?'':cl($('#st-s')?.value);
+    const r={ans:tst.ans.slice(0,N),m:tst.m,s:tst.s,at:Date.now()};localStorage.setItem('pStream',JSON.stringify(r));
+    tst.step='res';tst.sent=false;drawTest();scrollTo(0,0);if(tst.inv&&stCanSend())stSend(r);return}
+  if(a==='send'){const r=stLast();if(r)stSend(r);return}
+  if(a==='inv'){tst.inv=true;tst={...tst,step:'q',i:0,ans:[],sent:false};location.hash='test';return}
+  if(a==='push'){stInvite();return}
+}
+async function stInvite(){
+  const side=route()==='xp'?'e':'t',cid=side==='e'?xp.cid:team.cid;if(!cid)return;
+  if(side==='e'){const c=(xp.inbox||[]).find(x=>x.id===cid)||{};if(!isOpen(c)&&!c.live)return toast(T('This student has no open session.','इस छात्र का कोई सेशन चालू नहीं है।'))}
+  try{await pushMsg(cid,side,`${ST_INV}: ${T('Which stream after Class 10? Please take this 10-question test now; your result will come to me here.','10वीं के बाद कौन-सी स्ट्रीम? कृपया अभी यह 10 सवालों का टेस्ट दें, नतीजा यहीं मेरे पास आ जाएगा।')}`);toast(T('Test sent ✓ The result will appear in this chat.','Test भेज दिया ✓ नतीजा इसी चैट में आएगा।'),3500)}
+  catch(e){toast(T('Not sent, try again','नहीं गया, फिर कोशिश करें'))}
+}
+
 function vHome(){
   const circ=[['#enquiry','📝',['Free Enquiry','मुफ़्त Enquiry']],['#book','📅',['Book Session','Session Booking']],['#services','🧭',['Career Guidance','करियर मार्गदर्शन']],['#experts','🎯',['Personal Development & Life Growth','व्यक्तित्व विकास और जीवन'],'life'],['#experts','👩‍🏫',['Our Experts','हमारे Experts']],['#my','📄',['My Report','मेरी रिपोर्ट']]];
   return `<div class="wrap home">
@@ -511,6 +628,7 @@ function vHome(){
   <div class="circles">${circ.map(([h,i,t,dp])=>`<a href="${h}" class="circ"${dp?` data-dept="${dp}"`:''}><i>${i}</i><span>${L(t)}</span></a>`).join('')}</div>
   <button class="hero" data-tellus><span><small>${FREE()||!mine.chat?.freeUsed?T('FREE','मुफ़्त'):''}</small><b>${T('Tell us your problem','अपनी समस्या बताएँ')}</b><em>${T('We will find the right expert for you','हम आपके लिए सही expert ढूँढेंगे')} →</em></span><img src="${UI('questions')}" alt=""></button>
   <div id="hsess"></div>
+  <a class="stban" href="#test"><img src="${UI('right-direction')}" alt=""><span><small>${T('FREE TEST','मुफ़्त TEST')}</small><b>${T('Which stream after Class 10?','10वीं के बाद कौन-सी स्ट्रीम?')}</b><em>${T('10 questions · result at once','10 सवाल · तुरंत नतीजा')} →</em></span></a>
   <div class="shead"><h2>${T('Our experts','हमारे Experts')}</h2><a href="#experts">${T('View all','सभी देखें')}</a></div>
   <div class="hscroll" id="hcons"></div>
   <div class="shead"><h2>${T('Categories','Categories')}</h2><a href="#experts">${T('All experts','सभी Experts')}</a></div>
@@ -570,7 +688,7 @@ function vMe(){
   <div class="sec">${T('EXPLORE','EXPLORE')}</div><div class="list2">
    ${row('#experts','💬',T('Chat with experts','Experts से Chat'))}${row('#call','📞',T('Call with experts','Experts से Call'))}${row('#','🏠',T('Home','होम'))}
    ${row('#services','🧭',T('Free services','मुफ़्त सेवाएँ'))}${row('#book','📅',T('Book a session','Session Booking'))}${row('#enquiry','📝',T('Free enquiry','मुफ़्त Enquiry'))}
-   ${row('#guides','📚',T('Career guides','Career Guides'))}${row('#news','📰',T('Latest news','ताज़ा खबरें'))}${row('#stories','✨',T('Inspiring stories','प्रेरक कहानियाँ'))}
+   ${row('#test','📝',T('Stream test (after 10th)','Stream Test (10वीं के बाद)'))}${row('#guides','📚',T('Career guides','Career Guides'))}${row('#news','📰',T('Latest news','ताज़ा खबरें'))}${row('#stories','✨',T('Inspiring stories','प्रेरक कहानियाँ'))}
    ${FREE()?'':row('#plans','💳',T('Prices & wallet','दाम और Wallet'))}</div>
   <div class="sec">${T('ACCOUNT','ACCOUNT')}</div><div class="list2">
    ${row('#help','🎧',T('Help & support','मदद और Support'))}
@@ -1375,7 +1493,7 @@ function drawMsgs(side){
   const near=!M._init||M.scrollHeight-M.scrollTop-M.clientHeight<120;let day='';
   M.innerHTML=arr.map(m=>{
     const dt=new Date(m.at||0),d=dt.toLocaleDateString(LOC(),{day:'numeric',month:'short'}),dh=d!==day?(day=d,`<div class="day">${d}</div>`):'',my=m.by===side;
-    return dh+`<div class="bub ${my?'me':'them'}${m.by==='ai'?' aib':''}">${whoLbl(m,my,side)}${m.file&&okUrl(m.file.u)?fileCard(m.file)+(m.t.includes('\n')?`<div style="margin-top:6px">${linkify(m.t.slice(m.t.indexOf('\n')+1))}</div>`:''):linkify(m.t)}<small>${dt.toLocaleTimeString(LOC(),{hour:'numeric',minute:'2-digit'})}</small></div>`}).join('');
+    return dh+`<div class="bub ${my?'me':'them'}${m.by==='ai'?' aib':''}">${whoLbl(m,my,side)}${m.file&&okUrl(m.file.u)?fileCard(m.file)+(m.t.includes('\n')?`<div style="margin-top:6px">${linkify(m.t.slice(m.t.indexOf('\n')+1))}</div>`:''):linkify(m.t)}${side==='s'&&(m.by==='t'||m.by==='e')&&String(m.t).startsWith(ST_INV)?`<button class="btn y stinv" data-st="inv">📝 ${T('Start the test','टेस्ट शुरू करें')}</button>`:''}<small>${dt.toLocaleTimeString(LOC(),{hour:'numeric',minute:'2-digit'})}</small></div>`}).join('');
   if(side==='s'&&aiBusy)M.innerHTML+=`<div class="bub them aib"><b class="who2">🤖 Pathora AI</b><span class="dots">${T('typing','लिख रहा है')}…</span></div>`;
   if(near||aiBusy){M.scrollTop=M.scrollHeight;M._init=1}
 }
@@ -1765,6 +1883,7 @@ function drawXHead(){
   H.innerHTML=`<button class="x" data-xback aria-label="${T('Back','वापस')}">←</button>
    <div style="flex:1;min-width:140px"><b>${esc(String(c.name||T('Student','छात्र')).split(/\s+/)[0])}</b><div class="m">${sessTag(c)}</div></div>
    <button class="btn s o" data-sfile>📎 ${T('Send PPT / file','PPT / File भेजें')}</button>
+   <button class="btn s o" data-st="push">📝 ${T('Send Stream Test','Stream Test भेजें')}</button>
    ${c.sessKind==='sess'&&isOpen(c)?`<div style="flex-basis:100%"></div><div class="panel bookcard" style="flex-basis:100%;margin:6px 0"><b>📅 ${T('Booked session','Booked सेशन')}: ${+c.sessMin||30} ${T('min','मिनट')} · ${rupee(+c.sessFee||0)} ${T('paid by the student','छात्र ने pay किया')}</b>
     <div class="acts2" style="margin-top:8px">${c.sessGo?`<span class="m">🟢 ${T('Running','चल रहा है')} · ⏳ <b data-left="${c.sessGo+(+c.sessMin||30)*60000}"></b></span>`:`<button class="btn s y" data-xgo>▶️ ${T('Start session now','सेशन अभी शुरू करें')}</button>`}<button class="btn s ok" data-vcall>📹 ${T('Video call in app','App में Video call')}</button><button class="btn s o" data-xslot>🕒 ${T('Set time / meeting link','समय / Meeting link')}</button></div>
     ${(()=>{const bk=(xp.cbooks||[]).find(x=>x.at===c.sessAt)||{};return bk.slotAt||bk.link?`<div class="m" style="margin-top:6px">${bk.slotAt?'🕒 '+fmtDT(bk.slotAt):''} ${okMeet(bk.link)?'· 🔗 '+esc(new URL(bk.link).hostname):''}</div>`:''})()}
@@ -1926,6 +2045,7 @@ function drawConvHead(){
    ${c.live?'':c.open?`<button class="btn s y" data-sclose>✅ ${T('End session','सेशन पूरा करें')}</button>`:`<button class="btn s o" data-sopen>🔓 ${T('Open session (no payment)','सेशन खोलें (बिना payment)')}</button>`}
    <button class="btn s o" data-svc2>📹 ${T('Send video link','Video link भेजें')}</button>
    <button class="btn s o" data-sfile>📎 ${T('Send PPT / file','PPT / File भेजें')}</button>
+   <button class="btn s o" data-st="push">📝 ${T('Send Stream Test','Stream Test भेजें')}</button>
    <span class="acts2"><select class="in s" id="as-cons" style="width:auto;padding:6px 10px"><option value="">👩‍🏫 ${T('Expert: none','Expert: कोई नहीं')}</option>${consActive().map(x=>`<option value="${esc(x.id)}" ${c.consId===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select><button class="btn s o" data-assign>${T('Assign','सौंपें')}</button></span>
    ${ph?`<a class="btn s o" href="tel:+91${esc(ph)}">📞 Call</a><a class="btn s o" href="https://wa.me/91${esc(ph)}" target="_blank" rel="noopener">WhatsApp</a>`:''}${row?`<button class="btn s o" data-open="${esc(row.id)}">Enquiry</button>`:''}
    <div style="flex-basis:100%"></div>${c.live?liveBar(c,w,'t')+`<span class="m">${T('Student has paid for','छात्र ने भुगतान किया')} ${c.paidMin||0} ${T('min','मिनट')}</span>`:live}`;
@@ -2196,6 +2316,7 @@ document.addEventListener('click',ev=>{
   if(t.id==='ed'){closeEd();return}
   if(t.closest('[data-login]')){login();return}
   if(t.closest('[data-logout]')){logout();return}
+  {const st=t.closest('[data-st]');if(st){stClick(st.dataset.st);return}}
   if(t.closest('[data-sback]')){ev.preventDefault();location.hash=backHash||'';return}
   const b=t.closest('button[data-lang],[data-spk],[data-nlg],[data-install],[data-oldchat],[data-delchat],[data-aigo],[data-vcall],[data-vend],[data-vmic],[data-vcam],[data-vjoin],[data-xgo],[data-xslot],[data-gcont],[data-book],[data-xfee],[data-tellus],[data-dept],[data-rs],[data-jf],[data-jedit],[data-ast],[data-aok],[data-sfile],[data-xconv],[data-xback],[data-xstart],[data-xend],[data-xlive],[data-assign],[data-hf],[data-callgo],[data-ccall],[data-uncons],[data-lreq],[data-lcancel],[data-lend],[data-tlend],[data-tlive],[data-topup],[data-gcat],[data-gtopic],[data-gkind],[data-gfree],[data-gplan],[data-pcat],[data-sclose],[data-sopen],[data-svc2],[data-unpref],[data-jitsi],[data-tchat],[data-tab],[data-conv],[data-convback],[data-cf],[data-cchat],[data-cedit],[data-cfield],[data-csave],[data-cdel],[data-plan],[data-copy],[data-rzp],[data-fpick],[data-clive],[data-fileed],[data-filecancel],[data-fdl],[data-pact],[data-prej],[data-subsre],[data-sset],[data-notify],[data-quick],[data-svc],[data-pick],[data-int],[data-print],[data-reload],[data-f],[data-open],[data-close],[data-save]');if(!b)return;
   const d=b.dataset,has=k=>k in d;
