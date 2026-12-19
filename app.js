@@ -118,7 +118,7 @@ if(configured){
   const app=fbApp=initializeApp(firebaseConfig);
   // App Check: Firebase AI Logic पर App Check enforce हो तो token ज़रूरी है, वरना AI "App Check token is invalid" देता है
   if(firebaseConfig.appCheckKey)appCheckReady=import('https://www.gstatic.com/firebasejs/13.5.1/firebase-app-check.js')
-    .then(m=>m.initializeAppCheck(app,{provider:new m.ReCaptchaV3Provider(firebaseConfig.appCheckKey),isTokenAutoRefreshEnabled:true}))
+    .then(m=>m.initializeAppCheck(app,{provider:firebaseConfig.appCheckEnterprise?new m.ReCaptchaEnterpriseProvider(firebaseConfig.appCheckKey):new m.ReCaptchaV3Provider(firebaseConfig.appCheckKey),isTokenAutoRefreshEnabled:true}))
     .catch(e=>console.warn('App Check',e));
   auth=getAuth(app);auth.languageCode=LANG;
   db=makeDb(getFirestore(app));

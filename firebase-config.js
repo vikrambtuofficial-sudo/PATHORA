@@ -7,5 +7,7 @@ export const firebaseConfig = {
   messagingSenderId: "18492793635",
   appId: "1:18492793635:web:1fc08bcaa522909d8f6296",
   // App Check (reCAPTCHA v3) की "site key" यहाँ डालें, तभी AI चलेगा अगर App Check में AI Logic enforce है (SETUP.md देखें)
-  appCheckKey: "6LcvD0wuAAAAALX--BWHhTAQobDvURDsoLkYwj3o"
+  appCheckKey: "6LcvD0wuAAAAALX--BWHhTAQobDvURDsoLkYwj3o",
+  // Fraud Defense (reCAPTCHA Enterprise) की key हो तो true करें
+  appCheckEnterprise: false
 };
