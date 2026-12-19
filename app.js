@@ -80,7 +80,7 @@ const linkify=t=>esc(t).replace(/https?:\/\/[^\s<]+/g,u=>!u.startsWith('https://
 const httpsOk=u=>/^https:\/\/\S+$/.test(u||'');
 const digits=v=>String(v||'').replace(/\D/g,'').slice(-10);
 
-let appCheckReady=Promise.resolve(),fbApp=null,db=null,uid=null,me=null,isTeam=false,ready=false,myX=null;
+let appCheck=null,appCheckReady=Promise.resolve(),fbApp=null,db=null,uid=null,me=null,isTeam=false,ready=false,myX=null;
 let mine={enq:undefined,rep:undefined,chat:null,sub:null,pay:null,wallet:undefined,intake:undefined},subbed=[];
 let reviews={},sessN={},sessMine=new Set(),site={},cons=null,chat={msgs:null,unsub:null,draft:'',sel:{cat:'',topic:'',kind:'',amt:0,cons:null,want:''}},conQ={f:'all',q:''},planSel=-1;
 let team={rows:null,err:null,filter:'all',q:'',tab:'enq',inbox:null,inUnsub:null,cid:null,cmsgs:null,cUnsub:null,wUnsub:null,cwallet:undefined,subs:null,pays:null};
@@ -105,7 +105,7 @@ function makeDb(fs){return {
     getLast:async(field,n)=>{const q=await getDocs(query(c,orderBy(field),limitToLast(n)));return {docs:q.docs.map(wrap)}}}}
 }}
 
-function toast(t){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),2600)}
+function toast(t,ms){const e=$('#toast');e.textContent=t;e.classList.add('on');clearTimeout(e._t);e._t=setTimeout(()=>e.classList.remove('on'),ms||2600)}
 function fmtD(ms){if(!ms)return'—';const d=new Date(ms);return d.toLocaleDateString(LOC(),{day:'numeric',month:'short',year:'numeric'})}
 function fmtDT(v){if(!v)return'—';const d=new Date(v);if(isNaN(d))return esc(v);return d.toLocaleString(LOC(),{day:'numeric',month:'short',hour:'numeric',minute:'2-digit'})}
 function lines(t){return String(t||'').split('\n').map(s=>s.trim()).filter(Boolean)}
@@ -118,7 +118,7 @@ if(configured){
   const app=fbApp=initializeApp(firebaseConfig);
   // App Check: Firebase AI Logic पर App Check enforce हो तो token ज़रूरी है, वरना AI "App Check token is invalid" देता है
   if(firebaseConfig.appCheckKey)appCheckReady=import('https://www.gstatic.com/firebasejs/13.5.1/firebase-app-check.js')
-    .then(m=>m.initializeAppCheck(app,{provider:firebaseConfig.appCheckEnterprise?new m.ReCaptchaEnterpriseProvider(firebaseConfig.appCheckKey):new m.ReCaptchaV3Provider(firebaseConfig.appCheckKey),isTokenAutoRefreshEnabled:true}))
+    .then(m=>appCheck={m,ac:m.initializeAppCheck(app,{provider:firebaseConfig.appCheckEnterprise?new m.ReCaptchaEnterpriseProvider(firebaseConfig.appCheckKey):new m.ReCaptchaV3Provider(firebaseConfig.appCheckKey),isTokenAutoRefreshEnabled:true})})
     .catch(e=>console.warn('App Check',e));
   auth=getAuth(app);auth.languageCode=LANG;
   db=makeDb(getFirestore(app));
@@ -1198,6 +1198,8 @@ const aiName=()=>aiAlt||site.aiModel||'gemini-2.5-flash';
 const aiGone=e=>/\b404\b|not[ _-]?found|is not supported|deprecated|retired/i.test(String(e&&e.message||e));
 async function aiLoad(){
   await appCheckReady;
+  if(firebaseConfig.appCheckKey&&!appCheck)throw new Error('App Check: could not load');
+  if(appCheck)try{await withTimeout(appCheck.m.getToken(appCheck.ac),15000)}catch(e){throw new Error('App Check token: '+String(e&&(e.code||e.message)||e).slice(0,120))}
   if(!aiMod){const m=await import('https://www.gstatic.com/firebasejs/13.5.1/firebase-ai.js');aiMod={m,ai:m.getAI(fbApp,{backend:new m.GoogleAIBackend()})}}
   return aiMod;
 }
@@ -1212,7 +1214,7 @@ async function aiGen(opts,req){
 // टीम को असली वजह दिखे, ताकि Console में क्या ठीक करना है पता चले
 function aiWhy(e){
   const x=String(e&&e.message||e);
-  if(/app.?check/i.test(x))return 'App Check: Firebase → App Check → APIs → Firebase AI Logic (see SETUP.md)';
+  if(/app.?check/i.test(x))return x.slice(0,160);
   if(/api.?not.?enabled|has not been used|SERVICE_DISABLED|firebasevertexai/i.test(x))return 'Firebase AI Logic is not enabled for this project';
   if(/quota|429|RESOURCE_EXHAUSTED/i.test(x))return 'Gemini free-tier limit reached';
   if(aiGone(e))return 'AI model "'+aiName()+'" not available: change it in Settings';
@@ -1259,7 +1261,7 @@ async function maybeAI(){
     await db.collection('chats/'+uid+'/msgs').add({t:t.slice(0,1000),by:'ai',at:Date.now(),from:uid});
     aiBusy=false;drawMsgs('s');
     setTimeout(()=>{const n=aiUsed();if(n>=2&&(n%2===0||n>=AI_SESS_MAX))aiFile().catch(e=>console.warn('AI file',e))},900);
-  }catch(e){console.warn('AI',e);toast(T('AI could not answer right now. The team will reply soon.','AI अभी जवाब नहीं दे सका। टीम जल्द जवाब देगी।')+(isTeam?' ['+aiWhy(e)+']':''))}
+  }catch(e){console.warn('AI',e);toast(T('AI could not answer right now. The team will reply soon.','AI अभी जवाब नहीं दे सका। टीम जल्द जवाब देगी।')+' ['+aiWhy(e)+']',8000)}
   finally{aiBusy=false;drawMsgs('s')}
 }
 /* बातचीत से Student file (JSON) बनाना; छात्र ने form में जो भरा है वह नहीं बदलता */
