@@ -431,6 +431,8 @@ function vHome(){
   <div id="hnews"></div>
   <div class="shead"><h2>📚 ${T('Career guides','Career Guides')}</h2><a href="#guides">${T('View all','सभी देखें')}</a></div>
   <div class="hscroll">${GUIDES.map(gCard).join('')}</div>
+  <div class="shead"><h2>✨ ${T('Inspiring stories','प्रेरक कहानियाँ')}</h2><a href="#stories">${T('View all','सभी देखें')}</a></div>
+  <div class="hscroll">${STORIES.map(sCard).join('')}</div>
   <div class="shead"><h2>${T('Browse by field','Field से खोजें')}</h2></div>
   <div class="chips">${FIELDS.map(f=>`<button class="chip" data-hf="${f[0]}">${f[1]} ${esc(L(f[2]))}</button>`).join('')}</div>
   <div class="brand">${MK}<div><div class="kick">CAREER • CLARITY • DIRECTION</div><h3>"When all paths are closed, <em>then come here.</em>"</h3>
@@ -438,8 +440,6 @@ function vHome(){
   <a class="ban ban-y" href="#join" style="text-decoration:none;color:inherit"><div><h3>🧑‍🏫 ${T('Are you an expert?','क्या आप expert हैं?')}</h3><p>${T('Teachers, counsellors, doctors, mentors: join Pathora and guide students.','शिक्षक, counsellor, डॉक्टर, mentor: Pathora से जुड़ें और छात्रों का मार्गदर्शन करें।')}</p></div><span class="btn d">${T('Join now','अभी जुड़ें')}</span></a>
   <div class="shead"><h2>${T('How it works','कैसे काम करता है')}</h2><a href="#services">${T('Services','सेवाएँ')}</a></div>
   <div class="steps">${STEPS.map((s,i)=>`<div class="st"><div class="no">${i+1}</div><h3>${L(s[0])}</h3><p>${L(s[1])}</p></div>`).join('')}</div>
-  <div class="shead"><h2>✨ ${T('Inspiring stories','प्रेरक कहानियाँ')}</h2><a href="#stories">${T('View all','सभी देखें')}</a></div>
-  <div class="hscroll">${STORIES.map(sCard).join('')}</div>
   ${uid?fbBox():''}
   <div class="trust"><div><i>🔒</i>${T('Private & confidential','निजी और गोपनीय')}</div><div><i>✅</i>${T('Verified experts','Verified experts')}</div><div><i>🛡️</i>${T('Safe payments','सुरक्षित payment')}</div></div>
   </div>
