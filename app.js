@@ -191,14 +191,18 @@ function nav(){
   const r=route(),c=mine.chat,unread=c&&c.lastBy==='t'&&(c.lastAt||0)>(c.seenS||0);
   const rt=r==='expert'?'experts':r;
   $('#bnav').innerHTML=BTABS.map(([h,i,t])=>`<a href="#${h}" class="${rt===h?'on':''}${h==='chat'&&unread?' dot2':''}"><i>${i}</i><span>${L(t)}</span></a>`).join('');
-  $('#bnav').hidden=r==='team';document.body.classList.toggle('noBnav',r==='team');
+  $('#bnav').hidden=r==='team'||r==='me'||r==='help';document.body.classList.toggle('noBnav',r==='team'||r==='me'||r==='help');
   $$('button[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===LANG));
   document.body.classList.toggle('freeMode',FREE());
   const w=$('#wchip');if(w){w.hidden=!uid||FREE();w.querySelector('b').textContent=rupee(mine.wallet?.bal||0)}
-  const hv=$('#hav');if(hv){hv.innerHTML=me&&me.photoURL?`<img src="${esc(me.photoURL)}" alt="" referrerpolicy="no-referrer">`:'☰';hv.classList.toggle('pic',!!(me&&me.photoURL))}
+  const hv=$('#hav');if(hv){const ini=me?esc(String(me.displayName||me.email||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase()):'';
+    hv.innerHTML=me?`<span class="ini">${ini}</span>`+(me.photoURL?`<img src="${esc(me.photoURL)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''):`<svg viewBox="0 0 120 120" aria-hidden="true"><use href="#mk"/></svg>`;
+    hv.classList.toggle('pic',!!me)}
 }
+let backHash='';
 function render(soft,force){
   const r=route();nav();
+  if(r!=='me'&&r!=='help')backHash=location.hash;
   if(!soft)closeEd();
   if(r!=='chat')stopChat();
   if(r!=='team')stopTeamChat();
@@ -211,6 +215,7 @@ function render(soft,force){
   if(r==='')drawHomeCons();
   if(r==='')loadNews();
   document.body.classList.toggle('onHome',r==='');
+  document.body.classList.toggle('sheet',r==='me'||r==='help');document.body.classList.toggle('sheetR',r==='help');
   if(r==='chat')startChat();
   if(r==='book')drawFile();
   if(r==='news')loadNews();
@@ -279,7 +284,7 @@ const FAQ=[[['Is my chat private?','क्या मेरी Chat निजी 
  [['Payment issue or refund?','Payment में दिक्कत या refund?'],['Write to us in Support chat with the date and amount. The team will check and reply.','Support chat में तारीख़ और रक़म लिखकर बताएँ। टीम जाँचकर जवाब देगी।']]];
 function vHelp(){
   const row=(h,i,t)=>`<a class="li" href="${h}"><i>${i}</i><span>${t}</span><b>›</b></a>`;
-  return `<div class="wrap pg" style="max-width:720px"><a class="back" href="#">← ${T('Home','होम')}</a><h2>🎧 ${T('Help & support','मदद और Support')}</h2>
+  return `<div class="sbar"><a class="sback" href="#" data-sback aria-label="${T('Back','वापस')}">‹</a><h1>${T('Help & support','मदद और Support')}</h1></div><div class="wrap pg sheetpg" style="max-width:720px">
   ${meCard(true)}
   <div class="tiles"><a href="#my"><i>📄</i>${T('My requests','मेरी Requests')}</a><a href="#plans"><i>👛</i>${T('My wallet','मेरा Wallet')}</a><a href="#chat"><i>🤖</i>${T('Pathora AI assistant','Pathora AI सहायक')}</a></div>
   <a class="panel csup" href="#chat"><i>🎧</i><b>${T('Customer support','Customer Support')}</b><span>›</span></a>
@@ -481,7 +486,7 @@ function vServices(){
 function vMe(){
   const row=(h,i,t,x='')=>`<a class="li" href="${h}"><i>${i}</i><span>${t}</span>${x}<b>›</b></a>`;
   const btn=(d,i,t,x='')=>`<button class="li" ${d}><i>${i}</i><span>${t}</span>${x}<b>›</b></button>`;
-  return `<div class="wrap pg" style="max-width:720px"><a class="back" href="#">← ${T('Home','होम')}</a><h2>${T('Profile & settings','Profile और Settings')}</h2>
+  return `<div class="sbar"><a class="sback" href="#" data-sback aria-label="${T('Back','वापस')}">‹</a><h1>${T('Profile & Settings','Profile और Settings')}</h1></div><div class="wrap pg sheetpg" style="max-width:720px">
   ${meCard(false)}
   <div class="tiles"><a href="#my"><i>📄</i>${T('My requests','मेरी Requests')}</a><a href="#plans"><i>👛</i>${T('Wallet','Wallet')}${uid&&!FREE()?`<em>${rupee(mine.wallet?.bal||0)}</em>`:''}</a><a href="#chat"><i>🎧</i>${T('Support chat','Support Chat')}</a></div>
   <div class="sec">${T('EXPLORE','EXPLORE')}</div><div class="list2">
@@ -504,7 +509,7 @@ function vMe(){
 function meCard(wallet){
   const ini=esc(String(me?.displayName||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase());
   if(!me)return `<div class="panel pcard"><span class="av">🙂</span><div style="flex:1"><h3 style="margin:0">${T('Welcome to Pathora','Pathora में स्वागत है')}</h3><div class="m">${T('Login to chat, recharge and see your report.','Chat, Recharge और रिपोर्ट के लिए Login करें।')}</div></div>${configured?`<button class="btn s y" data-login>Login</button>`:''}</div>`;
-  return `<div class="panel pcard pcard2"><div class="top"><span class="av">${ini}${me.photoURL?`<img src="${esc(me.photoURL)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span><div style="min-width:0"><h3 style="margin:0">${esc(me.displayName||T('Student','छात्र'))}</h3><div class="m ell">${esc(me.email||'')}</div></div></div>${wallet&&!FREE()?`<div class="wcard"><div><div class="m">${T('Wallet & recharge','Wallet और Recharge')}</div><b>${rupee(mine.wallet?.bal||0)}</b></div><a class="btn s y" href="#plans">${T('Recharge','Recharge')}</a></div>`:''}</div>`;
+  return `<div class="panel pcard pcard2"><div class="top"><span class="av">${ini}${me.photoURL?`<img src="${esc(me.photoURL)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span><div style="min-width:0;flex:1"><h3 style="margin:0">${esc(me.displayName||T('Student','छात्र'))}</h3><div class="m ell">${esc(me.email||'')}</div>${myX?`<span class="badge" style="margin-top:4px;display:inline-block">🧑‍🏫 ${T('Pathora expert','Pathora Expert')}</span>`:''}</div>${wallet?`<a class="pedit" href="#me" aria-label="${T('Settings','Settings')}">⚙️</a>`:''}</div>${wallet&&!FREE()?`<div class="wcard"><div><div class="m">${T('Wallet & recharge','Wallet और Recharge')}</div><b>${rupee(mine.wallet?.bal||0)}</b></div><a class="btn s y" href="#plans">${T('Recharge','Recharge')}</a></div>`:''}</div>`;
 }
 
 /* ---------- enquiry ---------- */
@@ -2061,6 +2066,7 @@ document.addEventListener('click',ev=>{
   if(t.id==='ed'){closeEd();return}
   if(t.closest('[data-login]')){login();return}
   if(t.closest('[data-logout]')){logout();return}
+  if(t.closest('[data-sback]')){ev.preventDefault();location.hash=backHash||'';return}
   const b=t.closest('button[data-lang],[data-vcall],[data-vend],[data-vmic],[data-vcam],[data-vjoin],[data-xgo],[data-xslot],[data-gcont],[data-book],[data-xfee],[data-tellus],[data-dept],[data-rs],[data-jf],[data-jedit],[data-ast],[data-aok],[data-sfile],[data-xconv],[data-xback],[data-xstart],[data-xend],[data-xlive],[data-assign],[data-hf],[data-callgo],[data-ccall],[data-uncons],[data-lreq],[data-lcancel],[data-lend],[data-tlend],[data-tlive],[data-topup],[data-gcat],[data-gtopic],[data-gkind],[data-gfree],[data-gplan],[data-pcat],[data-sclose],[data-sopen],[data-svc2],[data-unpref],[data-jitsi],[data-tchat],[data-tab],[data-conv],[data-convback],[data-cf],[data-cchat],[data-cedit],[data-cfield],[data-csave],[data-cdel],[data-plan],[data-copy],[data-rzp],[data-fpick],[data-clive],[data-fileed],[data-filecancel],[data-fdl],[data-pact],[data-prej],[data-subsre],[data-sset],[data-notify],[data-quick],[data-svc],[data-pick],[data-int],[data-print],[data-reload],[data-f],[data-open],[data-close],[data-save]');if(!b)return;
   const d=b.dataset,has=k=>k in d;
   if(has('lang')){setLang(d.lang);return}

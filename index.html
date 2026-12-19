@@ -216,6 +216,15 @@ header .wrap{flex-wrap:nowrap;gap:10px;min-height:60px}
 header .logo{flex:1;min-width:0}header .logo b{font-size:17px}
 .avbtn{width:40px;height:40px;border-radius:50%;background:#3a3732;color:#fff;display:grid;place-items:center;text-decoration:none;font-size:20px;flex-shrink:0;overflow:hidden}
 .avbtn img{width:100%;height:100%;object-fit:cover}
+ .avbtn svg{width:28px;height:28px}.avbtn img{position:absolute;inset:0}.avbtn .ini{font-family:Poppins;font-weight:800;font-size:15px;color:var(--y)}
+.avbtn:after{content:"☰";position:absolute;right:-4px;bottom:-4px;width:18px;height:18px;border-radius:50%;background:var(--y);color:var(--ink);font-size:11px;display:grid;place-items:center;border:2px solid var(--ink)}
+body.sheet header,body.sheet .hcta{display:none!important}
+.sbar{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:center;min-height:62px;background:var(--card);border-bottom:1px solid var(--ln);padding:0 64px}
+.sbar h1{font-size:19px;margin:0;font-family:Poppins;font-weight:700;text-align:center}
+.sback{position:absolute;left:12px;top:50%;transform:translateY(-50%);width:42px;height:42px;border-radius:50%;background:var(--bg);box-shadow:0 2px 10px #0002;display:grid;place-items:center;text-decoration:none;color:var(--tx);font-size:30px;line-height:1;padding-bottom:4px}
+.sheetpg{animation:slL .25s ease-out;padding-bottom:40px}body.sheetR .sheetpg{animation-name:slR}
+@keyframes slL{from{transform:translateX(-40px);opacity:0}to{transform:none;opacity:1}}@keyframes slR{from{transform:translateX(40px);opacity:0}to{transform:none;opacity:1}}
+.pedit{width:38px;height:38px;border-radius:12px;background:var(--soft);display:grid;place-items:center;text-decoration:none;font-size:18px;flex-shrink:0;align-self:flex-start}
 .hright{display:flex;align-items:center;gap:8px;flex-shrink:0}
 .lang{display:inline-flex;background:#3a3732;border-radius:99px;padding:3px}
 .lang button{border:0;background:transparent;color:#ddd7cb;font-weight:700;border-radius:99px;padding:4px 10px;cursor:pointer;font-size:14px}
@@ -228,7 +237,6 @@ header .logo{flex:1;min-width:0}header .logo b{font-size:17px}
 @media(max-width:420px){header .logo b{font-size:15px;letter-spacing:.1em}.wchip{font-size:14px;padding-left:9px}}
 @media(max-width:350px){header .logo b{display:none}}
 .avbtn{border:2px solid var(--y);position:relative;overflow:visible}.avbtn img{border-radius:50%}
-.avbtn.pic:after{content:"☰";position:absolute;right:-5px;bottom:-4px;width:19px;height:19px;border-radius:50%;background:var(--ink);color:#fff;font-size:11px;display:grid;place-items:center;border:1.5px solid var(--y)}
 .pcard2{padding:0;overflow:hidden}.pcard2 .top{display:flex;gap:14px;align-items:center;padding:18px}
 .pcard2 .av{width:64px;height:64px;font-size:22px}
 .wcard{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 18px;background:#fbf6dc;border-top:1px solid var(--ln)}.wcard b{font-size:24px}
@@ -351,8 +359,8 @@ footer{margin-top:30px}
 </head>
 <body>
 <header><div class="wrap">
-  <a class="avbtn" href="#me" id="hav" aria-label="Profile">☰</a>
-  <a class="logo" href="#"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#mk"/></svg><b>PATHORA</b></a>
+  <a class="avbtn" href="#me" id="hav" aria-label="Profile"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#mk"/></svg></a>
+  <a class="logo" href="#"><b>PATHORA</b></a>
   <div class="hright">
     <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="hi">हिं</button></div>
     <a class="wchip" href="#plans" id="wchip" hidden>👛 <b>₹0</b> <i>+</i></a>
