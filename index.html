@@ -225,7 +225,10 @@ header .logo{flex:1;min-width:0}header .logo b{font-size:17px}
 .wchip[hidden]{display:none}.wchip i{font-style:normal;background:var(--y);color:var(--ink);border-radius:50%;width:22px;height:22px;display:grid;place-items:center}
 .hicon{width:40px;height:40px;border-radius:50%;background:#3a3732;display:grid;place-items:center;text-decoration:none;font-size:19px;position:relative}
 .hicon.dot2:after{content:"";position:absolute;top:6px;right:6px;width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid var(--ink)}
-@media(max-width:420px){header .logo b{display:none}.wchip{font-size:14px;padding-left:9px}}
+@media(max-width:420px){header .logo b{font-size:15px;letter-spacing:.1em}.wchip{font-size:14px;padding-left:9px}}
+@media(max-width:350px){header .logo b{display:none}}
+.avbtn{border:2px solid var(--y)}
+.bnav a{position:relative}.bnav a.dot2:after{content:"";position:absolute;top:5px;right:calc(50% - 18px);width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid var(--card)}
 body{padding-bottom:84px}
 .bnav[hidden]{display:none!important}
 .bnav{position:fixed;left:50%;transform:translateX(-50%);bottom:10px;z-index:35;width:min(600px,calc(100% - 16px));display:grid;grid-template-columns:repeat(5,1fr);gap:4px;padding:6px;background:var(--card);border:1px solid var(--ln);border-radius:26px;box-shadow:0 10px 30px #0003}
@@ -244,7 +247,6 @@ body.noBnav{padding-bottom:0}body.noBnav .inst{bottom:16px}
 @media(max-width:560px){.circles{grid-template-columns:repeat(3,1fr);row-gap:14px}}
 [hidden]{display:none!important}
 .nlist{display:grid;gap:10px}.nitem{display:flex;flex-direction:column;gap:6px;text-decoration:none;color:inherit;padding:14px 16px}.nitem b{line-height:1.35}.nitem .badge{align-self:flex-start;background:var(--soft)}
-.chip.on{background:var(--y);border-color:var(--y)}
 .circ{display:flex;flex-direction:column;align-items:center;gap:6px;text-decoration:none;text-align:center;font-size:14px;font-weight:600;line-height:1.2}
 .circ i{font-style:normal;width:min(64px,16vw);height:min(64px,16vw);border-radius:50%;background:var(--y);display:grid;place-items:center;font-size:min(28px,7vw)}
 .ban{display:flex;align-items:center;justify-content:space-between;gap:14px;border-radius:20px;padding:18px 20px;margin:14px 0;flex-wrap:wrap}
@@ -322,12 +324,11 @@ footer{margin-top:30px}
 </head>
 <body>
 <header><div class="wrap">
-  <a class="avbtn" href="#me" id="hav" aria-label="Profile">☰</a>
   <a class="logo" href="#"><svg viewBox="0 0 120 120" aria-hidden="true"><use href="#mk"/></svg><b>PATHORA</b></a>
   <div class="hright">
     <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="hi">हिं</button></div>
     <a class="wchip" href="#plans" id="wchip" hidden>👛 <b>₹0</b> <i>+</i></a>
-    <a class="hicon" href="#chat" id="hchat" aria-label="Chat">💬</a>
+    <a class="avbtn" href="#me" id="hav" aria-label="Profile">☰</a>
   </div>
 </div></header>
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="mk" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#262421"/><path d="M40 98 V46 Q40 24 62 24 Q86 24 86 46 Q86 68 62 68" fill="none" stroke="#ffcf3f" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 94 V46 Q40 24 62 24 Q86 24 86 46 Q86 68 62 68" fill="none" stroke="#262421" stroke-width="2.6" stroke-dasharray="6 6" stroke-linecap="round"/><circle cx="58" cy="68" r="10" fill="#d9402a"/><circle cx="58" cy="68" r="3.6" fill="#fff"/></symbol></defs></svg>

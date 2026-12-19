@@ -186,16 +186,15 @@ const loginBox=t=>`<div class="panel empty"><div style="font-size:40px">🔐</di
 
 /* ---------- routing, ऊपर का header और नीचे का tab bar ---------- */
 const route=()=>{const r=location.hash.replace('#','').split('/')[0];return r==='consultants'?'experts':r};
-const BTABS=[['','🏠',['Home','होम']],['chat','💬',['Chat','Chat']],['call','📞',['Call','Call']],['news','📰',['Jobs & News','नौकरी व खबरें']],['services','🧭',['Services','सेवाएँ']]];
+const BTABS=[['','🏠',['Home','होम']],['chat','💬',['Chat','Chat']],['call','📞',['Call','Call']],['news','📰',['Jobs','नौकरी']],['services','🧭',['Services','सेवाएँ']]];
 function nav(){
   const r=route(),c=mine.chat,unread=c&&c.lastBy==='t'&&(c.lastAt||0)>(c.seenS||0);
   const rt=r==='expert'?'experts':r;
-  $('#bnav').innerHTML=BTABS.map(([h,i,t])=>`<a href="#${h}" class="${rt===h?'on':''}"><i>${i}</i><span>${L(t)}</span></a>`).join('');
+  $('#bnav').innerHTML=BTABS.map(([h,i,t])=>`<a href="#${h}" class="${rt===h?'on':''}${h==='chat'&&unread?' dot2':''}"><i>${i}</i><span>${L(t)}</span></a>`).join('');
   $('#bnav').hidden=r==='team';document.body.classList.toggle('noBnav',r==='team');
   $$('button[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===LANG));
   document.body.classList.toggle('freeMode',FREE());
   const w=$('#wchip');if(w){w.hidden=!uid||FREE();w.querySelector('b').textContent=rupee(mine.wallet?.bal||0)}
-  const hc=$('#hchat');if(hc)hc.classList.toggle('dot2',!!unread);
   const hv=$('#hav');if(hv)hv.innerHTML=me&&me.photoURL?`<img src="${esc(me.photoURL)}" alt="" referrerpolicy="no-referrer">`:'☰';
 }
 function render(soft,force){
@@ -222,7 +221,7 @@ function staticText(){
   $('#foot').innerHTML=`<div><b class="en">PATHORA</b><br>CAREER • CLARITY • DIRECTION<br>"When all paths are closed, then come here."</div>
   <div style="max-width:520px">${T('Pathora offers guidance and information; the final decision is always the student\'s and the family\'s. Your details are seen only by the Pathora team and used only to contact you.','Pathora मार्गदर्शन और जानकारी देता है; अंतिम निर्णय छात्र और परिवार का होता है। आपकी जानकारी सिर्फ़ Pathora टीम देखती है और सिर्फ़ आपसे संपर्क करने के लिए इस्तेमाल होती है।')} <a href="privacy.html">Privacy Policy</a><br>${T('Contact','संपर्क')}: <a href="mailto:indiavikram2000@gmail.com">indiavikram2000@gmail.com</a> · ${T('Delhi','दिल्ली')}</div>`;
   $('#inst').textContent=T('📲 Install app','📲 App इंस्टॉल करें');
-  $('#hchat').title=T('My chat','मेरी Chat');$('#wchip').title=T('Wallet','Wallet');
+  $('#wchip').title=T('Wallet','Wallet');$('#hav').title=T('My profile','मेरी Profile');
 }
 
 /* ---------- Home (app जैसा) ---------- */
