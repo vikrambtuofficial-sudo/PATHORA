@@ -186,24 +186,28 @@ const loginBox=t=>`<div class="panel empty"><div style="font-size:40px">🔐</di
 
 /* ---------- routing, ऊपर का header और नीचे का tab bar ---------- */
 const route=()=>{const r=location.hash.replace('#','').split('/')[0];return r==='consultants'?'experts':r};
-const BTABS=[['','🏠',['Home','होम']],['chat','💬',['Chat','Chat']],['call','📞',['Call','Call']],['news','📰',['Jobs','नौकरी']],['services','🧭',['Services','सेवाएँ']]];
+const BTABS=[['','🏠',['Home','होम']],['chat','💬',['Chat','Chat']],['call','📞',['Call','Call']],['services','🧭',['Services','सेवाएँ']]];
 function nav(){
   const r=route(),c=mine.chat,unread=c&&c.lastBy==='t'&&(c.lastAt||0)>(c.seenS||0);
   const rt=r==='expert'?'experts':r;
   $('#bnav').innerHTML=BTABS.map(([h,i,t])=>`<a href="#${h}" class="${rt===h?'on':''}${h==='chat'&&unread?' dot2':''}"><i>${i}</i><span>${L(t)}</span></a>`).join('');
-  $('#bnav').hidden=r==='team';document.body.classList.toggle('noBnav',r==='team');
+  $('#bnav').hidden=r==='team'||r==='me'||r==='help';document.body.classList.toggle('noBnav',r==='team'||r==='me'||r==='help');
   $$('button[data-lang]').forEach(b=>b.classList.toggle('on',b.dataset.lang===LANG));
   document.body.classList.toggle('freeMode',FREE());
   const w=$('#wchip');if(w){w.hidden=!uid||FREE();w.querySelector('b').textContent=rupee(mine.wallet?.bal||0)}
-  const hv=$('#hav');if(hv){hv.innerHTML=me&&me.photoURL?`<img src="${esc(me.photoURL)}" alt="" referrerpolicy="no-referrer">`:'☰';hv.classList.toggle('pic',!!(me&&me.photoURL))}
+  const hv=$('#hav');if(hv){const ini=me?esc(String(me.displayName||me.email||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase()):'';
+    hv.innerHTML=me?`<span class="ini">${ini}</span>`+(me.photoURL?`<img src="${esc(me.photoURL)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''):`<svg viewBox="0 0 120 120" aria-hidden="true"><use href="#mk"/></svg>`;
+    hv.classList.toggle('pic',!!me)}
 }
+let backHash='';
 function render(soft,force){
   const r=route();nav();
+  if(r!=='me'&&r!=='help')backHash=location.hash;
   if(!soft)closeEd();
   if(r!=='chat')stopChat();
   if(r!=='team')stopTeamChat();
   if(r!=='xp')stopXp();
-  const v={enquiry:vEnquiry,my:vMy,team:vTeam,experts:vCons,call:vCons,expert:vExpert,chat:vChat,book:vBook,news:vNews,help:vHelp,plans:vPlans,services:vServices,me:vMe,xp:vXp,join:vJoin}[r]||vHome;
+  const v={enquiry:vEnquiry,my:vMy,team:vTeam,experts:vCons,call:vCons,expert:vExpert,chat:vChat,book:vBook,news:vNews,help:vHelp,guides:vGuides,guide:vGuide,stories:vStories,story:vStory,plans:vPlans,services:vServices,me:vMe,xp:vXp,join:vJoin}[r]||vHome;
   if(soft&&r==='team'&&!force)return;
   $('#app').innerHTML=v();if(!soft)window.scrollTo(0,0);
   if(r==='team'&&teamOpen())teamBody();
@@ -211,6 +215,7 @@ function render(soft,force){
   if(r==='')drawHomeCons();
   if(r==='')loadNews();
   document.body.classList.toggle('onHome',r==='');
+  document.body.classList.toggle('sheet',r==='me'||r==='help');document.body.classList.toggle('sheetR',r==='help');
   if(r==='chat')startChat();
   if(r==='book')drawFile();
   if(r==='news')loadNews();
@@ -243,22 +248,24 @@ function vBook(){
 }
 /* ---------- नौकरी व खबरें: news.json हर कुछ घंटे में GitHub Action Google News से अपने-आप बनाता है ---------- */
 let news=null,newsF='all';
-const NCAT={all:['All','सभी'],job:['Vacancies','भर्ती'],result:['Results','रिज़ल्ट'],admit:['Admit cards','एडमिट कार्ड'],exam:['Exams','परीक्षा'],edu:['Admissions','एडमिशन']};
+const NCOV={job:['💼','#2f6fdc,#7aa7ff'],result:['🏆','#1f5f3a,#5fae7a'],admit:['🎫','#8a4b12,#e0a050'],exam:['📝','#6b2fa8,#b07ae0'],edu:['🎓','#0f7a7a,#5cc4c4'],career:['🚀','#c2410c,#fb923c'],life:['🌿','#0e7490,#67e8f9'],all:['📰','#444,#888']};
+const nCov=(c,lbl)=>{const v=NCOV[c]||NCOV.all;return `<div class="ncov" style="background:linear-gradient(135deg,${v[1]})"><i>${v[0]}</i><span>${lbl}</span></div>`};
+const NCAT={all:['All','सभी'],job:['Vacancies','भर्ती'],result:['Results','रिज़ल्ट'],admit:['Admit cards','एडमिट कार्ड'],exam:['Exams','परीक्षा'],edu:['Admissions','एडमिशन'],career:['Career','करियर'],life:['Lifestyle','लाइफ़स्टाइल']};
 function loadNews(force){
   if(news&&!force&&Date.now()-news._at<10*60000)return drawNews();
   fetch('news.json?'+Math.floor(Date.now()/600000)).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{news={...j,_at:Date.now()};drawNews()}).catch(()=>{news=news||{items:[],_at:0,err:1};drawNews()});
 }
 function vNews(){
-  return `<div class="pg"><div class="wrap" style="max-width:860px"><h2>📰 ${T('Jobs & career news','नौकरी व करियर खबरें')}</h2>
-   <p class="note" style="margin:0 0 12px">${T('New vacancies, results, admit cards and exam news, updated automatically from Google News every few hours. Always check the official website before applying.','नई भर्तियाँ, रिज़ल्ट, एडमिट कार्ड और परीक्षा की खबरें, Google News से हर कुछ घंटे में अपने-आप। Apply करने से पहले हमेशा official website ज़रूर देखें।')}</p>
+  return `<div class="pg"><div class="wrap" style="max-width:860px"><a class="back" href="#">← ${T('Home','होम')}</a><h2>📰 ${T('Latest news: career & lifestyle','ताज़ा खबरें: करियर और लाइफ़स्टाइल')}</h2>
+   <p class="note" style="margin:0 0 12px">${T('New vacancies, forms (like IIT JEE, NEET), results, career and lifestyle news, updated automatically from Google News every few hours. Always check the official website before applying.','नई भर्तियाँ, फ़ॉर्म (जैसे IIT JEE, NEET), रिज़ल्ट, करियर और लाइफ़स्टाइल की खबरें, Google News से हर कुछ घंटे में अपने-आप। Apply करने से पहले हमेशा official website ज़रूर देखें।')}</p>
    <div class="chips" style="margin-bottom:12px">${Object.keys(NCAT).map(k=>`<button class="chip ${newsF===k?'on':''}" data-ncat="${k}">${L(NCAT[k])}</button>`).join('')}</div>
    <div id="nlist"><p class="m">${T('Loading…','लोड हो रहा है…')}</p></div>
    <div class="band" style="margin-top:20px"><div><h2>${T('Confused which one to apply for?','कौनसी भर्ती चुनें, उलझन है?')}</h2><div>${T('Ask a Pathora expert or Pathora AI in chat.','Pathora expert या Pathora AI से Chat में पूछें।')}</div></div><a class="btn d" href="#chat">💬 ${T('Ask now','अभी पूछें')}</a></div></div></div>`;
 }
 function drawHomeNews(){
   const H=$('#hnews');if(!H||!news)return;
-  const it=(news.items||[]).filter(x=>x.c==='job'||x.c==='result'||x.c==='admit').slice(0,8);
-  H.innerHTML=it.length?`<div class="shead"><h2>📰 ${T('Latest jobs & results','ताज़ा भर्ती और रिज़ल्ट')}</h2><a href="#news">${T('View all','सभी देखें')}</a></div><div class="hscroll">${it.map(x=>`<a class="panel ncard" href="${esc(/^https:\/\//.test(x.l)?x.l:'#news')}" target="_blank" rel="noopener noreferrer"><span class="badge">${L(NCAT[x.c])}</span><b>${esc(x.t)}</b><span class="m">${esc(x.s||'')}</span></a>`).join('')}</div>`:'';
+  const it=(news.items||[]).slice(0,10);
+  H.innerHTML=it.length?`<div class="shead"><h2>📰 ${T('Latest news: career & lifestyle','ताज़ा खबरें: करियर और लाइफ़स्टाइल')}</h2><a href="#news">${T('View all','सभी देखें')}</a></div><div class="hscroll">${it.map(x=>`<a class="panel ncard" href="${esc(/^https:\/\//.test(x.l)?x.l:'#news')}" target="_blank" rel="noopener noreferrer">${nCov(x.c,L(NCAT[x.c]))}<div class="gtx"><b>${esc(x.t)}</b><span class="m">${esc(x.s||'')}</span></div></a>`).join('')}</div>`:'';
 }
 function drawNews(){
   drawHomeNews();
@@ -266,7 +273,7 @@ function drawNews(){
   const it=(news.items||[]).filter(x=>newsF==='all'||x.c===newsF);
   const ago=d=>{const m=Math.max(1,Math.round((Date.now()-d)/60000));return m<60?m+T(' min ago',' मिनट पहले'):m<1440?Math.round(m/60)+T(' h ago',' घंटे पहले'):Math.round(m/1440)+T(' d ago',' दिन पहले')};
   const safe=u=>/^https:\/\//.test(String(u||''))?u:'#news';
-  E.innerHTML=it.length?`<div class="nlist">${it.slice(0,60).map(x=>`<a class="panel nitem" href="${esc(safe(x.l))}" target="_blank" rel="noopener noreferrer"><span class="badge">${L(NCAT[x.c]||NCAT.all)}</span><b>${esc(x.t)}</b><span class="m">${esc(x.s||'')}${x.d?' · '+ago(x.d):''}</span></a>`).join('')}</div>`
+  E.innerHTML=it.length?`<div class="nlist">${it.slice(0,60).map(x=>`<a class="panel nitem" href="${esc(safe(x.l))}" target="_blank" rel="noopener noreferrer">${nCov(x.c,'')}<div class="ntx"><span class="badge">${L(NCAT[x.c]||NCAT.all)}</span><b>${esc(x.t)}</b><span class="m">${esc(x.s||'')}${x.d?' · '+ago(x.d):''}</span></div></a>`).join('')}</div>`
    +(news.updated?`<p class="m" style="margin-top:10px">${T('Updated','अपडेट')}: ${ago(news.updated)}</p>`:'')
    :`<div class="panel empty">${news.err?T('News could not load. Check your internet and try again.','खबरें लोड नहीं हो सकीं। इंटरनेट देखकर फिर कोशिश करें।'):T('No news in this section right now.','इस हिस्से में अभी कोई खबर नहीं है।')}</div>`;
 }
@@ -276,8 +283,13 @@ const FAQ=[[['Is my chat private?','क्या मेरी Chat निजी 
  [['Who are the experts?','Experts कौन हैं?'],['Teachers, counsellors and mentors checked by the Pathora team before they join.','शिक्षक, counsellor और mentor, जिन्हें जोड़ने से पहले Pathora टीम जाँचती है।']],
  [['Payment issue or refund?','Payment में दिक्कत या refund?'],['Write to us in Support chat with the date and amount. The team will check and reply.','Support chat में तारीख़ और रक़म लिखकर बताएँ। टीम जाँचकर जवाब देगी।']]];
 function vHelp(){
-  return `<div class="wrap pg" style="max-width:720px"><a class="back" href="#">← ${T('Home','होम')}</a><h2>🎧 ${T('Help & support','मदद और Support')}</h2>
-  <div class="tiles"><a href="#chat"><i>💬</i>${T('Chat with the team','टीम से Chat')}</a><a href="#book"><i>📅</i>${T('Book a session','Session Booking')}</a><a href="#my"><i>📄</i>${T('My request','मेरी Request')}</a></div>
+  const row=(h,i,t)=>`<a class="li" href="${h}"><i>${i}</i><span>${t}</span><b>›</b></a>`;
+  return `<div class="sbar"><a class="sback" href="#" data-sback aria-label="${T('Back','वापस')}">‹</a><h1>${T('Help & support','मदद और Support')}</h1></div><div class="wrap pg sheetpg" style="max-width:720px">
+  ${meCard(true)}
+  <div class="tiles"><a href="#my"><i>📄</i>${T('My requests','मेरी Requests')}</a><a href="#plans"><i>👛</i>${T('My wallet','मेरा Wallet')}</a><a href="#chat"><i>🤖</i>${T('Pathora AI assistant','Pathora AI सहायक')}</a></div>
+  <a class="panel csup" href="#chat"><i>🎧</i><b>${T('Customer support','Customer Support')}</b><span>›</span></a>
+  <div class="sec">${T('ACCOUNT & SETTINGS','ACCOUNT और SETTINGS')}</div><div class="list2">
+   ${row('#experts','❤️',T('Our experts','हमारे Experts'))}${row('#me','⚙️',T('Settings','Settings'))}${row('privacy.html','🔒',T('Manage my privacy','मेरी Privacy'))}</div>
   <div class="sec">${T('COMMON QUESTIONS','आम सवाल')}</div>
   <div class="list2">${FAQ.map(([q,a])=>`<details class="li helpq"><summary>${L(q)}</summary><p>${L(a)}</p></details>`).join('')}</div>
   ${fbBox()}
@@ -303,6 +315,103 @@ function drawFb(){
     B.innerHTML=a.length?`<div class="list" style="margin-top:12px">${a.map(f=>`<div class="panel"><b>${esc(f.name||'')}</b> <span class="m">· ${fmtDT(f.at)}</span><p style="margin:6px 0 0;white-space:pre-wrap">${esc(f.t||'')}</p></div>`).join('')}</div>`:`<div class="panel empty" style="margin-top:12px">${T('No feedback yet.','अभी कोई feedback नहीं।')}</div>`})
   .catch(()=>{B.innerHTML=`<div class="panel empty" style="margin-top:12px">${T('Could not load feedback. Deploy the new firestore.rules (see SETUP.md).','Feedback लोड नहीं हुआ। नए firestore.rules deploy करें (SETUP.md देखें)।')}</div>`});
 }
+/* ---------- Career Guides: छोटे लेख, रंगीन cover के साथ (Home और #guides) ---------- */
+const GUIDES=[
+ {id:'stream10',ic:'🧭',bg:'#2f6fdc,#7aa7ff',t:['Which stream after Class 10?','10वीं के बाद कौनसी stream चुनें?'],
+  s:['Science, Commerce or Arts: how to decide','Science, Commerce या Arts: फ़ैसला कैसे करें'],
+  b:[['Choose by interest and strength, not by what friends pick.','दोस्त क्या ले रहे हैं, इससे नहीं, अपनी रुचि और ताक़त से चुनें।'],
+     ['Science (PCM): engineering, defence (NDA technical), IT, research. Science (PCB): medical (NEET), nursing, pharmacy, agriculture.','Science (PCM): engineering, defence (NDA technical), IT, research। Science (PCB): medical (NEET), nursing, pharmacy, कृषि।'],
+     ['Commerce: CA, CS, banking, business, B.Com, BBA. Maths with Commerce opens more options.','Commerce: CA, CS, banking, business, B.Com, BBA। Commerce में Maths रखने से और रास्ते खुलते हैं।'],
+     ['Arts / Humanities: UPSC and state services, law, teaching, journalism, psychology, design.','Arts / Humanities: UPSC और राज्य सेवाएँ, law, teaching, पत्रकारिता, psychology, design।'],
+     ['Government jobs like SSC, Railways, Police and Banking are open to every stream after graduation or 12th.','SSC, Railway, Police, Banking जैसी सरकारी नौकरियाँ हर stream वालों के लिए 12वीं या graduation के बाद खुली हैं।'],
+     ['Not sure? Talk to a Pathora expert before you decide.','पक्का नहीं? फ़ैसले से पहले Pathora expert से बात करें।']]},
+ {id:'nda',ic:'🎖️',bg:'#1f5f3a,#5fae7a',t:['How to prepare for NDA','NDA की तैयारी कैसे करें'],
+  s:['Exam, SSB interview and fitness','परीक्षा, SSB interview और fitness'],
+  b:[['NDA is conducted by UPSC twice a year for Army, Navy and Air Force. Check age and education rules in the official notification.','NDA परीक्षा UPSC साल में दो बार Army, Navy और Air Force के लिए कराता है। उम्र और पढ़ाई की शर्तें official notification में ज़रूर देखें।'],
+     ['Written exam: Mathematics and General Ability Test (English, GK, Physics, Chemistry, History, Geography).','लिखित परीक्षा: Mathematics और General Ability Test (English, GK, Physics, Chemistry, इतिहास, भूगोल)।'],
+     ['After the written exam comes the SSB interview: screening, psychology tests, group tasks and personal interview over about 5 days.','लिखित के बाद SSB interview: screening, psychology test, group task और personal interview, लगभग 5 दिन।'],
+     ['Start with NCERT Class 9–12 Maths and Science, read a newspaper daily and practise previous papers.','NCERT 9–12 की Maths और Science से शुरू करें, रोज़ अख़बार पढ़ें और पिछले साल के पेपर हल करें।'],
+     ['Fitness matters: running, push-ups and good eyesight. Build the habit early.','Fitness ज़रूरी है: दौड़, push-ups और अच्छी नज़र। आदत पहले से बनाएँ।'],
+     ['Our expert has faced the SSB himself. Ask him in chat.','हमारे expert ख़ुद SSB दे चुके हैं। Chat में उनसे पूछें।']]},
+ {id:'govt',ic:'🏛️',bg:'#8a4b12,#e0a050',t:['Starting government job preparation','सरकारी नौकरी की तैयारी कहाँ से शुरू करें'],
+  s:['SSC, Railway, Banking, Police: a simple plan','SSC, Railway, Banking, Police: आसान plan'],
+  b:[['First pick one target (for example SSC CGL or Railway NTPC) and read its official notification: eligibility, syllabus, exam pattern.','पहले एक लक्ष्य चुनें (जैसे SSC CGL या Railway NTPC) और उसका official notification पढ़ें: योग्यता, syllabus, exam pattern।'],
+     ['Most exams test four things: Maths (quant), Reasoning, English and General Awareness.','ज़्यादातर परीक्षाएँ चार चीज़ें परखती हैं: Maths (quant), Reasoning, English और General Awareness।'],
+     ['Make a daily timetable: 2 hours Maths, 1 hour Reasoning, 1 hour English, 30 minutes current affairs.','रोज़ का timetable बनाएँ: 2 घंटे Maths, 1 घंटा Reasoning, 1 घंटा English, 30 मिनट current affairs।'],
+     ['Solve previous year papers and give one mock test every week. Note your mistakes.','पिछले साल के पेपर हल करें और हर हफ़्ते एक mock test दें। अपनी ग़लतियाँ लिखते जाएँ।'],
+     ['Coaching is optional. Many crack exams with self-study, free YouTube classes and a good plan.','Coaching ज़रूरी नहीं। बहुत लोग self-study, free YouTube classes और अच्छे plan से पास होते हैं।'],
+     ['Check new vacancies in the Latest news section on Pathora Home.','नई भर्तियाँ Pathora Home के "ताज़ा खबरें" हिस्से में देखें।']]},
+ {id:'after12',ic:'🎓',bg:'#6b2fa8,#b07ae0',t:['Options after Class 12','12वीं के बाद क्या करें'],
+  s:['Courses, entrance exams and jobs','Course, प्रवेश परीक्षा और नौकरी'],
+  b:[['Science (PCM): B.Tech via JEE, B.Sc, NDA, merchant navy, polytechnic lateral entry.','Science (PCM): JEE से B.Tech, B.Sc, NDA, merchant navy, polytechnic।'],
+     ['Science (PCB): MBBS/BDS via NEET, B.Sc Nursing, B.Pharm, B.Sc Agriculture, paramedical.','Science (PCB): NEET से MBBS/BDS, B.Sc Nursing, B.Pharm, B.Sc Agriculture, paramedical।'],
+     ['Commerce: B.Com, BBA, CA Foundation, CS, banking preparation.','Commerce: B.Com, BBA, CA Foundation, CS, banking की तैयारी।'],
+     ['Arts: B.A., law (5-year LLB via CLAT), B.Ed later for teaching, journalism, design.','Arts: B.A., law (CLAT से 5 साल का LLB), teaching के लिए बाद में B.Ed, पत्रकारिता, design।'],
+     ['CUET is used for admission to many central universities. Check dates early.','कई central universities में admission CUET से होता है। तारीख़ें पहले से देखें।'],
+     ['Jobs after 12th: Army Agniveer, Navy SSR/AA, SSC CHSL, Railway Group D and police constable.','12वीं के बाद नौकरी: Army Agniveer, Navy SSR/AA, SSC CHSL, Railway Group D और police constable।']]},
+ {id:'stress',ic:'🧘',bg:'#0f7a7a,#5cc4c4',t:['Exam stress and focus','परीक्षा का तनाव और focus'],
+  s:['Small habits that help','छोटी आदतें जो मदद करती हैं'],
+  b:[['Sleep 7–8 hours. A tired mind remembers less.','7–8 घंटे सोएँ। थका दिमाग़ कम याद रखता है।'],
+     ['Study in 45–50 minute blocks with 10 minute breaks. Keep the phone away while studying.','45–50 मिनट पढ़ें, फिर 10 मिनट का break। पढ़ते समय phone दूर रखें।'],
+     ['Walk or exercise 20 minutes daily. It reduces stress and improves focus.','रोज़ 20 मिनट टहलें या exercise करें। इससे तनाव कम होता है और focus बढ़ता है।'],
+     ['Compare yourself only with your yesterday, not with others.','अपनी तुलना सिर्फ़ अपने कल से करें, दूसरों से नहीं।'],
+     ['Talk to family, a friend or a Pathora expert when you feel low. If you ever feel unsafe, call Tele-MANAS 14416 (free, 24x7).','मन भारी लगे तो परिवार, दोस्त या Pathora expert से बात करें। कभी असुरक्षित महसूस हो तो Tele-MANAS 14416 (मुफ़्त, 24x7) पर call करें।']]}
+];
+const gCover=(g,big)=>`<div class="gcov${big?' big':''}" style="background:linear-gradient(135deg,${g.bg})"><i>${g.ic}</i><b>${esc(L(g.t))}</b></div>`;
+const gCard=g=>`<a class="panel gcard" href="#guide/${g.id}">${gCover(g)}<div class="gtx"><b>${esc(L(g.t))}</b><span class="m">${esc(L(g.s))}</span></div></a>`;
+function vGuides(){
+  return `<div class="wrap pg" style="max-width:860px"><a class="back" href="#">← ${T('Home','होम')}</a><h2>📚 ${T('Career guides','Career Guides')}</h2><div class="glist">${GUIDES.map(gCard).join('')}</div></div>`;
+}
+function vGuide(){
+  const id=decodeURIComponent(location.hash.split('/')[1]||''),g=GUIDES.find(x=>x.id===id);
+  if(!g)return vGuides();
+  return `<div class="wrap pg" style="max-width:760px"><a class="back" href="#guides">← ${T('All guides','सभी Guides')}</a>${gCover(g,1)}
+   <h2 style="margin-top:16px">${esc(L(g.t))}</h2><p class="m" style="margin-top:-6px">${esc(L(g.s))}</p>
+   <ul class="gul">${g.b.map(x=>`<li>${esc(L(x))}</li>`).join('')}</ul>
+   <p class="note">${T('This is general guidance. Always check the latest official notification for dates and rules.','यह सामान्य जानकारी है। तारीख़ और नियमों के लिए हमेशा नया official notification देखें।')}</p>
+   <div class="acts2" style="margin-top:14px"><a class="btn y" href="#experts">💬 ${T('Ask an expert','Expert से पूछें')}</a><a class="btn o" href="#book">📅 ${T('Book a session','Session Booking')}</a></div></div>`;
+}
+/* ---------- प्रेरक कहानियाँ (Home पर नीचे छोटा हिस्सा, #stories) ---------- */
+const STORIES=[
+ {id:'kalam',ic:'🚀',bg:'#1e3a8a,#60a5fa',t:['From newspaper boy to President','अख़बार बेचने वाले से राष्ट्रपति तक'],s:['Dr. A.P.J. Abdul Kalam','डॉ. ए.पी.जे. अब्दुल कलाम'],
+  b:[['Kalam grew up in a modest family in Rameswaram, Tamil Nadu. As a boy he sold newspapers to help his family.','कलाम रामेश्वरम (तमिलनाडु) के एक साधारण परिवार में पले। बचपन में परिवार की मदद के लिए अख़बार बेचते थे।'],
+     ['He studied hard, became an aerospace scientist and led India\'s satellite launch vehicle and missile programmes.','उन्होंने मेहनत से पढ़ाई की, aerospace वैज्ञानिक बने और भारत के satellite launch vehicle और missile कार्यक्रमों का नेतृत्व किया।'],
+     ['He became the 11th President of India (2002–2007) and was loved as the "People\'s President".','वे भारत के 11वें राष्ट्रपति (2002–2007) बने और "जनता के राष्ट्रपति" कहलाए।']],
+  l:['Your background does not decide your future. Your effort does.','आपकी पृष्ठभूमि आपका भविष्य तय नहीं करती, आपकी मेहनत करती है।']},
+ {id:'ansar',ic:'📚',bg:'#7c2d12,#f59e0b',t:['Auto driver\'s son who cleared UPSC at 21','21 साल में UPSC पास करने वाला ऑटो चालक का बेटा'],s:['Ansar Shaikh, IAS','अंसार शेख़, IAS'],
+  b:[['Ansar grew up in Jalna, Maharashtra. His father drove an auto-rickshaw and money was always short.','अंसार जालना (महाराष्ट्र) में पले। पिता ऑटो-रिक्शा चलाते थे और घर में पैसों की हमेशा तंगी रहती थी।'],
+     ['Relatives wanted him to leave school and start working, but he kept studying and moved to Pune for UPSC preparation.','रिश्तेदार चाहते थे कि वे पढ़ाई छोड़कर काम करें, पर उन्होंने पढ़ाई जारी रखी और UPSC की तैयारी के लिए पुणे गए।'],
+     ['In 2015, at about 21, he cleared the Civil Services exam on his first attempt and became an IAS officer.','2015 में, लगभग 21 साल की उम्र में, उन्होंने पहले ही प्रयास में Civil Services परीक्षा पास की और IAS अधिकारी बने।']],
+  l:['Hard times are not a reason to stop. They can be the reason to start.','मुश्किल हालात रुकने की वजह नहीं, शुरू करने की वजह बन सकते हैं।']},
+ {id:'marykom',ic:'🥊',bg:'#9d174d,#f472b6',t:['A farmer\'s daughter who became world champion','किसान की बेटी जो विश्व चैंपियन बनी'],s:['M.C. Mary Kom','एम.सी. मैरी कॉम'],
+  b:[['Mary Kom comes from a farming family in Manipur and helped her parents in the fields as a child.','मैरी कॉम मणिपुर के एक किसान परिवार से हैं और बचपन में खेतों में माता-पिता का हाथ बँटाती थीं।'],
+     ['She started boxing at a time when few girls did, often without telling her family at first.','उन्होंने तब boxing शुरू की जब बहुत कम लड़कियाँ ऐसा करती थीं, शुरुआत में अक्सर घरवालों को बताए बिना।'],
+     ['She became a six-time world champion and won an Olympic bronze medal at London 2012, even after becoming a mother.','वे छह बार विश्व चैंपियन बनीं और माँ बनने के बाद भी London 2012 Olympics में कांस्य पदक जीता।']],
+  l:['Do not let others decide what is "right" for you. Prove it with your work.','दूसरों को यह तय मत करने दीजिए कि आपके लिए क्या "सही" है। अपने काम से साबित कीजिए।']},
+ {id:'kalpana',ic:'🛰️',bg:'#312e81,#a78bfa',t:['From Karnal to space','करनाल से अंतरिक्ष तक'],s:['Kalpana Chawla','कल्पना चावला'],
+  b:[['Kalpana Chawla grew up in Karnal, Haryana, and dreamed of flying from childhood.','कल्पना चावला करनाल (हरियाणा) में पलीं और बचपन से उड़ने का सपना देखती थीं।'],
+     ['She studied aeronautical engineering in Chandigarh, then went to the USA for higher studies and joined NASA.','उन्होंने चंडीगढ़ से aeronautical engineering पढ़ी, फिर आगे की पढ़ाई के लिए अमेरिका गईं और NASA से जुड़ीं।'],
+     ['In 1997 she became the first woman of Indian origin to go to space.','1997 में वे अंतरिक्ष जाने वाली भारतीय मूल की पहली महिला बनीं।']],
+  l:['Big dreams from small towns are possible. Start with the next step.','छोटे शहर से बड़े सपने पूरे हो सकते हैं। बस अगला क़दम उठाइए।']},
+ {id:'manjhi',ic:'⛰️',bg:'#365314,#a3e635',t:['The man who cut through a mountain','पहाड़ काटकर रास्ता बनाने वाला इंसान'],s:['Dashrath Manjhi','दशरथ मांझी'],
+  b:[['Dashrath Manjhi was a labourer in a village near Gaya, Bihar. A hill stood between his village and the nearest town.','दशरथ मांझी गया (बिहार) के पास एक गाँव के मज़दूर थे। उनके गाँव और नज़दीकी शहर के बीच एक पहाड़ था।'],
+     ['After his wife could not get timely treatment, he decided no one else should suffer like that.','पत्नी को समय पर इलाज न मिल पाने के बाद उन्होंने ठाना कि किसी और के साथ ऐसा न हो।'],
+     ['With only a hammer and chisel, he worked for about 22 years and carved a road through the hill.','सिर्फ़ हथौड़ी और छेनी से, लगभग 22 साल मेहनत करके उन्होंने पहाड़ काटकर रास्ता बना दिया।']],
+  l:['Small effort every day can move mountains.','रोज़ की छोटी मेहनत पहाड़ भी हिला सकती है।']}
+];
+const sCard=g=>`<a class="panel scard" href="#story/${g.id}"><span class="sic" style="background:linear-gradient(135deg,${g.bg})">${g.ic}</span><div><b>${esc(L(g.t))}</b><span class="m">${esc(L(g.s))}</span></div></a>`;
+function vStories(){
+  return `<div class="wrap pg" style="max-width:760px"><a class="back" href="#">← ${T('Home','होम')}</a><h2>✨ ${T('Inspiring stories','प्रेरक कहानियाँ')}</h2><div class="slist">${STORIES.map(sCard).join('')}</div></div>`;
+}
+function vStory(){
+  const g=STORIES.find(x=>x.id===decodeURIComponent(location.hash.split('/')[1]||''));
+  if(!g)return vStories();
+  return `<div class="wrap pg" style="max-width:760px"><a class="back" href="#stories">← ${T('All stories','सभी कहानियाँ')}</a>${gCover(g,1)}
+   <h2 style="margin-top:16px">${esc(L(g.t))}</h2><p class="m" style="margin-top:-6px">${esc(L(g.s))}</p>
+   ${g.b.map(x=>`<p style="line-height:1.7">${esc(L(x))}</p>`).join('')}
+   <div class="note">💡 <b>${T('Lesson for you','आपके लिए सीख')}:</b> ${esc(L(g.l))}</div>
+   <div class="acts2" style="margin-top:14px"><a class="btn y" href="#experts">💬 ${T('Talk to an expert','Expert से बात करें')}</a><a class="btn o" href="#stories">✨ ${T('More stories','और कहानियाँ')}</a></div></div>`;
+}
 function vHome(){
   const freeLeft=!mine.chat?.freeUsed,minRate=Math.min(...CATS.map(c=>rate(c[0],'chat')));
   const circ=[['#enquiry','📝',['Free Enquiry','मुफ़्त Enquiry']],['#book','📅',['Book Session','Session Booking']],['#services','🧭',['Career Guidance','करियर मार्गदर्शन']],['#experts','👩‍🏫',['Our Experts','हमारे Experts']],['#my','📄',['My Report','मेरी रिपोर्ट']],FREE()?['#experts','🎯',['Life & Personal Growth','जीवन और व्यक्तित्व'],'life']:['#plans','💰',['Recharge','Recharge']]];
@@ -320,6 +429,8 @@ function vHome(){
   <div class="shead"><h2>${T('Our experts','हमारे Experts')}</h2><a href="#experts">${T('View all','सभी देखें')}</a></div>
   <div class="hscroll" id="hcons"></div>
   <div id="hnews"></div>
+  <div class="shead"><h2>📚 ${T('Career guides','Career Guides')}</h2><a href="#guides">${T('View all','सभी देखें')}</a></div>
+  <div class="hscroll">${GUIDES.map(gCard).join('')}</div>
   <div class="shead"><h2>${T('Browse by field','Field से खोजें')}</h2></div>
   <div class="chips">${FIELDS.map(f=>`<button class="chip" data-hf="${f[0]}">${f[1]} ${esc(L(f[2]))}</button>`).join('')}</div>
   <div class="brand">${MK}<div><div class="kick">CAREER • CLARITY • DIRECTION</div><h3>"When all paths are closed, <em>then come here.</em>"</h3>
@@ -327,6 +438,8 @@ function vHome(){
   <a class="ban ban-y" href="#join" style="text-decoration:none;color:inherit"><div><h3>🧑‍🏫 ${T('Are you an expert?','क्या आप expert हैं?')}</h3><p>${T('Teachers, counsellors, doctors, mentors: join Pathora and guide students.','शिक्षक, counsellor, डॉक्टर, mentor: Pathora से जुड़ें और छात्रों का मार्गदर्शन करें।')}</p></div><span class="btn d">${T('Join now','अभी जुड़ें')}</span></a>
   <div class="shead"><h2>${T('How it works','कैसे काम करता है')}</h2><a href="#services">${T('Services','सेवाएँ')}</a></div>
   <div class="steps">${STEPS.map((s,i)=>`<div class="st"><div class="no">${i+1}</div><h3>${L(s[0])}</h3><p>${L(s[1])}</p></div>`).join('')}</div>
+  <div class="shead"><h2>✨ ${T('Inspiring stories','प्रेरक कहानियाँ')}</h2><a href="#stories">${T('View all','सभी देखें')}</a></div>
+  <div class="hscroll">${STORIES.map(sCard).join('')}</div>
   ${uid?fbBox():''}
   <div class="trust"><div><i>🔒</i>${T('Private & confidential','निजी और गोपनीय')}</div><div><i>✅</i>${T('Verified experts','Verified experts')}</div><div><i>🛡️</i>${T('Safe payments','सुरक्षित payment')}</div></div>
   </div>
@@ -373,15 +486,16 @@ function vServices(){
 function vMe(){
   const row=(h,i,t,x='')=>`<a class="li" href="${h}"><i>${i}</i><span>${t}</span>${x}<b>›</b></a>`;
   const btn=(d,i,t,x='')=>`<button class="li" ${d}><i>${i}</i><span>${t}</span>${x}<b>›</b></button>`;
-  const ini=esc(String(me?.displayName||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase());
-  return `<div class="wrap pg" style="max-width:720px"><h2>${T('Profile & settings','Profile और Settings')}</h2>
-  <div class="panel pcard${me?' pcard2':''}">${me?`<div class="top"><span class="av">${ini}${me.photoURL?`<img src="${esc(me.photoURL)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span><div style="min-width:0"><h3 style="margin:0">${esc(me.displayName||T('Student','छात्र'))}</h3><div class="m ell">${esc(me.email||'')}</div></div></div>${FREE()?'':`<div class="wcard"><div><div class="m">${T('Wallet & recharge','Wallet और Recharge')}</div><b>${rupee(mine.wallet?.bal||0)}</b></div><a class="btn s y" href="#plans">${T('Recharge','Recharge')}</a></div>`}`
-    :`<span class="av">🙂</span><div style="flex:1"><h3 style="margin:0">${T('Welcome to Pathora','Pathora में स्वागत है')}</h3><div class="m">${T('Login to chat, recharge and see your report.','Chat, Recharge और रिपोर्ट के लिए Login करें।')}</div></div>${configured?`<button class="btn s y" data-login>Login</button>`:''}`}</div>
-  <div class="tiles"><a href="#my"><i>📄</i>${T('My request','मेरी Request')}</a><a href="#plans"><i>👛</i>${T('Wallet','Wallet')}${uid?`<em>${rupee(mine.wallet?.bal||0)}</em>`:''}</a><a href="#help"><i>🎧</i>${T('Help & support','मदद और Support')}</a></div>
+  return `<div class="sbar"><a class="sback" href="#" data-sback aria-label="${T('Back','वापस')}">‹</a><h1>${T('Profile & Settings','Profile और Settings')}</h1></div><div class="wrap pg sheetpg" style="max-width:720px">
+  ${meCard(false)}
+  <div class="tiles"><a href="#my"><i>📄</i>${T('My requests','मेरी Requests')}</a><a href="#plans"><i>👛</i>${T('Wallet','Wallet')}${uid&&!FREE()?`<em>${rupee(mine.wallet?.bal||0)}</em>`:''}</a><a href="#chat"><i>🎧</i>${T('Support chat','Support Chat')}</a></div>
   <div class="sec">${T('EXPLORE','EXPLORE')}</div><div class="list2">
    ${row('#experts','💬',T('Chat with experts','Experts से Chat'))}${row('#call','📞',T('Call with experts','Experts से Call'))}${row('#','🏠',T('Home','होम'))}
-   ${row('#services','🧭',T('Services','सेवाएँ'))}${row('#enquiry','📝',T('Free enquiry','मुफ़्त Enquiry'))}${row('#plans','💳',T('Prices & wallet','दाम और Wallet'))}</div>
+   ${row('#services','🧭',T('Free services','मुफ़्त सेवाएँ'))}${row('#book','📅',T('Book a session','Session Booking'))}${row('#enquiry','📝',T('Free enquiry','मुफ़्त Enquiry'))}
+   ${row('#guides','📚',T('Career guides','Career Guides'))}${row('#news','📰',T('Latest news','ताज़ा खबरें'))}${row('#stories','✨',T('Inspiring stories','प्रेरक कहानियाँ'))}
+   ${FREE()?'':row('#plans','💳',T('Prices & wallet','दाम और Wallet'))}</div>
   <div class="sec">${T('ACCOUNT','ACCOUNT')}</div><div class="list2">
+   ${row('#help','🎧',T('Help & support','मदद और Support'))}
    <div class="li"><i>🌐</i><span>${T('Language','भाषा')}</span><span class="lang inl"><button data-lang="en" class="${LANG==='en'?'on':''}">English</button><button data-lang="hi" class="${LANG==='hi'?'on':''}">हिंदी</button></span></div>
    ${'Notification' in window&&Notification.permission!=='granted'?btn('data-notify','🔔',T('Turn on notifications','Notification चालू करें')):''}
    ${myX?row('#xp','🧑‍🏫',T('Expert dashboard','Expert डैशबोर्ड')):''}
@@ -389,7 +503,13 @@ function vMe(){
    ${myX?'':row('#join','🧑‍🏫',T('Join Pathora as an expert','Pathora से Expert के रूप में जुड़ें'))}
    ${row('privacy.html','🔒','Privacy Policy')}
    ${me?btn('data-logout','🚪',T('Logout','Logout')):''}</div>
-  <p class="m" style="text-align:center;margin-top:24px">${T('Contact','संपर्क')}: <a href="mailto:indiavikram2000@gmail.com">indiavikram2000@gmail.com</a><br><b class="en">PATHORA</b> · CAREER • CLARITY • DIRECTION</p></div>`;
+  <p class="m" style="text-align:center;margin-top:24px"><b class="en">PATHORA</b> · CAREER • CLARITY • DIRECTION</p></div>`;
+}
+/* Profile card: नाम, फ़ोटो; wallet=true हो तो Wallet & Recharge भी (Help पेज) */
+function meCard(wallet){
+  const ini=esc(String(me?.displayName||'?').trim().split(/\s+/).map(w=>w[0]).slice(0,2).join('').toUpperCase());
+  if(!me)return `<div class="panel pcard"><span class="av">🙂</span><div style="flex:1"><h3 style="margin:0">${T('Welcome to Pathora','Pathora में स्वागत है')}</h3><div class="m">${T('Login to chat, recharge and see your report.','Chat, Recharge और रिपोर्ट के लिए Login करें।')}</div></div>${configured?`<button class="btn s y" data-login>Login</button>`:''}</div>`;
+  return `<div class="panel pcard pcard2"><div class="top"><span class="av">${ini}${me.photoURL?`<img src="${esc(me.photoURL)}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span><div style="min-width:0;flex:1"><h3 style="margin:0">${esc(me.displayName||T('Student','छात्र'))}</h3><div class="m ell">${esc(me.email||'')}</div>${myX?`<span class="badge" style="margin-top:4px;display:inline-block">🧑‍🏫 ${T('Pathora expert','Pathora Expert')}</span>`:''}</div>${wallet?`<a class="pedit" href="#me" aria-label="${T('Settings','Settings')}">⚙️</a>`:''}</div>${wallet&&!FREE()?`<div class="wcard"><div><div class="m">${T('Wallet & recharge','Wallet और Recharge')}</div><b>${rupee(mine.wallet?.bal||0)}</b></div><a class="btn s y" href="#plans">${T('Recharge','Recharge')}</a></div>`:''}</div>`;
 }
 
 /* ---------- enquiry ---------- */
@@ -1946,6 +2066,7 @@ document.addEventListener('click',ev=>{
   if(t.id==='ed'){closeEd();return}
   if(t.closest('[data-login]')){login();return}
   if(t.closest('[data-logout]')){logout();return}
+  if(t.closest('[data-sback]')){ev.preventDefault();location.hash=backHash||'';return}
   const b=t.closest('button[data-lang],[data-vcall],[data-vend],[data-vmic],[data-vcam],[data-vjoin],[data-xgo],[data-xslot],[data-gcont],[data-book],[data-xfee],[data-tellus],[data-dept],[data-rs],[data-jf],[data-jedit],[data-ast],[data-aok],[data-sfile],[data-xconv],[data-xback],[data-xstart],[data-xend],[data-xlive],[data-assign],[data-hf],[data-callgo],[data-ccall],[data-uncons],[data-lreq],[data-lcancel],[data-lend],[data-tlend],[data-tlive],[data-topup],[data-gcat],[data-gtopic],[data-gkind],[data-gfree],[data-gplan],[data-pcat],[data-sclose],[data-sopen],[data-svc2],[data-unpref],[data-jitsi],[data-tchat],[data-tab],[data-conv],[data-convback],[data-cf],[data-cchat],[data-cedit],[data-cfield],[data-csave],[data-cdel],[data-plan],[data-copy],[data-rzp],[data-fpick],[data-clive],[data-fileed],[data-filecancel],[data-fdl],[data-pact],[data-prej],[data-subsre],[data-sset],[data-notify],[data-quick],[data-svc],[data-pick],[data-int],[data-print],[data-reload],[data-f],[data-open],[data-close],[data-save]');if(!b)return;
   const d=b.dataset,has=k=>k in d;
   if(has('lang')){setLang(d.lang);return}
@@ -2047,7 +2168,7 @@ document.addEventListener('submit',ev=>{const id=ev.target.id;
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('#ed').classList.contains('on'))closeEd();if(ev.target.id==='cin'&&ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing&&!matchMedia('(pointer:coarse)').matches){ev.preventDefault();sendChat()}});
 document.documentElement.lang=LANG;
 // पहली बार खुलने पर Home (browser पिछला page, जैसे किसी expert की profile, फिर से खोल देता है)
-if(['expert','experts','call','services','me','news','book','help'].includes(route()))history.replaceState(null,'',location.pathname+location.search);
+if(['expert','experts','call','services','me','news','book','help','guides','guide','stories','story'].includes(route()))history.replaceState(null,'',location.pathname+location.search);
 staticText();
 render();
 
