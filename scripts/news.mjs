@@ -1,16 +1,25 @@
-// नौकरी व करियर खबरें: Google News RSS से नई भर्ती / रिज़ल्ट / एडमिट कार्ड की headlines लेकर news.json बनाता है।
+// ताज़ा खबरें (करियर और लाइफ़स्टाइल): Google News RSS से भर्ती, फ़ॉर्म, रिज़ल्ट, करियर और lifestyle की headlines लेकर news.json बनाता है।
 // GitHub Action (.github/workflows/news.yml) इसे हर 3 घंटे चलाता है। हाथ से: node scripts/news.mjs
 import { writeFileSync, readFileSync, existsSync } from 'node:fs';
 
 const OUT = new URL('../news.json', import.meta.url);
+const Y = new Date().getFullYear();
+// [खोज, भाषा, default category] — category न पहचानी जाए तो default लगती है
 const Q = [
-  ['sarkari naukri vacancy 2026', 'hi'],
-  ['भर्ती 2026 आवेदन', 'hi'],
-  ['recruitment 2026 notification apply online', 'en'],
-  ['result declared exam 2026', 'en'],
-  ['admit card released 2026', 'en'],
+  [`sarkari naukri vacancy ${Y}`, 'hi'],
+  [`भर्ती ${Y} आवेदन`, 'hi'],
+  [`recruitment ${Y} notification apply online`, 'en'],
+  ['result declared exam', 'en'],
+  ['admit card released', 'en'],
   ['SSC OR UPSC OR railway OR bank exam notification', 'en'],
-  ['NEET OR JEE OR CUET admission 2026', 'en'],
+  ['JEE Main OR IIT OR JEE Advanced application form', 'en'],
+  ['NEET OR CUET OR CLAT application form admission', 'en'],
+  ['NDA OR CDS OR Agniveer OR defence recruitment', 'en'],
+  ['career news students India', 'en', 'career'],
+  ['करियर छात्र युवा', 'hi', 'career'],
+  ['scholarship OR internship OR skill course students', 'en', 'career'],
+  ['student mental health OR exam stress OR study tips', 'en', 'life'],
+  ['युवा स्वास्थ्य जीवनशैली फिटनेस', 'hi', 'life'],
 ];
 const feed = (q, hl) => `https://news.google.com/rss/search?q=${encodeURIComponent(q + ' when:7d')}&hl=${hl === 'hi' ? 'hi&gl=IN&ceid=IN:hi' : 'en-IN&gl=IN&ceid=IN:en'}`;
 
@@ -34,25 +43,27 @@ export function cat(t) {
   if (/vacanc|recruit|भर्ती|नौकरी|naukri|job|posts|पद|apply|आवेदन|notification/.test(x)) return 'job';
   if (/admission|एडमिशन|प्रवेश|counselling|काउंसलिंग|neet|jee|cuet/.test(x)) return 'edu';
   if (/exam|परीक्षा|syllabus|सिलेबस|date sheet/.test(x)) return 'exam';
+  if (/career|करियर|कैरियर|scholarship|छात्रवृत्ति|internship|skill|placement|course/.test(x)) return 'career';
+  if (/health|स्वास्थ्य|fitness|फिटनेस|lifestyle|जीवनशैली|stress|तनाव|mental|yoga|योग|sleep|diet|wellness/.test(x)) return 'life';
   return '';
 }
 
 async function main() {
   const all = [];
-  for (const [q, hl] of Q) {
+  for (const [q, hl, def] of Q) {
     try {
       const r = await fetch(feed(q, hl), { headers: { 'User-Agent': 'Mozilla/5.0 (news-bot)' } });
       if (!r.ok) { console.warn('feed', r.status, q); continue; }
-      all.push(...parse(await r.text()));
+      all.push(...parse(await r.text()).map(i => ({ ...i, def })));
     } catch (e) { console.warn('feed failed', q, e.message); }
   }
   const seen = new Set(), items = [];
   for (const i of all.sort((a, b) => b.d - a.d)) {
     const k = i.t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim().slice(0, 80);
-    const c = cat(i.t);
+    const c = cat(i.t) || i.def;
     if (!c || seen.has(k)) continue;
-    seen.add(k); items.push({ ...i, c });
-    if (items.length >= 80) break;
+    seen.add(k); const { def, ...it } = i; items.push({ ...it, c });
+    if (items.length >= 100) break;
   }
   if (!items.length) { console.warn('no items, keeping old news.json'); return; }
   const old = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : null;
