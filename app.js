@@ -2,6 +2,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebas
 import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { getFirestore, doc as fdoc, collection as fcol, getDoc, getDocs, setDoc, deleteDoc, addDoc, onSnapshot, query, where, orderBy, limitToLast, writeBatch, increment } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
+import { GCAT, GOLD, GUIDES_X, STORIES_X, BOOKCAT, BOOKS, EXAMS } from "./content.js?v=1";
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -207,7 +208,7 @@ function render(soft,force){
   if(r!=='chat')stopChat();
   if(r!=='team')stopTeamChat();
   if(r!=='xp')stopXp();
-  const v={enquiry:vEnquiry,my:vMy,team:vTeam,experts:vCons,call:vCons,expert:vExpert,chat:vChat,book:vBook,news:vNews,help:vHelp,guides:vGuides,guide:vGuide,n:vNewsItem,stories:vStories,story:vStory,plans:vPlans,services:vServices,me:vMe,xp:vXp,join:vJoin,test:vTest}[r]||vHome;
+  const v={enquiry:vEnquiry,my:vMy,team:vTeam,experts:vCons,call:vCons,expert:vExpert,chat:vChat,book:vBook,news:vNews,help:vHelp,guides:vGuides,guide:vGuide,n:vNewsItem,stories:vStories,story:vStory,books:vBooks,lg:vLive,plans:vPlans,services:vServices,me:vMe,xp:vXp,join:vJoin,test:vTest}[r]||vHome;
   if(soft&&r==='team'&&!force)return;
   $('#app').innerHTML=v();if(!soft)window.scrollTo(0,0);
   if(r==='team'&&teamOpen())teamBody();
@@ -219,7 +220,8 @@ function render(soft,force){
   if(r==='chat')startChat();
   if(r==='book')drawFile();
   if(r==='chat')drawCexp();
-  if(r==='news'||r==='n')loadNews();
+  if(r==='news'||r==='n'||['guides','guide','stories','story','books','lg'].includes(r))loadNews();
+  if(['','guides','stories','story'].includes(r))drawWp();
   if(r==='xp')xpBody();
   if(r==='test')drawTest();
   if($('#pin1'))$('#pin1').focus();
@@ -253,7 +255,7 @@ const UI=n=>`img/u/${n}.svg`;
 const pastel=bg=>String(bg).split(',').map(c=>c.trim()+'30').join(',');
 const GIMG={stream10:'right-direction',nda:'goals',govt:'hiring',after12:'graduation',stress:'mindfulness',rel:'together',biz:'business-plan',agri:'watering-plants',
  kalam:'science',ansar:'studying',marykom:'athletes-training',kalpana:'astronaut',manjhi:'journey',lijjat:'business-shop',kurien:'farming'};
-const NIMG={job:'hiring',result:'success',admit:'booking',exam:'exam-prep',edu:'education',career:'right-direction',love:'couple',well:'meditation',life:'personal-goals',biz:'startup-life',agri:'farm-girl',all:'newspaper'};
+const NIMG={story:'success',job:'hiring',result:'success',admit:'booking',exam:'exam-prep',edu:'education',career:'right-direction',love:'couple',well:'meditation',life:'personal-goals',biz:'startup-life',agri:'farm-girl',all:'newspaper'};
 const DIMG={edu:'education',adm:'exam-prep',gov:'job-hunt',love:'couple',well:'meditation',life:'personal-goals',biz:'startup-life',agri:'farm-girl'};
 /* ---------- App install: Android पर सीधा, iPhone पर तरीका बताओ; install होने पर छिप जाए ---------- */
 function isApp(){return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||localStorage.getItem('pInst')==='1'}
@@ -269,10 +271,10 @@ async function doInstall(){
 const instBan=()=>isApp()?'':`<button class="iban" data-install><img src="${UI('app-installation')}" alt=""><span><b>${T('Install the Pathora app','Pathora App इंस्टॉल करें')}</b><small>${T('Free · opens in one tap','मुफ़्त · एक tap में खुलेगा')}</small></span><em>📲</em></button>`;
 /* ---------- नौकरी व खबरें: news.json हर कुछ घंटे में GitHub Action Google News से अपने-आप बनाता है ---------- */
 let news=null,newsF='all';
-const NCOV={job:['💼','#2f6fdc,#7aa7ff'],result:['🏆','#1f5f3a,#5fae7a'],admit:['🎫','#8a4b12,#e0a050'],exam:['📝','#6b2fa8,#b07ae0'],edu:['🎓','#0f7a7a,#5cc4c4'],career:['🚀','#c2410c,#fb923c'],love:['💞','#be185d,#f9a8d4'],well:['🧘','#0e7490,#67e8f9'],life:['🎯','#7c3aed,#c4b5fd'],biz:['📈','#1e3a8a,#93c5fd'],agri:['🌾','#3f6212,#bef264'],all:['📰','#444,#888']};
+const NCOV={story:['🌟','#b45309,#fcd34d'],job:['💼','#2f6fdc,#7aa7ff'],result:['🏆','#1f5f3a,#5fae7a'],admit:['🎫','#8a4b12,#e0a050'],exam:['📝','#6b2fa8,#b07ae0'],edu:['🎓','#0f7a7a,#5cc4c4'],career:['🚀','#c2410c,#fb923c'],love:['💞','#be185d,#f9a8d4'],well:['🧘','#0e7490,#67e8f9'],life:['🎯','#7c3aed,#c4b5fd'],biz:['📈','#1e3a8a,#93c5fd'],agri:['🌾','#3f6212,#bef264'],all:['📰','#444,#888']};
 const nCov=(c,lbl)=>{const v=NCOV[c]||NCOV.all;return `<div class="ncov pic" style="background:linear-gradient(135deg,${pastel(v[1])})"><img src="${UI(NIMG[c]||NIMG.all)}" alt="" loading="lazy">${lbl?`<span>${lbl}</span>`:''}</div>`};
 const nLang=x=>x.g||(/[\u0900-\u097F]/.test(x.t)?'hi':'en');let newsLg='all';
-const NCAT={all:['All','सभी'],job:['Vacancies','भर्ती'],result:['Results','रिज़ल्ट'],admit:['Admit cards','एडमिट कार्ड'],exam:['Exams','परीक्षा'],edu:['Admissions','एडमिशन'],career:['Career','करियर'],love:['Relationships','रिश्ते'],well:['Wellness','सेहत'],life:['Life & growth','जीवन और प्रेरणा'],biz:['Business','Business'],agri:['Agriculture','कृषि']};
+const NCAT={all:['All','सभी'],story:['Success stories','सफलता की कहानियाँ'],job:['Vacancies','भर्ती'],result:['Results','रिज़ल्ट'],admit:['Admit cards','एडमिट कार्ड'],exam:['Exams','परीक्षा'],edu:['Admissions','एडमिशन'],career:['Career','करियर'],love:['Relationships','रिश्ते'],well:['Wellness','सेहत'],life:['Life & growth','जीवन और प्रेरणा'],biz:['Business','Business'],agri:['Agriculture','कृषि']};
 function loadNews(force){
   if(news&&!force&&Date.now()-news._at<10*60000)return drawNews();
   fetch('news.json?'+Math.floor(Date.now()/600000)).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{news={...j,_at:Date.now()};drawNews()}).catch(()=>{news=news||{items:[],_at:0,err:1};drawNews()});
@@ -331,7 +333,7 @@ function drawHomeNews(){
   H.innerHTML=it.length?`<div class="shead"><h2>📰 ${T('Latest news','ताज़ा खबरें')}</h2><a href="#news">${T('View all','सभी देखें')}</a></div><div class="hscroll">${it.map(x=>`<a class="panel ncard" href="#n/${nid(x)}">${nCov(x.c,L(NCAT[x.c]))}<div class="gtx"><b>${esc(x.t)}</b><span class="m">${esc(x.s||'')}</span></div></a>`).join('')}</div>`:'';
 }
 function drawNews(){
-  drawHomeNews();drawNewsItem();
+  drawHomeNews();drawNewsItem();drawGuideExtras();
   const E=$('#nlist');if(!E||!news)return;
   const it=(news.items||[]).filter(x=>(newsF==='all'||x.c===newsF)&&(newsLg==='all'||nLang(x)===newsLg));
   const ago=d=>{const m=Math.max(1,Math.round((Date.now()-d)/60000));return m<60?m+T(' min ago',' मिनट पहले'):m<1440?Math.round(m/60)+T(' h ago',' घंटे पहले'):Math.round(m/1440)+T(' d ago',' दिन पहले')};
@@ -441,20 +443,126 @@ const GUIDES=[
 ];
 const gCover=(g,big)=>GIMG[g.id]?`<div class="gcov pic${big?' big':''}" style="background:linear-gradient(135deg,${pastel(g.bg)})"><img src="${UI(GIMG[g.id])}" alt="" loading="lazy"></div>`:`<div class="gcov${big?' big':''}" style="background:linear-gradient(135deg,${g.bg})"><i>${g.ic}</i><b>${esc(L(g.t))}</b></div>`;
 const gCard=(g,k='guide')=>`<a class="panel gcard" href="#${k}/${g.id}">${gCover(g)}<div class="gtx"><b>${esc(L(g.t))}</b><span class="m">${k==='story'?'✨ '+T('Inspiring story','प्रेरक कहानी')+' · ':'📚 '+T('Guide','गाइड')+' · '}${esc(L(g.s))}</span></div></a>`;
-function vGuides(){
-  return `<div class="wrap pg" style="max-width:860px"><a class="back" href="#">← ${T('Home','होम')}</a><h2>📚 ${T('Guides & stories','गाइड और कहानियाँ')}</h2><div class="glist">${GUIDES.map(g=>gCard(g)).join('')}</div>
-  <div class="shead"><h2>✨ ${T('Inspiring stories','प्रेरक कहानियाँ')}</h2></div><div class="slist">${STORIES.map(sCard).join('')}</div></div>`;
+GUIDES.forEach(g=>{const o=GOLD[g.id];if(o){g.c=o[0];g.k=o[1]}});GUIDES.push(...GUIDES_X);
+const GX={stream10:[['Subject combination for your goal','आपके लक्ष्य के लिए विषयों का सही combination'],['Free stream test and a talk with an expert','मुफ़्त stream test और expert से बात']],nda:[['Personal SSB and fitness plan','SSB और fitness का निजी plan'],['Form filling and documents','फ़ॉर्म भरना और documents']],govt:[['Which exam suits your qualification','आपकी योग्यता के हिसाब से कौन-सी परीक्षा'],['A study plan that fits your day','आपकी दिनचर्या के हिसाब से study plan']],after12:[['Best course for your marks and budget','आपके marks और बजट के हिसाब से सबसे अच्छा course'],['College and entrance choices','College और entrance का चुनाव']],stress:[['Private talk with a wellness expert','Wellness expert से निजी बातचीत']],rel:[['Private talk with a relationship expert','Relationship expert से निजी बातचीत']],biz:[['Help with your business plan and loan','Business plan और loan में मदद']],agri:[['Schemes and subsidy for your farm','आपके खेत के लिए योजनाएँ और subsidy']]};
+let gFil='all',bCat='all',bMed='all',sAll=false;
+const jumpBar=()=>`<div class="jbar"><button class="chip" data-jump="gsec">📚 ${T('Guide','गाइड')}</button><button class="chip" data-jump="ssec">✨ ${T('Inspiring stories','प्रेरक कहानियाँ')}</button><button class="chip" data-jump="bsec">📖 ${T('Books','किताबें')}</button></div>`;
+const gRow=g=>`<a class="panel scard" href="#guide/${g.id}"><span class="sic" style="background:linear-gradient(135deg,${GIMG[g.id]?pastel(g.bg):g.bg})">${GIMG[g.id]?`<img src="${UI(GIMG[g.id])}" alt="" loading="lazy">`:g.ic}</span><div><b>${esc(L(g.t))}</b><span class="m">${esc(L(g.s))}</span></div></a>`;
+function guideSec(){
+  const list=GUIDES.filter(g=>gFil==='all'||g.c===gFil);
+  return `<section id="gsec"><div class="shead"><h2>📚 ${T('Career & life guide','करियर और जीवन गाइड')}</h2><span class="m">${GUIDES.length} ${T('guides','गाइड')}</span></div>
+   <div id="glive"></div>
+   <div class="chips hs" style="margin:4px 0 12px">${[['all',['📋',['All','सभी']]],...Object.entries(GCAT)].map(([k,[ic,t]])=>`<button class="chip ${gFil===k?'on':''}" data-gfil="${k}">${ic} ${esc(L(t))}</button>`).join('')}</div>
+   <div class="glist2">${list.map(gRow).join('')}</div>
+   <div id="gnew"></div>
+   <div class="band" style="margin-top:16px"><div><h2>${T('Your situation is different','आपकी स्थिति अलग है')}</h2><div>${T('Guides give a basic idea. For a plan made for you, talk to a Pathora expert.','Guide से सिर्फ़ झलक मिलती है। आपके लिए बना plan चाहिए तो Pathora expert से बात करें।')}</div></div><a class="btn d" href="#experts">💬 ${T('Talk now','अभी बात करें')}</a></div></section>`;
 }
+function storySec(){
+  return `<section id="ssec"><div class="shead"><h2>✨ ${T('Inspiring stories','प्रेरक कहानियाँ')}</h2><span class="m" id="scount"></span></div>
+   <div id="snew"></div>
+   <h3 class="subh">🌟 ${T('Great personalities','महान हस्तियाँ')} <small class="m">(${STORIES.length})</small></h3>
+   <div class="plist">${STORIES.map(pCard).join('')}</div></section>`;
+}
+function bookSec(){
+  const ok=b=>bMed==='all'||(bMed==='hi'?b.m!=='en':b.m!=='hi');
+  const cats=Object.entries(BOOKCAT).filter(([k])=>bCat==='all'||bCat===k);
+  return `<section id="bsec"><div class="shead"><h2>📖 ${T('Books to read','पढ़ने लायक किताबें')}</h2><span class="m">${BOOKS.length} ${T('books','किताबें')}</span></div>
+   <p class="m" style="margin:-4px 0 10px">${T('Hand-picked books for each stage of life, with the author\u2019s name. Ask a Pathora expert which one to start with.','ज़िंदगी के हर पड़ाव के लिए चुनी हुई किताबें, लेखक के नाम के साथ। कौन-सी पहले पढ़ें, Pathora expert से पूछें।')}</p>
+   <div class="chips" style="margin-bottom:8px">${[['all',T('Hindi + English','हिंदी + English')],['hi',T('Hindi medium','हिंदी माध्यम')],['en',T('English medium','English माध्यम')]].map(([k,t])=>`<button class="chip ${bMed===k?'on':''}" data-bmed="${k}">${t}</button>`).join('')}</div>
+   <div class="chips hs" style="margin-bottom:12px">${[['all',['📚',['All','सभी']]],...Object.entries(BOOKCAT)].map(([k,[ic,t]])=>`<button class="chip ${bCat===k?'on':''}" data-bcat="${k}">${ic} ${esc(L(t))}</button>`).join('')}</div>
+   ${cats.map(([k,[ic,t]])=>{const bs=BOOKS.filter(b=>b.c===k&&ok(b));return bs.length?`<h3 class="subh">${ic} ${esc(L(t))}</h3><div class="blist">${bs.map(bCard).join('')}</div>`:''}).join('')}
+   <div id="bnew"></div></section>`;
+}
+const bCard=b=>{const hi=LANG==='hi'||bMed==='hi',t1=hi?(b.h||b.t):(b.t||b.h),t2=hi?(b.h&&b.t?b.t:''):(b.t&&b.h?b.h:'');
+  return `<div class="panel bcard"><span class="bk">📕</span><div><b>${esc(t1)}</b>${t2?`<span class="m">${esc(t2)}</span>`:''}<span class="au">✍️ ${esc(b.a)}</span><span class="m">${esc(L(b.w))}</span>${b.m==='both'?`<span class="badge">${T('Hindi & English','हिंदी और English')}</span>`:b.m==='hi'?`<span class="badge">हिंदी</span>`:''}</div></div>`};
+function vGuides(){
+  return `<div class="wrap pg" style="max-width:980px"><a class="back" href="#">← ${T('Home','होम')}</a><h2>📚 ${T('Guides, stories & books','गाइड, कहानियाँ और किताबें')}</h2>${jumpBar()}${guideSec()}${storySec()}${bookSec()}</div>`;
+}
+function vBooks(){return `<div class="wrap pg" style="max-width:980px"><a class="back" href="#guides">← ${T('Guides & stories','गाइड और कहानियाँ')}</a>${bookSec()}</div>`}
 function vGuide(){
   const id=decodeURIComponent(location.hash.split('/')[1]||''),g=GUIDES.find(x=>x.id===id);
   if(!g)return vGuides();
+  const x=g.x||GX[g.id]||[],c=GCAT[g.c];
   return `<div class="wrap pg" style="max-width:760px"><a class="back" href="#guides">← ${T('All guides','सभी Guides')}</a>${gCover(g,1)}
-   <h2 style="margin-top:16px">${esc(L(g.t))}</h2><p class="m" style="margin-top:-6px">${esc(L(g.s))}</p>
+   ${c?`<span class="badge" style="margin-top:14px;display:inline-block">${c[0]} ${esc(L(c[1]))}</span>`:''}
+   <h2 style="margin-top:10px">${esc(L(g.t))}</h2><p class="m" style="margin-top:-6px">${esc(L(g.s))}</p>
    <ul class="gul">${g.b.map(x=>`<li>${esc(L(x))}</li>`).join('')}</ul>
-   <p class="note">${T('This is general guidance. Always check the latest official notification for dates and rules.','यह सामान्य जानकारी है। तारीख़ और नियमों के लिए हमेशा नया official notification देखें।')}</p>
-   ${g.id==='stream10'?`<a class="btn y" style="width:100%;margin-top:10px" href="#test">📝 ${T('Take the free 10-question stream test','10 सवालों का मुफ़्त Stream Test दें')}</a>`:''}
-   <div class="acts2" style="margin-top:14px"><a class="btn y" href="#experts">💬 ${T('Ask an expert','Expert से पूछें')}</a><a class="btn o" href="#book">📅 ${T('Book a session','Session Booking')}</a></div></div>`;
+   <div class="xbox"><b>🔒 ${T('The full picture, for you: from a Pathora expert','पूरी जानकारी, आपके हिसाब से: Pathora expert से')}</b>
+    <ul>${x.map(i=>`<li>✔️ ${esc(L(i))}</li>`).join('')}<li>✔️ ${T('Answers to your own questions, one to one','आपके अपने सवालों के जवाब, आमने-सामने')}</li></ul>
+    <div class="acts2"><a class="btn y" href="#experts">💬 ${T('Ask an expert','Expert से पूछें')}</a><a class="btn o" href="#book">📅 ${T('Book a session','Session Booking')}</a></div></div>
+   ${g.id==='stream10'||g.c==='st'?`<a class="btn o" style="width:100%;margin-top:10px" href="#test">📝 ${T('Take the free 10-question stream test','10 सवालों का मुफ़्त Stream Test दें')}</a>`:''}
+   <div id="grel"></div>
+   <p class="note">${T('This is general guidance. Always check the latest official notification for dates and rules.','यह सामान्य जानकारी है। तारीख़ और नियमों के लिए हमेशा नया official notification देखें।')}</p></div>`;
 }
+/* ---------- खबरों से अपने-आप बनने वाले guides: किसी परीक्षा का फ़ॉर्म / admit card / result आया तो ---------- */
+const LGK={form:['📝',['How to apply: form & documents','फ़ॉर्म कैसे भरें, कौन-से documents']],admit:['🎫',['Admit card: what to do','Admit card: क्या करें']],result:['🏆',['Result out: next steps','Result आया: आगे क्या']]};
+function liveGuides(){
+  if(!news||!news.items)return [];
+  const lim=Date.now()-21*864e5,m=new Map();
+  for(const x of news.items){
+    if(x.d&&x.d<lim)continue;const kind=x.c==='admit'?'admit':x.c==='result'?'result':['job','edu','exam'].includes(x.c)?'form':'';if(!kind)continue;
+    const e=EXAMS.find(e=>new RegExp(e[1],'i').test(x.t));if(!e)continue;
+    const id=e[0]+'.'+kind;if(!m.has(id))m.set(id,{id,e,kind,items:[]});m.get(id).items.push(x);
+  }
+  return [...m.values()].sort((a,b)=>(b.items[0].d||0)-(a.items[0].d||0));
+}
+const lgTitle=l=>`${l.e[2]} · ${L(LGK[l.kind][1])}`;
+const lgCard=l=>`<a class="panel gcard lgc" href="#lg/${l.id}"><div class="gcov" style="background:linear-gradient(135deg,${l.kind==='form'?'#b91c1c,#f87171':l.kind==='admit'?'#8a4b12,#e0a050':'#1f5f3a,#5fae7a'})"><i>${LGK[l.kind][0]}</i><span class="live">● LIVE</span><b>${esc(l.e[2])}</b></div><div class="gtx"><b>${esc(lgTitle(l))}</b><span class="m">🆕 ${esc(l.items[0].t)}</span></div></a>`;
+function vLive(){return `<div class="wrap pg" style="max-width:760px"><a class="back" href="#guides">← ${T('All guides','सभी Guides')}</a><div id="lgbox"><p class="m">${T('Loading…','लोड हो रहा है…')}</p></div></div>`}
+function drawLive(){
+  const E=$('#lgbox');if(!E||!news)return;
+  const id=decodeURIComponent(location.hash.split('/')[1]||''),l=liveGuides().find(x=>x.id===id);
+  if(!l){E.innerHTML=`<div class="panel empty">${T('This update is no longer live.','यह update अब live नहीं है।')} <a href="#guides">${T('See all guides →','सभी guides देखें →')}</a></div>`;return}
+  const P={form:[['Read the official notification first: eligibility, age limit, fee and last date.','सबसे पहले official notification पढ़ें: योग्यता, उम्र सीमा, fee और आख़िरी तारीख़।'],['Usually needed: photo and signature (in the given size), 10th certificate for date of birth, education certificates, ID proof, and category / EWS / domicile certificate if it applies.','आम तौर पर लगते हैं: photo और signature (दिए गए size में), जन्मतिथि के लिए 10वीं का प्रमाणपत्र, पढ़ाई के प्रमाणपत्र, पहचान पत्र, और लागू हो तो category / EWS / निवास प्रमाणपत्र।'],['Apply only on the official website. Do not wait for the last day.','सिर्फ़ official website पर apply करें। आख़िरी दिन का इंतज़ार न करें।']],
+   admit:[['Download the admit card only from the official website.','Admit card सिर्फ़ official website से download करें।'],['Keep your registration number and date of birth / password ready.','Registration number और जन्मतिथि / password तैयार रखें।'],['Check your name, photo, centre and timing. Carry a valid photo ID.','नाम, photo, केंद्र और समय जाँच लें। मान्य photo ID साथ रखें।']],
+   result:[['Check the result only on the official website.','Result सिर्फ़ official website पर देखें।'],['Keep your roll number ready and save a copy of the result.','Roll number तैयार रखें और result की copy सँभालकर रखें।'],['Next steps usually include cut-off, document verification or counselling.','आगे आम तौर पर cut-off, document verification या counselling होती है।']]}[l.kind];
+  const X={form:[['Filling the form with you, step by step','आपके साथ step-by-step फ़ॉर्म भरवाना'],['Checking category, documents and photo size before payment','Payment से पहले category, documents और photo size की जाँच'],['Whether you are eligible, and a preparation plan','आप योग्य हैं या नहीं, और तैयारी का plan']],
+   admit:[['Last-days revision and exam-day plan','आख़िरी दिनों का revision और परीक्षा वाले दिन का plan'],['Help if there is a mistake in the admit card','Admit card में ग़लती हो तो मदद']],
+   result:[['Understanding your score and the next stage','आपका score और अगला चरण समझना'],['Counselling, choice filling and documents','Counselling, choice filling और documents'],['What to do if you did not clear it','न निकला तो आगे क्या करें']]}[l.kind];
+  E.innerHTML=`<div class="gcov big" style="background:linear-gradient(135deg,${l.kind==='form'?'#b91c1c,#f87171':l.kind==='admit'?'#8a4b12,#e0a050':'#1f5f3a,#5fae7a'})"><i>${LGK[l.kind][0]}</i><span class="live">● LIVE</span><b>${esc(l.e[2])}</b></div>
+   <h2 style="margin-top:16px">${esc(lgTitle(l))}</h2><p class="m" style="margin-top:-6px">${esc(L(l.e[4]))}</p>
+   <h3 class="subh">🆕 ${T('Latest updates','ताज़ा updates')}</h3><div class="nlist">${l.items.slice(0,4).map(nRow).join('')}</div>
+   <h3 class="subh">📌 ${T('Basic points','मुख्य बातें')}</h3><ul class="gul">${P.map(x=>`<li>${esc(L(x))}</li>`).join('')}</ul>
+   <div class="xbox"><b>🔒 ${T('One small mistake can cancel a form. Let a Pathora expert help:','एक छोटी ग़लती से फ़ॉर्म रद्द हो सकता है। Pathora expert मदद करेगा:')}</b><ul>${X.map(i=>`<li>✔️ ${esc(L(i))}</li>`).join('')}</ul>
+    <div class="acts2"><a class="btn y" href="#experts">💬 ${T('Get help now','अभी मदद लें')}</a><a class="btn o" href="#book">📅 ${T('Book a session','Session Booking')}</a></div></div>
+   ${l.e[3]?`<a class="btn o" style="width:100%;margin-top:12px" href="${l.e[3]}" target="_blank" rel="noopener noreferrer">🏛️ ${esc(l.e[2])} ${T('official website','official website')} ↗</a>`:''}
+   <p class="note">${T('Made automatically from news headlines. Dates and rules can change: always confirm on the official website.','यह खबरों से अपने-आप बना है। तारीख़ और नियम बदल सकते हैं: हमेशा official website पर पक्का करें।')}</p>`;
+}
+/* ---------- खबरों वाले हिस्से: guide / story / books पेज और Home पर ---------- */
+const aRow=(x,ic)=>`<a class="panel arow" href="${/^https:\/\//.test(String(x.l||''))?esc(x.l):'#news'}" target="_blank" rel="noopener noreferrer"><i>${ic}</i><div><b>${esc(x.t)}</b><span class="m">${esc(x.s||'')}${x.d?' · '+nAgo(x.d):''}</span></div></a>`;
+function drawGuideExtras(){
+  if(!news)return;
+  const lg=liveGuides(),st=news.stories||[],gd=news.guides||[],bk=news.books||[];
+  const H1=$('#hlive');if(H1)H1.innerHTML=lg.slice(0,6).map(lgCard).join('');
+  const H2=$('#hsnew');if(H2)H2.innerHTML=st.slice(0,6).map(x=>`<a class="panel pcard3 nw" href="${/^https:\/\//.test(String(x.l||''))?esc(x.l):'#stories'}" target="_blank" rel="noopener noreferrer"><span class="ph">🌟</span><div><span class="badge">🆕 ${T('New','नई')}</span><b>${esc(x.t)}</b><span class="m">${esc(x.s||'')}</span></div></a>`).join('');
+  const G1=$('#glive');if(G1)G1.innerHTML=lg.length?`<h3 class="subh">🔴 ${T('Live now: forms, admit cards, results','अभी Live: फ़ॉर्म, admit card, result')}</h3><div class="hscroll">${lg.slice(0,12).map(lgCard).join('')}</div>`:'';
+  const G2=$('#gnew');if(G2){const it=gd.filter(x=>gFil==='all'||x.k===gFil).slice(0,10);G2.innerHTML=it.length?`<h3 class="subh">🆕 ${T('Latest guidance from the news','खबरों से ताज़ा guidance')} <small class="m">(${T('updates by itself','अपने-आप अपडेट')})</small></h3><div class="alist">${it.map(x=>aRow(x,'💡')).join('')}</div>`:''}
+  const S1=$('#snew');if(S1){const it=sAll?st:st.slice(0,8);S1.innerHTML=st.length?`<h3 class="subh">🆕 ${T('New success stories','नई सफलता की कहानियाँ')} <small class="m">(${T('from the news, added daily','खबरों से, रोज़ जुड़ती हैं')})</small></h3><div class="alist">${it.map(x=>aRow(x,'🌟')).join('')}</div>${st.length>8&&!sAll?`<button class="btn o" style="width:100%;margin-top:8px" data-smore>${T('Show all','सभी दिखाएँ')} (${st.length})</button>`:''}`:''}
+  const SC=$('#scount');if(SC)SC.textContent=(STORIES.length+st.length)+' '+T('stories','कहानियाँ');
+  const B1=$('#bnew');if(B1)B1.innerHTML=bk.length?`<h3 class="subh">🆕 ${T('Book news','किताबों की ताज़ा खबरें')}</h3><div class="alist">${bk.slice(0,8).map(x=>aRow(x,'📖')).join('')}</div>`:'';
+  const R=$('#grel');if(R){const g=GUIDES.find(x=>x.id===decodeURIComponent(location.hash.split('/')[1]||''));if(g&&g.k){const re=new RegExp(g.k,'i'),li=lg.filter(l=>l.items.some(i=>re.test(i.t))),it=[...(news.items||[]),...gd].filter(i=>re.test(i.t)).slice(0,5);
+    R.innerHTML=(li.length?`<h3 class="subh">🔴 ${T('Live now','अभी Live')}</h3><div class="hscroll">${li.slice(0,6).map(lgCard).join('')}</div>`:'')+(it.length?`<h3 class="subh">📰 ${T('Related latest news','इससे जुड़ी ताज़ा खबरें')}</h3><div class="nlist">${it.map(nRow).join('')}</div>`:'')}}
+  drawLive();
+}
+/* ---------- हस्तियों की फ़ोटो: Wikipedia से (browser में cache) ---------- */
+const WPK='pWp2';let wpC=null;
+function wpCache(){if(!wpC){try{wpC=JSON.parse(localStorage.getItem(WPK)||'{}')}catch(e){wpC={}}}return wpC}
+const wpBusy={};
+function drawWp(){
+  const els=$$('img[data-wp]');if(!els.length)return;const c=wpCache();
+  const put=(w,u)=>$$(`img[data-wp="${w}"]`).forEach(i=>{if(u){i.src=i.dataset.big?u.replace(/\/(\d+)px-/,'/640px-'):u;i.hidden=false;i.parentElement.classList.add('has')}});
+  for(const w of new Set(els.map(e=>e.dataset.wp))){
+    const v=c[w];if(v&&Date.now()-v.at<30*864e5){put(w,v.u);continue}
+    if(wpBusy[w])continue;wpBusy[w]=1;
+    fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(w)).then(r=>r.ok?r.json():Promise.reject(r.status))
+     .then(j=>{const u=(j.thumbnail&&j.thumbnail.source)||'';c[w]={u,at:Date.now()};try{localStorage.setItem(WPK,JSON.stringify(c))}catch(e){}put(w,u)})
+     .catch(()=>{}).finally(()=>{delete wpBusy[w]});
+  }
+}
+const SOLD={kalam:['A._P._J._Abdul_Kalam',['Missile scientist and 11th President of India (1931–2015)','मिसाइल वैज्ञानिक और भारत के 11वें राष्ट्रपति (1931–2015)']],ansar:['',['Became an IAS officer at 21 in his first attempt','पहले ही प्रयास में 21 साल की उम्र में IAS बने']],marykom:['Mary_Kom',['Six-time world boxing champion and Olympic medallist','छह बार की विश्व मुक्केबाज़ी चैंपियन और ओलंपिक पदक विजेता']],kalpana:['Kalpana_Chawla',['First woman of Indian origin in space (1962–2003)','अंतरिक्ष में जाने वाली भारतीय मूल की पहली महिला (1962–2003)']],manjhi:['Dashrath_Manjhi',['"Mountain Man" who carved a road through a hill in Bihar','"माउंटेन मैन", जिन्होंने बिहार में पहाड़ काटकर रास्ता बनाया']],lijjat:['',['A women-run cooperative started in Mumbai in 1959','1959 में मुंबई में शुरू हुई महिलाओं की सहकारी संस्था']],kurien:['Verghese_Kurien',['Father of the White Revolution and of Amul','श्वेत क्रांति और Amul के जनक']]};
+const pPhoto=(g,big)=>{const w=g.w??(SOLD[g.id]||[])[0];return `<span class="ph${big?' big':''}" style="background:linear-gradient(135deg,${GIMG[g.id]?pastel(g.bg):g.bg})">${GIMG[g.id]?`<img class="ill" src="${UI(GIMG[g.id])}" alt="" loading="lazy">`:`<i>${g.ic}</i>`}${w?`<img class="wp" data-wp="${esc(w)}"${big?' data-big="1"':''} alt="${esc(L(g.s))}" hidden referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span>`};
+const pIntro=g=>g.i||(SOLD[g.id]||[])[1]||g.s;
+const pCard=g=>`<a class="panel pcard3" href="#story/${g.id}">${pPhoto(g)}<div><b>${esc(L(g.s))}</b><span class="intro">${esc(L(pIntro(g)))}</span><span class="m">“${esc(L(g.t))}”</span></div></a>`;
 /* ---------- प्रेरक कहानियाँ (Home पर नीचे छोटा हिस्सा, #stories) ---------- */
 const STORIES=[
  {id:'kalam',ic:'🚀',bg:'#1e3a8a,#60a5fa',t:['From newspaper boy to President','अख़बार बेचने वाले से राष्ट्रपति तक'],s:['Dr. A.P.J. Abdul Kalam','डॉ. ए.पी.जे. अब्दुल कलाम'],
@@ -493,17 +601,21 @@ const STORIES=[
      ['India went on to become the world\'s largest milk producer, and millions of small farmers earned more.','भारत दुनिया का सबसे बड़ा दूध उत्पादक बना, और लाखों छोटे किसानों की कमाई बढ़ी।']],
   l:['When people join hands, even small farmers can build something huge.','जब लोग हाथ मिलाते हैं, तो छोटे किसान भी कुछ बहुत बड़ा बना सकते हैं।']}
 ];
+STORIES.push(...STORIES_X);
 const sCard=g=>`<a class="panel scard" href="#story/${g.id}"><span class="sic" style="background:linear-gradient(135deg,${GIMG[g.id]?pastel(g.bg):g.bg})">${GIMG[g.id]?`<img src="${UI(GIMG[g.id])}" alt="" loading="lazy">`:g.ic}</span><div><b>${esc(L(g.t))}</b><span class="m">${esc(L(g.s))}</span></div></a>`;
 function vStories(){
-  return `<div class="wrap pg" style="max-width:760px"><a class="back" href="#">← ${T('Home','होम')}</a><h2>✨ ${T('Inspiring stories','प्रेरक कहानियाँ')}</h2><div class="slist">${STORIES.map(sCard).join('')}</div></div>`;
+  return `<div class="wrap pg" style="max-width:980px"><a class="back" href="#guides">← ${T('Guides & stories','गाइड और कहानियाँ')}</a>${storySec()}</div>`;
 }
 function vStory(){
   const g=STORIES.find(x=>x.id===decodeURIComponent(location.hash.split('/')[1]||''));
   if(!g)return vStories();
-  return `<div class="wrap pg" style="max-width:760px"><a class="back" href="#guides">← ${T('Guides & stories','गाइड और कहानियाँ')}</a>${gCover(g,1)}
-   <h2 style="margin-top:16px">${esc(L(g.t))}</h2><p class="m" style="margin-top:-6px">${esc(L(g.s))}</p>
+  const i=STORIES.indexOf(g),nx=STORIES[(i+1)%STORIES.length];
+  return `<div class="wrap pg" style="max-width:760px"><a class="back" href="#stories">← ${T('All stories','सभी कहानियाँ')}</a>
+   <div class="shero">${pPhoto(g,1)}<div><small>✨ ${T('Inspiring story','प्रेरक कहानी')}</small><h2>${esc(L(g.s))}</h2><p>${esc(L(pIntro(g)))}</p></div></div>
+   <h2 style="margin-top:18px">${esc(L(g.t))}</h2>
    ${g.b.map(x=>`<p style="line-height:1.7">${esc(L(x))}</p>`).join('')}
    <div class="note">💡 <b>${T('Lesson for you','आपके लिए सीख')}:</b> ${esc(L(g.l))}</div>
+   <a class="panel scard" style="margin-top:14px" href="#story/${nx.id}">${pPhoto(nx)}<div><span class="m">${T('Next story','अगली कहानी')} →</span><b>${esc(L(nx.s))}</b></div></a>
    <div class="acts2" style="margin-top:14px"><a class="btn y" href="#experts">💬 ${T('Talk to an expert','Expert से बात करें')}</a><a class="btn o" href="#stories">✨ ${T('More stories','और कहानियाँ')}</a></div></div>`;
 }
 /* ---------- Stream चयन Test (10वीं के बाद), #test ; Expert/टीम चैट से live भेज सकते हैं ---------- */
@@ -634,8 +746,11 @@ function vHome(){
   <div class="shead"><h2>${T('Categories','Categories')}</h2><a href="#experts">${T('All experts','सभी Experts')}</a></div>
   <div class="hcats">${DEPTS.filter(d=>d[4]).slice(0,4).map(d=>`<button class="hcat" data-dept="${d[0]}"><img src="${UI(DIMG[d[0]])}" alt="" loading="lazy"><b>${esc(L(d[2]))}</b>${d[0]==='life'?`<small>💞 ${T('Love & relationship','प्रेम और रिश्ते')} · 🧘 ${T('Wellness','सेहत')}</small>`:''}</button>`).join('')}</div>
   <div id="hnews"></div>
-  <div class="shead"><h2>📚 ${T('Guides & stories','गाइड और कहानियाँ')}</h2><a href="#guides">${T('View all','सभी देखें')}</a></div>
-  <div class="hscroll">${GUIDES.map(g=>gCard(g)).join('')}${STORIES.map(g=>gCard(g,'story')).join('')}</div>
+  <div class="shead"><h2>📚 ${T('Career & life guide','करियर और जीवन गाइड')}</h2><a href="#guides">${T('View all','सभी देखें')} (${GUIDES.length})</a></div>
+  <div class="hscroll"><span id="hlive" class="hsub"></span>${GUIDES.slice(0,12).map(g=>gCard(g)).join('')}</div>
+  <div class="shead"><h2>✨ ${T('Inspiring stories','प्रेरक कहानियाँ')}</h2><a href="#stories">${T('View all','सभी देखें')}</a></div>
+  <div class="hscroll"><span id="hsnew" class="hsub"></span>${STORIES.slice(0,12).map(pCard).join('')}</div>
+  <a class="bban" href="#books"><i>📖</i><span><b>${T('Books to read','पढ़ने लायक किताबें')}</b><small>${T('Best books for 10th, 12th, graduation, jobs, business and YouTube creators','10वीं, 12वीं, graduation, नौकरी, business और YouTube creators के लिए सबसे अच्छी किताबें')}</small></span><em>→</em></a>
   <a class="jban" href="#join"><img src="${UI('teacher')}" alt=""><span><b>${T('Are you an expert?','क्या आप expert हैं?')}</b><small>${T('Teachers, counsellors, mentors: join Pathora','शिक्षक, counsellor, mentor: Pathora से जुड़ें')}</small></span><em>${T('Join','जुड़ें')} →</em></a>
   <div class="trust"><div><i>🔒</i>${T('Private & safe','निजी और सुरक्षित')}</div><div><i>✅</i>${T('Verified experts','Verified experts')}</div><div><i>🛡️</i>${T('Safe payments','सुरक्षित payment')}</div></div>
   </div>
@@ -688,7 +803,7 @@ function vMe(){
   <div class="sec">${T('EXPLORE','EXPLORE')}</div><div class="list2">
    ${row('#experts','💬',T('Chat with experts','Experts से Chat'))}${row('#call','📞',T('Call with experts','Experts से Call'))}${row('#','🏠',T('Home','होम'))}
    ${row('#services','🧭',T('Free services','मुफ़्त सेवाएँ'))}${row('#book','📅',T('Book a session','Session Booking'))}${row('#enquiry','📝',T('Free enquiry','मुफ़्त Enquiry'))}
-   ${row('#test','📝',T('Stream test (after 10th)','Stream Test (10वीं के बाद)'))}${row('#guides','📚',T('Career guides','Career Guides'))}${row('#news','📰',T('Latest news','ताज़ा खबरें'))}${row('#stories','✨',T('Inspiring stories','प्रेरक कहानियाँ'))}
+   ${row('#test','📝',T('Stream test (after 10th)','Stream Test (10वीं के बाद)'))}${row('#guides','📚',T('Career guides','Career Guides'))}${row('#news','📰',T('Latest news','ताज़ा खबरें'))}${row('#stories','✨',T('Inspiring stories','प्रेरक कहानियाँ'))}${row('#books','📖',T('Books to read','पढ़ने लायक किताबें'))}
    ${FREE()?'':row('#plans','💳',T('Prices & wallet','दाम और Wallet'))}</div>
   <div class="sec">${T('ACCOUNT','ACCOUNT')}</div><div class="list2">
    ${row('#help','🎧',T('Help & support','मदद और Support'))}
@@ -1049,7 +1164,8 @@ function drawCons(){
   G.innerHTML=hint+(conQ.f==='all'&&!q?team1:'')+(show.length?show.map(c=>consCard(c,call)).join('')
     :all.length?`<div class="panel empty">${T('No expert found for this field / search. Chat with the Pathora team and we will connect you to the right person.','इस field / खोज में अभी कोई Consultant नहीं है। Pathora टीम से Chat कीजिए, हम आपको सही व्यक्ति से जोड़ेंगे।')}</div>${conQ.f!=='all'||q?team1:''}`:'');
 }
-function photoUrl(u){if(!httpsOk(u))return '';const m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{10,})/);return m?'https://lh3.googleusercontent.com/d/'+m[1]:u}
+const dataImg=u=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u||'');
+function photoUrl(u){if(dataImg(u))return u;if(!httpsOk(u))return '';const m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{10,})/);return m?'https://lh3.googleusercontent.com/d/'+m[1]:u}
 const consBusy=c=>!!c&&(+c.busyUntil||0)>Date.now();
 const sessOf=c=>(+c.done||0)+(sessN[c.id]||0);
 const sessTxt=c=>{const n=sessOf(c);return n?`<span class="sessn">${n} ${n===1?T('session','सेशन'):T('sessions','सेशन')}</span>`:''};
@@ -1103,7 +1219,7 @@ function drawConsAdmin(){
 }
 let cEdit=null;
 function openConsEd(id){
-  const c=id?((cons||[]).find(x=>x.id===id)||{}):{};cEdit={id:id||null,fields:[...(c.fields||[])]};
+  const c=id?((cons||[]).find(x=>x.id===id)||{}):{};cEdit={id:id||null,fields:[...(c.fields||[])],up:dataImg(c.photo)?c.photo:''};
   $('#edp').innerHTML=`<div class="edh"><h3>${id?T('Edit expert','Consultant बदलें'):T('New expert','नया Consultant')}</h3><button class="x" data-close aria-label="${T('Close','बंद करें')}">×</button></div>
   <div class="form">
    <div><label class="f" for="c-name">${T('Name','नाम')} *</label><input class="in" id="c-name" maxlength="80" value="${esc(c.name)}"></div>
@@ -1116,7 +1232,11 @@ function openConsEd(id){
    <div><label class="f" for="c-sfee">📅 ${T('Session fee ₹ (blank = no booking)','सेशन fee ₹ (ख़ाली = booking नहीं)')}</label><input class="in" id="c-sfee" inputmode="numeric" maxlength="5" value="${esc(c.sFee||'')}"></div>
    <div><label class="f" for="c-smin">${T('Session minutes','सेशन के मिनट')}</label><select class="in" id="c-smin">${[15,20,30,45,60].map(n=>`<option ${(+c.sMin||30)===n?'selected':''}>${n}</option>`).join('')}</select></div>
    <div class="full"><label class="f" for="c-about">${T('About','परिचय')} <small>(${T('shown to students','छात्रों को दिखेगा')})</small></label><textarea class="in" id="c-about" maxlength="500">${esc(c.about)}</textarea></div>
-   <div class="full"><label class="f" for="c-photo">${T('Photo link','फ़ोटो link')} <small>(${T('leave blank to show initials','ख़ाली छोड़ें तो नाम के अक्षर दिखेंगे')})</small></label><input class="in" id="c-photo" maxlength="400" placeholder="https://drive.google.com/file/d/..." value="${esc(c.photo)}"><p class="note" style="margin-top:6px">${T('Photo on Google Drive → Share → "Anyone with the link" → Copy link.','Google Drive पर फ़ोटो → Share → "Anyone with the link" → Copy link।')}</p></div>
+   <div class="full"><label class="f">📷 ${T('Photo','फ़ोटो')} <small>(${T('leave blank to show initials','ख़ाली छोड़ें तो नाम के अक्षर दिखेंगे')})</small></label>
+    <div class="cphoto"><span class="av" id="c-pv">${cEdit.up||photoUrl(c.photo)?`<img src="${esc(cEdit.up||photoUrl(c.photo))}" alt="" referrerpolicy="no-referrer" onerror="this.remove()">`:'📷'}</span>
+     <div><label class="btn y" style="cursor:pointer">⬆️ ${T('Upload photo','फ़ोटो अपलोड करें')}<input type="file" id="c-file" accept="image/*" hidden></label> <button class="btn o" type="button" data-cpdel>${T('Remove','हटाएँ')}</button>
+     <p class="note" style="margin-top:6px">${T('Choose from phone / computer. It is made small automatically and saved with the expert.','फ़ोन / कंप्यूटर से चुनें। फ़ोटो अपने-आप छोटी होकर expert के साथ सेव हो जाएगी।')}</p></div></div>
+    <input class="in" id="c-photo" maxlength="400" placeholder="${T('or paste a photo link: https://drive.google.com/file/d/...','या फ़ोटो link डालें: https://drive.google.com/file/d/...')}" value="${dataImg(c.photo)?'':esc(c.photo)}" style="margin-top:8px"></div>
    <div><label class="f" for="c-done">${T('Sessions done before Pathora','Pathora से पहले के सेशन')} <small>(${T('added to the count','गिनती में जुड़ेंगे')})</small></label><input class="in" id="c-done" inputmode="numeric" maxlength="6" value="${esc(c.done||'')}"></div>
    <div><label class="f" for="c-order">${T('Order','क्रम')} <small>(${T('smaller first','छोटा नंबर पहले')})</small></label><input class="in" id="c-order" inputmode="numeric" maxlength="3" value="${esc(c.order??'')}"></div>
    <div class="full"><label class="f" for="c-mail">📧 ${T("Expert's Gmail (for Expert login)","Expert का Gmail (Expert login के लिए)")} <small>(${T('they log in with this Gmail and reply only to their own students; their personal number is never shown','इसी Gmail से login करके वे सिर्फ़ अपने छात्रों को जवाब देंगे; उनका या छात्र का निजी नंबर नहीं दिखता')})</small></label><input class="in" id="c-mail" type="email" maxlength="120" placeholder="name@gmail.com" value="${esc(xmailOf(id))}"></div>
@@ -1129,13 +1249,13 @@ function openConsEd(id){
 async function saveCons(btn){
   const v=id=>$('#'+id).value.trim(),err=t=>{$('#c-err').textContent=t},num=id=>+v(id).replace(/\D/g,'')||0;
   const d={name:v('c-name'),title:v('c-title'),fields:cEdit.fields.slice(0,6),exp:v('c-exp').replace(/\D/g,'').slice(0,2),langs:v('c-langs'),city:v('c-city'),
-    mode:v('c-mode'),about:v('c-about'),photo:v('c-photo'),sFee:Math.min(50000,num('c-sfee')),sMin:+v('c-smin')||30,order:v('c-order')===''?99:num('c-order'),done:num('c-done'),active:$('#c-act').checked,updated:Date.now()};
+    mode:v('c-mode'),about:v('c-about'),photo:cEdit.up||v('c-photo'),sFee:Math.min(50000,num('c-sfee')),sMin:+v('c-smin')||30,order:v('c-order')===''?99:num('c-order'),done:num('c-done'),active:$('#c-act').checked,updated:Date.now()};
   if(!d.name)return err(T('Enter a name.','नाम लिखें।'));
   const mail=v('c-mail').toLowerCase(),oldMail=xmailOf(cEdit.id);
   if(mail&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail))return err(T('Enter a correct Gmail.','सही Gmail लिखें।'));
   const old=(cons||[]).find(x=>x.id===cEdit.id)||{};if(old.liveUntil)d.liveUntil=old.liveUntil;if(old.busyUntil)d.busyUntil=old.busyUntil;
   if(!d.fields.length)return err(T('Choose at least one field.','कम से कम एक Field चुनें।'));
-  if(d.photo&&!httpsOk(d.photo))return err(T('Photo link must start with https://','फ़ोटो link https:// से शुरू होना चाहिए।'));
+  if(d.photo&&!cEdit.up&&!httpsOk(d.photo))return err(T('Photo link must start with https://','फ़ोटो link https:// से शुरू होना चाहिए।'));
   const id=cEdit.id||('c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
   btn.disabled=true;btn.textContent=T('Saving…','सेव हो रहा है…');
   try{await withTimeout(db.doc('consultants/'+id).set(d));
@@ -2318,7 +2438,7 @@ document.addEventListener('click',ev=>{
   if(t.closest('[data-logout]')){logout();return}
   {const st=t.closest('[data-st]');if(st){stClick(st.dataset.st);return}}
   if(t.closest('[data-sback]')){ev.preventDefault();location.hash=backHash||'';return}
-  const b=t.closest('button[data-lang],[data-spk],[data-nlg],[data-install],[data-oldchat],[data-delchat],[data-aigo],[data-vcall],[data-vend],[data-vmic],[data-vcam],[data-vjoin],[data-xgo],[data-xslot],[data-gcont],[data-book],[data-xfee],[data-tellus],[data-dept],[data-rs],[data-jf],[data-jedit],[data-ast],[data-aok],[data-sfile],[data-xconv],[data-xback],[data-xstart],[data-xend],[data-xlive],[data-assign],[data-hf],[data-callgo],[data-ccall],[data-uncons],[data-lreq],[data-lcancel],[data-lend],[data-tlend],[data-tlive],[data-topup],[data-gcat],[data-gtopic],[data-gkind],[data-gfree],[data-gplan],[data-pcat],[data-sclose],[data-sopen],[data-svc2],[data-unpref],[data-jitsi],[data-tchat],[data-tab],[data-conv],[data-convback],[data-cf],[data-cchat],[data-cedit],[data-cfield],[data-csave],[data-cdel],[data-plan],[data-copy],[data-rzp],[data-fpick],[data-clive],[data-fileed],[data-filecancel],[data-fdl],[data-pact],[data-prej],[data-subsre],[data-sset],[data-notify],[data-quick],[data-svc],[data-pick],[data-int],[data-print],[data-reload],[data-f],[data-open],[data-close],[data-save]');if(!b)return;
+  const b=t.closest('button[data-lang],[data-spk],[data-nlg],[data-install],[data-oldchat],[data-delchat],[data-aigo],[data-vcall],[data-vend],[data-vmic],[data-vcam],[data-vjoin],[data-xgo],[data-xslot],[data-gcont],[data-book],[data-xfee],[data-tellus],[data-dept],[data-rs],[data-jf],[data-jedit],[data-ast],[data-aok],[data-sfile],[data-xconv],[data-xback],[data-xstart],[data-xend],[data-xlive],[data-assign],[data-hf],[data-callgo],[data-ccall],[data-uncons],[data-lreq],[data-lcancel],[data-lend],[data-tlend],[data-tlive],[data-topup],[data-gcat],[data-gtopic],[data-gkind],[data-gfree],[data-gplan],[data-pcat],[data-sclose],[data-sopen],[data-svc2],[data-unpref],[data-jitsi],[data-tchat],[data-tab],[data-conv],[data-convback],[data-cf],[data-cchat],[data-cedit],[data-cfield],[data-csave],[data-cdel],[data-cpdel],[data-gfil],[data-bcat],[data-bmed],[data-smore],[data-jump],[data-plan],[data-copy],[data-rzp],[data-fpick],[data-clive],[data-fileed],[data-filecancel],[data-fdl],[data-pact],[data-prej],[data-subsre],[data-sset],[data-notify],[data-quick],[data-svc],[data-pick],[data-int],[data-print],[data-reload],[data-f],[data-open],[data-close],[data-save]');if(!b)return;
   const d=b.dataset,has=k=>k in d;
   if(has('lang')){setLang(d.lang);return}
   if(has('nlg')){newsLg=d.nlg;render(true);return}
@@ -2359,6 +2479,12 @@ document.addEventListener('click',ev=>{
   if(has('gcont')){selfLive();return}
   if(has('book')){bookSess(d.book);return}
   if(has('xfee')){saveXFee();return}
+  if(has('gfil')){gFil=d.gfil;render(true);return}
+  if(has('bcat')){bCat=d.bcat;render(true);return}
+  if(has('bmed')){bMed=d.bmed;render(true);return}
+  if(has('smore')){sAll=true;drawGuideExtras();return}
+  if(has('jump')){const e=document.getElementById(d.jump);e&&e.scrollIntoView({behavior:'smooth'});return}
+  if(has('cpdel')){if(cEdit){cEdit.up='';$('#c-photo').value='';$('#c-pv').textContent='📷'}return}
   if(has('ncat')){newsF=d.ncat;$$('[data-ncat]').forEach(b=>b.classList.toggle('on',b.dataset.ncat===newsF));drawNews();return}
   if(has('tellus')){chat.fileEd=true;location.hash='chat';return}
   if(has('dept')){conQ.f='d:'+d.dept;conQ.q='';location.hash='experts';return}
@@ -2410,7 +2536,18 @@ document.addEventListener('click',ev=>{
   if(has('close')){closeEd();return}
   if(has('save')){saveEd(b);return}
 });
-document.addEventListener('change',ev=>{if(ev.target.id==='f-u18')$('#pbox').hidden=!ev.target.checked});
+document.addEventListener('change',ev=>{if(ev.target.id==='f-u18')$('#pbox').hidden=!ev.target.checked;if(ev.target.id==='c-file')consPhoto(ev.target)});
+/* Expert की फ़ोटो: browser में ही 320px तक छोटी करके (data URL) Firestore में सेव, Storage की ज़रूरत नहीं */
+async function consPhoto(inp){
+  const f=inp.files&&inp.files[0];inp.value='';if(!f||!cEdit)return;
+  if(!/^image\//.test(f.type))return toast(T('Choose an image file','कोई फ़ोटो (image) चुनें'));
+  try{
+    const bmp=await createImageBitmap(f),S=320,k=Math.min(bmp.width,bmp.height),cv=document.createElement('canvas');cv.width=cv.height=S;
+    cv.getContext('2d').drawImage(bmp,(bmp.width-k)/2,(bmp.height-k)/2,k,k,0,0,S,S);
+    let q=.85,u=cv.toDataURL('image/jpeg',q);while(u.length>60000&&q>.4){q-=.1;u=cv.toDataURL('image/jpeg',q)}
+    cEdit.up=u;$('#c-pv').innerHTML=`<img src="${u}" alt="">`;$('#c-photo').value='';toast(T('Photo ready: press Save','फ़ोटो तैयार: अब Save दबाएँ'));
+  }catch(e){toast(T('Could not read this photo. Try another.','यह फ़ोटो नहीं खुली। दूसरी चुनें।'))}
+}
 document.addEventListener('input',ev=>{const t=ev.target;
   if(t.id==='cq'){conQ.q=t.value;drawCons()}
   if(t.id==='cin'){t.style.height='';t.style.height=Math.min(t.scrollHeight,140)+'px'}
@@ -2425,7 +2562,7 @@ document.addEventListener('submit',ev=>{const id=ev.target.id;
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('#ed').classList.contains('on'))closeEd();if(ev.target.id==='cin'&&ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing&&!matchMedia('(pointer:coarse)').matches){ev.preventDefault();sendChat()}});
 document.documentElement.lang=LANG;
 // पहली बार खुलने पर Home (browser पिछला page, जैसे किसी expert की profile, फिर से खोल देता है)
-if(['expert','experts','call','services','me','news','book','help','guides','guide','stories','story','n'].includes(route()))history.replaceState(null,'',location.pathname+location.search);
+if(['expert','experts','call','services','me','news','book','help','guides','guide','stories','story','books','lg','n'].includes(route()))history.replaceState(null,'',location.pathname+location.search);
 staticText();
 render();
 
