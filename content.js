@@ -561,7 +561,7 @@ export const STORIES_X = [
      ['At almost 50 she left it to start Nykaa in 2012, an online beauty store.', 'लगभग 50 की उम्र में उसे छोड़कर 2012 में Nykaa शुरू किया, एक online beauty store।'],
      ['Nykaa became a big listed company, and she became one of India\u2019s richest self-made women.', 'Nykaa बड़ी listed कंपनी बनी और वे भारत की सबसे अमीर self-made महिलाओं में शामिल हुईं।']],
     ['It is never too late to start something new.', 'कुछ नया शुरू करने में कभी देर नहीं होती।']),
-  S('mirabai', 'Saikhom_Mirabai_Chanu', '🏋️‍♀️', '#9a3412,#fed7aa', ['Carried firewood as a child, lifted an Olympic medal', 'बचपन में लकड़ियाँ ढोईं, ओलंपिक पदक उठाया'], ['Mirabai Chanu', 'मीराबाई चानू'],
+  S('mirabai', 'Mirabai_Chanu', '🏋️‍♀️', '#9a3412,#fed7aa', ['Carried firewood as a child, lifted an Olympic medal', 'बचपन में लकड़ियाँ ढोईं, ओलंपिक पदक उठाया'], ['Mirabai Chanu', 'मीराबाई चानू'],
     ['Weightlifter from Manipur; Olympic silver medallist, Tokyo 2020', 'मणिपुर की भारोत्तोलक; टोक्यो 2020 में ओलंपिक रजत पदक'],
     [['As a girl in Manipur she easily carried heavy bundles of firewood that others could not lift.', 'मणिपुर में बचपन में वे लकड़ियों के भारी गट्ठर आसानी से उठा लेती थीं, जो दूसरे नहीं उठा पाते थे।'],
      ['At the 2016 Rio Olympics she could not complete a single clean lift and went home in tears.', '2016 रियो ओलंपिक में वे एक भी सफल lift पूरी नहीं कर पाईं और रोते हुए लौटीं।'],

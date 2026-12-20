@@ -2,7 +2,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebas
 import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { getFirestore, doc as fdoc, collection as fcol, getDoc, getDocs, setDoc, deleteDoc, addDoc, onSnapshot, query, where, orderBy, limitToLast, writeBatch, increment } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
-import { GCAT, GOLD, GUIDES_X, STORIES_X, BOOKCAT, BOOKS, EXAMS } from "./content.js?v=1";
+import { GCAT, GOLD, GUIDES_X, STORIES_X, BOOKCAT, BOOKS, EXAMS } from "./content.js?v=2";
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -679,6 +679,9 @@ async function stSend(r){
 function vTest(){return `<div class="wrap pg st" style="max-width:640px"><a class="back" href="#">← ${T('Home','होम')}</a><div id="stbox"></div></div>`}
 function drawTest(){
   const B=$('#stbox');if(!B)return;const N=STQ.length;
+  // Test सिर्फ़ Login के बाद
+  if(configured&&!ready){B.innerHTML=`<p class="m">${T('Loading…','लोड हो रहा है…')}</p>`;return}
+  if(configured&&!uid){B.innerHTML=`<div class="stintro"><img src="${UI('right-direction')}" alt="" style="max-width:220px;width:60%;display:block;margin:0 auto 10px"><h2 style="text-align:center">📝 ${T('Which stream after Class 10?','10वीं के बाद कौन-सी stream?')}</h2><p class="m" style="text-align:center">${T('10 questions · result at once · free','10 सवाल · तुरंत नतीजा · मुफ़्त')}</p></div>`+loginBox(T('Please login to take the free stream test. After the test you can send your result to a Pathora expert for guidance.','मुफ़्त Stream Test देने के लिए पहले Login करें। Test के बाद आप अपना नतीजा Pathora expert को भेजकर मार्गदर्शन ले सकते हैं।'));return}
   if(tst.step==='q'){
     const q=STQ[tst.i],cur=tst.ans[tst.i];
     B.innerHTML=`<div class="stbar"><span>${T('Question','सवाल')} ${tst.i+1}/${N}</span><i style="width:${Math.round(tst.i/N*100)}%"></i></div>
