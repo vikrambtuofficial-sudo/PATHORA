@@ -48,6 +48,10 @@ const SQ = [
   ['NEET OR JEE topper success story', 'en'], ['inspiring success story struggle India', 'en'], ['selected IAS IPS officer story farmer son daughter', 'en'],
   ['यूपीएससी सफलता की कहानी', 'hi'], ['आईएएस बनी बेटी संघर्ष', 'hi'], ['आईपीएस बने संघर्ष की कहानी', 'hi'],
   ['सरकारी नौकरी चयन सफलता की कहानी', 'hi'], ['टॉपर सफलता की कहानी', 'hi'], ['गांव का बेटा अफसर बना', 'hi'], ['success story किसान बेटी', 'hi'],
+  ['cracked JEE IIT success story', 'en'], ['NEET success story doctor poor family', 'en'], ['became doctor success story struggle', 'en'],
+  ['cleared SSC exam success story', 'en'], ['became army officer success story', 'en'], ['judge PCS J success story', 'en'], ['CA topper success story', 'en'],
+  ['आईआईटी में चयन संघर्ष की कहानी', 'hi'], ['नीट में सफलता डॉक्टर बनेगी', 'hi'], ['डॉक्टर बना गरीब परिवार', 'hi'], ['सेना में अफसर बना बेटा', 'hi'],
+  ['जज बनी बेटी', 'hi'], ['आरएएस में चयन सफलता', 'hi'], ['RAS selected success story Rajasthan', 'en'], ['आरएएस टॉपर संघर्ष', 'hi'], ['यूपीपीसीएस में चयन', 'hi'], ['एचसीएस में चयन', 'hi'], ['असिस्टेंट प्रोफेसर बनी', 'hi'], ['शिक्षक भर्ती में चयन सफलता की कहानी', 'hi'], ['DSSSB teacher selected story', 'en'], ['पीसीएस में चयन सफलता', 'hi'], ['दरोगा बनी बेटी', 'hi'], ['सीए टॉपर सफलता', 'hi'],
 ];
 // [खोज, भाषा, guide category] (category के नाम content.js के GCAT जैसे)
 const GQ = [
@@ -59,10 +63,12 @@ const GQ = [
   ['small business tips India', 'en', 'bz'], ['किसान खेती टिप्स सलाह', 'hi', 'bz'],
 ];
 const BQ = [['best books to read students', 'en'], ['new book launch author India', 'en'], ['UPSC booklist best books', 'en'], ['पुस्तक विमोचन लेखक', 'hi'], ['नई किताब विमोचन', 'hi']];
-const EXW = '(upsc|ias|ips|ifs|यूपीएससी|आईएएस|आईपीएस|neet|jee|नीट|ssc|pcs|psc|पीसीएस|exam|परीक्षा|भर्ती|दारोगा|दरोगा|अफसर|अफ़सर|अधिकारी|officer|डॉक्टर|जज|judge)';
+const EXW = '(\\bupsc\\b|\\bias\\b|\\bips\\b|\\bifs\\b|\\bras\\b|आरएएस|\\buppcs\\b|\\bhcs\\b|एचसीएस|\\bdsssb\\b|प्रोफेसर|professor|शिक्षक|teacher|व्याख्याता|lecturer|यूपीएससी|आईएएस|आईपीएस|\\bneet\\b|\\bjee\\b|\\biit\\b|आईआईटी|\\bmbbs\\b|doctor|नीट|\\bssc\\b|\\bpcs\\b|\\bpsc\\b|पीसीएस|exam|परीक्षा|भर्ती|दारोगा|दरोगा|अफसर|अफ़सर|अधिकारी|officer|डॉक्टर|जज|judge)';
 const OKW = '(सफलता|topper|टॉपर|cracked|cleared|crack|क्रैक|rank|रैंक|selected|चयन|बनी|बना|बने|became|पास की)';
 export const STORY = new RegExp(`success story|सफलता की कहानी|सक्सेस स्टोरी|संघर्ष|struggle|inspiring journey|प्रेरक कहानी|${EXW}.{0,60}${OKW}|${OKW}.{0,60}${EXW}`, 'i');
 const STORY_NO = /check|download|direct link|कैसे देखें|लिंक|cut.?off|answer key|admit|एडमिट|notification|apply|आवेदन|live updates|date sheet|result|रिजल्ट|रिज़ल्ट|परिणाम|जारी|तनाव|tips|टिप्स|कैसे करें|how to|\$\d/i;
+const STRONG = /success story|सफलता की कहानी|संघर्ष|struggle|journey|बनी |बना |बने |बेटी ने|बेटे ने|became/i;
+export const isStory = t => STORY.test(t) && (!STORY_NO.test(t) || (STRONG.test(t) && !/admit|एडमिट|answer key|cut.?off|download/i.test(t)));
 const GUIDE_NO = /admit card|एडमिट|प्रवेश पत्र|result|रिजल्ट|answer key|cut.?off|quote of the day/i;
 export const GUIDE = /tips|how to|कैसे|tricks|guide|strategy|ways to|steps|options|विकल्प|टिप्स|सलाह|उपाय|तरीक|mistakes|गलतिय|explained|क्या करें|best courses|career/i;
 export const BOOK = /book|पुस्तक|किताब|novel|उपन्यास|author|लेखक/i;
@@ -117,7 +123,7 @@ export const TOPIC = {
 };
 export function cat(t) {
   const x = t.toLowerCase();
-  if (STORY.test(t) && !STORY_NO.test(t)) return 'story';
+  if (isStory(t)) return 'story';
   if (/admit card|एडमिट|प्रवेश पत्र|hall ticket/.test(x)) return 'admit';
   if (/result|रिज़ल्ट|रिजल्ट|परिणाम|merit list|cut.?off|answer key|आंसर की/.test(x)) return 'result';
   if (/vacanc|recruit|भर्ती|नौकरी|naukri|job|posts|पद|apply|आवेदन|notification/.test(x)) return 'job';
@@ -149,7 +155,7 @@ async function main() {
     if (items.length >= 220) break;
   }
   const old = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : null;
-  const st = (await grab(SQ, '30d')).filter(i => STORY.test(i.t) && !STORY_NO.test(i.t)).concat(items.filter(i => i.c === 'story').map(({ c, ...i }) => i));
+  const st = (await grab(SQ, '30d')).filter(i => isStory(i.t)).concat(items.filter(i => i.c === 'story').map(({ c, ...i }) => i));
   const gd = (await grab(GQ, '14d')).filter(i => GUIDE.test(i.t) && !GUIDE_NO.test(i.t));
   const bk = (await grab(BQ, '30d')).filter(i => BOOK.test(i.t));
   const out = {
