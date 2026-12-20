@@ -2,7 +2,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebas
 import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { getFirestore, doc as fdoc, collection as fcol, getDoc, getDocs, setDoc, deleteDoc, addDoc, onSnapshot, query, where, orderBy, limitToLast, writeBatch, increment } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
-import { GCAT, GOLD, GUIDES_X, STORIES_X, BOOKCAT, BOOKS, EXAMS } from "./content.js?v=3";
+import { GCAT, GOLD, GUIDES_X, STORIES_X, BOOKCAT, BOOKS, EXAMS } from "./content.js?v=5";
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -208,9 +208,9 @@ function render(soft,force){
   if(r!=='chat')stopChat();
   if(r!=='team')stopTeamChat();
   if(r!=='xp')stopXp();
-  const v={enquiry:vEnquiry,my:vMy,team:vTeam,experts:vCons,call:vCons,expert:vExpert,chat:vChat,book:vBook,news:vNews,help:vHelp,guides:vGuides,guide:vGuide,n:vNewsItem,stories:vStories,story:vStory,books:vBooks,lg:vLive,plans:vPlans,services:vServices,me:vMe,xp:vXp,join:vJoin,test:vTest}[r]||vHome;
+  const v={enquiry:vEnquiry,my:vMy,team:vTeam,experts:vCons,call:vCons,expert:vExpert,chat:vChat,book:vBook,news:vNews,help:vHelp,guides:vGuides,guide:vGuide,n:vNewsItem,stories:vStories,story:vStory,books:vBooks,lg:vLive,ns:vNs,plans:vPlans,services:vServices,me:vMe,xp:vXp,join:vJoin,test:vTest}[r]||vHome;
   if(soft&&r==='team'&&!force)return;
-  $('#app').innerHTML=v();if(!soft)window.scrollTo(0,0);
+  $('#app').innerHTML=(GATED.includes(r)&&configured&&!uid)?vGate(r):v();if(!soft)window.scrollTo(0,0);
   if(r==='team'&&teamOpen())teamBody();
   if(r==='experts'||r==='call')drawCons();
   if(r==='')drawHomeCons();
@@ -220,8 +220,9 @@ function render(soft,force){
   if(r==='chat')startChat();
   if(r==='book')drawFile();
   if(r==='chat')drawCexp();
-  if(r==='news'||r==='n'||['guides','guide','stories','story','books','lg'].includes(r))loadNews();
+  if(r==='news'||r==='n'||['guides','guide','stories','story','books','lg','ns'].includes(r))loadNews();
   if(['','guides','stories','story'].includes(r))drawWp();
+  if(r==='story')drawWpIntro();
   if(r==='xp')xpBody();
   if(r==='test')drawTest();
   if($('#pin1'))$('#pin1').focus();
@@ -457,10 +458,33 @@ function guideSec(){
    <div class="band" style="margin-top:16px"><div><h2>${T('Your situation is different','आपकी स्थिति अलग है')}</h2><div>${T('Guides give a basic idea. For a plan made for you, talk to a Pathora expert.','Guide से सिर्फ़ झलक मिलती है। आपके लिए बना plan चाहिए तो Pathora expert से बात करें।')}</div></div><a class="btn d" href="#experts">💬 ${T('Talk now','अभी बात करें')}</a></div></section>`;
 }
 function storySec(){
-  return `<section id="ssec"><div class="shead"><h2>✨ ${T('Inspiring stories','प्रेरक कहानियाँ')}</h2><span class="m" id="scount"></span></div>
-   <div id="snew"></div>
-   <h3 class="subh">🌟 ${T('Great personalities','महान हस्तियाँ')} <small class="m">(${STORIES.length})</small></h3>
-   <div class="plist">${STORIES.map(pCard).join('')}</div></section>`;
+  return `<section id="ssec"><div class="shead"><h2>✨ ${T('Inspiring stories','प्रेरक कहानियाँ')}</h2><span class="m" id="scount">${STORIES.length} ${T('stories','कहानियाँ')}</span></div>
+   <p class="m" style="margin:-4px 0 12px">${T('New success stories from the news (IIT, NEET, UPSC, jobs…) come first, one after another with stories of great people.','खबरों से आई नई सफलता की कहानियाँ (IIT, NEET, UPSC, नौकरी…) सबसे ऊपर, और उनके बीच-बीच में महान हस्तियों की कहानियाँ।')}</p>
+   <div class="plist" id="smix">${STORIES.slice(0,30).map(pCard).join('')}</div><div id="smore"></div></section>`;
+}
+/* नई (खबरों वाली) कहानियाँ: भाषा के हिसाब से पहले, फिर एक नई, एक महान हस्ती, बारी-बारी */
+function storyNews(){const st=(news&&news.stories)||[];const mine=st.filter(x=>(x.g||'en')===LANG),oth=st.filter(x=>(x.g||'en')!==LANG);return [...mine,...oth]}
+function storyMix(){
+  const n=storyNews(),out=[];const L2=Math.max(n.length,STORIES.length);
+  for(let i=0;i<L2;i++){if(n[i])out.push({n:n[i]});if(STORIES[i])out.push({p:STORIES[i]})}
+  return out;
+}
+const nsCard=x=>`<a class="panel pcard3 nw" href="#ns/${nid(x)}"><span class="ph" style="background:linear-gradient(135deg,#fde68a,#fbbf24)"><img class="ill" src="${UI('success')}" alt="" loading="lazy"></span><div><span class="badge">🆕 ${T('New success','नई सफलता')}</span><b>${esc(x.t)}</b><span class="m">${esc(x.s||'')}${x.d?' · '+nAgo(x.d):''}</span></div></a>`;
+const mixCard=o=>o.n?nsCard(o.n):pCard(o.p);
+function vNs(){return `<div class="wrap pg" style="max-width:760px"><a class="back" href="#stories">← ${T('All stories','सभी कहानियाँ')}</a><div id="nsbox"><p class="m">${T('Loading…','लोड हो रहा है…')}</p></div></div>`}
+function drawNs(){
+  const E=$('#nsbox');if(!E||!news)return;
+  const id=decodeURIComponent(location.hash.split('/')[1]||''),mix=storyMix(),i=mix.findIndex(o=>o.n&&nid(o.n)===id),x=i>=0?mix[i].n:null;
+  if(!x){E.innerHTML=`<div class="panel empty">${T('This story is no longer available.','यह कहानी अब उपलब्ध नहीं है।')} <a href="#stories">${T('See all stories →','सभी कहानियाँ देखें →')}</a></div>`;return}
+  const nx=mix[i+1]||mix[0],ok=/^https:\/\//.test(String(x.l||''));
+  E.innerHTML=`<div class="shero"><span class="ph big" style="background:linear-gradient(135deg,#fde68a,#fbbf24)"><img class="ill" src="${UI('success')}" alt=""></span><div><small>🆕 ${T('New success story','नई सफलता की कहानी')}</small><p style="margin-top:4px">${esc(x.s||'')}${x.d?' · '+nAgo(x.d):''}</p></div></div>
+   <h2 style="margin-top:18px;line-height:1.35">${esc(x.t)}</h2>
+   ${ok?`<a class="btn y" style="width:100%;margin-top:6px" href="${esc(x.l)}" target="_blank" rel="noopener noreferrer">📰 ${T('Read the full story','पूरी कहानी पढ़ें')} ↗</a>`:''}
+   <p class="note" style="margin-top:12px">${T(`This story was published by ${esc(x.s||'a news site')}. The full story opens on their website.`,`यह कहानी ${esc(x.s||'एक news site')} पर छपी है। पूरी कहानी उनकी website पर खुलेगी।`)}</p>
+   <div class="xbox"><b>💡 ${T('You can do it too','आप भी कर सकते हैं')}</b><p style="margin:8px 0 12px">${T('Every success like this starts with the right plan. Talk to a Pathora expert and make yours.','ऐसी हर सफलता सही plan से शुरू होती है। Pathora expert से बात करके अपना plan बनाइए।')}</p>
+    <div class="acts2"><a class="btn y" href="#experts">💬 ${T('Talk to an expert','Expert से बात करें')}</a><a class="btn o" href="#book">📅 ${T('Book a session','Session Booking')}</a></div></div>
+   ${nx?`<a class="panel scard" style="margin-top:14px" href="${nx.n?'#ns/'+nid(nx.n):'#story/'+nx.p.id}">${nx.n?`<span class="ph" style="background:#fde68a"><img class="ill" src="${UI('success')}" alt=""></span>`:pPhoto(nx.p)}<div><span class="m">${T('Next story','अगली कहानी')} →</span><b>${esc(nx.n?nx.n.t:L(nx.p.s))}</b></div></a>`:''}`;
+  drawWp();
 }
 function bookSec(){
   const ok=b=>bMed==='all'||(bMed==='hi'?b.m!=='en':b.m!=='hi');
@@ -492,6 +516,13 @@ function vGuide(){
    ${g.id==='stream10'||g.c==='st'?`<a class="btn o" style="width:100%;margin-top:10px" href="#test">📝 ${T('Take the free 10-question stream test','10 सवालों का मुफ़्त Stream Test दें')}</a>`:''}
    <div id="grel"></div>
    <p class="note">${T('This is general guidance. Always check the latest official notification for dates and rules.','यह सामान्य जानकारी है। तारीख़ और नियमों के लिए हमेशा नया official notification देखें।')}</p></div>`;
+}
+/* ---------- Login के बाद ही: गाइड, live guide, कहानियाँ, किताबें (Home और खबरें सबके लिए खुली) ---------- */
+const GATED=['guides','guide','lg','stories','story','ns','books'];
+function vGate(r){
+  const M={guides:['📚',['Career & life guide','करियर और जीवन गाइड']],guide:['📚',['Career & life guide','करियर और जीवन गाइड']],lg:['🔴',['Live guide','Live गाइड']],stories:['✨',['Inspiring stories','प्रेरक कहानियाँ']],story:['✨',['Inspiring stories','प्रेरक कहानियाँ']],ns:['✨',['Inspiring stories','प्रेरक कहानियाँ']],books:['📖',['Books to read','पढ़ने लायक किताबें']]}[r];
+  return `<div class="wrap pg" style="max-width:640px"><a class="back" href="#">← ${T('Home','होम')}</a><h2 style="text-align:center">${M[0]} ${esc(L(M[1]))}</h2>
+   ${ready?loginBox(T('Please login to open this. It is free and takes one tap with Google.','इसे खोलने के लिए पहले Login करें। यह मुफ़्त है और Google से एक tap में हो जाता है।')):`<p class="m" style="text-align:center">${T('Loading…','लोड हो रहा है…')}</p>`}</div>`;
 }
 /* ---------- खबरों से अपने-आप बनने वाले guides: किसी परीक्षा का फ़ॉर्म / admit card / result आया तो ---------- */
 const LGK={form:['📝',['How to apply: form & documents','फ़ॉर्म कैसे भरें, कौन-से documents']],admit:['🎫',['Admit card: what to do','Admit card: क्या करें']],result:['🏆',['Result out: next steps','Result आया: आगे क्या']]};
@@ -533,30 +564,50 @@ function drawGuideExtras(){
   if(!news)return;
   const lg=liveGuides(),st=news.stories||[],gd=news.guides||[],bk=news.books||[];
   const H1=$('#hlive');if(H1)H1.innerHTML=lg.slice(0,6).map(lgCard).join('');
-  const H2=$('#hsnew');if(H2)H2.innerHTML=st.slice(0,6).map(x=>`<a class="panel pcard3 nw" href="${/^https:\/\//.test(String(x.l||''))?esc(x.l):'#stories'}" target="_blank" rel="noopener noreferrer"><span class="ph">🌟</span><div><span class="badge">🆕 ${T('New','नई')}</span><b>${esc(x.t)}</b><span class="m">${esc(x.s||'')}</span></div></a>`).join('');
+  const mix=storyMix();
+  const H2=$('#hstories');if(H2&&st.length){H2.innerHTML=mix.slice(0,14).map(mixCard).join('');drawWp()}
+  const SM=$('#smix');if(SM&&st.length){const lim=sAll?mix.length:30;SM.innerHTML=mix.slice(0,lim).map(mixCard).join('');$('#smore').innerHTML=mix.length>lim?`<button class="btn o" style="width:100%;margin-top:10px" data-smore>${T('Show more stories','और कहानियाँ दिखाएँ')} (${mix.length-lim})</button>`:'';drawWp()}
   const G1=$('#glive');if(G1)G1.innerHTML=lg.length?`<h3 class="subh">🔴 ${T('Live now: forms, admit cards, results','अभी Live: फ़ॉर्म, admit card, result')}</h3><div class="hscroll">${lg.slice(0,12).map(lgCard).join('')}</div>`:'';
   const G2=$('#gnew');if(G2){const it=gd.filter(x=>gFil==='all'||x.k===gFil).slice(0,10);G2.innerHTML=it.length?`<h3 class="subh">🆕 ${T('Latest guidance from the news','खबरों से ताज़ा guidance')} <small class="m">(${T('updates by itself','अपने-आप अपडेट')})</small></h3><div class="alist">${it.map(x=>aRow(x,'💡')).join('')}</div>`:''}
-  const S1=$('#snew');if(S1){const it=sAll?st:st.slice(0,8);S1.innerHTML=st.length?`<h3 class="subh">🆕 ${T('New success stories','नई सफलता की कहानियाँ')} <small class="m">(${T('from the news, added daily','खबरों से, रोज़ जुड़ती हैं')})</small></h3><div class="alist">${it.map(x=>aRow(x,'🌟')).join('')}</div>${st.length>8&&!sAll?`<button class="btn o" style="width:100%;margin-top:8px" data-smore>${T('Show all','सभी दिखाएँ')} (${st.length})</button>`:''}`:''}
   const SC=$('#scount');if(SC)SC.textContent=(STORIES.length+st.length)+' '+T('stories','कहानियाँ');
   const B1=$('#bnew');if(B1)B1.innerHTML=bk.length?`<h3 class="subh">🆕 ${T('Book news','किताबों की ताज़ा खबरें')}</h3><div class="alist">${bk.slice(0,8).map(x=>aRow(x,'📖')).join('')}</div>`:'';
   const R=$('#grel');if(R){const g=GUIDES.find(x=>x.id===decodeURIComponent(location.hash.split('/')[1]||''));if(g&&g.k){const re=new RegExp(g.k,'i'),li=lg.filter(l=>l.items.some(i=>re.test(i.t))),it=[...(news.items||[]),...gd].filter(i=>re.test(i.t)).slice(0,5);
     R.innerHTML=(li.length?`<h3 class="subh">🔴 ${T('Live now','अभी Live')}</h3><div class="hscroll">${li.slice(0,6).map(lgCard).join('')}</div>`:'')+(it.length?`<h3 class="subh">📰 ${T('Related latest news','इससे जुड़ी ताज़ा खबरें')}</h3><div class="nlist">${it.map(nRow).join('')}</div>`:'')}}
-  drawLive();
+  drawLive();drawNs();
 }
 /* ---------- हस्तियों की फ़ोटो: Wikipedia से (browser में cache) ---------- */
 const WPK='pWp2';let wpC=null;
 function wpCache(){if(!wpC){try{wpC=JSON.parse(localStorage.getItem(WPK)||'{}')}catch(e){wpC={}}}return wpC}
-const wpBusy={};
+let wpBusy=false;
 function drawWp(){
   const els=$$('img[data-wp]');if(!els.length)return;const c=wpCache();
-  const put=(w,u)=>$$(`img[data-wp="${w}"]`).forEach(i=>{if(u){i.src=i.dataset.big?u.replace(/\/(\d+)px-/,'/640px-'):u;i.hidden=false;i.parentElement.classList.add('has')}});
-  for(const w of new Set(els.map(e=>e.dataset.wp))){
-    const v=c[w];if(v&&Date.now()-v.at<30*864e5){put(w,v.u);continue}
-    if(wpBusy[w])continue;wpBusy[w]=1;
-    fetch('https://en.wikipedia.org/api/rest_v1/page/summary/'+encodeURIComponent(w)).then(r=>r.ok?r.json():Promise.reject(r.status))
-     .then(j=>{const u=(j.thumbnail&&j.thumbnail.source)||'';c[w]={u,at:Date.now()};try{localStorage.setItem(WPK,JSON.stringify(c))}catch(e){}put(w,u)})
-     .catch(()=>{}).finally(()=>{delete wpBusy[w]});
+  const put=(w,u)=>$$(`img[data-wp="${w}"]`).forEach(i=>{if(u){i.src=u;i.hidden=false;i.parentElement.classList.add('has')}});
+  const need=[];for(const w of new Set(els.map(e=>e.dataset.wp))){const v=c[w];if(v&&Date.now()-v.at<30*864e5)put(w,v.u);else need.push(w)}
+  if(!need.length||wpBusy)return;wpBusy=true;
+  const q=new URLSearchParams({action:'query',format:'json',origin:'*',prop:'pageimages',piprop:'thumbnail',pithumbsize:'400',redirects:'1',titles:need.slice(0,50).map(w=>w.replace(/_/g,' ')).join('|')});
+  fetch('https://en.wikipedia.org/w/api.php?'+q).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{
+    const Q=j.query||{},fw=t=>{for(const n of Q.normalized||[])if(n.from===t)t=n.to;for(const n of Q.redirects||[])if(n.from===t)t=n.to;return t};
+    const pages=Object.values(Q.pages||{});
+    for(const w of need.slice(0,50)){const t=fw(w.replace(/_/g,' ')),pg=pages.find(p=>p.title===t),u=pg&&pg.thumbnail?pg.thumbnail.source:'';c[w]={u,at:Date.now()};put(w,u)}
+    try{localStorage.setItem(WPK,JSON.stringify(c))}catch(e){}
+  }).catch(()=>{}).finally(()=>{wpBusy=false;if(need.length>50)drawWp()});
+}
+/* कहानी के पेज पर Wikipedia से परिचय: हिंदी में हिंदी Wikipedia, English में English */
+async function drawWpIntro(){
+  const E=$('#wpin');if(!E)return;const w=E.dataset.w,lang=LANG,k='pWpx_'+lang+'_'+w;
+  let v=null;try{v=JSON.parse(localStorage.getItem(k)||'null')}catch(e){}
+  if(!v||Date.now()-v.at>30*864e5){
+    try{
+      let title=w,host='en';
+      if(lang==='hi'){const q=new URLSearchParams({action:'query',format:'json',origin:'*',prop:'langlinks',lllang:'hi',redirects:'1',titles:w.replace(/_/g,' ')});
+        const j=await (await fetch('https://en.wikipedia.org/w/api.php?'+q)).json();const pg=Object.values((j.query||{}).pages||{})[0]||{};const ll=(pg.langlinks||[])[0];title=ll?ll['*']:'';host='hi'}
+      if(title){const r=await fetch(`https://${host}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/ /g,'_'))}`);const j=r.ok?await r.json():{};v={x:j.extract||'',u:(j.content_urls&&j.content_urls.desktop&&j.content_urls.desktop.page)||'',at:Date.now()}}
+      else v={x:'',u:'',at:Date.now()};
+      try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}
+    }catch(e){return}
   }
+  if(!v.x||!$('#wpin'))return;
+  E.innerHTML=`<h3 class="subh">📖 ${T('Introduction (from Wikipedia)','परिचय (Wikipedia से)')}</h3><p style="line-height:1.7;margin:0">${esc(v.x)}</p>${/^https:\/\//.test(v.u)?`<a class="m" href="${esc(v.u)}" target="_blank" rel="noopener noreferrer">${T('Read more on Wikipedia','Wikipedia पर पूरा पढ़ें')} ↗</a>`:''}`;
 }
 const SOLD={kalam:['A._P._J._Abdul_Kalam',['Missile scientist and 11th President of India (1931–2015)','मिसाइल वैज्ञानिक और भारत के 11वें राष्ट्रपति (1931–2015)']],ansar:['',['Became an IAS officer at 21 in his first attempt','पहले ही प्रयास में 21 साल की उम्र में IAS बने']],marykom:['Mary_Kom',['Six-time world boxing champion and Olympic medallist','छह बार की विश्व मुक्केबाज़ी चैंपियन और ओलंपिक पदक विजेता']],kalpana:['Kalpana_Chawla',['First woman of Indian origin in space (1962–2003)','अंतरिक्ष में जाने वाली भारतीय मूल की पहली महिला (1962–2003)']],manjhi:['Dashrath_Manjhi',['"Mountain Man" who carved a road through a hill in Bihar','"माउंटेन मैन", जिन्होंने बिहार में पहाड़ काटकर रास्ता बनाया']],lijjat:['',['A women-run cooperative started in Mumbai in 1959','1959 में मुंबई में शुरू हुई महिलाओं की सहकारी संस्था']],kurien:['Verghese_Kurien',['Father of the White Revolution and of Amul','श्वेत क्रांति और Amul के जनक']]};
 const pPhoto=(g,big)=>{const w=g.w??(SOLD[g.id]||[])[0];return `<span class="ph${big?' big':''}" style="background:linear-gradient(135deg,${GIMG[g.id]?pastel(g.bg):g.bg})">${GIMG[g.id]?`<img class="ill" src="${UI(GIMG[g.id])}" alt="" loading="lazy">`:`<i>${g.ic}</i>`}${w?`<img class="wp" data-wp="${esc(w)}"${big?' data-big="1"':''} alt="${esc(L(g.s))}" hidden referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span>`};
@@ -613,6 +664,7 @@ function vStory(){
    <div class="shero">${pPhoto(g,1)}<div><small>✨ ${T('Inspiring story','प्रेरक कहानी')}</small><h2>${esc(L(g.s))}</h2><p>${esc(L(pIntro(g)))}</p></div></div>
    <h2 style="margin-top:18px">${esc(L(g.t))}</h2>
    ${g.b.map(x=>`<p style="line-height:1.7">${esc(L(x))}</p>`).join('')}
+   ${(g.w??(SOLD[g.id]||[])[0])?`<div id="wpin" class="wpin" data-w="${esc(g.w??SOLD[g.id][0])}"></div>`:''}
    <div class="note">💡 <b>${T('Lesson for you','आपके लिए सीख')}:</b> ${esc(L(g.l))}</div>
    <a class="panel scard" style="margin-top:14px" href="#story/${nx.id}">${pPhoto(nx)}<div><span class="m">${T('Next story','अगली कहानी')} →</span><b>${esc(L(nx.s))}</b></div></a>
    <div class="acts2" style="margin-top:14px"><a class="btn y" href="#experts">💬 ${T('Talk to an expert','Expert से बात करें')}</a><a class="btn o" href="#stories">✨ ${T('More stories','और कहानियाँ')}</a></div></div>`;
@@ -751,7 +803,7 @@ function vHome(){
   <div class="shead"><h2>📚 ${T('Career & life guide','करियर और जीवन गाइड')}</h2><a href="#guides">${T('View all','सभी देखें')} (${GUIDES.length})</a></div>
   <div class="hscroll"><span id="hlive" class="hsub"></span>${GUIDES.slice(0,12).map(g=>gCard(g)).join('')}</div>
   <div class="shead"><h2>✨ ${T('Inspiring stories','प्रेरक कहानियाँ')}</h2><a href="#stories">${T('View all','सभी देखें')}</a></div>
-  <div class="hscroll"><span id="hsnew" class="hsub"></span>${STORIES.slice(0,12).map(pCard).join('')}</div>
+  <div class="hscroll" id="hstories">${STORIES.slice(0,12).map(pCard).join('')}</div>
   <div class="shead"><h2>📖 ${T('Books to read','पढ़ने लायक किताबें')}</h2><a href="#books">${T('View all','सभी देखें')} (${BOOKS.length})</a></div>
   <div class="hscroll">${Object.entries(BOOKCAT).map(([k,[ic,t]])=>`<button class="panel bccard" data-bopen="${k}"><i>${ic}</i><b>${esc(L(t))}</b><span class="m">${BOOKS.filter(b=>b.c===k).length} ${T('books','किताबें')}</span></button>`).join('')}</div>
   <a class="jban" href="#join"><img src="${UI('teacher')}" alt=""><span><b>${T('Are you an expert?','क्या आप expert हैं?')}</b><small>${T('Teachers, counsellors, mentors: join Pathora','शिक्षक, counsellor, mentor: Pathora से जुड़ें')}</small></span><em>${T('Join','जुड़ें')} →</em></a>
@@ -2565,7 +2617,7 @@ document.addEventListener('submit',ev=>{const id=ev.target.id;
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('#ed').classList.contains('on'))closeEd();if(ev.target.id==='cin'&&ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing&&!matchMedia('(pointer:coarse)').matches){ev.preventDefault();sendChat()}});
 document.documentElement.lang=LANG;
 // पहली बार खुलने पर Home (browser पिछला page, जैसे किसी expert की profile, फिर से खोल देता है)
-if(['expert','experts','call','services','me','news','book','help','guides','guide','stories','story','books','lg','n'].includes(route()))history.replaceState(null,'',location.pathname+location.search);
+if(['expert','experts','call','services','me','news','book','help','guides','guide','stories','story','books','lg','ns','n'].includes(route()))history.replaceState(null,'',location.pathname+location.search);
 staticText();
 render();
 
