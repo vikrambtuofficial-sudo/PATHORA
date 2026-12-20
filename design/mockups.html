@@ -1,0 +1,167 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="utf-8">
+<title>Pathora – color & interface concepts</title>
+<link href="https://fonts.googleapis.com/css2?family=Mukta:wght@400;500;600;700;800&family=Poppins:wght@500;600;700;800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:Mukta,system-ui,sans-serif;background:#ecebe7;color:#262421;padding:40px}
+h1{font:800 34px Poppins;margin-bottom:6px}
+.sub{font-size:18px;color:#6d675d;margin-bottom:28px}
+.row{display:flex;gap:32px;align-items:flex-start}
+.col{display:flex;flex-direction:column;align-items:center;gap:14px}
+.cap{font:700 18px Poppins;display:flex;align-items:center;gap:10px}
+.cap small{font:500 14px Mukta;color:#6d675d}
+.sw{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #0002}
+
+/* themes */
+.t-yellow{--a:#ffcf3f;--at:#262421;--ink:#262421;--bg:#fbf8f1;--tint:#fff3c4;--atx:#8a6400;--ln:#e7e0d0;--mut:#6d675d}
+.t-teal  {--a:#0e9384;--at:#fff;--ink:#0b2e2c;--bg:#f3f8f7;--tint:#d6f1ec;--atx:#0b7a6e;--ln:#d5e6e2;--mut:#5a6b68}
+.t-indigo{--a:#5b4cf0;--at:#fff;--ink:#1c1840;--bg:#f6f5fd;--tint:#e7e4fe;--atx:#4a3bd6;--ln:#e0ddf3;--mut:#625e78}
+.t-coral {--a:#ff6b4a;--at:#fff;--ink:#2a1d1a;--bg:#fdf6f3;--tint:#ffe3da;--atx:#c2401f;--ln:#f0e0d9;--mut:#6f625d}
+
+.phone{width:360px;height:760px;border-radius:44px;background:#111;padding:10px;box-shadow:0 20px 50px #0003}
+.scr{width:100%;height:100%;border-radius:36px;overflow:hidden;background:var(--bg);position:relative;display:flex;flex-direction:column}
+.hd{background:var(--ink);padding:14px 14px;display:flex;align-items:center;gap:8px;color:#fff}
+.ib{width:38px;height:38px;border-radius:50%;background:#ffffff1a;display:grid;place-items:center;font-size:18px}
+.logo{font:800 28px Poppins;color:var(--a);margin:0 4px;line-height:1}
+.pill{background:#ffffff1a;border-radius:20px;padding:3px;display:flex;font:600 12px Poppins}
+.pill b{background:var(--a);color:var(--at);border-radius:16px;padding:5px 9px}
+.pill i{font-style:normal;padding:5px 8px;color:#ccc}
+.wal{margin-left:auto;background:#ffffff1a;border-radius:20px;padding:4px 4px 4px 10px;display:flex;align-items:center;gap:6px;font:700 13px Poppins}
+.wal span{background:var(--a);color:var(--at);width:22px;height:22px;border-radius:50%;display:grid;place-items:center}
+.body{flex:1;padding:16px;overflow:hidden;display:flex;flex-direction:column;gap:14px}
+.search{background:#fff;border:1.5px solid var(--ln);border-radius:18px;display:flex;align-items:center;padding:5px 5px 5px 14px;color:var(--mut);font-size:15px}
+.search span{margin-left:auto;background:var(--a);width:40px;height:40px;border-radius:13px;display:grid;place-items:center;font-size:18px}
+.quick{display:flex;justify-content:space-between}
+.q{display:flex;flex-direction:column;align-items:center;gap:6px;width:62px;text-align:center;font:600 12px/1.15 Mukta}
+.q div{width:56px;height:56px;border-radius:50%;background:var(--tint);display:grid;place-items:center;font-size:24px}
+.hero{background:var(--ink);border-radius:22px;padding:18px;color:#fff;position:relative;overflow:hidden}
+.hero:after{content:"";position:absolute;right:-30px;top:-30px;width:120px;height:120px;border-radius:50%;background:var(--a);opacity:.25}
+.tag{display:inline-block;background:#1d7a46;color:#fff;font:700 10px Poppins;letter-spacing:.06em;padding:4px 8px;border-radius:6px}
+.hero h3{font:700 20px Poppins;margin:8px 0 4px}
+.hero p{font-size:15px;opacity:.9}
+.hero p b{color:var(--a);font:800 20px Poppins}
+.btn{display:inline-block;background:var(--a);color:var(--at);font:700 14px Poppins;padding:10px 18px;border-radius:14px;margin-top:12px}
+.card{background:#fff;border:1.5px solid var(--ln);border-radius:20px;padding:14px}
+.card h4{font:700 15px Poppins}
+.mut{color:var(--mut);font-size:13px}
+.nav{position:absolute;left:10px;right:10px;bottom:10px;background:#fff;border-radius:24px;box-shadow:0 4px 20px #0002;display:flex;padding:6px}
+.nav div{flex:1;text-align:center;font:600 11px Poppins;color:var(--mut);padding:6px 0;border-radius:18px}
+.nav div em{display:block;font-style:normal;font-size:19px}
+.nav .on{background:var(--tint);color:var(--atx)}
+.bar{height:8px;border-radius:8px;background:var(--tint);overflow:hidden}
+.bar i{display:block;height:100%;background:var(--a);border-radius:8px}
+.chip{display:inline-block;border:1.5px solid var(--ln);background:#fff;border-radius:12px;padding:6px 10px;font:600 13px Mukta;margin:0 4px 6px 0}
+.chip.on{background:var(--a);color:var(--at);border-color:var(--a)}
+.kick{font:700 11px Poppins;letter-spacing:.08em;color:var(--atx);text-transform:uppercase}
+.h2{font:800 21px/1.2 Poppins}
+.opt{background:#fff;border:1.5px solid var(--ln);border-radius:16px;padding:12px 14px;display:flex;align-items:center;gap:12px;font:600 15px Mukta}
+.opt .e{font-size:22px;width:40px;height:40px;border-radius:12px;background:var(--tint);display:grid;place-items:center}
+.opt.on{border-color:var(--a);box-shadow:0 0 0 3px var(--tint)}
+.opt .r{margin-left:auto;width:20px;height:20px;border-radius:50%;border:2px solid var(--ln)}
+.opt.on .r{border:6px solid var(--a)}
+.match{display:flex;align-items:center;gap:10px;margin-top:10px}
+.match .n{font:700 14px Poppins;width:44px;text-align:right;color:var(--atx)}
+.match .l{width:110px;font:600 14px Mukta}
+.match .bar{flex:1}
+.step{display:flex;gap:12px;position:relative;padding-bottom:12px}
+.step .d{width:26px;height:26px;border-radius:50%;background:var(--a);color:var(--at);font:700 12px Poppins;display:grid;place-items:center;flex:none;z-index:1}
+.step.off .d{background:#fff;border:2px solid var(--ln);color:var(--mut)}
+.step:not(:last-child):before{content:"";position:absolute;left:12px;top:26px;bottom:0;width:2px;background:var(--ln)}
+.step b{font:700 14px Poppins;display:block}
+.av{width:72px;height:72px;border-radius:24px;background:var(--a);color:var(--at);font:800 26px Poppins;display:grid;place-items:center}
+.stat{flex:1;text-align:center;background:var(--tint);border-radius:14px;padding:8px 0}
+.stat b{font:800 16px Poppins;display:block;color:var(--atx)}
+.day{width:50px;text-align:center;border:1.5px solid var(--ln);background:#fff;border-radius:14px;padding:6px 0;font:600 11px Poppins;color:var(--mut)}
+.day b{display:block;font:800 17px Poppins;color:#262421}
+.day.on{background:var(--ink);border-color:var(--ink);color:#bbb}
+.day.on b{color:var(--a)}
+.slot{border:1.5px solid var(--ln);background:#fff;border-radius:12px;padding:8px 0;text-align:center;font:600 13px Poppins}
+.slot.on{background:var(--a);color:var(--at);border-color:var(--a)}
+.slot.x{opacity:.35;text-decoration:line-through}
+.exam{display:flex;gap:12px;align-items:center}
+.cd{width:58px;height:58px;border-radius:16px;background:var(--ink);color:#fff;text-align:center;display:flex;flex-direction:column;justify-content:center;flex:none}
+.cd b{font:800 20px/1 Poppins;color:var(--a)}
+.cd small{font:600 10px Poppins;opacity:.8}
+.cd.soft{background:var(--tint);color:var(--atx)}
+.cd.soft b{color:var(--atx)}
+.badge{font:700 10px Poppins;padding:3px 7px;border-radius:6px;background:#fde8e4;color:#d9402a}
+.badge.g{background:#e3f4ea;color:#1d7a46}
+.cta{background:var(--a);color:var(--at);text-align:center;font:700 15px Poppins;padding:14px;border-radius:16px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+const P=new URLSearchParams(location.search);
+const set=P.get('set')||'colors';
+const theme=P.get('theme')||'indigo';
+const T={yellow:['Sunshine Yellow','अभी वाला',"#ffcf3f"],teal:['Deep Teal','भरोसा, शांति',"#0e9384"],indigo:['Royal Indigo','प्रीमियम, पढ़ाई वाला',"#5b4cf0"],coral:['Warm Coral','ऊर्जा, युवा',"#ff6b4a"]};
+
+const header=`<div class="hd"><div class="ib">☰</div><div class="logo">P</div><div class="pill"><b>EN</b><i>हिं</i></div><div class="wal">👛 ₹0 <span>+</span></div></div>`;
+const nav=(on)=>`<div class="nav">${[['🏠','Home'],['💬','Chat'],['🧭','Path'],['📅','Exams']].map(([e,l])=>`<div class="${l==on?'on':''}"><em>${e}</em>${l}</div>`).join('')}</div>`;
+const phone=(t,inner)=>`<div class="phone t-${t}"><div class="scr">${header}<div class="body">${inner}</div></div></div>`;
+
+const home=`
+<div class="search">Search experts, fields, exams… <span>🔍</span></div>
+<div class="quick">${[['📝','Free Enquiry'],['🧭','Path Finder'],['👩‍🏫','Experts'],['📄','My Report'],['💰','Recharge']].map(([e,l])=>`<div class="q"><div>${e}</div>${l}</div>`).join('')}</div>
+<div class="hero"><span class="tag">NEW · FIRST CHAT FREE</span><h3>Confused about your career?</h3><p>Chat with a career expert <b>FREE</b></p><span class="btn">Chat Now</span></div>
+<div class="card"><div style="display:flex;justify-content:space-between;align-items:center"><h4>आपकी प्रगति</h4><span class="mut">3 / 5 steps</span></div><div class="bar" style="margin-top:10px"><i style="width:60%"></i></div><p class="mut" style="margin-top:8px">अगला: Expert से session book करें</p></div>
+${nav('Home')}`;
+
+const quiz=`
+<div style="display:flex;justify-content:space-between" class="mut"><span>← Back</span><span>Question 3 of 8</span></div>
+<div class="bar"><i style="width:37%"></i></div>
+<div class="kick">Path Finder · 2 मिनट</div>
+<div class="h2">पढ़ाई में आपको सबसे ज़्यादा क्या पसंद है?</div>
+<div class="opt"><div class="e">🔬</div>Experiments & Science<div class="r"></div></div>
+<div class="opt on"><div class="e">📊</div>Numbers, Business, Money<div class="r"></div></div>
+<div class="opt"><div class="e">🎨</div>Drawing, Design, Writing<div class="r"></div></div>
+<div class="opt"><div class="e">🏛️</div>Society, Law, Govt<div class="r"></div></div>
+<div style="margin-top:auto;margin-bottom:76px" class="cta">Next →</div>
+${nav('Path')}`;
+
+const result=`
+<div class="kick">आपका Result</div>
+<div class="h2">आपके लिए best paths</div>
+<div class="card" style="padding:12px 14px">
+ ${[['CA / Finance','92%',92],['Banking (IBPS)','84%',84],['BBA → MBA','71%',71]].map(([l,n,w])=>`<div class="match"><span class="l">${l}</span><div class="bar"><i style="width:${w}%"></i></div><span class="n">${n}</span></div>`).join('')}
+</div>
+<div class="card">
+ <h4 style="margin-bottom:12px">Roadmap: CA / Finance</h4>
+ <div class="step"><div class="d">✓</div><div><b>Class 12 Commerce</b><span class="mut">Maths के साथ बेहतर</span></div></div>
+ <div class="step"><div class="d">2</div><div><b>CA Foundation</b><span class="mut">Exam: May / Nov</span></div></div>
+ <div class="step off"><div class="d">3</div><div><b>Intermediate + Articleship</b><span class="mut">3 साल practical</span></div></div>
+</div>
+<div style="margin-bottom:70px" class="cta">Expert से बात करें · पहली chat FREE</div>
+${nav('Path')}`;
+
+const expert=`
+<div style="display:flex;gap:14px;align-items:center"><div class="av">RS</div><div><div class="h2" style="font-size:19px">R. Sharma</div><div class="mut">Govt Jobs · SSC · Banking</div><div style="font:700 13px Poppins;margin-top:2px">⭐ 4.9 <span class="mut" style="font-weight:500">(1.2k)</span></div></div></div>
+<div style="display:flex;gap:8px"><div class="stat"><b>8 yrs</b><span class="mut">Exp.</span></div><div class="stat"><b>3.4k</b><span class="mut">Students</span></div><div class="stat"><b>₹12</b><span class="mut">/ min</span></div></div>
+<div><div style="font:700 14px Poppins;margin-bottom:8px">तारीख चुनें</div><div style="display:flex;gap:6px">${[['MON',21],['TUE',22],['WED',23],['THU',24],['FRI',25],['SAT',26]].map(([d,n],i)=>`<div class="day ${i==1?'on':''}">${d}<b>${n}</b></div>`).join('')}</div></div>
+<div><div style="font:700 14px Poppins;margin-bottom:8px">समय</div><div style="display:grid;grid-template-columns:repeat(3,1fr);gap:8px">${['10:00','11:30','1:00','4:00','5:30','7:00'].map((s,i)=>`<div class="slot ${i==3?'on':''} ${i==1||i==4?'x':''}">${s}</div>`).join('')}</div></div>
+<div style="display:flex;gap:8px;margin-bottom:76px;margin-top:auto"><div class="cta" style="flex:1;background:#fff;color:#262421;border:1.5px solid var(--ln)">💬 Chat</div><div class="cta" style="flex:2">Book · Tue 4:00 PM</div></div>
+${nav('Chat')}`;
+
+const exams=`
+<div class="h2">Exam Tracker</div>
+<div><span class="chip on">All</span><span class="chip">SSC</span><span class="chip">Banking</span><span class="chip">Railway</span><span class="chip">UPSC</span></div>
+${[['12','days','SSC CGL 2027','Form last date · 1 Jan','Apply','r',''],['28','days','IBPS PO','Notification out','Saved','g',''],['45','days','RRB NTPC','Exam (CBT-1)','','',''],['3','mo','UPSC Prelims','24 May 2027','','','soft']].map(([n,u,t,s,b,c,soft])=>`
+<div class="card exam" style="padding:12px"><div class="cd ${soft}"><b>${n}</b><small>${u}</small></div><div style="flex:1"><h4>${t}</h4><div class="mut">${s}</div></div>${b?`<span class="badge ${c}">${b}</span>`:'<span style="font-size:18px">🔔</span>'}</div>`).join('')}
+${nav('Exams')}`;
+
+let html='';
+if(set==='colors'){
+ html=`<h1>Pathora · नए color options</h1><p class="sub">एक ही Home screen, चार अलग accent colors. बायाँ वाला अभी का है।</p><div class="row">`+
+ ['yellow','teal','indigo','coral'].map(t=>`<div class="col"><div class="cap"><span class="sw" style="background:${T[t][2]}"></span>${T[t][0]} <small>${T[t][1]}</small></div>${phone(t,home)}</div>`).join('')+`</div>`;
+}else{
+ html=`<h1>Pathora · नई screens <span style="color:${T[theme][2]}">(${T[theme][0]})</span></h1><p class="sub">Path Finder quiz → Career result & roadmap → Expert booking → Govt exam tracker</p><div class="row">`+
+ [['quiz','1 · Path Finder Quiz'],['result','2 · Result + Roadmap'],['expert','3 · Expert Booking'],['exams','4 · Exam Tracker']].map(([k,c])=>`<div class="col"><div class="cap">${c}</div>${phone(theme,{quiz,result,expert,exams}[k])}</div>`).join('')+`</div>`;
+}
+document.getElementById('app').innerHTML=html;
+</script>
+</body>
+</html>
