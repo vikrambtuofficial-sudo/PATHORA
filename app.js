@@ -446,7 +446,6 @@ const gCard=(g,k='guide')=>`<a class="panel gcard" href="#${k}/${g.id}">${gCover
 GUIDES.forEach(g=>{const o=GOLD[g.id];if(o){g.c=o[0];g.k=o[1]}});GUIDES.push(...GUIDES_X);
 const GX={stream10:[['Subject combination for your goal','आपके लक्ष्य के लिए विषयों का सही combination'],['Free stream test and a talk with an expert','मुफ़्त stream test और expert से बात']],nda:[['Personal SSB and fitness plan','SSB और fitness का निजी plan'],['Form filling and documents','फ़ॉर्म भरना और documents']],govt:[['Which exam suits your qualification','आपकी योग्यता के हिसाब से कौन-सी परीक्षा'],['A study plan that fits your day','आपकी दिनचर्या के हिसाब से study plan']],after12:[['Best course for your marks and budget','आपके marks और बजट के हिसाब से सबसे अच्छा course'],['College and entrance choices','College और entrance का चुनाव']],stress:[['Private talk with a wellness expert','Wellness expert से निजी बातचीत']],rel:[['Private talk with a relationship expert','Relationship expert से निजी बातचीत']],biz:[['Help with your business plan and loan','Business plan और loan में मदद']],agri:[['Schemes and subsidy for your farm','आपके खेत के लिए योजनाएँ और subsidy']]};
 let gFil='all',bCat='all',bMed='all',sAll=false;
-const jumpBar=()=>`<div class="jbar"><button class="chip" data-jump="gsec">📚 ${T('Guide','गाइड')}</button><button class="chip" data-jump="ssec">✨ ${T('Inspiring stories','प्रेरक कहानियाँ')}</button><button class="chip" data-jump="bsec">📖 ${T('Books','किताबें')}</button></div>`;
 const gRow=g=>`<a class="panel scard" href="#guide/${g.id}"><span class="sic" style="background:linear-gradient(135deg,${GIMG[g.id]?pastel(g.bg):g.bg})">${GIMG[g.id]?`<img src="${UI(GIMG[g.id])}" alt="" loading="lazy">`:g.ic}</span><div><b>${esc(L(g.t))}</b><span class="m">${esc(L(g.s))}</span></div></a>`;
 function guideSec(){
   const list=GUIDES.filter(g=>gFil==='all'||g.c===gFil);
@@ -476,9 +475,9 @@ function bookSec(){
 const bCard=b=>{const hi=LANG==='hi'||bMed==='hi',t1=hi?(b.h||b.t):(b.t||b.h),t2=hi?(b.h&&b.t?b.t:''):(b.t&&b.h?b.h:'');
   return `<div class="panel bcard"><span class="bk">📕</span><div><b>${esc(t1)}</b>${t2?`<span class="m">${esc(t2)}</span>`:''}<span class="au">✍️ ${esc(b.a)}</span><span class="m">${esc(L(b.w))}</span>${b.m==='both'?`<span class="badge">${T('Hindi & English','हिंदी और English')}</span>`:b.m==='hi'?`<span class="badge">हिंदी</span>`:''}</div></div>`};
 function vGuides(){
-  return `<div class="wrap pg" style="max-width:980px"><a class="back" href="#">← ${T('Home','होम')}</a><h2>📚 ${T('Guides, stories & books','गाइड, कहानियाँ और किताबें')}</h2>${jumpBar()}${guideSec()}${storySec()}${bookSec()}</div>`;
+  return `<div class="wrap pg" style="max-width:980px"><a class="back" href="#">← ${T('Home','होम')}</a>${guideSec()}</div>`;
 }
-function vBooks(){return `<div class="wrap pg" style="max-width:980px"><a class="back" href="#guides">← ${T('Guides & stories','गाइड और कहानियाँ')}</a>${bookSec()}</div>`}
+function vBooks(){return `<div class="wrap pg" style="max-width:980px"><a class="back" href="#">← ${T('Home','होम')}</a>${bookSec()}</div>`}
 function vGuide(){
   const id=decodeURIComponent(location.hash.split('/')[1]||''),g=GUIDES.find(x=>x.id===id);
   if(!g)return vGuides();
@@ -604,7 +603,7 @@ const STORIES=[
 STORIES.push(...STORIES_X);
 const sCard=g=>`<a class="panel scard" href="#story/${g.id}"><span class="sic" style="background:linear-gradient(135deg,${GIMG[g.id]?pastel(g.bg):g.bg})">${GIMG[g.id]?`<img src="${UI(GIMG[g.id])}" alt="" loading="lazy">`:g.ic}</span><div><b>${esc(L(g.t))}</b><span class="m">${esc(L(g.s))}</span></div></a>`;
 function vStories(){
-  return `<div class="wrap pg" style="max-width:980px"><a class="back" href="#guides">← ${T('Guides & stories','गाइड और कहानियाँ')}</a>${storySec()}</div>`;
+  return `<div class="wrap pg" style="max-width:980px"><a class="back" href="#">← ${T('Home','होम')}</a>${storySec()}</div>`;
 }
 function vStory(){
   const g=STORIES.find(x=>x.id===decodeURIComponent(location.hash.split('/')[1]||''));
@@ -753,7 +752,8 @@ function vHome(){
   <div class="hscroll"><span id="hlive" class="hsub"></span>${GUIDES.slice(0,12).map(g=>gCard(g)).join('')}</div>
   <div class="shead"><h2>✨ ${T('Inspiring stories','प्रेरक कहानियाँ')}</h2><a href="#stories">${T('View all','सभी देखें')}</a></div>
   <div class="hscroll"><span id="hsnew" class="hsub"></span>${STORIES.slice(0,12).map(pCard).join('')}</div>
-  <a class="bban" href="#books"><i>📖</i><span><b>${T('Books to read','पढ़ने लायक किताबें')}</b><small>${T('Best books for 10th, 12th, graduation, jobs, business and YouTube creators','10वीं, 12वीं, graduation, नौकरी, business और YouTube creators के लिए सबसे अच्छी किताबें')}</small></span><em>→</em></a>
+  <div class="shead"><h2>📖 ${T('Books to read','पढ़ने लायक किताबें')}</h2><a href="#books">${T('View all','सभी देखें')} (${BOOKS.length})</a></div>
+  <div class="hscroll">${Object.entries(BOOKCAT).map(([k,[ic,t]])=>`<button class="panel bccard" data-bopen="${k}"><i>${ic}</i><b>${esc(L(t))}</b><span class="m">${BOOKS.filter(b=>b.c===k).length} ${T('books','किताबें')}</span></button>`).join('')}</div>
   <a class="jban" href="#join"><img src="${UI('teacher')}" alt=""><span><b>${T('Are you an expert?','क्या आप expert हैं?')}</b><small>${T('Teachers, counsellors, mentors: join Pathora','शिक्षक, counsellor, mentor: Pathora से जुड़ें')}</small></span><em>${T('Join','जुड़ें')} →</em></a>
   <div class="trust"><div><i>🔒</i>${T('Private & safe','निजी और सुरक्षित')}</div><div><i>✅</i>${T('Verified experts','Verified experts')}</div><div><i>🛡️</i>${T('Safe payments','सुरक्षित payment')}</div></div>
   </div>
@@ -2441,7 +2441,7 @@ document.addEventListener('click',ev=>{
   if(t.closest('[data-logout]')){logout();return}
   {const st=t.closest('[data-st]');if(st){stClick(st.dataset.st);return}}
   if(t.closest('[data-sback]')){ev.preventDefault();location.hash=backHash||'';return}
-  const b=t.closest('button[data-lang],[data-spk],[data-nlg],[data-install],[data-oldchat],[data-delchat],[data-aigo],[data-vcall],[data-vend],[data-vmic],[data-vcam],[data-vjoin],[data-xgo],[data-xslot],[data-gcont],[data-book],[data-xfee],[data-tellus],[data-dept],[data-rs],[data-jf],[data-jedit],[data-ast],[data-aok],[data-sfile],[data-xconv],[data-xback],[data-xstart],[data-xend],[data-xlive],[data-assign],[data-hf],[data-callgo],[data-ccall],[data-uncons],[data-lreq],[data-lcancel],[data-lend],[data-tlend],[data-tlive],[data-topup],[data-gcat],[data-gtopic],[data-gkind],[data-gfree],[data-gplan],[data-pcat],[data-sclose],[data-sopen],[data-svc2],[data-unpref],[data-jitsi],[data-tchat],[data-tab],[data-conv],[data-convback],[data-cf],[data-cchat],[data-cedit],[data-cfield],[data-csave],[data-cdel],[data-cpdel],[data-gfil],[data-bcat],[data-bmed],[data-smore],[data-jump],[data-plan],[data-copy],[data-rzp],[data-fpick],[data-clive],[data-fileed],[data-filecancel],[data-fdl],[data-pact],[data-prej],[data-subsre],[data-sset],[data-notify],[data-quick],[data-svc],[data-pick],[data-int],[data-print],[data-reload],[data-f],[data-open],[data-close],[data-save]');if(!b)return;
+  const b=t.closest('button[data-lang],[data-spk],[data-nlg],[data-install],[data-oldchat],[data-delchat],[data-aigo],[data-vcall],[data-vend],[data-vmic],[data-vcam],[data-vjoin],[data-xgo],[data-xslot],[data-gcont],[data-book],[data-xfee],[data-tellus],[data-dept],[data-rs],[data-jf],[data-jedit],[data-ast],[data-aok],[data-sfile],[data-xconv],[data-xback],[data-xstart],[data-xend],[data-xlive],[data-assign],[data-hf],[data-callgo],[data-ccall],[data-uncons],[data-lreq],[data-lcancel],[data-lend],[data-tlend],[data-tlive],[data-topup],[data-gcat],[data-gtopic],[data-gkind],[data-gfree],[data-gplan],[data-pcat],[data-sclose],[data-sopen],[data-svc2],[data-unpref],[data-jitsi],[data-tchat],[data-tab],[data-conv],[data-convback],[data-cf],[data-cchat],[data-cedit],[data-cfield],[data-csave],[data-cdel],[data-cpdel],[data-gfil],[data-bcat],[data-bmed],[data-smore],[data-bopen],[data-plan],[data-copy],[data-rzp],[data-fpick],[data-clive],[data-fileed],[data-filecancel],[data-fdl],[data-pact],[data-prej],[data-subsre],[data-sset],[data-notify],[data-quick],[data-svc],[data-pick],[data-int],[data-print],[data-reload],[data-f],[data-open],[data-close],[data-save]');if(!b)return;
   const d=b.dataset,has=k=>k in d;
   if(has('lang')){setLang(d.lang);return}
   if(has('nlg')){newsLg=d.nlg;render(true);return}
@@ -2485,8 +2485,8 @@ document.addEventListener('click',ev=>{
   if(has('gfil')){gFil=d.gfil;render(true);return}
   if(has('bcat')){bCat=d.bcat;render(true);return}
   if(has('bmed')){bMed=d.bmed;render(true);return}
+  if(has('bopen')){bCat=d.bopen;location.hash='books';return}
   if(has('smore')){sAll=true;drawGuideExtras();return}
-  if(has('jump')){const e=document.getElementById(d.jump);e&&e.scrollIntoView({behavior:'smooth'});return}
   if(has('cpdel')){if(cEdit){cEdit.up='';$('#c-photo').value='';$('#c-pv').textContent='📷'}return}
   if(has('ncat')){newsF=d.ncat;$$('[data-ncat]').forEach(b=>b.classList.toggle('on',b.dataset.ncat===newsF));drawNews();return}
   if(has('tellus')){chat.fileEd=true;location.hash='chat';return}
