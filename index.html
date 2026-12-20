@@ -330,6 +330,39 @@ body.noBnav{padding-bottom:0}body.noBnav .inst{bottom:16px}
 .shead{display:flex;justify-content:space-between;align-items:baseline;margin:26px 0 10px}.shead h2{font-size:21px;margin:0}.shead a{color:var(--mut);font-weight:600;text-decoration:none}
 .hscroll{display:flex;gap:12px;overflow-x:auto;padding:2px 2px 8px;scroll-snap-type:x mandatory}
 .hscroll>*{scroll-snap-align:start;flex-shrink:0}
+/* गाइड, कहानियाँ, किताबें */
+.hsub{display:contents}
+.jbar{display:flex;gap:8px;flex-wrap:wrap;margin:4px 0 6px;position:sticky;top:0;z-index:5;background:var(--bg);padding:8px 0}
+.subh{font-size:17px;margin:18px 0 10px}.subh small{font-weight:500;font-size:13px}
+#gsec,#ssec,#bsec{scroll-margin-top:60px;padding:0}a.back+section#bsec,a.back+section#ssec{margin-top:0;border:0;padding-top:0}#ssec,#bsec{margin-top:30px;padding-top:6px;border-top:1px dashed var(--ln)}
+.glist2,.plist,.blist,.alist{display:grid;gap:10px;grid-template-columns:1fr}
+@media(min-width:700px){.glist2,.plist,.blist,.alist{grid-template-columns:1fr 1fr}}
+.glist2 .scard,.plist .pcard3{flex:none}
+.pcard3{flex:0 0 300px;display:flex;gap:12px;align-items:center;padding:12px;text-decoration:none;color:inherit}
+.pcard3>div{display:flex;flex-direction:column;gap:3px;min-width:0}.pcard3 b{font-size:15.5px;line-height:1.3}
+.pcard3 .intro{font-size:13.5px;color:var(--mut);line-height:1.35}.pcard3 .m{font-size:13.5px;font-style:italic;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pcard3.nw b{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;font-size:14.5px}.pcard3 .badge{align-self:flex-start;background:#fff3c4;color:#7a5200;font-size:12px;padding:2px 9px}
+.ph{position:relative;flex:0 0 68px;width:68px;height:68px;border-radius:50%;overflow:hidden;display:grid;place-items:center;font-size:30px;box-shadow:0 0 0 3px #fff,0 2px 10px rgba(0,0,0,.15)}
+.ph i{font-style:normal}.ph .ill{width:52px;height:52px;object-fit:contain}
+.ph .wp{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 18%;background:#eee}
+.ph.big{flex-basis:130px;width:130px;height:130px;font-size:56px}.ph.big .ill{width:100px;height:100px}
+.scard .ph{flex-basis:52px;width:52px;height:52px;font-size:24px}.scard .ph .ill{width:40px;height:40px}
+.shero{display:flex;gap:18px;align-items:center;padding:18px;border-radius:18px;background:linear-gradient(135deg,#fff7d6,#ffe9a8);color:#2b2620}
+.shero small{font-weight:700;color:#8a5a00}.shero h2{margin:2px 0 4px;font-size:24px}.shero p{margin:0;line-height:1.45}
+@media(max-width:480px){.shero{flex-direction:column;text-align:center}}
+.xbox{margin:16px 0;padding:16px;border-radius:16px;border:2px dashed var(--yd);background:light-dark(#fffaf0,#2a2415)}
+.xbox ul{list-style:none;padding:0;margin:10px 0 12px;display:grid;gap:6px}
+.gcov .live{position:absolute;left:12px;top:10px;background:#fff;color:#c81e1e;font-weight:800;font-size:12px;padding:2px 8px;border-radius:99px;animation:lvp 1.4s infinite}
+@keyframes lvp{50%{opacity:.55}}
+.arow{display:flex;gap:10px;padding:12px;text-decoration:none;color:inherit;align-items:flex-start}.arow i{font-style:normal;font-size:22px}
+.arow>div{display:flex;flex-direction:column;gap:3px;min-width:0}.arow b{font-size:14.5px;line-height:1.35}
+.bcard{display:flex;gap:12px;padding:12px;align-items:flex-start}.bcard .bk{font-size:30px}
+.bcard>div{display:flex;flex-direction:column;gap:3px;min-width:0}.bcard b{font-size:15.5px;line-height:1.3}.bcard .au{font-size:13.5px;font-weight:600}
+.bcard .m{font-size:13.5px}.bcard .badge{align-self:flex-start;background:var(--soft,#f1efe9);font-size:12px;padding:2px 9px;margin-top:2px}
+.bban{display:flex;gap:14px;align-items:center;margin-top:18px;padding:16px;border-radius:18px;text-decoration:none;color:#2b1d07;background:linear-gradient(135deg,#ffe7b3,#ffd27a)}
+.bban i{font-style:normal;font-size:38px}.bban span{display:flex;flex-direction:column;gap:3px;flex:1}.bban b{font-size:18px}.bban small{font-size:13.5px}.bban em{font-style:normal;font-weight:800;font-size:20px}
+.bccard{flex:0 0 160px;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:14px;text-align:left;cursor:pointer;font:inherit;color:inherit;border:1px solid var(--ln)}.bccard i{font-style:normal;font-size:34px}.bccard b{font-size:15px;line-height:1.3}
+.cphoto{display:flex;gap:14px;align-items:center}.cphoto .av{width:72px;height:72px}
 .mini{width:150px;background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:14px 10px;display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center}
 .mini .av{width:64px;height:64px;border:2px solid var(--y)}.mini .rate{font-weight:800;color:var(--red)}
 .ell{white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
@@ -412,6 +445,6 @@ footer{margin-top:30px}
 <div class="ed" id="ed"><div class="panel" id="edp"></div></div>
 <div class="toast" id="toast"></div>
 <button class="btn y inst" id="inst" hidden>📲 Install app</button>
-<script type="module" src="app.js?v=33"></script>
+<script type="module" src="app.js?v=36"></script>
 </body>
 </html>

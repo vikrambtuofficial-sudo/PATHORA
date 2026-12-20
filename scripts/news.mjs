@@ -42,7 +42,50 @@ const Q = [
   ['farmers scheme OR PM Kisan OR agriculture India', 'en', 'agri'],
   ['किसान योजना खेती फसल', 'hi', 'agri'],
 ];
-const feed = (q, hl) => `https://news.google.com/rss/search?q=${encodeURIComponent(q + ' when:7d')}&hl=${hl === 'hi' ? 'hi&gl=IN&ceid=IN:hi' : 'en-IN&gl=IN&ceid=IN:en'}`;
+// ---- अलग archive: प्रेरक / सफलता की कहानियाँ, guidance लेख, किताबें। पुराने हटते नहीं, नए जुड़ते जाते हैं ----
+const SQ = [
+  ['UPSC success story', 'en'], ['cracked UPSC inspiring journey', 'en'], ['topper success story poor family India', 'en'],
+  ['NEET OR JEE topper success story', 'en'], ['inspiring success story struggle India', 'en'], ['selected IAS IPS officer story farmer son daughter', 'en'],
+  ['यूपीएससी सफलता की कहानी', 'hi'], ['आईएएस बनी बेटी संघर्ष', 'hi'], ['आईपीएस बने संघर्ष की कहानी', 'hi'],
+  ['सरकारी नौकरी चयन सफलता की कहानी', 'hi'], ['टॉपर सफलता की कहानी', 'hi'], ['गांव का बेटा अफसर बना', 'hi'], ['success story किसान बेटी', 'hi'],
+];
+// [खोज, भाषा, guide category] (category के नाम content.js के GCAT जैसे)
+const GQ = [
+  ['which stream after 10th', 'en', 'st'], ['10वीं के बाद कौन सा विषय चुनें', 'hi', 'st'],
+  ['career options after 12th', 'en', 'gr'], ['career options after graduation', 'en', 'gr'], ['12वीं के बाद करियर विकल्प', 'hi', 'gr'], ['ग्रेजुएशन के बाद करियर विकल्प', 'hi', 'gr'],
+  ['exam preparation tips strategy', 'en', 'ex'], ['UPSC preparation strategy tips', 'en', 'ex'], ['परीक्षा की तैयारी कैसे करें टिप्स', 'hi', 'ex'], ['सरकारी नौकरी की तैयारी कैसे करें', 'hi', 'ex'],
+  ['workplace tips employees career growth', 'en', 'wk'], ['office stress tips employees', 'en', 'wk'], ['नौकरी ऑफिस तनाव टिप्स', 'hi', 'wk'],
+  ['stress management tips', 'en', 'lf'], ['tips to stay motivated students', 'en', 'lf'], ['तनाव दूर करने के उपाय', 'hi', 'lf'], ['जीवन सलाह खुश रहने के उपाय', 'hi', 'lf'],
+  ['small business tips India', 'en', 'bz'], ['किसान खेती टिप्स सलाह', 'hi', 'bz'],
+];
+const BQ = [['best books to read students', 'en'], ['new book launch author India', 'en'], ['UPSC booklist best books', 'en'], ['पुस्तक विमोचन लेखक', 'hi'], ['नई किताब विमोचन', 'hi']];
+const EXW = '(upsc|ias|ips|ifs|यूपीएससी|आईएएस|आईपीएस|neet|jee|नीट|ssc|pcs|psc|पीसीएस|exam|परीक्षा|भर्ती|दारोगा|दरोगा|अफसर|अफ़सर|अधिकारी|officer|डॉक्टर|जज|judge)';
+const OKW = '(सफलता|topper|टॉपर|cracked|cleared|crack|क्रैक|rank|रैंक|selected|चयन|बनी|बना|बने|became|पास की)';
+export const STORY = new RegExp(`success story|सफलता की कहानी|सक्सेस स्टोरी|संघर्ष|struggle|inspiring journey|प्रेरक कहानी|${EXW}.{0,60}${OKW}|${OKW}.{0,60}${EXW}`, 'i');
+const STORY_NO = /check|download|direct link|कैसे देखें|लिंक|cut.?off|answer key|admit|एडमिट|notification|apply|आवेदन|live updates|date sheet|result|रिजल्ट|रिज़ल्ट|परिणाम|जारी|तनाव|tips|टिप्स|कैसे करें|how to|\$\d/i;
+const GUIDE_NO = /admit card|एडमिट|प्रवेश पत्र|result|रिजल्ट|answer key|cut.?off|quote of the day/i;
+export const GUIDE = /tips|how to|कैसे|tricks|guide|strategy|ways to|steps|options|विकल्प|टिप्स|सलाह|उपाय|तरीक|mistakes|गलतिय|explained|क्या करें|best courses|career/i;
+export const BOOK = /book|पुस्तक|किताब|novel|उपन्यास|author|लेखक/i;
+// पुराना archive + नया, एक जैसे हटाकर, नए पहले, ज़्यादा से ज़्यादा max
+const key = t => t.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, ' ').trim().slice(0, 80);
+export function keep(old, add, max) {
+  const m = new Map();
+  for (const i of [...add, ...(old || [])]) { const k = key(i.t); if (!m.has(k)) m.set(k, i); }
+  return [...m.values()].sort((a, b) => b.d - a.d).slice(0, max);
+}
+async function grab(list, win) {
+  const out = [];
+  for (const [q, hl, k] of list) {
+    try {
+      const r = await fetch(feed(q, hl, win), { headers: { 'User-Agent': 'Mozilla/5.0 (news-bot)' } });
+      if (!r.ok) { console.warn('feed', r.status, q); continue; }
+      out.push(...parse(await r.text()).map(i => ({ ...i, k })));
+    } catch (e) { console.warn('feed failed', q, e.message); }
+  }
+  return out.filter(i => !FOREIGN.test(i.t) && !DARK.test(i.t)).map(({ k, ...i }) => ({ ...i, ...(k ? { k } : {}), g: /[\u0900-\u097F]/.test(i.t) ? 'hi' : 'en' }));
+}
+
+const feed = (q, hl, win = '7d') => `https://news.google.com/rss/search?q=${encodeURIComponent(q + ' when:' + win)}&hl=${hl === 'hi' ? 'hi&gl=IN&ceid=IN:hi' : 'en-IN&gl=IN&ceid=IN:en'}`;
 
 const ent = s => s.replace(/<!\[CDATA\[([\s\S]*?)\]\]>/g, '$1').replace(/&amp;/g, '&').replace(/&lt;/g, '<').replace(/&gt;/g, '>')
   .replace(/&quot;/g, '"').replace(/&#39;|&apos;/g, "'").replace(/&#(\d+);/g, (_, n) => String.fromCodePoint(+n)).trim();
@@ -74,6 +117,7 @@ export const TOPIC = {
 };
 export function cat(t) {
   const x = t.toLowerCase();
+  if (STORY.test(t) && !STORY_NO.test(t)) return 'story';
   if (/admit card|एडमिट|प्रवेश पत्र|hall ticket/.test(x)) return 'admit';
   if (/result|रिज़ल्ट|रिजल्ट|परिणाम|merit list|cut.?off|answer key|आंसर की/.test(x)) return 'result';
   if (/vacanc|recruit|भर्ती|नौकरी|naukri|job|posts|पद|apply|आवेदन|notification/.test(x)) return 'job';
@@ -104,11 +148,20 @@ async function main() {
     seen.add(k); const { def, ...it } = i; items.push({ ...it, c, g: /[\u0900-\u097F]/.test(i.t) ? 'hi' : 'en' });
     if (items.length >= 220) break;
   }
-  if (!items.length) { console.warn('no items, keeping old news.json'); return; }
   const old = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : null;
-  if (old && JSON.stringify(old.items) === JSON.stringify(items)) { console.log('no change'); return; }
-  writeFileSync(OUT, JSON.stringify({ updated: Date.now(), items }, null, 0) + '\n');
-  console.log('wrote', items.length, 'items');
+  const st = (await grab(SQ, '30d')).filter(i => STORY.test(i.t) && !STORY_NO.test(i.t)).concat(items.filter(i => i.c === 'story').map(({ c, ...i }) => i));
+  const gd = (await grab(GQ, '14d')).filter(i => GUIDE.test(i.t) && !GUIDE_NO.test(i.t));
+  const bk = (await grab(BQ, '30d')).filter(i => BOOK.test(i.t));
+  const out = {
+    items: items.length ? items : old?.items || [],
+    stories: keep(old?.stories, st, 150),
+    guides: keep(old?.guides, gd, 150),
+    books: keep(old?.books, bk, 80),
+  };
+  if (!out.items.length && !out.stories.length) { console.warn('nothing fetched, keeping old news.json'); return; }
+  if (old && ['items', 'stories', 'guides', 'books'].every(k => JSON.stringify(old[k] || []) === JSON.stringify(out[k]))) { console.log('no change'); return; }
+  writeFileSync(OUT, JSON.stringify({ updated: Date.now(), ...out }, null, 0) + '\n');
+  console.log('wrote', out.items.length, 'items,', out.stories.length, 'stories,', out.guides.length, 'guides,', out.books.length, 'books');
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) main();

@@ -1,6 +1,6 @@
 // Pathora service worker: app shell offline चलाने के लिए। Firebase/Google की requests cache नहीं होतीं।
-const CACHE = 'pathora-v56';
-const SHELL = ['./', 'index.html', 'app.js', 'firebase-config.js', 'manifest.webmanifest', 'privacy.html',
+const CACHE = 'pathora-v60';
+const SHELL = ['./', 'index.html', 'app.js', 'content.js', 'firebase-config.js', 'manifest.webmanifest', 'privacy.html',
   'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
