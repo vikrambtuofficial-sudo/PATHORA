@@ -108,6 +108,16 @@ service cloud.firestore {
         ? request.time.toMillis() > m.get('sessAt', 0) + 7 * 86400000
         : request.time.toMillis() > m.get('sessGo', 0) + m.get('sessMin', 0) * 60000 + grace;
     }
+    // पिछला सेशन समय से पूरा हो चुका (open अभी भी true लिखा हो तब भी): अब नया सेशन शुरू हो सकता है
+    function sessOver(o) {
+      return (o.get('sessKind', '') == 'free' && !siteFree()
+              && request.time.toMillis() >= o.get('sessAt', 0) + freeMin() * 60000)
+        || (o.get('sessKind', '') == 'sess' && sessDone(o, 0));
+    }
+    // Booked session चलते समय expert नहीं बदल सकता (fee उसी expert की दी गई है)
+    function consLocked(o) {
+      return o.get('open', false) == true && o.get('sessKind', '') == 'sess' && !sessDone(o, 120000);
+    }
     function consPath(id) { return /databases/$(database)/documents/consultants/$(id); }
     function chatOpen(uid) {
       let m = get(/databases/$(database)/documents/chats/$(uid)).data;
@@ -134,13 +144,15 @@ service cloud.firestore {
         && exists(walletPath(uid)) && getAfter(walletPath(uid)).data.bal == get(walletPath(uid)).data.bal - d.sessFee
         && existsAfter(/databases/$(database)/documents/book/$(uid + '_' + string(d.sessAt)));
     }
-    // छात्र ख़ुद मिनट वाली Live Chat शुरू करे (category का दाम); पहला मिनट तुरंत wallet से कटता है
+    // छात्र ख़ुद मिनट वाली Live Chat शुरू करे (category का दाम); पहला मिनट उसी batch में wallet से कटना ज़रूरी है
     function selfLiveOk(uid, d, o) {
       return o.get('live', false) == false && d.get('live', false) == true && d.get('liveKind', '') == 'chat'
-        && d.get('paidMin', -1) == 0 && d.get('liveReq', 0) == 0
+        && d.get('paidMin', 0) == 1 && d.get('liveReq', 0) == 0
+        && d.get('sessAt', 0) == o.get('sessAt', 0)
         && d.get('liveAt', 0) > request.time.toMillis() - 60000 && d.get('liveAt', 0) < request.time.toMillis() + 60000
         && d.get('cat', '') in ['school', 'grad', 'pro'] && d.get('liveRate', 0) == catRate(d.get('cat', ''), 'chat')
-        && exists(walletPath(uid)) && get(walletPath(uid)).data.bal >= d.get('liveRate', 0);
+        && exists(walletPath(uid))
+        && getAfter(walletPath(uid)).data.bal == get(walletPath(uid)).data.bal - d.get('liveRate', 0);
     }
     // Chat की सूची वाली जानकारी (आख़िरी संदेश, कब देखा)
     // छात्र सेशन ख़ुद नहीं खोल सकता, सिवाय: (1) पहली मुफ़्त Chat, एक ही बार  (2) चालू Plan हो तो
@@ -153,7 +165,7 @@ service cloud.firestore {
         && d.get('sessAt', 0) == o.get('sessAt', 0)
         && d.get('sessFee', 0) == o.get('sessFee', 0) && d.get('sessMin', 0) == o.get('sessMin', 0)
         && d.get('sessGo', 0) == o.get('sessGo', 0);
-      let opening = o.get('open', false) == false && d.get('open', false) == true;
+      let opening = (o.get('open', false) == false || sessOver(o)) && d.get('open', false) == true;
       let freeStart = opening && (o.get('freeUsed', false) == false || siteFree())
         && d.get('freeUsed', false) == true && d.get('sessKind', '') == 'free'
         && d.get('sessAt', 0) > request.time.toMillis() - 60000
@@ -177,6 +189,7 @@ service cloud.firestore {
         && getAfter(walletPath(uid)).data.bal == get(walletPath(uid)).data.bal - o.get('liveRate', 0);
       let selfLive = selfLiveOk(uid, d, o);
       return (same || freeStart || planStart || sessStart) && (liveSame || endLive || buyMin || selfLive)
+        && (!consLocked(o) || (d.get('consId', '') == o.get('consId', '') && d.get('cons', '') == o.get('cons', '')))
         && d.keys().hasOnly(['name','last','lastAt','lastBy','seenS','seenT','open','freeUsed','sessKind','sessAt','cat','topic',
                              'live','liveAt','liveRate','liveKind','paidMin','liveReq','liveReqKind','cons','consId','seenE','sessFee','sessMin','sessGo'])
         && d.get('cons', '') is string && d.get('cons', '').size() <= 80
@@ -264,6 +277,11 @@ service cloud.firestore {
         && request.resource.data.get('sMin', 30) in [15, 20, 30, 45, 60]
         && request.resource.data.get('liveUntil', 0) is int && request.resource.data.get('liveUntil', 0) <= request.time.toMillis() + 4 * 3600000
         && request.resource.data.get('busyUntil', 0) is int && request.resource.data.get('busyUntil', 0) <= request.time.toMillis() + 30 * 60000;
+      // Session गिनती: ठीक 1 बढ़े, और सिर्फ़ जब उसी batch में छात्र का नया sess record बने
+      allow update: if signedIn() && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['sessN'])
+        && request.resource.data.sessN == resource.data.get('sessN', 0) + 1
+        && !exists(/databases/$(database)/documents/sess/$(request.auth.uid + '_' + id))
+        && existsAfter(/databases/$(database)/documents/sess/$(request.auth.uid + '_' + id));
     }
     // Expert बनने की application (Registration → Documents → Interview → Probation → Live)
     match /apply/{uid} {
@@ -273,8 +291,9 @@ service cloud.firestore {
         && (resource == null ? request.resource.data.status == 'new' : request.resource.data.status == resource.data.status));
     }
     // Session गिनती: expert के जवाब के बाद छात्र का एक record (हर छात्र-expert जोड़ी एक बार)
+    // निजी: किसने किस expert से बात की, यह सिर्फ़ वही छात्र और टीम देखे। सबको सिर्फ़ गिनती (consultants.sessN) दिखती है
     match /sess/{id} {
-      allow read: if true;
+      allow read: if signedIn() && (isAdmin() || resource.data.uid == request.auth.uid);
       allow delete: if isAdmin();
       allow create: if signedIn() && request.resource.data.keys().hasOnly(['consId', 'uid', 'at'])
         && request.resource.data.uid == request.auth.uid && id == request.auth.uid + '_' + request.resource.data.consId
@@ -328,7 +347,9 @@ service cloud.firestore {
         && request.resource.data.bal is int && request.resource.data.bal >= 0
         && getAfter(chatPath(uid)).data.get('live', false) == true
         && request.resource.data.bal == resource.data.bal - getAfter(chatPath(uid)).data.get('liveRate', 0)
-        && getAfter(chatPath(uid)).data.get('paidMin', 0) == get(chatPath(uid)).data.get('paidMin', 0) + 1)
+        && (get(chatPath(uid)).data.get('live', false) == true
+          ? getAfter(chatPath(uid)).data.get('paidMin', 0) == get(chatPath(uid)).data.get('paidMin', 0) + 1
+          : getAfter(chatPath(uid)).data.get('paidMin', 0) == 1))
         || (signedIn() && request.auth.uid == uid
         && request.resource.data.keys().hasOnly(['bal','updated'])
         && request.resource.data.bal is int && request.resource.data.bal >= 0
