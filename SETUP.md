@@ -68,7 +68,7 @@ Firebase का free (Spark) plan शुरुआत के लिए काफ�
 1. **Razorpay account:** razorpay.com पर sign up → KYC (PAN, bank account) पूरा करें। पहले **Test mode** में चलाएँ।
 2. **Keys:** Razorpay Dashboard → Account & Settings → **API Keys** → Generate. Key ID (`rzp_test_...`) और Key Secret सँभाल कर रखें (Secret किसी को न भेजें, code में न डालें)।
 3. **Firebase Blaze plan:** Firebase Console → ⚙️ → Usage and billing → **Blaze** (card जोड़ना होता है; इतने छोटे इस्तेमाल पर आम तौर पर free limit में ही रहता है। Budget alert ₹100 का लगा दें)।
-4. **कंप्यूटर पर** (Node.js 20 + Firebase CLI):
+4. **कंप्यूटर पर** (Node.js 22 + Firebase CLI):
    ```
    npm install -g firebase-tools
    firebase login

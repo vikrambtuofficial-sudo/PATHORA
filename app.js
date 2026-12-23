@@ -83,7 +83,7 @@ const digits=v=>String(v||'').replace(/\D/g,'').slice(-10);
 
 let appCheck=null,appCheckReady=Promise.resolve(),fbApp=null,db=null,uid=null,me=null,isTeam=false,ready=false,myX=null;
 let mine={enq:undefined,rep:undefined,chat:null,sub:null,pay:null,wallet:undefined,intake:undefined},subbed=[];
-let reviews={},sessN={},sessMine=new Set(),site={},cons=null,chat={msgs:null,unsub:null,draft:'',sel:{cat:'',topic:'',kind:'',amt:0,cons:null,want:''}},conQ={f:'all',q:''},planSel=-1;
+let reviews={},sessMine=new Set(),site={},cons=null,chat={msgs:null,unsub:null,draft:'',sel:{cat:'',topic:'',kind:'',amt:0,cons:null,want:''}},conQ={f:'all',q:''},planSel=-1;
 let team={rows:null,err:null,filter:'all',q:'',tab:'enq',inbox:null,inUnsub:null,cid:null,cmsgs:null,cUnsub:null,wUnsub:null,cwallet:undefined,subs:null,pays:null};
 let form={svc:'career',ints:[],pref:null};
 let teamAt=0,aiBusy=false;
@@ -124,14 +124,13 @@ if(configured){
   auth=getAuth(app);auth.languageCode=LANG;
   db=makeDb(getFirestore(app));
   // सबके लिए खुली जानकारी: सेटिंग्स (फ़ोन, UPI, दाम) और Consultants
-  db.collection('sess').onSnapshot(q=>{const N={},M=new Set();q.docs.forEach(d=>{const x=d.data();N[x.consId]=(N[x.consId]||0)+1;M.add(d.id)});sessN=N;sessMine=M;if(['experts','call'].includes(route()))drawCons();if(route()==='expert')softRender()},()=>{});
   db.collection('reviews').onSnapshot(q=>{const R={};q.docs.forEach(d=>{const x=d.data();(R[x.consId]=R[x.consId]||[]).push(x)});Object.values(R).forEach(a=>a.sort((x,y)=>(y.at||0)-(x.at||0)));reviews=R;if(['experts','call'].includes(route()))drawCons();if(route()==='expert')softRender();if(route()==='chat')drawRate()},()=>{});
   db.doc('presence/team').onSnapshot(s=>{teamAt=+(s.exists&&s.data().at)||0;updOnline()},()=>{});
   db.doc('site/settings').onSnapshot(s=>{site=s.exists?s.data():{};nav();if(['plans','chat','my','','experts','call'].includes(route()))softRender()},()=>{});
   db.collection('consultants').onSnapshot(q=>{cons=q.docs.map(d=>({id:d.id,...d.data()}));if(route()==='xp'){const e=$('#xstat');if(e)e.innerHTML=xStatHtml();if(xp.cid)drawXHead()}if(['experts','call'].includes(route()))drawCons();if(route()==='expert')softRender();if(route()==='chat'){drawFile();drawChatHead()}if(route()==='book')drawFile();if(route()==='')drawHomeCons();if(route()==='team'&&team.tab==='cons')teamBody()},()=>{cons=[]});
   onAuthStateChanged(auth,async u=>{
     subbed.forEach(f=>f());subbed=[];mine={enq:undefined,rep:undefined,chat:null,sub:null,pay:null,wallet:undefined};team.rows=null;stopChat();stopTeamChat();
-    me=u;uid=u?u.uid:null;isTeam=false;myX=null;myApp=undefined;if(appMine){appMine();appMine=null}jSel=[];apps=null;if(appsUnsub){appsUnsub();appsUnsub=null}stopXp();
+    sessMine=new Set();me=u;uid=u?u.uid:null;isTeam=false;myX=null;myApp=undefined;if(appMine){appMine();appMine=null}jSel=[];apps=null;if(appsUnsub){appsUnsub();appsUnsub=null}stopXp();
     if(u){try{isTeam=(await db.doc('admins/'+u.uid).get()).exists}catch(e){}
       if(u.email){try{const x=await db.doc('experts/'+u.email.toLowerCase()).get();myX=x.exists?x.data():null}catch(e){}}
       subMine()}
@@ -148,6 +147,7 @@ function subMine(){
   subbed.push(db.doc('wallet/'+uid).onSnapshot(s=>{mine.wallet=s.exists?s.data():null;nav();if(route()==='chat')drawChatHead();else if(['plans','me'].includes(route())&&!$('#p-utr'))softRender()},()=>{mine.wallet=null}));
   subbed.push(db.doc('intake/'+uid).onSnapshot(s=>{mine.intake=s.exists?s.data():null;if(['chat','book'].includes(route()))drawFile();if(route()==='my')softRender()},()=>{mine.intake=null}));
   subbed.push(db.collection('book').whereSnap('uid',uid,q=>{mine.books=q.docs.map(d=>d.data());if(route()==='chat')drawChatHead()},()=>{mine.books=[]}));
+  subbed.push(db.collection('sess').whereSnap('uid',uid,q=>{sessMine=new Set(q.docs.map(d=>d.id))},()=>{}));
   subbed.push(db.doc('payreq/'+uid).onSnapshot(s=>{mine.pay=s.exists?s.data():null;upP()},()=>{mine.pay=null}));
   let first=true;
   subbed.push(db.doc('chats/'+uid).onSnapshot(s=>{
@@ -1051,8 +1051,18 @@ function vTeam(){
   if(!teamOpen())return vPin(head);
   return head+`<div class="stats tabs">${TT.map(([k,t])=>`<button data-tab="${k}" class="${team.tab===k?'on':''}">${L(t)}${k==='chat'?'<b id="tunread" class="cnt"></b>':''}</button>`).join('')}</div><div id="tbody"></div></div></div>`;
 }
+/* Session गिनती (consultants.sessN) को असली sess records से मिलाना: पुराने records भी जुड़ जाते हैं */
+let sessSynced=false;
+async function syncSess(){
+  if(sessSynced||!cons)return;sessSynced=true;
+  try{
+    const N={};(await db.collection('sess').get()).docs.forEach(d=>{const k=d.data().consId;N[k]=(N[k]||0)+1});
+    for(const c of cons)if((+c.sessN||0)!==(N[c.id]||0))await db.doc('consultants/'+c.id).set({sessN:N[c.id]||0},true);
+  }catch(e){sessSynced=false;console.warn('sess sync',e)}
+}
 async function loadTeam(force){
   if(!isTeam||!db||!teamOpen())return;
+  syncSess();
   if(team.rows&&!force){if(team.tab==='enq')drawTeam();return}
   try{
     const [es,rs]=await withTimeout(Promise.all([db.collection('enquiries').get(),db.collection('reports').get()]));
@@ -1222,7 +1232,7 @@ function drawCons(){
 const dataImg=u=>/^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/.test(u||'');
 function photoUrl(u){if(dataImg(u))return u;if(!httpsOk(u))return '';const m=u.match(/drive\.google\.com\/(?:file\/d\/|open\?id=|uc\?(?:export=\w+&)?id=)([\w-]{10,})/);return m?'https://lh3.googleusercontent.com/d/'+m[1]:u}
 const consBusy=c=>!!c&&(+c.busyUntil||0)>Date.now();
-const sessOf=c=>(+c.done||0)+(sessN[c.id]||0);
+const sessOf=c=>(+c.done||0)+(+c.sessN||0);
 const sessTxt=c=>{const n=sessOf(c);return n?`<span class="sessn">${n} ${n===1?T('session','सेशन'):T('sessions','सेशन')}</span>`:''};
 const consStat=c=>consBusy(c)?`<span class="cst busy">● ${T('Busy','Busy')}</span>`:consLive(c)?`<span class="cst av1">● ${T('Available','उपलब्ध')}</span>`:`<span class="cst off">● ${T('Offline','Offline')}</span>`;
 const rStat=id=>{const a=reviews[id]||[];return a.length?{avg:a.reduce((x,y)=>x+y.stars,0)/a.length,n:a.length}:null};
@@ -1231,7 +1241,7 @@ function drawRate(){
   const E=$('#crate');if(!E)return;
   const c=mine.chat||{},cid=c.consId,cc=consById(cid);
   if(!uid||!cid||!cc||!(chat.msgs||[]).some(m=>m.by==='e')){E.innerHTML='';return}
-  if(!sessMine.has(uid+'_'+cid)){sessMine.add(uid+'_'+cid);db.doc('sess/'+uid+'_'+cid).set({consId:cid,uid,at:Date.now()}).catch(()=>{})}
+  if(!sessMine.has(uid+'_'+cid)){sessMine.add(uid+'_'+cid);db.batch([['sess/'+uid+'_'+cid,{consId:cid,uid,at:Date.now()},'set'],['consultants/'+cid,{sessN:db.inc(1)}]]).catch(()=>{})}
   if(E.querySelector('#ratef:focus-within'))return;
   const old=(reviews[cid]||[]).find(x=>x.uid===uid),st=chat.rs||old?.stars||0;
   E.innerHTML=`<form id="ratef" class="panel" style="margin-bottom:14px"><b>⭐ ${T('Rate','Rating दें')}: ${esc(cc.name)}</b>${old?` <span class="m">· ${T('thank you!','धन्यवाद!')}</span>`:''}
@@ -1308,7 +1318,7 @@ async function saveCons(btn){
   if(!d.name)return err(T('Enter a name.','नाम लिखें।'));
   const mail=v('c-mail').toLowerCase(),oldMail=xmailOf(cEdit.id);
   if(mail&&!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail))return err(T('Enter a correct Gmail.','सही Gmail लिखें।'));
-  const old=(cons||[]).find(x=>x.id===cEdit.id)||{};if(old.liveUntil)d.liveUntil=old.liveUntil;if(old.busyUntil)d.busyUntil=old.busyUntil;
+  const old=(cons||[]).find(x=>x.id===cEdit.id)||{};if(old.liveUntil)d.liveUntil=old.liveUntil;if(old.busyUntil)d.busyUntil=old.busyUntil;if(old.sessN)d.sessN=old.sessN;
   if(!d.fields.length)return err(T('Choose at least one field.','कम से कम एक Field चुनें।'));
   if(d.photo&&!cEdit.up&&!httpsOk(d.photo))return err(T('Photo link must start with https://','फ़ोटो link https:// से शुरू होना चाहिए।'));
   const id=cEdit.id||('c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6));
@@ -1346,7 +1356,8 @@ async function liveTick(){
 setInterval(liveTick,4000);
 const meName=()=>String(mine.enq?.name||me?.displayName||T('Student','छात्र')).slice(0,80);
 const meEmail=()=>String(me?.email||'').slice(0,120);
-const consFields=()=>{const c=chat.sel.cons;return c?{cons:String(c.name).slice(0,80),consId:String(c.id).slice(0,40)}:{}};
+const bookedNow=()=>{const c=mine.chat;return !!(c&&c.open&&c.sessKind==='sess'&&!freeOver(c))};
+const consFields=()=>{const c=chat.sel.cons;return c&&!bookedNow()?{cons:String(c.name).slice(0,80),consId:String(c.id).slice(0,40)}:{}};
 async function reqLive(kind){
   if(kind==='chat')return selfLive();
   const s=chat.sel;if(!s.cat)return toast(T('First choose "Who are you?"','पहले "आप कौन हैं" चुनें'));
@@ -1363,7 +1374,9 @@ async function selfLive(){
   const r=rate(cat,'chat'),bal=mine.wallet?.bal||0;
   if(bal<r*MIN_MIN){chat.sel.kind='topup';drawGate();const p=$('#paybox');p&&p.scrollIntoView({behavior:'smooth'});return toast(T(`Add at least ${rupee(r*MIN_MIN)} (${MIN_MIN} minutes) to your wallet first.`,`पहले wallet में कम से कम ${rupee(r*MIN_MIN)} (${MIN_MIN} मिनट) जोड़ें।`))}
   if(!confirm(T(`Continue chatting at ${rupee(r)}/min? It is paid from your wallet (${rupee(bal)}) each minute. You can stop any time.`,`${rupee(r)}/मिनट पर Chat जारी रखें? हर मिनट आपके wallet (${rupee(bal)}) से कटेगा। कभी भी रोक सकते हैं।`)))return;
-  try{await withTimeout(db.doc('chats/'+uid).set({live:true,liveKind:'chat',liveAt:Date.now(),liveRate:r,paidMin:0,liveReq:0,cat},true));toast(T('Chat continued ✓','Chat जारी ✓'))}
+  // पहला मिनट शुरू होते ही उसी batch में wallet से कटता है (rules यही माँगते हैं)
+  const now=Date.now();
+  try{await withTimeout(db.batch([['chats/'+uid,{live:true,liveKind:'chat',liveAt:now,liveRate:r,paidMin:1,liveReq:0,cat},'set'],['wallet/'+uid,{bal:bal-r,updated:now}]]));toast(T('Chat continued ✓','Chat जारी ✓'))}
   catch(e){toast(T('Could not start. Try again.','शुरू नहीं हो सका। फिर कोशिश करें।'))}
 }
 async function bookSess(id){
@@ -1487,6 +1500,7 @@ function matchHtml(f){
 }
 async function pickCons(id){
   const c=consById(id);if(!c||!uid)return;
+  if(bookedNow()&&mine.chat.consId!==c.id)return toast(T('You have a booked session running. You can change your expert after it ends.','आपका booked सेशन चल रहा है। उसके पूरा होने के बाद expert बदल सकते हैं।'));
   chat.sel.cons={id:c.id,name:c.name};
   try{
     await withTimeout(db.doc('intake/'+uid).set({consId:c.id,consName:String(c.name).slice(0,80),at:mine.intake?.at||Date.now()},true));
