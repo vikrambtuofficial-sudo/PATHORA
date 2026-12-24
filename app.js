@@ -1730,20 +1730,33 @@ const ICO=(p,w=24)=>`<svg viewBox="0 0 24 24" width="${w}" height="${w}" fill="n
 const I_MIC='<rect x="9" y="2.5" width="6" height="11.5" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21M8.5 21h7"/>',I_UP='<path d="M12 19.5V5M5.5 11.5 12 5l6.5 6.5"/>';
 const I_TEL='<path d="M21 16.5v3a2 2 0 0 1-2.2 2A18.5 18.5 0 0 1 2.5 5.2 2 2 0 0 1 4.5 3h3a1.5 1.5 0 0 1 1.5 1.2l.7 3a1.5 1.5 0 0 1-.5 1.5L7.6 10a14.5 14.5 0 0 0 6.4 6.4l1.3-1.6a1.5 1.5 0 0 1 1.5-.5l3 .7a1.5 1.5 0 0 1 1.2 1.5z"/>',I_VID='<rect x="2.5" y="6" width="13" height="12" rx="3"/><path d="m15.5 10.5 6-3.5v10l-6-3.5"/>',I_X='<path d="M6 6l12 12M18 6 6 18"/>',I_CAM='<path d="M4 7.5h3l1.5-2.5h7L17 7.5h3a1.5 1.5 0 0 1 1.5 1.5v9a1.5 1.5 0 0 1-1.5 1.5H4A1.5 1.5 0 0 1 2.5 18V9A1.5 1.5 0 0 1 4 7.5z"/><circle cx="12" cy="13" r="3.5"/>',I_MENU='<path d="M4 7h16M4 12h16M4 17h16"/>';
 /* ऊपर नाम के पास, WhatsApp की तरह: Call और Video call */
-const hdCalls=k=>`<button type="button" class="hc" data-${k}="aud">${ICO(I_TEL,21)}<span>Call</span></button><button type="button" class="hc" data-${k}="vid">${ICO(I_VID,23)}<span>Video call</span></button>`;
+const hdCalls=k=>`<span class="hcs"><button type="button" class="hc" data-${k}="vid">${ICO(I_VID,24)}<span>Video call</span></button><button type="button" class="hc" data-${k}="aud">${ICO(I_TEL,21)}<span>Call</span></button></span>`;
 const I_PLUS='<path d="M12 4.5v15M4.5 12h15"/>',I_RS='<circle cx="12" cy="12" r="9.5"/><path d="M8.5 7.5h7M8.5 10.5h7M8.5 7.5h2.2a3 3 0 0 1 0 6H8.5l5 4.5"/>',I_DOC='<path d="M6 2.8h8l4.5 4.5V20a1.3 1.3 0 0 1-1.3 1.3H6.8A1.3 1.3 0 0 1 5.5 20V4A1.3 1.3 0 0 1 6 2.8zM13.5 3v5h5M9 13h6M9 16.5h6"/>',I_TEST='<rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V2.8h6V4M8.5 13l2.5 2.5 4.5-5"/>',I_USER='<circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/>',I_LINK='<path d="M9.5 14.5l5-5M11 6.5l1.5-1.5a4.2 4.2 0 0 1 6 6L17 12.5M13 17.5 11.5 19a4.2 4.2 0 0 1-6-6L7 11.5"/>';
 /* + दबाने पर खुलने वाले विकल्प (WhatsApp की तरह) */
-const plusTile=(k,at,ic,t)=>`<button type="button" class="${k}" ${at}><i>${ICO(ic,25)}</i>${t}</button>`;
-const sendBar=()=>`<div class="sbtns plus" id="plus" hidden>${plusTile('k1','data-ppt="open"',I_DOC,'PDF / PPT')}${plusTile('k2','data-tt="open"',I_TEST,T('Test','टेस्ट'))}${plusTile('k5','data-ppt="own"',I_CAM,T('Photo / File','फ़ोटो / File'))}${plusTile('k6','data-vopt',I_LINK,'Video link')}</div>`;
-const stuBar=()=>`<div class="sbtns plus" id="plus" hidden>${plusTile('k1','data-sexp',I_USER,'Expert')}${plusTile('k2','data-goto="tests"',I_TEST,T('Test','टेस्ट'))}${plusTile('k5','data-goto="plans"',I_RS,'Wallet')}</div>`;
+const P_IC={
+ photos:'<rect x="1.5" y="3" width="16" height="13" rx="3" fill="#1b6be0"/><rect x="6" y="7" width="17" height="14" rx="3" fill="#2f7df6" stroke="#fff" stroke-width="1.4"/><circle cx="11" cy="11.6" r="1.5" fill="#fff"/><path d="M8 18.6l4.2-4 2.6 2.2 2.8-3.3 3.6 5.1z" fill="#fff"/>',
+ camera:'<path d="M8.6 4h6.8l1.6 2.4h3A2.5 2.5 0 0 1 22.500 8.900v9A2.500 2.500 0 0 1 20 20.400H4a2.500 2.500 0 0 1-2.500-2.500v-9A2.500 2.500 0 0 1 4 6.400h3z" fill="#3d4650"/><circle cx="12" cy="13.200" r="4.400" fill="none" stroke="#fff" stroke-width="1.700"/>',
+ doc:'<path d="M6.500 2H14l5.500 5.500V20a2 2 0 0 1-2 2h-11a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2z" fill="#3f97dc"/><path d="M14 2l5.500 5.500H15a1 1 0 0 1-1-1z" fill="#bfe0f8"/>',
+ ppt:'<rect x="2" y="3.500" width="20" height="13.500" rx="2.500" fill="#f0b63f"/><path d="M7 13.500v-3.200M12 13.500V7.200M17 13.500V9" stroke="#fff" stroke-width="2.200" stroke-linecap="round"/><path d="M12 17v3M8 21h8" stroke="#c98d17" stroke-width="2" stroke-linecap="round"/>',
+ test:'<rect x="3" y="3" width="18" height="19" rx="3" fill="#d9304c"/><path d="M8 13l3 3 5.500-6.500" fill="none" stroke="#fff" stroke-width="2.300" stroke-linecap="round" stroke-linejoin="round"/><rect x="8" y="1.500" width="8" height="4" rx="1.500" fill="#8f1a30"/>',
+ pay:'<circle cx="12" cy="12" r="10.500" fill="#3fa796"/><path d="M8.300 7h7.400M8.300 10h7.400M8.300 7h2.500a3 3 0 0 1 0 6H8.300l5 4.500" fill="none" stroke="#fff" stroke-width="1.800" stroke-linecap="round" stroke-linejoin="round"/>',
+ link:'<rect x="1.500" y="5.500" width="14.500" height="13" rx="3.500" fill="#1fa855"/><path d="M17 10.300l5.500-3.300v10L17 13.700z" fill="#1fa855"/>',
+ user:'<circle cx="12" cy="12" r="10" fill="none" stroke="#69707a" stroke-width="2"/><circle cx="12" cy="9.500" r="3.500" fill="#69707a"/><path d="M5.500 18.200a7 7 0 0 1 13 0 9 9 0 0 1-13 0z" fill="#69707a"/>',
+ wallet:'<path d="M4 5h14a2 2 0 0 1 2 2v1H4z" fill="#8a5a2b"/><rect x="2" y="7" width="20" height="13.500" rx="3" fill="#b9793a"/><circle cx="17.500" cy="13.700" r="1.800" fill="#fff"/>'};
+const plusTile=(at,ic,t)=>`<button type="button" ${at}><i><svg viewBox="0 0 24 24" width="31" height="31" aria-hidden="true">${P_IC[ic]}</svg></i>${t}</button>`;
+const plusBox=h=>`<div class="sbtns plus" id="plus" hidden><span class="grab"></span>${h}</div>`;
+const sendBar=()=>plusBox(plusTile('data-cam="photo"','photos',T('Photos','फ़ोटो'))+plusTile('data-cam="cam"','camera',T('Camera','कैमरा'))+plusTile('data-cam="doc"','doc',T('Document','Document'))+plusTile('data-ppt="open"','ppt','PDF / PPT')+plusTile('data-tt="open"','test',T('Test','टेस्ट'))+plusTile('data-money','pay','Payment')+plusTile('data-vopt','link','Video link'));
+const stuBar=()=>plusBox(plusTile('data-sexp','user','Expert')+plusTile('data-goto="tests"','test',T('Test','टेस्ट'))+plusTile('data-money','pay','Payment')+plusTile('data-goto="plans"','wallet','Wallet'));
+const I_KEY='<rect x="2.5" y="5.500" width="19" height="13" rx="3"/><path d="M6.500 9.500h.01M10.200 9.500h.01M13.800 9.500h.01M17.500 9.500h.01M6.500 12.500h.01M10.200 12.500h.01M13.800 12.500h.01M17.500 12.500h.01M8.500 15.500h7"/>';
 /* लिखते ही ₹, camera और mic की जगह "भेजें" आता है (CSS से) */
-const chatInput=stu=>`<form class="cin wa${SR?'':' nosr'}" id="cinf"><button type="button" class="wb" data-plus aria-expanded="false" aria-label="${T('More options','और विकल्प')}">${ICO(I_PLUS,26)}</button><div class="wpill"><textarea class="in" id="cin" maxlength="1000" rows="1" placeholder="${T('Type a message…','संदेश लिखें…')}" enterkeyhint="send"></textarea>${stu?'':`<button type="button" class="wdoc" data-ppt="open" aria-label="PDF / PPT">${ICO(I_DOC,23)}</button>`}</div><button type="button" class="wb wq" data-money aria-label="${T('Payment','Payment')}">${ICO(I_RS,25)}</button>${stu?'':`<button type="button" class="wb wq" data-cam aria-label="Camera">${ICO(I_CAM,25)}</button>`}${SR?`<button type="button" class="btn mic" data-spk aria-label="${T('Speak','बोलें')}" title="${T('Tap and speak','दबाकर बोलें')}">${ICO(I_MIC)}<i></i><i></i><i></i></button>`:''}<button class="btn wsend" type="submit" aria-label="${T('Send','भेजें')}">${ICO(I_UP)}</button></form>`;
+const chatInput=stu=>`<form class="cin wa${SR?'':' nosr'}" id="cinf"><button type="button" class="wb" data-plus aria-expanded="false" aria-label="${T('More options','और विकल्प')}">${ICO(I_PLUS,26)}</button><div class="wpill"><textarea class="in" id="cin" maxlength="1000" rows="1" placeholder="${T('Type a message…','संदेश लिखें…')}" enterkeyhint="send"></textarea>${stu?'':`<button type="button" class="wdoc" data-ppt="open" aria-label="PDF / PPT">${ICO(I_DOC,23)}</button>`}</div><button type="button" class="wb wq" data-money aria-label="${T('Payment','Payment')}">${ICO(I_RS,25)}</button>${stu?'':`<button type="button" class="wb wq" data-cam="cam" aria-label="Camera">${ICO(I_CAM,25)}</button>`}${SR?`<button type="button" class="btn mic" data-spk aria-label="${T('Speak','बोलें')}" title="${T('Tap and speak','दबाकर बोलें')}">${ICO(I_MIC)}<i></i><i></i><i></i></button>`:''}<button class="btn wsend" type="submit" aria-label="${T('Send','भेजें')}">${ICO(I_UP)}</button></form>`;
 /* ₹: छात्र को wallet और दाम, expert / टीम को "Book करने को कहें" */
 function moneyTap(){const st=route()==='chat';if(vidOk(st?mine.chat:convChat())){if(st)location.hash='plans';else toast(T('This student already has a paid session running ✓','इस छात्र का paid सेशन चालू है ✓'));return}
   if(st)callSheet();else videoPanel()}
 document.addEventListener('click',e=>{if(e.target.closest?.('#plus button'))plusShow(false)},true);
+document.addEventListener('focusin',e=>{if(e.target.id==='cin'&&$('#plus')&&!$('#plus').hidden)plusShow(false)});
 const cinSync=()=>{const i=$('#cin');i?.form?.classList.toggle('txt',!!i.value.trim())};
-function plusShow(on){const p=$('#plus'),b=$('[data-plus]');if(!p)return;p.hidden=!on;b?.classList.toggle('on',on);b?.setAttribute('aria-expanded',on);const M=$('#msgs');if(on&&M)M.scrollTop=M.scrollHeight}
+function plusShow(on){const p=$('#plus'),b=$('[data-plus]');if(!p)return;p.hidden=!on;if(b){b.innerHTML=ICO(on?I_KEY:I_PLUS,26);b.setAttribute('aria-expanded',on)}const M=$('#msgs');if(on&&M)M.scrollTop=M.scrollHeight}
 let payItem=null;
 function vChat(){
   const head=`<div class="pg"><div class="wrap" style="max-width:860px"><a class="back" href="#experts">← ${T('Experts','Experts')}</a><h2>💬 ${T('Chat with Pathora','Pathora टीम से Chat')}</h2>`;
@@ -1893,7 +1906,7 @@ function drawGate(){
   const F=$('#cfoot'),G=$('#cgate');if(!F||!G)return;
   const c=mine.chat||{},open=!!(isOpen(c)||c.live),st=open?'open'+(freeOver(c)?'f':''):'closed'+(freeOver(c)?'f':'');
   if(F.dataset.gs!==st||F.dataset.lg!==LANG){F.dataset.gs=st;F.dataset.lg=LANG;
-    F.innerHTML=open?stuBar()+chatInput(1):`<div class="lockline">🔒 ${FREE()&&c.freeUsed&&!open?T('This chat has ended. Start a new free chat below.','यह Chat पूरी हुई। नीचे से नई मुफ़्त Chat शुरू करें।'):freeOver(c)?T(`Your ${FM()} free minutes are over. Continue below with live chat at your expert's rate.`,`आपके ${FM()} मुफ़्त मिनट पूरे हुए। आगे बात करने के लिए नीचे से अपने expert के दाम पर Live Chat लें।`):c.freeUsed?T('This session has ended. Start a new one below to keep talking.','यह सेशन पूरा हो गया है। आगे बात करने के लिए नीचे से नया सेशन लें।'):(c.freeUsed?T('This chat has ended. Start a new free chat below.','यह Chat पूरी हुई। नीचे से नई मुफ़्त Chat शुरू करें।'):T('Choose two things below and start your free chat.','नीचे दो बातें चुनें और अपनी मुफ़्त Chat शुरू करें।'))}</div>`;
+    F.innerHTML=open?chatInput(1)+stuBar():`<div class="lockline">🔒 ${FREE()&&c.freeUsed&&!open?T('This chat has ended. Start a new free chat below.','यह Chat पूरी हुई। नीचे से नई मुफ़्त Chat शुरू करें।'):freeOver(c)?T(`Your ${FM()} free minutes are over. Continue below with live chat at your expert's rate.`,`आपके ${FM()} मुफ़्त मिनट पूरे हुए। आगे बात करने के लिए नीचे से अपने expert के दाम पर Live Chat लें।`):c.freeUsed?T('This session has ended. Start a new one below to keep talking.','यह सेशन पूरा हो गया है। आगे बात करने के लिए नीचे से नया सेशन लें।'):(c.freeUsed?T('This chat has ended. Start a new free chat below.','यह Chat पूरी हुई। नीचे से नई मुफ़्त Chat शुरू करें।'):T('Choose two things below and start your free chat.','नीचे दो बातें चुनें और अपनी मुफ़्त Chat शुरू करें।'))}</div>`;
     const I=$('#cin');if(I&&chat.draft){I.value=chat.draft;chat.draft='';cinSync();I.focus()}}
   drawSHead(open);
   const s=chat.sel;
@@ -2107,7 +2120,7 @@ function pptOpen(own){
   const E=$('#tsendf');if(!E)return;
   if($('#pptq')&&!own){E.innerHTML='';return}
   const ask=lastAsk(route()==='xp'?xp.cmsgs:team.cmsgs);pptUi={q:'',c:'all'};upF=null;
-  E.innerHTML=`<div class="panel pptbox"><div class="ppth"><b>📊 ${T('Find a PPT and send it','PPT खोजें और भेजें')}</b><button type="button" class="btn s o" data-ppt="open">✖ ${T('Close','बंद करें')}</button></div>
+  E.innerHTML=`<div class="panel pptbox"><div class="ppth"><b>${own?'📎 '+T('Send a photo or file','फ़ोटो या File भेजें'):'📊 '+T('Find a PPT and send it','PPT खोजें और भेजें')}</b><button type="button" class="btn s o" data-ppt="open">✖ ${T('Close','बंद करें')}</button></div>
      <div class="uptab"><button type="button" class="on" data-up="tab|lib">📚 ${T('From the library','लाइब्रेरी से')}</button><button type="button" data-up="tab|own">📱 ${T('From my phone','मेरे फ़ोन से')}</button></div>
      <div id="uplib">${pptPanel()}</div><div id="upown" hidden></div></div>`;
   if(own===1)upClick($('.uptab [data-up="tab|own"]'));if(!phone())E.scrollIntoView({block:'nearest',behavior:'smooth'});
@@ -2133,7 +2146,7 @@ function drawUp(msg){
 }
 function upPick(cam){ // input body में रहता है ताकि chat दोबारा draw होने पर चुनी हुई file खो न जाए
   let i=$('#upin');if(!i){i=document.createElement('input');i.type='file';i.id='upin';i.hidden=true;i.accept=Object.keys(UP_MIME).map(x=>'.'+x).join(',')+',image/*';document.body.appendChild(i);i.addEventListener('change',()=>upChosen(i))}
-  if(cam){i.accept='image/*';i.setAttribute('capture','environment')}else{i.accept=Object.keys(UP_MIME).map(x=>'.'+x).join(',')+',image/*';i.removeAttribute('capture')}
+  i.accept=cam==='cam'||cam==='photo'?'image/*':Object.keys(UP_MIME).filter(x=>cam!=='doc'||!/^image/.test(UP_MIME[x])).map(x=>'.'+x).join(',')+(cam==='doc'?'':',image/*');if(cam==='cam')i.setAttribute('capture','environment');else i.removeAttribute('capture');
   i.value='';i.dataset.cid=pptConv()||'';i.click();
 }
 async function upShrink(f){
@@ -2682,7 +2695,7 @@ function drawXInbox(){
 }
 function drawXConv(){
   const B=$('#xbody');if(!B)return;
-  B.innerHTML=`<div id="tsendf"></div><div id="chatwrap" class="chat full"><div class="chd" id="xhead"></div><div id="treg"></div><div class="msgs" id="msgs"></div>${sendBar()}${chatInput()}</div>`;
+  B.innerHTML=`<div id="tsendf"></div><div id="chatwrap" class="chat full"><div class="chd" id="xhead"></div><div id="treg"></div><div class="msgs" id="msgs"></div>${chatInput()}${sendBar()}</div>`;
   drawXHead();drawMsgs('e');
   if(!xp.cUnsub)xp.cUnsub=db.collection('chats/'+xp.cid+'/msgs').last('at',300,q=>{xp.cmsgs=q.docs.map(d=>d.data());drawMsgs('e');xSeen()},()=>{xp.cmsgs=[];drawMsgs('e')});
 }
@@ -2798,7 +2811,7 @@ function ensureConv(){
 function markSeenT(){const c=(team.inbox||[]).find(x=>x.id===team.cid);if(c&&msgUnread(c)){c.seenT=Date.now();drawUnread();db.doc('chats/'+team.cid).set({seenT:c.seenT},true).catch(()=>{})}}
 function drawConv(){
   const B=$('#tbody');if(!B)return;
-  B.innerHTML=`<div id="tfile" class="tf" style="margin-top:12px"></div><div id="tsendf"></div><div id="chatwrap" class="chat full" style="margin-top:12px"><div class="chd" id="convhead"></div><div id="treg"></div><div class="msgs" id="msgs"></div>${sendBar()}${chatInput()}</div>`;
+  B.innerHTML=`<div id="tfile" class="tf" style="margin-top:12px"></div><div id="tsendf"></div><div id="chatwrap" class="chat full" style="margin-top:12px"><div class="chd" id="convhead"></div><div id="treg"></div><div class="msgs" id="msgs"></div>${chatInput()}${sendBar()}</div>`;
   drawConvHead();ensureConv();drawMsgs('t');drawTFile();
 }
 /* टीम: Student file देखें, download करें, slot दें */
@@ -3191,9 +3204,9 @@ document.addEventListener('click',ev=>{
   if(has('sopen')){setSess(true);return}
   if(has('vcall')){startCall(d.vcall==='aud');return}
   if(has('vopt')){if(d.vopt==='x')$('#tsendf').innerHTML='';else videoPanel();return}
-  if(has('plus')){plusShow($('#plus').hidden);return}
+  if(has('plus')){const on=$('#plus').hidden;if(on)$('#cin')?.blur();plusShow(on);if(!on)$('#cin')?.focus();return}
   if(has('money')){moneyTap();return}
-  if(has('cam')){pptOpen(1);upPick(1);return}
+  if(has('cam')){pptOpen(1);upPick(d.cam);return}
   if(has('goto')){location.hash=d.goto;return}
   if(has('xcall')){if(vidOk(convChat()))startCall(d.xcall==='aud');else videoPanel();return}
   if(has('vask')){askBook();return}
