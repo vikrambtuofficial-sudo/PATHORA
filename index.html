@@ -210,7 +210,7 @@ header nav a .dot,.dot{display:inline-block;width:9px;height:9px;border-radius:5
 .ttr{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--ln);border-radius:14px;padding:10px 12px;margin-bottom:8px;background:var(--card)}.ttr>i{font-style:normal;font-size:24px}.ttr>div{flex:1;min-width:0}.ttr b{display:block;font-size:15px;line-height:1.35}.ttr .btn{flex:none}.ttr details{font-size:13.5px;margin-top:4px}.ttr ol{padding-left:20px;margin:6px 0 0}.pptbox #tslist{max-height:56vh;overflow-y:auto}
 .tkl{display:flex;gap:8px;margin:4px 0 12px}
 .ral{background:#fee2e2;color:#7f1d1d;border-radius:12px;padding:10px 12px;margin:0 0 10px;font-size:14.5px}
-.bub.rpb{max-width:100%;width:100%}.bub{flex:none}.chat:has(.rpb){height:min(84vh,860px)}.rpt{white-space:normal;font-size:14.5px;line-height:1.45}.rpt h4{margin:0 0 8px;font-size:16.5px}.rpt h5{margin:12px 0 4px;font-size:14.5px}.rpt ul,.rpt ol{margin:0;padding-left:20px}.rpt li{margin:4px 0}.rpt p{margin:4px 0}.rpt dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0}.rpt dt{color:var(--mut)}.rpt dd{margin:0;font-weight:700}.rsg{background:#ecfdf5;color:#064e3b;border-radius:12px;padding:2px 12px 10px;margin-top:12px}.rpt details{margin:12px 0 6px}.rpt summary{font-weight:700;cursor:pointer}.rpt .stbars{margin:8px 0}.rpt .stbars div{grid-template-columns:minmax(0,1.3fr) 1.4fr 42px}.st .stbars div{grid-template-columns:minmax(0,1.3fr) 2fr 42px}
+.bub.rpb{max-width:100%;width:100%}.bub{flex:none}.chat:has(.rpb){height:min(84vh,860px)}.rpt{white-space:normal;font-size:14.5px;line-height:1.45}.rpt h4{margin:0 0 8px;font-size:16.5px}.rpt h5{margin:12px 0 4px;font-size:14.5px}.rpt ul,.rpt ol{margin:0;padding-left:20px}.rpt li{margin:4px 0}.rpt p{margin:4px 0}.rpt dl{display:grid;grid-template-columns:auto 1fr;gap:2px 12px;margin:0}.rpt dt{color:var(--mut)}.rpt dd{margin:0;font-weight:700}.rph{display:grid;gap:2px;border-bottom:2px solid var(--ln);padding-bottom:8px;margin-bottom:8px}.rph>b{font-size:17px}.rph span{font-size:13px;color:var(--mut)}.rsure{border-radius:12px;padding:8px 12px;font-weight:600;background:#fef3c7;color:#78350f}.rsure.s2{background:#dcfce7;color:#14532d}.rar{border-top:1px solid var(--ln);margin-top:12px}.rar h5 small{color:var(--mut)}.rin{border:1px solid var(--ln);border-radius:12px;padding:10px 12px;margin:8px 0}.rpt .rin dl{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:8px 0}.rin .rk{display:block;color:#b45309;font-size:13px}.stres+.stread{margin:14px 0 10px}.rin dt{font-size:12.5px;line-height:1.3}.rin dd{font-size:14px;line-height:1.35}.rbad{background:#fee2e2;color:#7f1d1d;border-radius:10px;padding:6px 10px;font-size:13.5px}.rpt .rpl{list-style:none;padding:0;display:grid;gap:8px}.rpt .rpl li{margin:0;border-left:4px solid #f59e0b;padding:2px 0 2px 12px}.rpl li b{display:block;font-size:13px;color:#b45309}.rnt{font-size:12.5px}.rsg{background:#ecfdf5;color:#064e3b;border-radius:12px;padding:2px 12px 10px;margin-top:12px}.rpt details{margin:12px 0 6px}.rpt summary{font-weight:700;cursor:pointer}.rpt .stbars{margin:8px 0}.rpt .stbars div{grid-template-columns:minmax(0,1.3fr) 1.4fr 42px}.st .stbars div{grid-template-columns:minmax(0,1.3fr) 2fr 42px}
 .treg{padding:8px 12px;border-bottom:1px solid var(--ln);max-height:40vh;overflow:auto}.treg summary{font-weight:700;cursor:pointer}.treg button{display:block;width:100%;text-align:left;border:0;border-top:1px solid var(--ln);background:none;color:var(--tx);font:inherit;padding:8px 0;cursor:pointer}.treg span,.treg small{display:block;font-size:13px;color:var(--mut)}
 .stinv{display:block;width:100%;margin-top:8px}
 @keyframes micp{50%{box-shadow:0 0 0 6px rgba(229,72,77,.25)}}
@@ -229,7 +229,7 @@ details.panel summary{cursor:pointer}
 .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.prices>div{background:var(--soft);border-radius:12px;padding:12px;display:grid;gap:8px}
 .prices label{display:grid;grid-template-columns:70px 1fr;align-items:center;gap:6px;font-weight:600}@media(max-width:700px){.prices{grid-template-columns:1fr}}
 .paysteps{padding-left:20px;margin:10px 0 14px}.paysteps li{margin-bottom:10px}
-@media print{header,footer,.noprint{display:none!important}body{background:#fff;color:#000}.pg{padding:0}.rep{border-color:#000}}
+@media print{header,footer,.noprint,.back,#toast,.rpt summary,nav{display:none!important}.rpt details{display:block}.rin,.rar h5,.rpl li,.rsg{break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff;color:#000}.pg{padding:0}.rep{border-color:#000}}
 /* ---------- App layout (header, bottom tabs, home) ---------- */
 header .wrap{flex-wrap:nowrap;gap:10px;min-height:60px}
 header .logo{flex:1;min-width:0}header .logo b{font-size:17px}
@@ -460,6 +460,6 @@ footer{margin-top:30px}
 <div class="ed" id="ed"><div class="panel" id="edp"></div></div>
 <div class="toast" id="toast"></div>
 <button class="btn y inst" id="inst" hidden>📲 Install app</button>
-<script type="module" src="app.js?v=51"></script>
+<script type="module" src="app.js?v=52"></script>
 </body>
 </html>

@@ -1,0 +1,300 @@
+# psychologist
+L c | स्कूल काउंसलर=₹20-40 हज़ार~School counsellor=₹20-40 thousand | क्लिनिकल (RCI)=₹40 हज़ार-1.5 लाख~Clinical (RCI)=₹40 thousand-1.5 lakh | कंपनी HR=₹3-8 लाख सालाना~Corporate HR=₹3-8 lakh a year | एक सेशन (अनुभवी)=₹500-2,000~One session (experienced)=₹500-2,000
+Q MA के बाद मरीज़ देख सकते हैं?~Can one treat patients after an MA? | काउंसलिंग कर सकते हैं; क्लिनिकल साइकोलॉजिस्ट कहलाने के लिए RCI मान्य प्रशिक्षण और लाइसेंस चाहिए।~You can counsel; the title clinical psychologist needs RCI-approved training and a licence.
+Q दाख़िला कितना कठिन है?~How hard is admission? | RCI वाली सीटें पूरे देश में कम हैं। MA में ही इंटर्नशिप और रिसर्च पेपर जोड़ें।~RCI seats are few across India. Add internships and a research paper during the MA.
+X एक हफ़्ते का "काउंसलिंग सर्टिफ़िकेट" लेकर इलाज शुरू करना।~Starting therapy after a one-week "counselling certificate".
+# software-eng
+L c | फ़्रेशर, सर्विस कंपनी=₹3.5-5 लाख~Fresher, services=₹3.5-5 lakh | फ़्रेशर, प्रोडक्ट=₹8-20 लाख~Fresher, product=₹8-20 lakh | 3-5 साल=₹10-25 लाख~3-5 years=₹10-25 lakh | सीनियर, 8+ साल=₹25-60 लाख~Senior, 8+ years=₹25-60 lakh
+Q AI के समय में कोडिंग सीखें?~Learn coding in the age of AI? | हाँ, पर सिर्फ़ लिखना नहीं: समस्या समझना, कोड जाँचना और पूरा सिस्टम बनाना। यही काम बचेगा और बढ़ेगा।~Yes, but beyond writing: understand problems, review code and build whole systems. That work will last.
+Q पहले कौन-सी भाषा?~Which language first? | Python या Java में से एक, छह महीने। भाषा बदलने से नहीं, 150 सवाल और 3 प्रोजेक्ट से नौकरी मिलती है।~Python or Java for six months. Jobs come from 150 problems and 3 projects, not from switching languages.
+X ट्यूटोरियल देखते रहना, अपना कुछ न बनाना।~Watching tutorials without building anything.
+# data-analyst
+L c | फ़्रेशर=₹3-6 लाख~Fresher=₹3-6 lakh | 2-4 साल=₹6-12 लाख~2-4 years=₹6-12 lakh | सीनियर / साइंटिस्ट=₹15-30 लाख~Senior / scientist=₹15-30 lakh | छोटे शहर से रिमोट=₹15-30 हज़ार महीना से~Remote from a small town=From ₹15-30 thousand a month
+Q BA/BCom वाला कर सकता है?~Can a BA/BCom graduate do it? | हाँ। Excel, SQL और Power BI छह महीने में। अपने विषय का डेटा (बिक्री, चुनाव, खेती) लेकर प्रोजेक्ट बनाएँ।~Yes. Excel, SQL and Power BI in six months. Build projects with data from your own field.
+Q इंटरव्यू में क्या पूछते हैं?~What is asked in interviews? | SQL के 3-4 सवाल, एक Excel का काम और "इस आँकड़े से क्या सलाह देंगे?"~3-4 SQL questions, an Excel task and "what would you advise from this data?"
+X महँगा डेटा साइंस कोर्स लेना जबकि SQL भी नहीं आता।~Buying a costly data science course before knowing SQL.
+# cyber
+L c | SOC एनालिस्ट=₹3-6 लाख~SOC analyst=₹3-6 lakh | पेनेट्रेशन टेस्टर, 3 साल=₹8-15 लाख~Penetration tester, 3 years=₹8-15 lakh | सुरक्षा आर्किटेक्ट=₹25 लाख+~Security architect=₹25 lakh+ | सरकारी (NIC, पुलिस साइबर)=₹35,400 मूल से~Government (NIC, cyber police)=From ₹35,400 basic
+Q पहला सर्टिफ़िकेट कौन-सा?~Which certificate first? | नेटवर्किंग की नींव, फिर Security+ जैसा सामान्य। महँगे CEH से पहले TryHackMe पर अभ्यास करें।~Networking basics, then something like Security+. Practise on TryHackMe before a costly CEH.
+Q हैकिंग सीखना ग़ैरक़ानूनी है?~Is learning hacking illegal? | सीखना नहीं; बिना इजाज़त किसी के सिस्टम में घुसना अपराध है। सिर्फ़ लैब और बग बाउंटी में करें।~Learning is not; entering a system without permission is a crime. Use only labs and bug bounty programmes.
+X दोस्त का अकाउंट "मज़ाक़ में" हैक करना; इससे करियर ख़त्म हो सकता है।~Hacking a friend's account "for fun"; it can end a career.
+# graphic-design
+L c | फ़्रीलांस, एक पोस्ट=₹200-1,000~Freelance, one post=₹200-1,000 | नौकरी, शुरू=₹12-25 हज़ार~Job, start=₹12-25 thousand | 3-5 साल=₹30-60 हज़ार~3-5 years=₹30-60 thousand | ब्रांड की पहचान (लोगो)=₹5-50 हज़ार~Brand identity (logo)=₹5-50 thousand
+Q Canva से काम चल जाएगा?~Is Canva enough? | शुरू करने के लिए हाँ। पेशेवर बनने के लिए Illustrator या Figma और रंग-अक्षर की समझ चाहिए।~To begin, yes. To be professional you need Illustrator or Figma and a sense of colour and type.
+Q AI चित्र बना देता है, तो?~AI makes images. So? | AI कच्चा माल देता है; ग्राहक की बात समझकर सही संदेश चुनना डिज़ाइनर का काम है।~AI gives raw material; choosing the right message for the client is the designer's job.
+X दूसरों का काम पोर्टफ़ोलियो में डालना।~Putting others' work in your portfolio.
+# fashion
+L m | NIFT फ़ीस=लगभग ₹3-3.5 लाख सालाना~NIFT fee=About ₹3-3.5 lakh a year | शुरुआती वेतन=₹20-40 हज़ार~Starting pay=₹20-40 thousand | अपना बुटीक=₹1-5 लाख में~Own boutique=With ₹1-5 lakh | शादी का एक लहंगा=₹3-15 हज़ार सिलाई~One wedding lehenga=₹3-15 thousand stitching
+Q NIFT के बिना हो सकता है?~Is it possible without NIFT? | हाँ: ITI सिलाई, पॉलिटेक्निक या IICD जयपुर। राजस्थान का कपड़ा और ब्लॉक प्रिंट ख़ुद एक बाज़ार है।~Yes: ITI sewing, polytechnic or IICD Jaipur. Rajasthan's textiles and block print are a market in themselves.
+Q प्रवेश परीक्षा में क्या देखते हैं?~What does the entrance test? | ड्रॉइंग से ज़्यादा सोच: सामान से चीज़ बनाना (सिचुएशन टेस्ट) और GAT।~Thinking more than drawing: making things from given material (situation test) and GAT.
+X सिलाई सीखे बिना डिज़ाइनर बनना चाहना।~Wanting to be a designer without learning to sew.
+# architect
+L c | जूनियर=₹15-30 हज़ार~Junior=₹15-30 thousand | 5 साल=₹40-80 हज़ार~5 years=₹40-80 thousand | अपना दफ़्तर=लागत का 2-5% फ़ीस~Own practice=2-5% of project cost | सरकारी आर्किटेक्ट=₹56,100 मूल~Government architect=₹56,100 basic
+Q सिविल इंजीनियर से अलग कैसे?~How is it different from civil engineering? | आर्किटेक्ट जगह, रोशनी और रूप सोचता है; सिविल इंजीनियर मज़बूती और निर्माण।~An architect plans space, light and form; a civil engineer strength and construction.
+Q शुरू में कम वेतन, फिर भी ठीक है?~Is it fine despite low starting pay? | पाँच साल बाद अपने घर-दुकान के प्रोजेक्ट से कमाई बढ़ती है। धैर्य और ड्रॉइंग का शौक़ हो तभी लें।~Income rises after about five years with your own projects. Take it only with patience and love of drawing.
+X काउंसिल ऑफ़ आर्किटेक्चर की मान्यता न देखना।~Not checking Council of Architecture approval.
+# interior
+L c | सहायक=₹12-22 हज़ार~Assistant=₹12-22 thousand | डिज़ाइनर, 3 साल=₹25-50 हज़ार~Designer, 3 years=₹25-50 thousand | अपना काम, एक कमरा=₹10-40 हज़ार फ़ीस~Own work, one room=₹10-40 thousand fee | दुकान, शोरूम=ज़्यादा फ़ीस, जल्दी काम~Shops, showrooms=Higher fees, faster work
+Q छोटे शहर में ग्राहक मिलेंगे?~Are there clients in small towns? | हाँ, दुकान, क्लिनिक, कोचिंग और शादी वाले घर। पहले तीन काम कम फ़ीस पर करके फ़ोटो लें।~Yes: shops, clinics, coaching centres and wedding homes. Do three at low fees and photograph them.
+Q डिग्री या डिप्लोमा?~Degree or diploma? | अपने काम के लिए एक साल का डिप्लोमा + 3D सॉफ़्टवेयर काफ़ी। बड़ी कंपनी के लिए डिग्री।~For own work, a one-year diploma and 3D software. For large firms, a degree.
+X लिखित में सामान, रंग और भुगतान की शर्त न रखना।~Not putting materials, colours and payment terms in writing.
+# chef
+L c | ट्रेनी (कॉमी)=₹10-18 हज़ार + खाना-रहना~Trainee (commis)=₹10-18 thousand + food and stay | शेफ़ डी पार्टी, 4 साल=₹25-45 हज़ार~Chef de partie, 4 years=₹25-45 thousand | हेड शेफ़=₹80 हज़ार-2 लाख+~Head chef=₹80 thousand-2 lakh+ | क्रूज़ / विदेश=₹60 हज़ार-1.5 लाख~Cruise / abroad=₹60 thousand-1.5 lakh
+Q काम के घंटे कैसे हैं?~What are the hours? | 10-12 घंटे, त्योहार और रविवार को सबसे ज़्यादा। एक हफ़्ता किसी होटल में काम करके देखें, फिर दाख़िला लें।~10-12 hours, most on festivals and Sundays. Work a week in a hotel before joining a course.
+Q राजस्थान में क्यों अच्छा?~Why is Rajasthan good for this? | जयपुर, उदयपुर, जोधपुर के होटल और शादियाँ। IHM जयपुर सरकारी संस्थान है।~Hotels and weddings in Jaipur, Udaipur and Jodhpur. IHM Jaipur is a government institute.
+X टीवी शो देखकर सोचना कि पहले दिन से शेफ़ बन जाएँगे।~Thinking you will be a chef on day one because of TV shows.
+# pilot
+L m | CPL का ख़र्च=₹60 लाख-1 करोड़~CPL cost=₹60 lakh-1 crore | टाइप रेटिंग=₹15-25 लाख और~Type rating=₹15-25 lakh more | को-पायलट=₹1.5-3 लाख महीना~First officer=₹1.5-3 lakh a month | कैप्टन=₹5-8 लाख महीना~Captain=₹5-8 lakh a month
+Q लोन लेकर करना चाहिए?~Should one take a loan for it? | नौकरी मिलने में CPL के बाद 1-3 साल लग सकते हैं। घर ज़मीन गिरवी रखने से पहले वायुसेना और कैडेट प्रोग्राम देखें।~A job can take 1-3 years after CPL. Before mortgaging land, look at the Air Force and airline cadet programmes.
+Q सबसे पहला क़दम?~The very first step? | पैसे भरने से पहले DGCA क्लास 2, फिर क्लास 1 मेडिकल। आँख या कान की दिक़्क़त यहीं पता चलती है।~DGCA Class 2, then Class 1 medical before paying anything. Eye or ear problems show up here.
+X मेडिकल कराए बिना फ़्लाइंग स्कूल को एडवांस देना।~Paying a flying school before the medical.
+# cabin-crew
+L c | घरेलू, शुरू=₹30-55 हज़ार~Domestic, start=₹30-55 thousand | अंतरराष्ट्रीय=₹60 हज़ार-1.5 लाख~International=₹60 thousand-1.5 lakh | सीनियर क्रू, 4-5 साल=₹70 हज़ार+~Senior crew, 4-5 years=₹70 thousand+ | साथ में=ग्राउंड स्टाफ़, ₹18-30 हज़ार~Also=Ground staff, ₹18-30 thousand
+Q ₹1-2 लाख का एयर होस्टेस कोर्स करें?~Is a ₹1-2 lakh air hostess course needed? | एयरलाइन ख़ुद ट्रेनिंग देती है। अंग्रेज़ी, तैराकी और चेहरे का आत्मविश्वास घर से भी आ सकता है।~Airlines train you themselves. English, swimming and poise can be learnt without a costly course.
+Q इंटरव्यू कहाँ होता है?~Where are interviews held? | एयरलाइन की वेबसाइट पर वॉक-इन की तारीख़ आती है। पैसे माँगने वाला कॉल हमेशा धोखा है।~Walk-in dates are on airline websites. Any call asking for money is a fraud.
+X दिखने वाले टैटू और क़द-वज़न की शर्त न जानना।~Not knowing the rules on visible tattoos, height and weight.
+# merchant-navy
+L c | डेक कैडेट=₹25-70 हज़ार महीना~Deck cadet=₹25-70 thousand a month | थर्ड ऑफ़िसर=₹1.5-2.5 लाख~Third officer=₹1.5-2.5 lakh | चीफ़ ऑफ़िसर=₹4-7 लाख~Chief officer=₹4-7 lakh | कैप्टन=₹8 लाख+~Captain=₹8 lakh+
+Q कंपनी की स्पॉन्सरशिप क्यों ज़रूरी?~Why does company sponsorship matter? | बिना उसके कोर्स के बाद जहाज़ मिलने में साल लग जाते हैं। पहले स्पॉन्सरशिप पत्र, फिर दाख़िला।~Without it, getting a ship can take years. First the sponsorship letter, then admission.
+Q परिवार से कितने दिन दूर?~How long away from family? | 6-9 महीने जहाज़ पर, 3-4 महीने घर। शादी और बूढ़े माता-पिता के बारे में पहले सोचें।~6-9 months aboard, 3-4 at home. Think about marriage and ageing parents beforehand.
+X DG Shipping से मान्यता न होने वाले संस्थान या एजेंट को पैसे देना।~Paying an institute or agent not approved by DG Shipping.
+# lawyer-judge
+L c | सिविल जज=₹77,840 मूल~Civil judge=₹77,840 basic | सीनियर सिविल जज=लगभग 5 साल, ₹1,11,000~Senior civil judge=About 5 years, ₹1,11,000 | ज़िला जज=₹1,44,840 मूल~District judge=₹1,44,840 basic | सीधे ज़िला जज=7 साल की वकालत के बाद~Direct district judge=After 7 years' practice
+Q तीन साल वकालत की शर्त का असर?~What is the effect of the three-year practice rule? | LLB के बाद इन तीन सालों में अदालत का रोज़ का काम और RJS की तैयारी साथ चलाएँ। नामांकन तुरंत कराएँ।~Use the three years after LLB for daily court work and RJS preparation together. Enrol at once.
+Q क्या पढ़ें?~What to study? | BNS, BNSS, BSA, सिविल प्रक्रिया, अनुबंध और राजस्थान के स्थानीय क़ानून। बेयर ऐक्ट रोज़।~BNS, BNSS, BSA, civil procedure, contracts and Rajasthan's local laws. Read the bare act daily.
+X पुराने IPC-CrPC की किताब से तैयारी करना।~Preparing from old IPC-CrPC books.
+# banker
+L c | PO=मूल ₹48,480~PO=Basic ₹48,480 | ब्रांच मैनेजर, 4-8 साल=मूल ₹64,820-85,920~Branch manager, 4-8 years=Basic ₹64,820-85,920 | चीफ़ मैनेजर=10-12 साल~Chief manager=10-12 years | AGM और ऊपर=15+ साल~AGM and above=15+ years
+Q निजी बैंक में मैनेजर जल्दी बनते हैं?~Are managers made faster in private banks? | हाँ, पर बिक्री का दबाव और नौकरी बदलना ज़्यादा। सरकारी में सुरक्षा और तबादले।~Yes, but with sales pressure and job changes. Public banks offer security and transfers.
+Q JAIIB क्या है?~What is JAIIB? | बैंक वालों की परीक्षा। पास करते ही वेतन वृद्धि और प्रमोशन में अंक मिलते हैं; पहले दो साल में कर लें।~An exam for bankers. It brings an increment and promotion marks; finish it in the first two years.
+X लोन पर दस्तख़त करते समय नियम तोड़ना; ज़िम्मेदारी मैनेजर की होती है।~Breaking rules on a loan; the manager carries the liability.
+# scientist
+L c | JRF / SRF=₹37,000-42,000 महीना~JRF / SRF=₹37,000-42,000 a month | ISRO, DRDO वैज्ञानिक 'B/SC'=₹56,100 मूल~ISRO, DRDO scientist 'B/SC'=₹56,100 basic | लगभग 4 साल बाद=₹67,700~After about 4 years=₹67,700 | IISER, IIT प्रोफ़ेसर=₹1,01,500 मूल से~IISER, IIT professor=From ₹1,01,500 basic
+Q ISRO के लिए कौन-सा कॉलेज?~Which college for ISRO? | IIST (JEE Advanced से), या किसी भी मान्य BTech (65%) के बाद ISRO की अपनी परीक्षा।~IIST through JEE Advanced, or any approved BTech (65%) followed by ISRO's own exam.
+Q BSc से वैज्ञानिक?~A scientist through BSc? | IISER (IAT परीक्षा), NISER (NEST) या BSc-MSc-PhD। लंबा रास्ता है, पर पढ़ाई के साथ फ़ेलोशिप मिलती है।~IISER (IAT), NISER (NEST) or BSc-MSc-PhD. It is long, but fellowships support you.
+X IAT और NEST के फ़ॉर्म के बारे में 12वीं के बाद पता चलना।~Learning about IAT and NEST only after class 12.
+# economist
+L c | रिसर्च असिस्टेंट=₹25-50 हज़ार~Research assistant=₹25-50 thousand | IES अफ़सर=₹56,100 मूल~IES officer=₹56,100 basic | RBI ग्रेड B=₹78,450 मूल~RBI Grade B=₹78,450 basic | बैंक, कंसल्टिंग=₹8-20 लाख~Banks, consulting=₹8-20 lakh
+Q BA अर्थशास्त्र काफ़ी है?~Is a BA in economics enough? | अर्थशास्त्री के लिए MA चाहिए (DSE, JNU, गोखले)। BA के बाद डेटा और बैंक की नौकरी मिल सकती है।~An economist needs an MA (DSE, JNU, Gokhale). After BA, data and bank jobs are possible.
+Q गणित कितना?~How much maths? | कैलकुलस, सांख्यिकी और R या Python। 12वीं में गणित न हो तो पहले साल में पकड़ लें।~Calculus, statistics and R or Python. Without class 12 maths, catch up in year one.
+X सिर्फ़ परिभाषाएँ रटना, आँकड़ों से काम न करना।~Memorising definitions without working on data.
+# company-secretary
+L c | ट्रेनी=₹5-15 हज़ार~Trainee=₹5-15 thousand | नई CS=₹4-8 लाख सालाना~New CS=₹4-8 lakh a year | 5-8 साल=₹12-25 लाख~5-8 years=₹12-25 lakh | अपनी प्रैक्टिस=कंपनी के काग़ज़, ROC~Own practice=Company filings, ROC
+Q CA से आसान है?~Is it easier than CA? | गणित कम, क़ानून ज़्यादा। पढ़ने-लिखने वाले को जल्दी होता है, पर पद CA से कम हैं।~Less maths, more law. It suits readers and writers, but there are fewer posts than CA.
+Q किसके साथ जोड़ें?~What goes well with it? | LLB। CS + LLB का मेल कंपनियों में बहुत माँगा जाता है।~An LLB. CS + LLB is much sought after.
+X बड़े शहर में ट्रेनिंग लिए बिना नौकरी खोजना।~Job hunting without training in a big city.
+# cma
+L c | नया CMA=₹5-9 लाख सालाना~New CMA=₹5-9 lakh a year | PSU (Coal India, NTPC)=₹12-18 लाख~PSU (Coal India, NTPC)=₹12-18 lakh | 5-8 साल=₹12-22 लाख~5-8 years=₹12-22 lakh | कॉस्ट ऑडिट=अपनी प्रैक्टिस~Cost audit=Own practice
+Q CA और CMA साथ?~CA and CMA together? | कई विषय मिलते हैं। CA इंटर वाले CMA की परीक्षा भी दें, इससे एक सुरक्षित रास्ता बनता है।~Many papers overlap. CA Inter students can also sit CMA for a safer route.
+Q ग्रेजुएट सीधे इंटर?~Can graduates go straight to Inter? | हाँ, फ़ाउंडेशन नहीं देना पड़ता।~Yes, they skip Foundation.
+X कारख़ाने की लागत समझे बिना सिर्फ़ लेखा पढ़ना।~Studying accounts without understanding factory costs.
+# electrician
+L c | सहायक=₹8-12 हज़ार~Helper=₹8-12 thousand | अनुभवी=₹18-30 हज़ार~Experienced=₹18-30 thousand | घर की पूरी वायरिंग=₹15-60 हज़ार मज़दूरी~Full house wiring=₹15-60 thousand labour | टेक्निकल हेल्पर (डिस्कॉम)=राजस्थान लेवल 4, ₹19,200~Technical helper (discom)=Rajasthan Level 4, ₹19,200
+Q सोलर जोड़ना चाहिए?~Is it good to add solar? | हाँ। PM सूर्य घर से छत के सोलर की माँग बढ़ी है; एक हफ़्ते से तीन महीने का कोर्स कमाई बढ़ाता है।~Yes. PM Surya Ghar has raised rooftop demand; a week to three months of training lifts income.
+Q लाइसेंस क्यों?~Why a licence? | सरकारी ठेका, बड़ी इमारत और बिजली विभाग का काम बिना वायरमैन परमिट के नहीं मिलता।~Government contracts, large buildings and utility work need a wireman permit.
+X बिना टेस्टर और दस्ताने के "बस एक मिनट" वाला काम।~The "just a minute" job without tester and gloves.
+# mechanic
+L c | सीखने वाला=₹6-10 हज़ार~Learner=₹6-10 thousand | कंपनी सर्विस सेंटर=₹14-28 हज़ार~Company service centre=₹14-28 thousand | अपना गैराज=₹30-80 हज़ार~Own garage=₹30-80 thousand | EV विशेषज्ञ=माँग बढ़ रही~EV specialist=Growing demand
+Q EV आने से मैकेनिक बेकार होंगे?~Will EVs make mechanics useless? | जो सिर्फ़ इंजन जानते हैं वे पिछड़ेंगे। ब्रेक, सस्पेंशन, वायरिंग और बैटरी जानने वाला आगे रहेगा।~Engine-only mechanics will fall behind. Those who know brakes, suspension, wiring and batteries will lead.
+Q गैराज के लिए कितने पैसे?~How much for a garage? | दोपहिया ₹1-3 लाख, चारपहिया ₹5-15 लाख। पहले दो साल किसी अच्छे गैराज में काम करें।~₹1-3 lakh for two-wheelers, ₹5-15 lakh for cars. Work two years in a good garage first.
+X ग्राहक को पुराना पुर्ज़ा न दिखाना; भरोसा यहीं टूटता है।~Not showing the old part to the customer; trust breaks there.
+# beautician
+L c | पार्लर सहायक=₹6-12 हज़ार~Parlour assistant=₹6-12 thousand | अनुभवी / चेन सैलून=₹15-35 हज़ार~Experienced / chain salon=₹15-35 thousand | दुल्हन का मेकअप=₹3-25 हज़ार एक बार~Bridal make-up=₹3-25 thousand each | घर से=₹30-80 हज़ार में शुरू~From home=Start with ₹30-80 thousand
+Q कौन-सा सर्टिफ़िकेट चलेगा?~Which certificate counts? | ITI कॉस्मेटोलॉजी या NSDC मान्य। विदेश के लिए CIDESCO, पर बाद में।~ITI cosmetology or NSDC-approved. CIDESCO for abroad, but later.
+Q ग्राहक कैसे बढ़ें?~How to grow customers? | पहले 10 दुल्हनों की फ़ोटो (इजाज़त से), WhatsApp स्टेटस और समय पर पहुँचना।~Photos of your first 10 brides (with permission), WhatsApp status and punctuality.
+X सस्ता सामान जिससे त्वचा जल जाए; पहले पैच टेस्ट करें।~Cheap products that burn skin; do a patch test first.
+# gym-trainer
+L c | नया ट्रेनर=₹10-18 हज़ार~New trainer=₹10-18 thousand | पर्सनल ट्रेनिंग=₹3-10 हज़ार महीना प्रति व्यक्ति~Personal training=₹3-10 thousand a month each | सीनियर=₹30-60 हज़ार~Senior=₹30-60 thousand | अपना जिम=₹8-25 लाख~Own gym=₹8-25 lakh
+Q कौन-सा सर्टिफ़िकेट?~Which certificate? | सरकारी में NSDC / SAI का, निजी में ACE या NASM। CPR ज़रूर।~NSDC / SAI on the government side, ACE or NASM privately. CPR is a must.
+Q उम्र बढ़ने पर क्या?~What about later years? | योग, फ़िज़ियो सहायक, पोषण या अपना जिम। 30 तक दूसरा हुनर जोड़ लें।~Yoga, physio assistance, nutrition or your own gym. Add a second skill by 30.
+X ग्राहक को स्टेरॉयड बताना; जान जा सकती है।~Suggesting steroids to clients; it can kill.
+# sports-career
+L c | खेल कोटा (रेलवे, सेना)=₹18,000-35,400 मूल~Sports quota (railways, forces)=₹18,000-35,400 basic | PTI (राजस्थान)=लेवल 10-11~PTI (Rajasthan)=Level 10-11 | कोच (NIS)=₹25-60 हज़ार~Coach (NIS)=₹25-60 thousand | खेलो इंडिया=₹10,000 महीना, चुने गए को~Khelo India=₹10,000 a month if selected
+Q पढ़ाई छोड़कर खेल?~Leave study for sport? | नहीं। 12वीं और BPEd तक पढ़ाई चलाएँ। चोट कभी भी लग सकती है; PTI और कोच का रास्ता इसी से खुलता है।~No. Continue through class 12 and BPEd. Injury can come any time; PTI and coaching need the degree.
+Q किस उम्र तक तय करें?~By what age should one decide? | 16-17 तक राज्य स्तर पर न पहुँचे हों तो खेल को साथ रखें, मुख्य रास्ता पढ़ाई बनाएँ।~If not at state level by 16-17, keep sport alongside and make study the main path.
+X खेल के सर्टिफ़िकेट संभालकर न रखना; कोटा उन्हीं से मिलता है।~Not keeping sports certificates; quota depends on them.
+# youtuber
+L m | विज्ञापन, 1 लाख व्यू (हिंदी)=₹2-10 हज़ार~Ads, 1 lakh views (Hindi)=₹2-10 thousand | स्पॉन्सर (50 हज़ार सब्सक्राइबर)=₹5-25 हज़ार~Sponsor (50 thousand subscribers)=₹5-25 thousand | शुरुआती सामान=फ़ोन + ₹1,500 का माइक~Starter kit=Phone + ₹1,500 mic | स्थिर कमाई=अक्सर 18-24 महीने~Steady income=Often 18-24 months
+Q पढ़ाई पर असर?~Will studies suffer? | हफ़्ते में दो वीडियो, रविवार को ही शूट। नंबर 10% से ज़्यादा गिरें तो रोकें।~Two videos a week, shot on Sundays. Pause if marks fall by over 10%.
+Q कैसा विषय चुनें?~What topic? | जिस पर बिना रुके 50 वीडियो सोच सकें। खेती, सरकारी फ़ॉर्म, लोक संगीत जैसे स्थानीय विषयों में भीड़ कम है।~One where you can list 50 videos. Local topics like farming, government forms and folk music have less competition.
+X व्यू के लिए ख़तरनाक स्टंट या झूठी ख़बर।~Dangerous stunts or false news for views.
+# actor-film
+L m | जूनियर कलाकार=₹500-1,500 रोज़~Junior artist=₹500-1,500 a day | टीवी, छोटा रोल=₹2-10 हज़ार रोज़~TV, small role=₹2-10 thousand a day | मुंबई का ख़र्च=₹25-40 हज़ार महीना~Living in Mumbai=₹25-40 thousand a month | NSD वज़ीफ़ा=महीने का, मुफ़्त पढ़ाई~NSD stipend=Monthly, with free study
+Q मुंबई कब जाएँ?~When to go to Mumbai? | दो साल थिएटर, एक अच्छी शो-रील और एक साल का ख़र्च हो तब। साथ में कोई और काम भी रखें।~After two years of theatre, a good showreel and a year's expenses. Keep another job too.
+Q राजस्थानी सिनेमा और लोक कला?~Rajasthani cinema and folk art? | यहाँ मौक़ा जल्दी मिलता है और अब OTT पर भी क्षेत्रीय काम बढ़ रहा है।~Chances come sooner here, and regional work on OTT is growing.
+X ऑडिशन या "कार्ड" के नाम पर पैसे या निजी फ़ोटो देना।~Giving money or private photos for an audition or "card".
+# musician
+L c | घर पर सिखाना=₹500-2,000 महीना प्रति छात्र~Home teaching=₹500-2,000 a month per student | शादी, कार्यक्रम=₹3-50 हज़ार एक बार~Weddings, events=₹3-50 thousand each | स्कूल संगीत शिक्षक=₹20-44,900~School music teacher=₹20 thousand-44,900 | साउंड इंजीनियर=₹15-50 हज़ार~Sound engineer=₹15-50 thousand
+Q पढ़ाई के साथ कैसे चले?~How to manage with studies? | रोज़ एक घंटा रियाज़, हफ़्ते में एक गुरु की क्लास। BA में संगीत विषय लें तो दोनों साथ हो जाते हैं।~One hour of practice daily and a weekly class. Taking music in BA joins the two.
+Q सरकारी नौकरी?~Any government job? | KVS का प्राइमरी संगीत शिक्षक, आकाशवाणी का ग्रेड कलाकार, सेना का बैंड।~KVS primary music teacher, graded AIR artist, military band.
+X रियलिटी शो को ही एकमात्र रास्ता मानना।~Seeing reality shows as the only route.
+# photographer
+L m | पुराना कैमरा + लेंस=₹35-70 हज़ार~Used camera + lens=₹35-70 thousand | सहायक, एक शादी=₹1,500-5,000~Assistant, one wedding=₹1,500-5,000 | पूरी शादी (टीम)=₹40 हज़ार-3 लाख~Full wedding (team)=₹40 thousand-3 lakh | सामान की फ़ोटो=₹50-300 एक~Product photo=₹50-300 each
+Q साल भर काम रहता है?~Is there work all year? | शादी 5-6 महीने। बाक़ी में स्कूल, दुकान, जन्मदिन और प्रॉपर्टी की फ़ोटो जोड़ें।~Weddings last 5-6 months. Add schools, shops, birthdays and property shoots.
+Q ड्रोन लें?~Buy a drone? | नियम जानकर: पंजीकरण और पायलट सर्टिफ़िकेट चाहिए। पहले किराए से शुरू करें।~Know the rules: registration and pilot certificate are needed. Start by renting.
+X एक ही कार्ड में पूरी शादी; दो जगह बैकअप रखें।~A whole wedding on one card; keep two backups.
+# writer-translator
+L c | कंटेंट लेखन=₹0.3-2 प्रति शब्द~Content writing=₹0.3-2 a word | अनुवाद=₹0.5-3 प्रति शब्द~Translation=₹0.5-3 a word | JHT (SSC)=₹35,400-44,900 मूल~JHT (SSC)=₹35,400-44,900 basic | स्क्रिप्ट, एक एपिसोड=₹3-30 हज़ार~Script, one episode=₹3-30 thousand
+Q AI के रहते लेखन?~Writing in the age of AI? | सपाट लेख AI लिख देगा। ज़मीन से जुड़ी जानकारी, इंटरव्यू और साफ़ संपादन की क़ीमत बढ़ेगी।~AI writes flat text. Ground reporting, interviews and clean editing will gain value.
+Q JHT के लिए क्या पढ़ें?~What to study for JHT? | MA हिंदी/अंग्रेज़ी (दूसरी भाषा ग्रेजुएशन में), रोज़ दोनों दिशाओं में एक पन्ना अनुवाद।~MA in Hindi/English (the other at graduation), and one page of translation each way daily.
+X नमूना माँगने के बहाने पूरा लेख मुफ़्त लिखवा लेने वालों से न बचना।~Not guarding against clients who take full articles as a free "sample".
+# social-worker
+L c | फ़ील्ड वर्कर=₹12-20 हज़ार~Field worker=₹12-20 thousand | MSW, NGO=₹22-40 हज़ार~MSW, NGO=₹22-40 thousand | सरकारी मिशन (NRLM, NHM)=₹20-50 हज़ार~Government missions (NRLM, NHM)=₹20-50 thousand | CSR मैनेजर=₹6-15 लाख सालाना~CSR manager=₹6-15 lakh a year
+Q MSW कहाँ से?~Where to do MSW? | TISS, जामिया, राजस्थान विश्वविद्यालय, उदयपुर। प्रवेश CUET PG या संस्थान की परीक्षा से।~TISS, Jamia, Rajasthan University, Udaipur, through CUET PG or their own test.
+Q इसमें तरक़्क़ी होती है?~Is there growth? | हाँ, जो रिपोर्ट लिखना, बजट बनाना और प्रस्ताव (प्रोजेक्ट) लिखना सीख लेते हैं।~Yes, for those who learn report writing, budgets and project proposals.
+X संस्था का पंजीकरण और वेतन का रिकॉर्ड देखे बिना जुड़ना।~Joining without checking registration and salary record.
+# professor
+L c | गेस्ट फ़ैकल्टी=₹800-1,500 प्रति लेक्चर~Guest faculty=₹800-1,500 a lecture | असिस्टेंट प्रोफ़ेसर=₹57,700 मूल~Assistant professor=₹57,700 basic | एसोसिएट=₹1,31,400 मूल~Associate=₹1,31,400 basic | प्रोफ़ेसर=₹1,44,200 मूल~Professor=₹1,44,200 basic
+Q PhD ज़रूरी है?~Is a PhD necessary? | कॉलेज में NET/SET से शुरू हो सकता है; विश्वविद्यालय और प्रमोशन के लिए PhD चाहिए।~Colleges can begin with NET/SET; universities and promotion need a PhD.
+Q राजस्थान में भर्ती?~Recruitment in Rajasthan? | RPSC कॉलेज शिक्षा की सहायक आचार्य भर्ती, लिखित + इंटरव्यू। तब तक विद्या संबल में पढ़ाएँ।~RPSC's assistant professor recruitment, written + interview. Meanwhile teach under Vidya Sambal.
+X पैसे देकर शोध पत्र छपवाना।~Paying to publish research papers.
+# librarian
+L c | निजी स्कूल=₹10-20 हज़ार~Private school=₹10-20 thousand | लाइब्रेरियन ग्रेड 3 (राजस्थान)=लेवल 10, ₹33,800~Librarian grade 3 (Rajasthan)=Level 10, ₹33,800 | KVS=₹44,900 मूल~KVS=₹44,900 basic | कॉलेज (NET)=₹57,700 मूल~College (NET)=₹57,700 basic
+Q भर्ती कम आती है?~Are vacancies few? | हाँ, तीन-चार साल में एक बड़ी। DSSSB, KVS, NVS, RSSB और कोर्ट, सब पर नज़र रखें।~Yes, one big one in three to four years. Watch DSSSB, KVS, NVS, RSSB and courts.
+Q साथ में क्या सीखें?~What to learn alongside? | Koha सॉफ़्टवेयर और डिजिटल लाइब्रेरी। निजी नौकरी इसी से मिलती है।~Koha software and digital libraries; private jobs come from these.
+X बिना नियमित क्लास वाले संदिग्ध संस्थान से BLib।~BLib from a doubtful institute without classes.
+# event-manager
+L c | वॉलंटियर=₹500-1,500 रोज़~Volunteer=₹500-1,500 a day | एग्ज़ीक्यूटिव=₹15-30 हज़ार~Executive=₹15-30 thousand | अपनी कंपनी=हर आयोजन पर 10-20%~Own firm=10-20% per event | राजस्थान=डेस्टिनेशन वेडिंग~Rajasthan=Destination weddings
+Q पहला अनुभव कहाँ से?~Where to get first experience? | कॉलेज फ़ेस्ट, मेला, शादी के वेंडर के साथ। 10 आयोजन के बाद ही डिप्लोमा की सोचें।~College fests, fairs, wedding vendors. Think of a diploma only after 10 events.
+Q पैसा कब फँसता है?~When does money get stuck? | आयोजन के बाद। 50% पहले, 40% एक दिन पहले, 10% बाद में लें।~After the event. Take 50% first, 40% a day before, 10% after.
+X अनुमति, अग्नि सुरक्षा और बारिश की दूसरी योजना न रखना।~No permissions, fire safety or rain plan.
+# digital-marketing
+L c | इंटर्न=₹5-12 हज़ार~Intern=₹5-12 thousand | एग्ज़ीक्यूटिव=₹15-30 हज़ार~Executive=₹15-30 thousand | एड्स विशेषज्ञ, 3 साल=₹40-80 हज़ार~Ads specialist, 3 years=₹40-80 thousand | 5 दुकानों के ग्राहक=₹25-50 हज़ार महीना~5 shop clients=₹25-50 thousand a month
+Q ₹50 हज़ार का कोर्स करें?~Take a ₹50 thousand course? | पहले Google और Meta के मुफ़्त कोर्स और अपने मोहल्ले की एक दुकान का पेज चलाएँ। फिर तय करें।~First take free Google and Meta courses and run the page of a local shop. Then decide.
+Q कौन-सी शाखा में पैसा ज़्यादा?~Which branch pays more? | विज्ञापन (Ads) और SEO, क्योंकि नतीजा रुपयों में दिखता है।~Ads and SEO, since results show in rupees.
+X फ़ॉलोअर ख़रीदकर ग्राहक को दिखाना।~Buying followers to show clients.
+# hr-career
+L c | रिक्रूटर=₹15-25 हज़ार + इंसेंटिव~Recruiter=₹15-25 thousand + incentive | HR एग्ज़ीक्यूटिव=₹20-35 हज़ार~HR executive=₹20-35 thousand | MBA HR (अच्छा कॉलेज)=₹8-20 लाख~MBA HR (good college)=₹8-20 lakh | HR मैनेजर, 7-10 साल=₹12-25 लाख~HR manager, 7-10 years=₹12-25 lakh
+Q सिर्फ़ लोगों से बात का काम है?~Is it only talking to people? | आधा काम नियम, वेतन और डेटा का है। PF, ESI और श्रम क़ानून जानने वाले की क़द्र ज़्यादा है।~Half is rules, payroll and data. Knowledge of PF, ESI and labour law is valued.
+Q नीमराना जैसी जगह में मौक़ा?~Chances in places like Neemrana? | हाँ, कारख़ानों में HR और टाइम ऑफ़िस के पद लगातार आते हैं।~Yes, factories regularly need HR and time-office staff.
+X कर्मचारी की निजी बात बाहर करना।~Leaking an employee's private matter.
+# sales-marketing
+L c | फ़ील्ड सेल्स=₹12-22 हज़ार + इंसेंटिव~Field sales=₹12-22 thousand + incentive | मेडिकल प्रतिनिधि=₹18-35 हज़ार + भत्ता~Medical representative=₹18-35 thousand + allowance | सॉफ़्टवेयर सेल्स=₹4-10 लाख~Software sales=₹4-10 lakh | एरिया मैनेजर, 4-6 साल=₹50 हज़ार-1 लाख~Area manager, 4-6 years=₹50 thousand-1 lakh
+Q शर्मीला बच्चा सेल्स कर सकता है?~Can a shy child do sales? | अच्छा सेल्स सुनने का काम है। तीन महीने में डर निकल जाता है और यह हुनर हर व्यापार में काम आता है।~Good selling is listening. The fear goes in three months, and the skill helps in any business.
+Q लक्ष्य पूरा न हो तो?~What if targets are missed? | रोज़ की गिनती रखें: कितने मिले, कितने माने। कमी संख्या में है या बात करने में, यह साफ़ दिखेगा।~Track daily: how many met, how many agreed. It shows whether numbers or pitch is the problem.
+X झूठे वादे से बेचना; दूसरी बार वही ग्राहक नहीं आता।~Selling on false promises; that customer never returns.
+# travel-tourism
+L c | स्थानीय गाइड=₹800-3,000 रोज़~Local guide=₹800-3,000 a day | विदेशी भाषा गाइड=₹2,500-8,000 रोज़~Foreign language guide=₹2,500-8,000 a day | ट्रैवल एजेंसी=₹15-30 हज़ार~Travel agency=₹15-30 thousand | होमस्टे, 2 कमरे=₹15-60 हज़ार महीना~Homestay, 2 rooms=₹15-60 thousand a month
+Q गाइड का लाइसेंस कैसे?~How to get a guide licence? | राजस्थान पर्यटन की परीक्षा या केंद्र का IITF ऑनलाइन कोर्स। बिना लाइसेंस स्मारकों पर काम मना है।~Rajasthan Tourism's exam or the centre's IITF online course. Working at monuments without one is not allowed.
+Q मौसम के बाहर क्या?~What about the off-season? | अप्रैल-सितंबर में ऑनलाइन टूर, भाषा सीखना और शादियाँ।~April-September: online tours, language study and weddings.
+X कमीशन के लिए पर्यटक को महँगी दुकान ले जाना।~Taking tourists to costly shops for commission.
+# foreign-language
+L c | ग्राहक सेवा (B2/N3)=₹4-8 लाख~Customer support (B2/N3)=₹4-8 lakh | अनुवाद=₹1-5 प्रति शब्द~Translation=₹1-5 a word | जापान / जर्मनी में हुनर की नौकरी=₹1-2.5 लाख महीना~Skilled jobs in Japan / Germany=₹1-2.5 lakh a month | कोर्स का ख़र्च=₹15-40 हज़ार प्रति स्तर~Course cost=₹15-40 thousand a level
+Q कौन-सी भाषा लें?~Which language? | नर्सिंग या तकनीक के साथ जर्मन; देखभाल या कारख़ाने के साथ जापानी; पर्यटन के साथ फ़्रेंच या स्पेनिश।~German with nursing or technology; Japanese with care or factory work; French or Spanish with tourism.
+Q अकेली भाषा काफ़ी है?~Is language alone enough? | अनुवाद में हाँ, पर भाषा + हुनर की क़ीमत दोगुनी होती है।~For translation, yes, but language + a skill is worth twice as much.
+X A2 तक सीखकर छोड़ देना; नौकरी B2 से शुरू होती है।~Stopping at A2; jobs begin at B2.
+# anganwadi-asha
+L c | आंगनवाड़ी कार्यकर्ता=₹10-14 हज़ार के आसपास (राज्य पर)~Anganwadi worker=Around ₹10-14 thousand (by state) | सहायिका=₹6-8 हज़ार~Helper=₹6-8 thousand | ASHA=काम के हिसाब से + तय राशि~ASHA=By task + fixed sum | सुपरवाइज़र=परीक्षा से, पक्का पद~Supervisor=By exam, regular post
+Q चयन कैसे होता है?~How is selection done? | ज़्यादातर मेरिट और गाँव के निवास से, ग्राम सभा या समिति द्वारा। विधवा, तलाक़शुदा को प्राथमिकता।~Mostly by merit and village residence through a committee. Widows and divorced women get preference.
+Q आगे बढ़ने का रास्ता?~How to move ahead? | 12वीं या ग्रेजुएशन पूरा करें; सुपरवाइज़र भर्ती में आंगनवाड़ी कार्यकर्ताओं के अलग पद होते हैं।~Complete class 12 or graduation; supervisor recruitment has separate posts for Anganwadi workers.
+X नौकरी दिलाने के लिए किसी को पैसे देना।~Paying anyone for selection.
+# driver
+L c | डिलीवरी=₹12-25 हज़ार, तेल काटकर कम~Delivery=₹12-25 thousand, less after fuel | कैब (अपनी)=₹20-35 हज़ार, किस्त काटकर~Cab (own)=₹20-35 thousand after EMI | बस / ट्रक (HMV)=₹18-35 हज़ार~Bus / truck (HMV)=₹18-35 thousand | सरकारी ड्राइवर (राजस्थान)=लेवल 5, ₹20,800~Government driver (Rajasthan)=Level 5, ₹20,800
+Q गाड़ी ख़रीदें या चलाएँ?~Buy a vehicle or drive for others? | पहले छह महीने दूसरे की गाड़ी। रोज़ की असली बचत लिखें, तभी किस्त लें।~Drive another's for six months. Record real daily savings before taking an EMI.
+Q बड़ी गाड़ी का लाइसेंस कैसे?~How to get a heavy licence? | हल्के वाहन के एक साल बाद, ट्रेनिंग स्कूल के सर्टिफ़िकेट से।~One year after a light licence, with a training school certificate.
+X नींद में या मोबाइल देखते हुए चलाना।~Driving sleepy or while looking at the phone.
+# robotics-drone
+L c | ड्रोन पायलट=₹18-35 हज़ार~Drone pilot=₹18-35 thousand | खेत में छिड़काव=₹300-600 प्रति एकड़~Farm spraying=₹300-600 an acre | ड्रोन की क़ीमत (कृषि)=₹4-10 लाख, सब्सिडी संभव~Farm drone=₹4-10 lakh, subsidy possible | रोबोटिक्स इंजीनियर=₹4-10 लाख सालाना~Robotics engineer=₹4-10 lakh a year
+Q सर्टिफ़िकेट कहाँ से?~Where to get the certificate? | सिर्फ़ DGCA मान्य केंद्र (RPTO)। सूची digitalsky.dgca.gov.in पर है।~Only at a DGCA-approved centre (RPTO), listed on digitalsky.dgca.gov.in.
+Q नमो ड्रोन दीदी क्या है?~What is Namo Drone Didi? | स्वयं सहायता समूह की महिलाओं को ड्रोन और ट्रेनिंग, 80% तक सहायता के साथ।~Drones and training for women's self-help groups with up to 80% support.
+X हवाई अड्डे या प्रतिबंधित इलाक़े में बिना अनुमति उड़ाना।~Flying near airports or in restricted zones without permission.
+# ai-jobs
+L n | ज़्यादा बदलाव=डेटा भरना, सादा लेखन, कॉल सेंटर~More change=Data entry, plain writing, call centres | मध्यम=लेखा, कोडिंग, डिज़ाइन~Medium=Accounts, coding, design | कम=नर्स, इलेक्ट्रीशियन, शिक्षक~Less=Nurse, electrician, teacher | नए काम=AI जाँच, प्रशिक्षण, सुरक्षा~New work=AI checking, training, safety
+Q अभी बच्चे को क्या सिखाएँ?~What should we teach a child now? | पढ़ना-समझना, गणित, साफ़ बोलना और एक AI टूल। ये चारों हर नौकरी में काम आएँगे।~Reading, maths, clear speech and one AI tool. These four help in every job.
+Q AI से होमवर्क करना ग़लत है?~Is it wrong to do homework with AI? | जवाब उतारना ग़लत है; समझाने को कहना और ख़ुद हल करना सही।~Copying answers is wrong; asking it to explain and then solving yourself is right.
+X AI के जवाब को बिना जाँचे सच मान लेना।~Accepting AI answers without checking.
+# gaming-career
+L c | जूनियर डेवलपर=₹3-6 लाख~Junior developer=₹3-6 lakh | गेम आर्टिस्ट=₹2.5-6 लाख~Game artist=₹2.5-6 lakh | टेस्टर=₹2-4 लाख~Tester=₹2-4 lakh | 5 साल=₹10-20 लाख~5 years=₹10-20 lakh
+Q गेम खेलने वाला गेम बना लेगा?~Can a gamer make games? | खेलना और बनाना अलग हैं। 30 दिन में एक छोटा गेम बनाकर देखें; मज़ा आए तो यही रास्ता है।~Playing and making differ. Build one small game in 30 days; if you enjoy it, this is your path.
+Q ई-स्पोर्ट्स में करियर?~A career in e-sports? | गिने-चुने लोगों का। पढ़ाई के साथ शौक़ रखें, मुख्य योजना न बनाएँ।~Only for a handful. Keep it as a hobby, not the main plan.
+X पैसे वाले गेम को करियर समझना; यह जुआ है।~Calling real-money games a career; that is gambling.
+# animation-vfx
+L c | जूनियर=₹12-25 हज़ार~Junior=₹12-25 thousand | 3-5 साल=₹35-80 हज़ार~3-5 years=₹35-80 thousand | फ़्रीलांस मोशन, 1 मिनट=₹5-40 हज़ार~Freelance motion, 1 minute=₹5-40 thousand | कोर्स=₹1-5 लाख~Course=₹1-5 lakh
+Q महँगे संस्थान में जाएँ?~Join a costly institute? | पहले Blender मुफ़्त में तीन महीने। शो-रील में दम हो तो संस्थान का नाम कोई नहीं पूछता।~First three free months with Blender. With a strong showreel nobody asks the institute's name.
+Q कंप्यूटर कैसा चाहिए?~What computer is needed? | ग्राफ़िक्स कार्ड और 16GB RAM, ₹60-80 हज़ार। शुरू में लैब या साइबर कैफ़े से काम चल सकता है।~A graphics card and 16GB RAM, ₹60-80 thousand. A lab can do at first.
+X 10 सॉफ़्टवेयर थोड़ा-थोड़ा सीखना।~Learning ten programs a little.
+# ev-solar
+L c | सोलर लगाने वाला=₹12-22 हज़ार~Solar installer=₹12-22 thousand | साइट इंजीनियर=₹20-35 हज़ार~Site engineer=₹20-35 thousand | अपना काम, 3 kW छत=₹8-20 हज़ार बचत~Own work, 3 kW roof=₹8-20 thousand margin | राजस्थान=देश में सोलर में सबसे आगे~Rajasthan=India's solar leader
+Q सरकारी ट्रेनिंग कहाँ?~Where is government training? | NISE का सूर्यमित्र कोर्स, लगभग तीन महीने, चुने हुए केंद्रों पर मुफ़्त।~NISE's Suryamitra course, about three months, free at selected centres.
+Q अपना काम कैसे शुरू हो?~How to start one's own work? | डिस्कॉम में वेंडर पंजीकरण, एक इलेक्ट्रीशियन साथी और पहली पाँच छतें जान-पहचान में।~Vendor registration with the discom, an electrician partner and first five roofs among people you know.
+X छत पर बिना सेफ़्टी बेल्ट काम।~Rooftop work without a safety belt.
+# web-developer
+L c | पहली वेबसाइट (दुकान)=₹5-15 हज़ार~First website (shop)=₹5-15 thousand | नौकरी, शुरू=₹15-30 हज़ार~Job, start=₹15-30 thousand | 3 साल=₹6-12 लाख~3 years=₹6-12 lakh | विदेशी ग्राहक=₹800-3,000 घंटा~Foreign clients=₹800-3,000 an hour
+Q AI वेबसाइट बना देता है, तो क्या सीखें?~AI builds websites, so what to learn? | ग्राहक की ज़रूरत समझना, भुगतान और डेटा जोड़ना, गड़बड़ी ठीक करना और सुरक्षा।~Understanding clients, connecting payments and data, fixing faults, and security.
+Q पहला ग्राहक कैसे मिले?~How to get the first client? | अपने क़स्बे के स्कूल, डॉक्टर या दुकान को एक नमूना पेज दिखाकर।~Show a sample page to a school, doctor or shop in your town.
+X नींव (HTML, CSS, JS) छोड़कर सीधे फ़्रेमवर्क पर जाना।~Jumping to frameworks before HTML, CSS and JS.
+# app-developer
+L c | फ़्रेशर=₹3-7 लाख~Fresher=₹3-7 lakh | 3-5 साल=₹10-22 लाख~3-5 years=₹10-22 lakh | फ़्रीलांस ऐप=₹30 हज़ार-3 लाख~Freelance app=₹30 thousand-3 lakh | प्ले स्टोर=एक बार $25~Play Store=One-time $25
+Q Flutter या Kotlin?~Flutter or Kotlin? | छोटी कंपनी और अपना ऐप: Flutter। बड़ी Android कंपनी: Kotlin। एक साल एक ही चुनें।~Flutter for small firms and own apps, Kotlin for big Android firms. Stick to one for a year.
+Q बिना लैपटॉप?~Without a laptop? | सीखना मुश्किल है। पुराना 8GB लैपटॉप ₹15-20 हज़ार में मिल जाता है; कॉलेज लैब भी देखें।~Hard. A used 8GB laptop costs ₹15-20 thousand; try the college lab too.
+X अपना ऐप किसी को इस्तेमाल न करवाना।~Never letting anyone use your app.
+# cloud-devops
+L c | सपोर्ट / जूनियर=₹3-6 लाख~Support / junior=₹3-6 lakh | DevOps, 3 साल=₹10-20 लाख~DevOps, 3 years=₹10-20 lakh | आर्किटेक्ट, 8 साल=₹30 लाख+~Architect, 8 years=₹30 lakh+ | सर्टिफ़िकेट=$100-150~Certificate=$100-150
+Q फ़्रेशर को मिलती है?~Do freshers get in? | सीधे DevOps कम। पहले Linux सपोर्ट या डेवलपर, फिर एक साल में बदलें।~Rarely straight into DevOps. Begin in Linux support or development, then shift in a year.
+Q किस सर्टिफ़िकेट से?~Which certificate? | AWS या Azure का शुरुआती (Associate)। साथ में एक प्रोजेक्ट जो सच में चलता हो।~AWS or Azure associate level, with one project that really runs.
+X क्लाउड का मुफ़्त खाता खुला छोड़ना; बिल हज़ारों में आ सकता है।~Leaving cloud resources running; bills can reach thousands.
+# uiux
+L c | इंटर्न=₹8-20 हज़ार~Intern=₹8-20 thousand | जूनियर=₹3.5-7 लाख~Junior=₹3.5-7 lakh | 3-5 साल=₹10-22 लाख~3-5 years=₹10-22 lakh | फ़्रीलांस स्क्रीन=₹500-3,000 एक~Freelance screen=₹500-3,000 each
+Q ड्रॉइंग आनी चाहिए?~Is drawing needed? | नहीं। लोगों से सवाल पूछना और उनकी दिक़्क़त समझना ज़्यादा ज़रूरी है।~No. Asking people questions and understanding their problems matters more.
+Q केस स्टडी में क्या लिखें?~What goes in a case study? | समस्या, किनसे बात की, तीन विकल्प, क्यों यह चुना, और नतीजा।~The problem, who you spoke to, three options, why this one, and the result.
+X सुंदर स्क्रीन की नक़ल, कारण बताए बिना।~Copying pretty screens without reasons.
+# stock-market
+L c | रिसर्च जूनियर=₹3-6 लाख~Junior research=₹3-6 lakh | म्यूचुअल फ़ंड वितरक=₹1 करोड़ पर लगभग ₹50-80 हज़ार सालाना~Mutual fund distributor=About ₹50-80 thousand a year per ₹1 crore | ब्रोकर दफ़्तर=₹15-30 हज़ार~Broking office=₹15-30 thousand | CFA के बाद=₹8-20 लाख~After CFA=₹8-20 lakh
+Q ट्रेडिंग को करियर बनाएँ?~Make trading a career? | SEBI के अनुसार F&O में ज़्यादातर लोग घाटे में हैं। पढ़ाई का पैसा कभी न लगाएँ; नौकरी वाला रास्ता लें।~SEBI finds most individuals lose money in F&O. Never use study money; take the job route.
+Q शुरुआत कैसे?~How to begin? | NISM की एक परीक्षा, एक कंपनी की सालाना रिपोर्ट पढ़ना, और ₹500 की SIP से सीखना।~One NISM exam, reading one annual report, and a ₹500 SIP to learn.
+X टेलीग्राम के "पक्के टिप" पर पैसा लगाना।~Investing on Telegram "sure tips".
+# actuary-stat
+L c | एक्चुअरी छात्र=₹5-10 लाख~Student actuary=₹5-10 lakh | पूरा एक्चुअरी=₹30 लाख+~Qualified actuary=₹30 lakh+ | ISS अफ़सर=₹56,100 मूल~ISS officer=₹56,100 basic | JSO (CGL)=₹35,400 मूल~JSO (CGL)=₹35,400 basic
+Q कितनी परीक्षाएँ हैं?~How many exams? | 13, आम तौर पर 6-8 साल, नौकरी के साथ। गणित से सच्चा प्यार हो तभी।~13, usually 6-8 years alongside a job. Only if you truly love maths.
+Q ISI में कैसे जाएँ?~How to enter ISI? | 12वीं के बाद मई की परीक्षा। ओलंपियाड जैसे सवाल; फ़ीस लगभग नहीं और वज़ीफ़ा मिलता है।~Through its May exam after class 12, with olympiad-style questions. Almost no fee, and a stipend.
+X अकेले गणित जानकर कंप्यूटर (R, Python) न सीखना।~Knowing maths but not R or Python.
+# biotech
+L c | QC / लैब=₹15-25 हज़ार~QC / lab=₹15-25 thousand | MSc के बाद=₹25-45 हज़ार~After MSc=₹25-45 thousand | JRF=₹37,000~JRF=₹37,000 | PhD के बाद=₹8-20 लाख सालाना~After PhD=₹8-20 lakh a year
+Q BTech या BSc बायोटेक?~BTech or BSc biotech? | रिसर्च के लिए सस्ता BSc + अच्छा MSc। BTech पर बड़ा पैसा तभी जब IIT जैसा कॉलेज हो।~For research, a low-cost BSc + a good MSc. Pay for BTech only at an IIT-like college.
+Q नौकरी जल्दी चाहिए?~Need a job soon? | क्वालिटी कंट्रोल, क्लिनिकल रिसर्च या बायोइन्फ़ॉर्मेटिक्स का छह महीने का कोर्स जोड़ें।~Add six months of quality control, clinical research or bioinformatics.
+X BSc के बाद सीधे वैज्ञानिक की नौकरी की उम्मीद।~Expecting a scientist's job straight after BSc.
+# forensic
+L c | निजी लैब, साइबर फ़र्म=₹20-35 हज़ार~Private lab, cyber firm=₹20-35 thousand | FSL सहायक=₹35,400 मूल के आसपास~FSL assistant=Around ₹35,400 basic | वैज्ञानिक अधिकारी=₹44,900-56,100~Scientific officer=₹44,900-56,100 | नए क़ानून=7 साल+ सज़ा में फ़ॉरेंसिक ज़रूरी~New law=Forensics required for 7+ year offences
+Q नौकरी बढ़ रही है?~Are jobs growing? | हाँ, BNSS में गंभीर अपराधों में फ़ॉरेंसिक जाँच अनिवार्य होने से राज्य नई लैब और गाड़ियाँ बढ़ा रहे हैं।~Yes. BNSS makes forensic visits mandatory in serious offences, so states are adding labs and vans.
+Q MSc किसमें?~Which MSc? | भर्ती में अक्सर रसायन, भौतिकी, जीव विज्ञान माँगते हैं। MSc चुनने से पहले पुरानी सूचना देखें।~Recruitment often asks for chemistry, physics or biology. Check old notices before choosing.
+X निजी संस्थान का "फ़ॉरेंसिक डिप्लोमा" लेकर सरकारी पद सोचना।~Expecting government posts from a private "forensic diploma".
+# radio-anchor
+L c | स्थानीय एंकर=₹10-20 हज़ार~Local anchor=₹10-20 thousand | RJ=₹18-50 हज़ार~RJ=₹18-50 thousand | आवाज़ (वॉइस ओवर), 1 मिनट=₹300-3,000~Voice-over, 1 minute=₹300-3,000 | मंच संचालन=₹2-20 हज़ार एक बार~Stage hosting=₹2-20 thousand each
+Q आवाज़ जन्म से होती है?~Is a good voice inborn? | साफ़ उच्चारण अभ्यास से आता है। रोज़ 30 मिनट अख़बार ज़ोर से पढ़ें और रिकॉर्ड सुनें।~Clear speech comes with practice. Read a newspaper aloud for 30 minutes daily and listen back.
+Q पहला मौक़ा?~The first chance? | स्कूल-कॉलेज का मंच, सामुदायिक रेडियो, आकाशवाणी का युववाणी, अपना पॉडकास्ट।~School and college stages, community radio, AIR's Yuva Vani, your own podcast.
+X किसी बड़े एंकर की नक़ल करना।~Imitating a famous anchor.
+# mobile-repair
+L c | दुकान पर सीखना=₹5-10 हज़ार~Learning at a shop=₹5-10 thousand | कारीगर=₹15-28 हज़ार~Technician=₹15-28 thousand | अपनी दुकान=₹25-70 हज़ार महीना~Own shop=₹25-70 thousand a month | स्क्रीन बदलना=₹200-800 बचत~Screen change=₹200-800 margin
+Q बोर्ड (चिप) का काम सीखें?~Learn board-level work? | हाँ, यहीं असली कमाई है। पहले 6 महीने स्क्रीन-बैटरी, फिर माइक्रो सोल्डरिंग।~Yes, the real money is there. Six months of screens and batteries, then micro-soldering.
+Q चोरी के फ़ोन से कैसे बचें?~How to avoid stolen phones? | बिल या पहचान पत्र लें और CEIR पोर्टल पर IMEI जाँचें।~Take a bill or ID and check the IMEI on the CEIR portal.
+X ग्राहक के फ़ोन की फ़ोटो देखना; यह अपराध है।~Looking at a customer's photos; it is a crime.
+# plumber-ac
+L c | AC सर्विस=₹400-800 एक~AC service=₹400-800 each | गर्मी के 4 महीने=₹30-60 हज़ार महीना~4 summer months=₹30-60 thousand a month | प्लंबर=₹700-1,200 रोज़~Plumber=₹700-1,200 a day | खाड़ी=₹35-60 हज़ार~Gulf=₹35-60 thousand
+Q सर्दी में क्या?~What about winter? | RO, गीज़र, वॉशिंग मशीन और सालाना सर्विस के ठेके (AMC) जोड़ें।~Add RO, geysers, washing machines and yearly service contracts (AMC).
+Q ऐप से जुड़ें?~Join an app? | शुरू में ग्राहक के लिए ठीक। कमीशन 15-25% होता है, इसलिए अपने पक्के ग्राहक भी बनाएँ।~Good for early customers. Commission is 15-25%, so build your own clients too.
+X गैस सिलेंडर और बिजली के नियम तोड़ना।~Breaking gas cylinder and electrical safety rules.
+# tailoring
+L c | घर से=₹6-15 हज़ार~From home=₹6-15 thousand | ब्लाउज़, सूट=₹150-800 एक~Blouse, suit=₹150-800 each | बुटीक, 3 साल=₹30-80 हज़ार~Boutique, 3 years=₹30-80 thousand | स्कूल ड्रेस का ऑर्डर=एक साथ बड़ा काम~School uniform order=One big job
+Q पैसा कहाँ बढ़ता है?~Where does income grow? | सादी सिलाई में नहीं, डिज़ाइन, फ़िटिंग और समय पर देने में। शादी का काम पहले पकड़ें।~Not in plain stitching but in design, fitting and timely delivery. Aim for wedding work.
+Q सरकारी मदद?~Government help? | विश्वकर्मा योजना: ट्रेनिंग, ₹15,000 तक का औज़ार वाउचर और 5% पर लोन। राजीविका समूह भी देखें।~Vishwakarma scheme: training, a tool voucher up to ₹15,000 and loans at 5%. See Rajeevika groups too.
+X एडवांस और नाप की कॉपी न रखना।~Not taking an advance or keeping a measurement book.
+# real-estate
+L c | सहायक=₹12-20 हज़ार + हिस्सा~Assistant=₹12-20 thousand + share | ₹30 लाख के सौदे पर=₹30-60 हज़ार~On a ₹30 lakh deal=₹30-60 thousand | साल के सौदे (नया)=4-10~Deals a year (new)=4-10 | RERA पंजीकरण=एक बार फ़ीस~RERA registration=One-time fee
+Q छोटे शहर में चलता है?~Does it work in small towns? | हाँ, पर भरोसे पर। हर सौदे में खसरा, जमाबंदी, और नक़्शा ख़ुद जाँचें।~Yes, on trust. Check khasra, jamabandi and map yourself in every deal.
+Q पढ़ाई क्या करें?~What to study? | कोई भी डिग्री; साथ में ज़मीन के काग़ज़, लोन और अनुबंध की समझ।~Any degree, with an understanding of land papers, loans and contracts.
+X विवादित ज़मीन बेचकर साख गँवाना।~Selling disputed land and losing your name.
+# fire-safety
+L c | फ़ायरमैन (राजस्थान)=लेवल 4 के आसपास~Fireman (Rajasthan)=Around Level 4 | निजी सेफ़्टी ऑफ़िसर=₹18-35 हज़ार~Private safety officer=₹18-35 thousand | 5 साल + NEBOSH=₹50 हज़ार-1 लाख~5 years + NEBOSH=₹50 thousand-1 lakh | खाड़ी=₹70 हज़ार-1.5 लाख~Gulf=₹70 thousand-1.5 lakh
+Q कौन-सा कोर्स मान्य?~Which course is valid? | सरकारी फ़ायरमैन के लिए सूचना में लिखा अग्निशमन प्रशिक्षण। सेफ़्टी ऑफ़िसर के लिए राज्य मान्य औद्योगिक सुरक्षा डिप्लोमा।~For government posts, the fire training named in the notice. For safety officers, a state-recognised industrial safety diploma.
+Q नौकरी कहाँ?~Where are the jobs? | कारख़ाने, अस्पताल, मॉल, हवाई अड्डे, रिफ़ाइनरी।~Factories, hospitals, malls, airports, refineries.
+X मान्यता देखे बिना निजी "फ़ायर कॉलेज" में पैसे भरना।~Paying a private "fire college" without checking recognition.
+# geography-geology
+L c | GIS एनालिस्ट=₹2.5-6 लाख~GIS analyst=₹2.5-6 lakh | भूवैज्ञानिक (GSI)=₹56,100 मूल~Geologist (GSI)=₹56,100 basic | खनन कंपनी=₹5-12 लाख~Mining company=₹5-12 lakh | स्कूल व्याख्याता=राजस्थान लेवल 12, ₹44,300~School lecturer=Rajasthan Level 12, ₹44,300
+Q BA भूगोल से GIS?~GIS after BA geography? | हाँ। QGIS मुफ़्त सीखें और अपने ज़िले का एक नक़्शा प्रोजेक्ट बनाएँ।~Yes. Learn QGIS free and build one map project on your district.
+Q राजस्थान में खनन?~Mining in Rajasthan? | जस्ता, संगमरमर, सीमेंट: हिंदुस्तान ज़िंक जैसी कंपनियाँ भूवैज्ञानिक लेती हैं।~Zinc, marble, cement: companies such as Hindustan Zinc hire geologists.
+X भूविज्ञान में सिर्फ़ BSc पर रुकना।~Stopping at a BSc in geology.
+# environment-career
+L c | EIA सहायक=₹20-35 हज़ार~EIA assistant=₹20-35 thousand | प्रदूषण बोर्ड JEE/JSO=₹33,800 मूल के आसपास~Pollution board JEE/JSO=Around ₹33,800 basic | IFoS=₹56,100 मूल~IFoS=₹56,100 basic | ESG विश्लेषक=₹6-15 लाख~ESG analyst=₹6-15 lakh
+Q नौकरी सच में है?~Are there real jobs? | कंपनियों की ESG रिपोर्ट, कचरा प्रबंधन और सोलर में बढ़ रही है। वन्यजीव में पद कम, जुनून ज़्यादा चाहिए।~Growing in ESG reports, waste management and solar. Wildlife has few posts and needs passion.
+Q क्या पढ़ें?~What to study? | BSc + MSc पर्यावरण, या BTech सिविल/पर्यावरण। साथ में GIS और डेटा।~BSc + MSc environment, or BTech civil/environment, with GIS and data.
+X सिर्फ़ पौधे लगाने का अनुभव लेकर नौकरी खोजना।~Job hunting with only tree-planting experience.

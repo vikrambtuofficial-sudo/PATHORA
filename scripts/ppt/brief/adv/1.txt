@@ -1,0 +1,216 @@
+// # id ; L शीर्षक-कोड(c करियर, p प्लान, n आँकड़े, m पैसा) | पंक्तियाँ "नाम=मान" ; Q सवाल | जवाब ; X बड़ी ग़लती   (हिंदी~English)
+# upsc-pattern
+L c | SDM / ASP से शुरू=लेवल 10, ₹56,100 मूल~Start as SDM / ASP=Level 10, ₹56,100 basic | लगभग 4 साल=लेवल 11, ₹67,700~About 4 years=Level 11, ₹67,700 | लगभग 13 साल=लेवल 13, ₹1,23,100~About 13 years=Level 13, ₹1,23,100 | सबसे ऊपर, कैबिनेट सचिव=₹2,50,000~Top, Cabinet Secretary=₹2,50,000
+Q CSAT में सिर्फ़ पास होना है, तो छोड़ दें?~CSAT is only qualifying. Can we ignore it? | नहीं। 200 में 66.67 न आएँ तो GS की कॉपी का नंबर ही नहीं गिना जाता। गणित कमज़ोर हो तो हर हफ़्ते एक पेपर हल करें।~No. Below 66.67 out of 200, your GS marks are not even counted. If maths is weak, solve one paper a week.
+Q मेरिट में सबसे ज़्यादा फ़र्क़ कहाँ पड़ता है?~Where is merit really decided? | वैकल्पिक विषय के 500, निबंध के 250 और GS-4 के 250 अंक। इन 1000 अंकों की तैयारी अच्छे उत्तर लिखकर होती है, ज़्यादा पढ़कर नहीं।~Optional (500), essay (250) and GS-4 (250). These 1,000 marks come from good writing, not more reading.
+X पूरा सिलेबस ख़त्म होने तक मॉक और उत्तर लेखन टालते रहना।~Putting off mocks and answer writing until the syllabus is finished.
+# upsc-books
+L p | महीना 1-4=NCERT 6-12, लक्ष्मीकांत, स्पेक्ट्रम~Months 1-4=NCERT 6-12, Laxmikanth, Spectrum | महीना 5-8=वैकल्पिक विषय और रोज़ 2 उत्तर~Months 5-8=Optional and 2 answers daily | महीना 9-12=40 प्रीलिम्स मॉक, 3 बार दोहराई~Months 9-12=40 prelims mocks, 3 revisions | आख़िरी 45 दिन=सिर्फ़ दोहराई, CSAT, करंट~Last 45 days=Revision, CSAT, current affairs only
+Q एक विषय की दो किताबें पढ़ें?~Should we read two books for one subject? | नहीं। एक किताब पाँच बार पढ़ना, पाँच किताबें एक बार पढ़ने से बेहतर है। दूसरी किताब से सिर्फ़ वह टॉपिक लें जो पहली में नहीं है।~No. One book five times beats five books once. Use a second book only for a missing topic.
+Q कोचिंग पर ₹1-2 लाख ख़र्च करें?~Should we spend ₹1-2 lakh on coaching? | पहले तीन महीने NCERT ख़ुद पढ़ें। फिर भी ज़रूरत लगे तो सिर्फ़ टेस्ट सीरीज़ और उत्तर जाँच लें; ख़र्च काफ़ी कम होगा।~Read NCERTs yourself for three months. If still needed, buy only a test series with answer checking; it costs far less.
+X टॉपर की पूरी बुकलिस्ट ख़रीद लेना और कोई भी किताब पूरी न करना।~Buying a topper's whole booklist and finishing none of it.
+# ras-pattern
+L n | प्रीलिम्स=150 प्रश्न, 200 अंक, 3 घंटे~Prelims=150 questions, 200 marks, 3 hours | मेन्स=4 पेपर × 200 = 800~Mains=4 papers × 200 = 800 | इंटरव्यू=100 अंक~Interview=100 marks | शुरुआती वेतन=राजस्थान लेवल 14, ₹56,100 मूल~Starting pay=Rajasthan Level 14, ₹56,100 basic
+Q UPSC वाला बच्चा RAS भी दे सकता है?~Can a UPSC aspirant also take RAS? | हाँ, GS का बड़ा हिस्सा एक है। ऊपर से राजस्थान का भूगोल, इतिहास, कला और योजनाएँ तीन-चार महीने अलग से पढ़नी होंगी।~Yes, much of GS is common. Add three to four months for Rajasthan geography, history, art and schemes.
+Q RAS में SDM सबको मिलता है?~Does everyone in RAS become an SDM? | नहीं। ऊपर की रैंक को RAS (SDM), फिर RPS (पुलिस), लेखा, सहकारिता, कर जैसी सेवाएँ मिलती हैं। फ़ॉर्म में पसंद का क्रम सोचकर भरें।~No. Top ranks get RAS (SDM), then RPS (police), accounts, cooperative, tax and other services. Fill preferences with care.
+X पेपर 4 (भाषा और निबंध) को हल्का समझना; इसके 200 अंक बाक़ी पेपर जितने ही हैं।~Taking Paper 4 (languages, essay) lightly; its 200 marks equal any other paper.
+# ras-books
+L p | महीना 1-3=राजस्थान का भूगोल, इतिहास, कला~Months 1-3=Rajasthan geography, history, art | महीना 4-6=संविधान, अर्थव्यवस्था, विज्ञान~Months 4-6=Polity, economy, science | महीना 7-8=मेन्स उत्तर: 15, 50, 100 शब्द~Months 7-8=Mains answers: 15, 50, 100 words | महीना 9-10=25 मॉक और आर्थिक समीक्षा~Months 9-10=25 mocks and the Economic Review
+Q राजस्थान GK के लिए क्या पक्का करें?~What is a must for Rajasthan GK? | राजस्थान बोर्ड की किताबें, हिंदी ग्रंथ अकादमी की एक किताब और राज्य की ताज़ा आर्थिक समीक्षा। इन्हीं को बार-बार दोहराएँ।~Rajasthan board books, one Hindi Granth Academy title and the latest state Economic Review. Keep revising these.
+Q गणित से डर लगता है, तो?~What if maths scares us? | रीज़निंग और गणित का स्तर 10वीं तक है। रोज़ 20 सवाल 60 दिन करें, इससे 15-20 अंक का फ़ायदा होता है।~The level is class 10. Twenty questions a day for 60 days can add 15-20 marks.
+X पुरानी किताब से योजनाएँ और नियम याद कर लेना, जबकि हर साल बदलते हैं।~Memorising schemes from an old book when they change every year.
+# uppcs
+L n | मेन्स में UP का हिस्सा=GS-5 और GS-6, 400 अंक~UP share in mains=GS-5 and GS-6, 400 marks | हिंदी + निबंध=300 अंक~Hindi + essay=300 marks | कुल मेरिट=1600 अंक~Final merit=1,600 marks | शुरुआती वेतन=लेवल 10, ₹56,100 मूल~Starting pay=Level 10, ₹56,100 basic
+Q दूसरे राज्य का छात्र UPPCS दे सकता है?~Can a student from another state apply? | हाँ, पर आरक्षण और उम्र की छूट ज़्यादातर UP के निवासियों को ही मिलती है। बाहर वाले सामान्य वर्ग में गिने जाते हैं।~Yes, but reservation and age relaxation mostly go to UP residents. Outsiders are counted as general.
+Q तैयारी UPSC से अलग कैसे करें?~How does it differ from UPSC preparation? | तथ्य ज़्यादा पूछे जाते हैं। UP का बजट, ज़िले, योजनाएँ और इतिहास एक अलग कॉपी में बनाएँ और हर हफ़्ते दोहराएँ।~More facts are asked. Keep a separate notebook on UP's budget, districts, schemes and history, and revise weekly.
+X सामान्य हिंदी की तैयारी न करना, जबकि यह 150 अंक का पक्का पेपर है।~Skipping General Hindi, a dependable 150-mark paper.
+# mppcs
+L n | सही / ग़लत=+3 / -1~Right / wrong=+3 / -1 | कुल मेरिट=1685 अंक~Final merit=1,685 marks | पढ़ाई का समय=10-14 महीने~Study time=10-14 months | शुरुआती वेतन=लगभग ₹56,100 मूल~Starting pay=About ₹56,100 basic
+Q नेगेटिव मार्किंग से क्या बदलेगा?~What changes with negative marking? | तीन ग़लत जवाब एक सही का पूरा फ़ायदा मिटा देते हैं। दो विकल्प कट जाएँ तभी अंदाज़ा लगाएँ।~Three wrong answers wipe out one right one. Guess only when two options are ruled out.
+Q MP की पढ़ाई कहाँ से करें?~Where should MP topics be studied from? | MP हिंदी ग्रंथ अकादमी की किताबें, राज्य का आर्थिक सर्वेक्षण और पिछले पाँच साल के पेपर काफ़ी हैं।~MP Hindi Granth Academy books, the state economic survey and five years of papers are enough.
+X पुराने पैटर्न के मॉक देते रहना; 2027 से पैटर्न बदल चुका है।~Taking mocks on the old pattern; it has changed from 2027.
+# bpsc
+L n | मुख्य परीक्षा + इंटरव्यू=900 + 120 अंक~Mains + interview=900 + 120 marks | नेगेटिव=1/3~Penalty=1/3 | आवेदन की उम्र=20/21/22 से 37, सामान्य पुरुष~Age=From 20/21/22 to 37, general men | पहला पद=SDM, DSP, राजस्व अधिकारी~First posts=SDM, DSP, revenue officer
+Q वैकल्पिक विषय का क्या महत्व है?~How much does the optional matter? | वह सिर्फ़ पास करने का पेपर है; मेरिट GS और निबंध से बनती है। इसलिए निबंध का अभ्यास हर हफ़्ते करें।~It is only qualifying; merit comes from GS and essay. Practise an essay every week.
+Q बिहार से बाहर का छात्र दे सकता है?~Can a student from outside Bihar apply? | हाँ, सामान्य वर्ग में। महिलाओं का 35% क्षैतिज आरक्षण अब बिहार की मूल निवासी महिलाओं के लिए है।~Yes, in the general category. The 35% horizontal reservation for women is now for women domiciled in Bihar.
+X निबंध में स्थानीय (लोकोक्ति वाले) विषयों की तैयारी न करना।~Not preparing the local-proverb essay topics.
+# ssc-cgl
+L c | असिस्टेंट सेक्शन ऑफ़िसर=लेवल 7, ₹44,900~Assistant Section Officer=Level 7, ₹44,900 | इनकम टैक्स / GST इंस्पेक्टर=लेवल 7, ₹44,900~Income Tax / GST inspector=Level 7, ₹44,900 | ऑडिटर, अकाउंटेंट=लेवल 5, ₹29,200~Auditor, accountant=Level 5, ₹29,200 | टैक्स असिस्टेंट=लेवल 4, ₹25,500~Tax assistant=Level 4, ₹25,500
+Q Tier-1 के नंबर जुड़ते हैं?~Do Tier-1 marks count? | नहीं, Tier-1 से सिर्फ़ छँटनी होती है। मेरिट Tier-2 से बनती है, जहाँ गणित और अंग्रेज़ी सबसे भारी हैं। तैयारी शुरू से Tier-2 स्तर की रखें।~No, Tier-1 only shortlists. Merit comes from Tier-2, where maths and English weigh most. Prepare at Tier-2 level from the start.
+Q कंप्यूटर और टाइपिंग कब सीखें?~When should computer and typing be learnt? | आज से। Tier-2 में दोनों पास करना ज़रूरी है और हर साल अच्छे नंबर वाले भी यहीं बाहर होते हैं।~Now. Both must be cleared in Tier-2, and high scorers go out here every year.
+X पद की पसंद बिना सोचे भरना; बाद में बदली नहीं जा सकती।~Filling post preferences carelessly; they cannot be changed later.
+# ssc-chsl
+L c | LDC / JSA=लेवल 2, ₹19,900~LDC / JSA=Level 2, ₹19,900 | डेटा एंट्री ऑपरेटर=लेवल 4, ₹25,500~Data entry operator=Level 4, ₹25,500 | विभागीय परीक्षा से UDC=लेवल 4, ₹25,500~UDC by departmental exam=Level 4, ₹25,500 | साथ में ग्रेजुएशन=CGL का रास्ता खुला~Graduation alongside=Opens CGL
+Q 12वीं के बाद कॉलेज छोड़कर तैयारी करें?~Leave college to prepare after class 12? | नहीं। BA या BCom साथ रखें, क्योंकि CHSL का पाठ्यक्रम रोज़ 4 घंटे में हो जाता है और डिग्री से CGL भी खुलता है।~No. Keep BA or BCom going; CHSL needs about 4 hours a day and the degree opens CGL.
+Q टाइपिंग में कितनी गति चाहिए?~What typing speed is needed? | LDC के लिए अंग्रेज़ी 35 या हिंदी 30 शब्द प्रति मिनट। रोज़ 45 मिनट से तीन महीने में आ जाती है।~For LDC, 35 words a minute in English or 30 in Hindi. It comes in three months at 45 minutes a day.
+X टाइपिंग की तैयारी Tier-2 के नतीजे तक टालना।~Leaving typing until the Tier-2 result.
+# bank-exams
+L c | क्लर्क (ग्राहक सेवा सहयोगी)=शुरुआती मूल लगभग ₹24,050~Clerk (customer service associate)=Starting basic about ₹24,050 | PO, स्केल 1=मूल ₹48,480~PO, Scale 1=Basic ₹48,480 | मैनेजर, स्केल 2-3=4-9 साल~Manager, Scale 2-3=4-9 years | चीफ़ मैनेजर और ऊपर=10-15 साल~Chief manager and above=10-15 years
+Q PO और क्लर्क दोनों भरें?~Should we apply for both PO and clerk? | हाँ। पाठ्यक्रम लगभग एक है; क्लर्क का चयन सुरक्षा देता है और बैंक के अंदर से भी अफ़सर बन सकते हैं।~Yes. The syllabus is nearly the same; clerk selection gives security and you can become an officer from inside.
+Q साल भर में कितनी परीक्षाएँ मिलती हैं?~How many chances come in a year? | SBI, IBPS और ग्रामीण बैंक मिलाकर पाँच-छह। एक ही तैयारी से सब दें, इससे परीक्षा का डर भी निकलता है।~Five or six across SBI, IBPS and rural banks. One preparation covers all and removes exam fear.
+X करंट अफ़ेयर्स और बैंकिंग जागरूकता को आख़िरी महीने पर छोड़ना।~Leaving current affairs and banking awareness to the last month.
+# bank-po
+L c | PO (स्केल 1)=मूल ₹48,480; हाथ में लगभग ₹70-80 हज़ार~PO (Scale 1)=Basic ₹48,480; in hand roughly ₹70-80 thousand | स्केल 2 मैनेजर=लगभग 3-5 साल~Scale 2 manager=About 3-5 years | स्केल 3 सीनियर मैनेजर=लगभग 7-9 साल~Scale 3 senior manager=About 7-9 years | स्केल 4 और ऊपर=12 साल से~Scale 4 and above=From 12 years
+Q प्रीलिम्स में समय क्यों कम पड़ता है?~Why does time run short in prelims? | हर हिस्से का समय अलग है। रोज़ 20 मिनट का एक-एक सेक्शन मॉक दें और गणित में पहले आसान सवाल (सरलीकरण, श्रेणी) पकड़ें।~Each section has its own timer. Take a 20-minute sectional mock daily and pick simplification and series first.
+Q तबादला और दबाव कितना है?~How much transfer and pressure is there? | लगभग हर 3 साल में तबादला और लक्ष्य का दबाव होता है। बदले में प्रमोशन तेज़ है। घर के पास रहना ज़रूरी हो तो क्लर्क या ग्रामीण बैंक देखें।~Transfers come about every 3 years, with targets. Promotion is quick in return. To stay near home, look at clerk or rural bank posts.
+X सिर्फ़ प्रीलिम्स की तैयारी करना; मेन्स बीच में 3-4 हफ़्ते में ही आ जाता है।~Preparing only for prelims; mains follows in just 3-4 weeks.
+# delhi-police
+L c | कांस्टेबल=लेवल 3, ₹21,700~Constable=Level 3, ₹21,700 | हेड कांस्टेबल=लेवल 4, ₹25,500~Head constable=Level 4, ₹25,500 | सब-इंस्पेक्टर (CPO)=लेवल 6, ₹35,400~Sub-inspector (CPO)=Level 6, ₹35,400 | इंस्पेक्टर=लेवल 7, ₹44,900~Inspector=Level 7, ₹44,900
+Q दौड़ और पढ़ाई साथ कैसे चले?~How do running and study go together? | सुबह 45 मिनट दौड़, दिन में 5 घंटे पढ़ाई। 1600 मीटर 6 मिनट में लाने में 8-10 हफ़्ते लगते हैं, इसलिए नतीजे का इंतज़ार न करें।~Run 45 minutes in the morning, study 5 hours. Reaching 1600 m in 6 minutes takes 8-10 weeks, so do not wait for the result.
+Q ड्राइविंग लाइसेंस ज़रूरी है?~Is a driving licence needed? | पुरुष कांस्टेबल के लिए हल्के वाहन (बाइक या कार) का पक्का लाइसेंस माँगा जाता है। लर्निंग लाइसेंस नहीं चलता।~Men need a valid light motor licence (bike or car) for constable. A learner's licence does not count.
+X लाइसेंस और क़द की जाँच फ़ॉर्म भरने के बाद करना।~Checking licence and height only after applying.
+# rajasthan-jobs
+L c | पटवारी, LDC, कांस्टेबल=लेवल 5, ₹20,800~Patwari, LDC, constable=Level 5, ₹20,800 | तृतीय श्रेणी शिक्षक=लेवल 10, ₹33,800~Grade 3 teacher=Level 10, ₹33,800 | SI, द्वितीय श्रेणी शिक्षक=लेवल 11, ₹37,800~SI, grade 2 teacher=Level 11, ₹37,800 | RAS=लेवल 14, ₹56,100~RAS=Level 14, ₹56,100
+Q पहले दो साल पूरा वेतन क्यों नहीं मिलता?~Why is full pay not given in the first two years? | राजस्थान में प्रोबेशन के दो साल तय मासिक राशि मिलती है, उसके बाद पूरा वेतनमान। घर का हिसाब इसी से बनाएँ।~Rajasthan pays a fixed monthly amount during two years of probation, then the full scale. Plan home budgets accordingly.
+Q एक साथ किन भर्तियों की तैयारी हो सकती है?~Which recruitments can be prepared together? | CET के बाद पटवारी, VDO और LDC। तीनों में राजस्थान GK, गणित, हिंदी और कंप्यूटर एक जैसे हैं।~After CET: patwari, VDO and LDC. Rajasthan GK, maths, Hindi and computers are common to all three.
+X RS-CIT सर्टिफ़िकेट और मूल निवास समय पर न बनवाना।~Not getting the RS-CIT certificate and domicile made in time.
+# railway
+L c | ग्रुप D=लेवल 1, ₹18,000~Group D=Level 1, ₹18,000 | लोको पायलट (ALP)=लेवल 2, ₹19,900 + रनिंग भत्ता~Loco pilot (ALP)=Level 2, ₹19,900 + running allowance | गुड्स ट्रेन मैनेजर=लेवल 5, ₹29,200~Goods train manager=Level 5, ₹29,200 | स्टेशन मास्टर, JE=लेवल 6, ₹35,400~Station master, JE=Level 6, ₹35,400
+Q भर्ती हर साल नहीं आती, तो?~Recruitment is not yearly. What then? | अब रेलवे सालाना कैलेंडर निकालता है। साथ में SSC और राज्य की परीक्षा दें; गणित, रीज़निंग और GK एक जैसे हैं।~Railways now issue an annual calendar. Take SSC and state exams too; maths, reasoning and GK are common.
+Q मेडिकल में कौन बाहर होता है?~Who fails the medical? | लोको पायलट और स्टेशन मास्टर में रंग पहचानने और चश्मे के सख़्त नियम हैं। फ़ॉर्म से पहले आँखों की जाँच कराएँ।~Loco pilot and station master posts have strict colour vision and spectacles rules. Test your eyes before applying.
+X ज़ोन चुनते समय सिर्फ़ पद गिनना, पिछली कट-ऑफ़ न देखना।~Choosing a zone by posts alone without checking its past cut-off.
+# teaching
+L c | PRT (केंद्र)=लेवल 6, ₹35,400~PRT (central)=Level 6, ₹35,400 | TGT=लेवल 7, ₹44,900~TGT=Level 7, ₹44,900 | PGT=लेवल 8, ₹47,600~PGT=Level 8, ₹47,600 | असिस्टेंट प्रोफ़ेसर=₹57,700~Assistant professor=₹57,700
+Q B.Ed करने से नौकरी पक्की है?~Does B.Ed guarantee a job? | नहीं, B.Ed सिर्फ़ योग्यता है। आगे CTET/REET और भर्ती परीक्षा होती है। गणित, विज्ञान और अंग्रेज़ी में मुक़ाबला थोड़ा कम रहता है।~No, it is only eligibility; CTET/REET and a recruitment exam follow. Competition is a little lower in maths, science and English.
+Q B.Ed से प्राइमरी टीचर बन सकते हैं?~Can B.Ed holders teach primary classes? | कक्षा 1-5 के लिए अब D.El.Ed चाहिए; सुप्रीम कोर्ट 2023 में B.Ed को इसके लिए अमान्य कर चुका है।~Classes 1-5 now need D.El.Ed; the Supreme Court ruled out B.Ed for them in 2023.
+X पहले कोर्स कर लेना और बाद में देखना कि विषय का संयोजन भर्ती में मान्य है या नहीं।~Finishing the course first and checking later whether the subject combination is accepted.
+# airforce
+L c | फ़्लाइंग ऑफ़िसर=लेवल 10, ₹56,100 + MSP ₹15,500~Flying Officer=Level 10, ₹56,100 + MSP ₹15,500 | फ़्लाइट लेफ़्टिनेंट=2 साल, ₹61,300~Flight Lieutenant=2 years, ₹61,300 | स्क्वाड्रन लीडर=6 साल, ₹69,400~Squadron Leader=6 years, ₹69,400 | विंग कमांडर=13 साल, ₹1,21,200~Wing Commander=13 years, ₹1,21,200
+Q चश्मे वाला पायलट बन सकता है?~Can someone with glasses be a pilot? | फ़्लाइंग ब्रांच में नज़र के नियम बहुत सख़्त हैं। ग्राउंड ड्यूटी में सीमित नंबर का चश्मा चलता है। वायुसेना की मेडिकल सूची देखें।~Eyesight rules for flying are very strict. Ground duty allows limited spectacles. Check the IAF medical list.
+Q CPSS टेस्ट दोबारा मिलता है?~Can CPSS be repeated? | पायलट योग्यता का यह टेस्ट जीवन में एक ही बार होता है। फ़ेल होने पर ग्राउंड ब्रांच खुली रहती है।~This pilot aptitude test is allowed once in a lifetime. Ground branches remain open if you fail.
+X 12वीं में भौतिकी और गणित छोड़ देना, जिससे फ़्लाइंग ब्रांच बंद हो जाती है।~Dropping physics and maths in class 12, which closes the flying branch.
+# nda
+L c | ट्रेनिंग (आख़िरी साल)=₹56,100 वज़ीफ़ा~Training (final year)=₹56,100 stipend | लेफ़्टिनेंट=₹56,100 + MSP ₹15,500~Lieutenant=₹56,100 + MSP ₹15,500 | कैप्टन=2 साल, ₹61,300~Captain=2 years, ₹61,300 | मेजर=6 साल, ₹69,400~Major=6 years, ₹69,400
+Q लिखित में कितने अंक चाहिए?~How many written marks are needed? | 900 में से अक्सर 340-360 के आसपास पर बुलावा आता है, साथ में हर पेपर में न्यूनतम 25%। गणित के 40-45 सही सवाल मज़बूत आधार हैं।~Calls often come around 340-360 out of 900, with at least 25% in each paper. 40-45 right in maths is a strong base.
+Q 11वीं से क्या शुरू करें?~What should begin in class 11? | गणित के 11वीं-12वीं के अध्याय, रोज़ अंग्रेज़ी अख़बार, और दौड़। SSB के लिए खेल या किसी टीम की ज़िम्मेदारी लें।~Class 11-12 maths, a daily English newspaper, and running. For SSB, take up a sport or a team responsibility.
+X सिर्फ़ लिखित की तैयारी करना; आधे अंक (900) SSB के हैं।~Preparing only for the written; half the marks (900) are in SSB.
+# ssb
+L n | स्क्रीनिंग (पहला दिन)=आधे से ज़्यादा यहीं लौटते हैं~Screening (day 1)=More than half return here | मनोविज्ञान=TAT 12, WAT 60, SRT 60~Psychology=TAT 12, WAT 60, SRT 60 | GTO=2 दिन, लगभग 9 काम~GTO=2 days, about 9 tasks | दोबारा कोशिश=कोई सीमा नहीं, उम्र तक~Repeat attempts=No limit within age
+Q रटे हुए जवाब काम आते हैं?~Do memorised answers help? | नहीं। मनोविज्ञान, GTO और इंटरव्यू तीनों की तस्वीर मिलाई जाती है। झूठ पकड़ में आता है; अपने असली काम के उदाहरण तैयार रखें।~No. Psychologist, GTO and interviewer compare notes, so pretence shows. Keep real examples from your life ready.
+Q हिंदी माध्यम वाला क्या करे?~What should a Hindi-medium candidate do? | टूटी अंग्रेज़ी चलेगी, चुप्पी नहीं। 60 दिन रोज़ एक तस्वीर पर कहानी और 2 मिनट बोलने का अभ्यास करें।~Broken English is fine, silence is not. For 60 days write one picture story and speak for 2 minutes daily.
+X PIQ फ़ॉर्म में ऐसी बात लिखना जिस पर ख़ुद दो मिनट न बोल सकें।~Writing something in the PIQ form that you cannot speak about for two minutes.
+# cds
+L n | IMA, INA, AFA=300 अंक: अंग्रेज़ी, GK, गणित~IMA, INA, AFA=300 marks: English, GK, maths | OTA=200 अंक, गणित नहीं~OTA=200 marks, no maths | SSB=IMA 300, OTA 200 अंक~SSB=IMA 300, OTA 200 marks | कमीशन पर वेतन=₹56,100 + MSP ₹15,500~Pay on commission=₹56,100 + MSP ₹15,500
+Q गणित कमज़ोर है तो?~What if maths is weak? | OTA चुनें, उसमें गणित नहीं है। लड़कियाँ भी OTA से जाती हैं। पर गणित 10वीं स्तर का है; तीन महीने में IMA भी खुल सकता है।~Choose OTA, which has no maths; women also enter through it. But the maths is class 10 level, so three months can open IMA.
+Q आख़िरी साल का छात्र भर सकता है?~Can a final-year student apply? | हाँ, बस अकादमी में जाने की तारीख़ तक डिग्री का सबूत चाहिए।~Yes, proof of the degree is needed by the academy joining date.
+X पसंद का क्रम (IMA/INA/AFA/OTA) बिना योग्यता देखे भरना।~Filling IMA/INA/AFA/OTA preferences without checking eligibility.
+# afcat
+L n | प्रश्न=100, हर एक 3 अंक~Questions=100, 3 marks each | सुरक्षित स्कोर=150-160 के ऊपर~Safer score=Above 150-160 | उम्र=फ़्लाइंग 20-24, ग्राउंड 20-26~Age=Flying 20-24, ground 20-26 | शुरुआती मूल=₹56,100 + MSP ₹15,500~Starting basic=₹56,100 + MSP ₹15,500
+Q AFCAT और CDS में से किसे चुनें?~AFCAT or CDS? | दोनों दें। AFCAT का गणित आसान है और साल में दो बार आता है; GK और अंग्रेज़ी की तैयारी दोनों में काम आती है।~Take both. AFCAT maths is easier and it comes twice a year; GK and English serve both.
+Q फ़्लाइंग के लिए क्या चाहिए?~What does flying need? | 12वीं में भौतिकी और गणित, 60% ग्रेजुएशन, क़द 162.5 सेमी के आसपास और बहुत अच्छी नज़र।~Physics and maths in class 12, 60% in graduation, height near 162.5 cm and very good eyesight.
+X अंदाज़े से ज़्यादा सवाल करना; हर ग़लत पर 1 अंक कटता है।~Over-guessing; each wrong answer costs 1 mark.
+# agniveer
+L m | पहले साल हाथ में=लगभग ₹21,000~First year in hand=About ₹21,000 | चौथे साल हाथ में=लगभग ₹28,000~Fourth year in hand=About ₹28,000 | सेवा निधि=लगभग ₹10 लाख, टैक्स फ़्री~Seva Nidhi=About ₹10 lakh, tax-free | बीमा=₹48 लाख, सेवा के दौरान~Insurance=₹48 lakh during service
+Q चार साल बाद क्या होगा?~What happens after four years? | 25% तक पक्के हो सकते हैं। बाक़ी के लिए CAPF और कई राज्यों की पुलिस में आरक्षण और उम्र की छूट है। सेवा में रहते ग्रेजुएशन पूरा करें।~Up to 25% may be retained. For others, CAPF and several state police forces offer reservation and age relaxation. Finish graduation while serving.
+Q सेवा निधि के ₹10 लाख का क्या करें?~What should be done with the ₹10 lakh? | आधा सुरक्षित जमा में रखें, चौथाई पढ़ाई या हुनर पर, चौथाई अपने काम में लगाएँ। गाड़ी में न फूँकें।~Keep half in safe deposits, a quarter for study or a skill, a quarter for your own work. Do not burn it on a vehicle.
+X चार साल बिना पढ़ाई के निकाल देना।~Letting four years pass without studying.
+# indian-army
+L n | NDA=12वीं, 16½-19½ साल~NDA=Class 12, 16½-19½ years | TES=12वीं PCM, JEE Main ज़रूरी~TES=Class 12 PCM, JEE Main needed | CDS=ग्रेजुएट, 19-25 साल~CDS=Graduate, 19-25 years | TGC / SSC Tech=BTech, 20-27 साल~TGC / SSC Tech=BTech, 20-27 years
+Q एक से ज़्यादा रास्ते साथ भर सकते हैं?~Can several routes be tried together? | हाँ। एक SSB में न हो तो दूसरे रास्ते से फिर जा सकते हैं। हर रास्ते की उम्र लिखकर दीवार पर लगाएँ।~Yes. If one SSB fails, another route is open. Write the age limit of each on your wall.
+Q स्थायी और शॉर्ट सर्विस में फ़र्क़?~Permanent or short service? | स्थायी में रिटायरमेंट तक और पेंशन। शॉर्ट सर्विस 10 साल, 4 बढ़ सकते हैं, फिर कंपनी या सरकारी नौकरी का रास्ता।~Permanent runs to retirement with pension. Short service is 10 years, extendable by 4, then a corporate or government career.
+X उम्र की गिनती ग़लत करना; एक दिन भी ज़्यादा हो तो फ़ॉर्म रद्द।~Miscounting age; even one extra day cancels the form.
+# indian-navy
+L c | अग्निवीर=₹30,000 पैकेज से~Agniveer=From a ₹30,000 package | सब-लेफ़्टिनेंट=₹56,100 + MSP~Sub-Lieutenant=₹56,100 + MSP | लेफ़्टिनेंट=2 साल, ₹61,300~Lieutenant=2 years, ₹61,300 | लेफ़्टिनेंट कमांडर=6 साल, ₹69,400~Lieutenant Commander=6 years, ₹69,400
+Q तैरना नहीं आता तो?~What if I cannot swim? | भर्ती में ज़रूरी नहीं, ट्रेनिंग में सिखाया जाता है। पहले से सीखें तो ट्रेनिंग बहुत आसान हो जाती है।~It is not needed for selection and is taught in training. Learning earlier makes training far easier.
+Q समुद्र में कितने दिन रहना होता है?~How long is one at sea? | जहाज़ पर तैनाती में कुछ हफ़्तों से कुछ महीने। हर अफ़सर हमेशा जहाज़ पर नहीं रहता, किनारे की पोस्टिंग भी होती है।~On a ship posting, a few weeks to some months. Officers also get shore postings.
+X INCET और INET की तारीख़ों में भ्रम; दोनों अलग परीक्षाएँ हैं।~Confusing INCET with INET; they are different exams.
+# coast-guard
+L c | नाविक (DB)=लेवल 1, ₹18,000~Navik (DB)=Level 1, ₹18,000 | नाविक (GD)=लेवल 3, ₹21,700~Navik (GD)=Level 3, ₹21,700 | यांत्रिक=लेवल 5, ₹29,200~Yantrik=Level 5, ₹29,200 | असिस्टेंट कमांडेंट=लेवल 10, ₹56,100~Assistant Commandant=Level 10, ₹56,100
+Q नौसेना से अलग क्या है?~How is it different from the Navy? | काम तस्करी रोकना, मछुआरों का बचाव और तट की सुरक्षा है। पोस्टिंग तट के पास रहती है।~The work is stopping smuggling, rescuing fishermen and guarding the coast. Postings stay near the coast.
+Q फ़ॉर्म कहाँ और कब?~Where and when to apply? | joinindiancoastguard.cdac.in पर, आम तौर पर साल में दो बार। GD नाविक के लिए 12वीं में भौतिकी-गणित चाहिए।~On joinindiancoastguard.cdac.in, usually twice a year. Navik GD needs physics and maths in class 12.
+X 12वीं आर्ट्स से नाविक GD का फ़ॉर्म भरना; DB शाखा देखें।~Applying for Navik GD from class 12 arts; look at the DB branch instead.
+# ncc
+L n | A सर्टिफ़िकेट=स्कूल, 2 साल~A certificate=School, 2 years | B सर्टिफ़िकेट=कॉलेज, 2 साल~B certificate=College, 2 years | C सर्टिफ़िकेट=कॉलेज, 3 साल~C certificate=College, 3 years | बोनस=सेना, CAPF, पुलिस में अतिरिक्त अंक~Bonus=Extra marks in Army, CAPF, police
+Q C सर्टिफ़िकेट से सीधे अफ़सर?~Can a C certificate make one an officer? | लिखित परीक्षा के बिना SSB का मौक़ा मिलता है (NCC स्पेशल एंट्री)। C में कम से कम B ग्रेड और 50% ग्रेजुएशन चाहिए।~It gives a chance at SSB without the written exam (NCC Special Entry), with at least a B grade and 50% in graduation.
+Q पढ़ाई पर असर पड़ता है?~Does it disturb studies? | हफ़्ते में कुछ घंटे और साल में एक-दो कैंप। बदले में अनुशासन, मंच का आत्मविश्वास और नौकरी में अंक मिलते हैं।~A few hours a week and one or two camps a year. You gain discipline, stage confidence and marks in jobs.
+X कॉलेज के दूसरे साल में नाम लिखाना, जिससे C सर्टिफ़िकेट रह जाता है।~Joining in the second year of college and missing the C certificate.
+# territorial-army
+L n | उम्र=18-42 साल~Age=18-42 years | साल में ट्रेनिंग=लगभग 2 महीने~Training a year=About 2 months | वेतन=ड्यूटी पर सेना के बराबर~Pay=Same as the Army while on duty | पहला पद=लेफ़्टिनेंट~First rank=Lieutenant
+Q नौकरी छोड़नी पड़ेगी?~Must one leave the job? | नहीं। यह नौकरी या अपने काम के साथ की सेवा है। नियोक्ता से अनुमति पत्र पहले लें।~No. It is service alongside a job or business. Get the employer's permission first.
+Q इससे पेंशन मिलती है?~Is there a pension? | तभी, जब कुल सक्रिय सेवा तय साल पूरी करे। इसे करियर का विकल्प नहीं, सेवा का मौक़ा मानें।~Only if active service reaches the required years. Treat it as a chance to serve, not a replacement career.
+X कमाई का मुख्य ज़रिया समझकर भरना।~Applying as if it were the main source of income.
+# capf-ac
+L c | असिस्टेंट कमांडेंट=लेवल 10, ₹56,100~Assistant Commandant=Level 10, ₹56,100 | डिप्टी कमांडेंट=लगभग 5-6 साल, ₹67,700~Deputy Commandant=About 5-6 years, ₹67,700 | सेकंड-इन-कमांड=₹78,800~Second-in-Command=₹78,800 | कमांडेंट=₹1,23,100~Commandant=₹1,23,100
+Q UPSC सिविल सेवा से आसान है?~Is it easier than civil services? | पाठ्यक्रम छोटा है और दो ही पेपर हैं, पर शारीरिक और मेडिकल सख़्त है। UPSC की तैयारी वाले इसे साथ दें।~The syllabus is smaller with two papers, but physical and medical tests are strict. UPSC aspirants should take it alongside.
+Q परिवार के साथ रह सकते हैं?~Can one live with family? | शुरू के साल सीमा या नक्सल इलाक़ों में होते हैं, जहाँ परिवार साथ नहीं रहता। CISF में यह अक्सर बेहतर है।~Early years are in border or Naxal areas, away from family. CISF is often better in this respect.
+X पेपर 2 (निबंध, संक्षेपण) का अभ्यास न करना, जो 200 अंक का है।~Not practising Paper 2 (essay, precis), worth 200 marks.
+# rajasthan-police
+L c | प्रोबेशन, 2 साल=तय मासिक राशि~Probation, 2 years=Fixed monthly amount | कांस्टेबल=लेवल 5, ₹20,800~Constable=Level 5, ₹20,800 | हेड कांस्टेबल, ASI=विभागीय परीक्षा से~Head constable, ASI=By departmental exam | SI (सीधी भर्ती)=लेवल 11, ₹37,800~SI (direct)=Level 11, ₹37,800
+Q 5 किमी दौड़ कितने समय में?~How fast is the 5 km run? | पुरुष 25 मिनट, महिला 35 मिनट के आसपास। 8-10 हफ़्ते, हफ़्ते में 5 दिन, धीरे-धीरे दूरी बढ़ाएँ।~About 25 minutes for men and 35 for women. Build up over 8-10 weeks, 5 days a week.
+Q ज़िला कैसे चुनें?~How to choose the district? | मेरिट ज़िले या यूनिट की अलग बनती है। पिछली भर्ती की कट-ऑफ़ और पद, दोनों देखकर चुनें।~Merit is made district or unit wise. Compare the last cut-off and number of posts before choosing.
+X CET देने से चूक जाना; उसके बिना सामान्य कांस्टेबल का फ़ॉर्म नहीं भरता।~Missing CET; without it the general constable form cannot be filled.
+# ssc-gd
+L c | कांस्टेबल GD=लेवल 3, ₹21,700~Constable GD=Level 3, ₹21,700 | हेड कांस्टेबल=₹25,500~Head constable=₹25,500 | ASI=₹29,200~ASI=₹29,200 | SI (विभागीय परीक्षा)=₹35,400~SI (departmental exam)=₹35,400
+Q कौन-सी फ़ोर्स पहले भरें?~Which force should be the first choice? | CISF में शहर और हवाई अड्डे की पोस्टिंग ज़्यादा है; BSF, ITBP, SSB सीमा पर; CRPF आंतरिक सुरक्षा। परिवार और पसंद देखकर क्रम भरें।~CISF has more city and airport postings; BSF, ITBP and SSB guard borders; CRPF handles internal security. Rank by family needs and taste.
+Q लिखित कितना कठिन है?~How hard is the written test? | 80 सवाल, 10वीं स्तर, हिंदी में भी। चार महीने में तैयार हो सकता है; असली छँटनी दौड़ और मेडिकल में होती है।~80 questions at class 10 level, in Hindi too. Four months is enough; the real cut comes in running and medicals.
+X घुटने मिलना, सपाट पैर या टैटू की जाँच पहले न कराना।~Not checking knock knees, flat feet or tattoos beforehand.
+# rpf-constable
+L c | कांस्टेबल=लेवल 3, ₹21,700~Constable=Level 3, ₹21,700 | हेड कांस्टेबल=₹25,500~Head constable=₹25,500 | सब-इंस्पेक्टर=लेवल 6, ₹35,400~Sub-inspector=Level 6, ₹35,400 | इंस्पेक्टर=₹44,900~Inspector=₹44,900
+Q पोस्टिंग कहाँ होती है?~Where are postings? | रेलवे ज़ोन में, स्टेशन और ट्रेन पर। रात की ड्यूटी और सफ़र आम है, पर रेलवे के पास और अस्पताल की सुविधा मिलती है।~In a railway zone, at stations and on trains. Night duty and travel are common, but railway passes and hospital care come with it.
+Q SSC GD के साथ तैयारी हो सकती है?~Can it be prepared with SSC GD? | हाँ, GK, गणित, रीज़निंग और दौड़ लगभग एक जैसे हैं।~Yes, GK, maths, reasoning and running are nearly the same.
+X सिर्फ़ रेलवे की भर्ती का इंतज़ार करना, जो कई साल में एक बार आती है।~Waiting only for this recruitment, which comes once in several years.
+# rpsc-si
+L c | SI (प्रोबेशन के बाद)=लेवल 11, ₹37,800~SI (after probation)=Level 11, ₹37,800 | इंस्पेक्टर=लगभग 8-12 साल~Inspector=About 8-12 years | DSP=प्रमोशन से, आगे~DSP=By promotion, later | दूसरा रास्ता=RAS देकर सीधे RPS~Other route=Straight to RPS through RAS
+Q लिखित में क्या भारी है?~What weighs most in the written test? | 200 अंक की हिंदी और 200 का GK। ज़्यादातर लोग हिंदी को हल्का लेते हैं, जबकि वहीं आसान अंक हैं।~Hindi (200) and GK (200). Most people neglect Hindi, though the easy marks are there.
+Q पेपर लीक जैसी ख़बरों से कैसे निपटें?~How do we deal with leak news? | सिर्फ़ RPSC और कोर्ट के आदेश पर भरोसा करें। किसी को पैसे देना अपराध है और उम्र भर की रोक लग सकती है।~Trust only RPSC and court orders. Paying anyone is a crime and can bring a lifetime ban.
+X दौड़, लंबी कूद और गोला फेंक की तैयारी लिखित के बाद शुरू करना।~Starting running, long jump and shot put only after the written test.
+# sub-inspector
+L c | SI (केंद्र, CPO)=लेवल 6, ₹35,400~SI (centre, CPO)=Level 6, ₹35,400 | SI (राजस्थान)=लेवल 11, ₹37,800~SI (Rajasthan)=Level 11, ₹37,800 | इंस्पेक्टर=लगभग 8-12 साल~Inspector=About 8-12 years | DSP तक=प्रमोशन या राज्य सेवा परीक्षा~Up to DSP=Promotion or state service exam
+Q राज्य पुलिस या CPO?~State police or CPO? | राज्य SI को थाना और अपना राज्य मिलता है। CPO में दिल्ली पुलिस या केंद्रीय बल और पूरे देश में पोस्टिंग। तैयारी साथ हो सकती है।~A state SI gets a police station in the home state. CPO means Delhi Police or central forces across India. Prepare for both.
+Q लड़कियों के लिए मानक क्या हैं?~What are the standards for women? | क़द आम तौर पर 152-157 सेमी और दौड़ का समय ज़्यादा। आरक्षण लगभग हर राज्य में है।~Height is usually 152-157 cm with more time for the run. Almost every state has reservation.
+X अंग्रेज़ी को छोड़ देना; CPO के दूसरे पेपर में 200 अंक की सिर्फ़ अंग्रेज़ी है।~Ignoring English; CPO Paper 2 is 200 marks of English alone.
+# ssc-mts
+L c | MTS=लेवल 1, ₹18,000~MTS=Level 1, ₹18,000 | हवलदार (CBIC)=लेवल 1, ₹18,000~Havaldar (CBIC)=Level 1, ₹18,000 | LDC (विभागीय परीक्षा)=लेवल 2, ₹19,900~LDC (departmental exam)=Level 2, ₹19,900 | साथ में ग्रेजुएशन=CGL से इंस्पेक्टर तक~Graduation alongside=Inspector through CGL
+Q सेशन 1 और 2 में क्या फ़र्क़ है?~How do sessions 1 and 2 differ? | सेशन 1 (गणित, रीज़निंग) सिर्फ़ पास करना है और नेगेटिव नहीं। मेरिट सेशन 2 (GK, अंग्रेज़ी) से बनती है, वहाँ 1 अंक कटता है।~Session 1 (maths, reasoning) is qualifying with no penalty. Merit comes from session 2 (GK, English), with a 1-mark penalty.
+Q पढ़ा-लिखा बच्चा यह नौकरी ले?~Should an educated child take it? | हाँ, सीढ़ी की तरह। नौकरी के साथ CHSL या CGL की तैयारी करें; घर का दबाव कम हो जाता है।~Yes, as a step. Prepare for CHSL or CGL while working; pressure at home drops.
+X सेशन 2 की अंग्रेज़ी को छोड़कर सिर्फ़ गणित पर लगे रहना।~Working only on maths and ignoring session 2 English.
+# ssc-je
+L c | JE=लेवल 6, ₹35,400~JE=Level 6, ₹35,400 | SDO / AE (विभागीय परीक्षा)=4-8 साल~SDO / AE (departmental exam)=4-8 years | एग्ज़ीक्यूटिव इंजीनियर=लेवल 11, ₹67,700~Executive engineer=Level 11, ₹67,700 | साथ की परीक्षाएँ=RRB JE, राज्य JEN~Exams alongside=RRB JE, state JEN
+Q डिप्लोमा वाले और BTech वाले में किसे फ़ायदा?~Who has the edge, diploma or BTech? | पेपर डिप्लोमा स्तर का है, इसलिए दोनों बराबर हैं। पेपर 2 के 300 अंक तकनीकी हैं; वहीं चयन होता है।~The paper is diploma level, so both are equal. The 300 technical marks in Paper 2 decide selection.
+Q कितने महीने लगते हैं?~How many months does it take? | अपनी ब्रांच की नींव ठीक हो तो 6-8 महीने। पिछले 10 साल के पेपर तीन बार करें।~With a fair base in your branch, 6-8 months. Solve the last 10 years' papers three times.
+X पेपर 1 के सामान्य ज्ञान और रीज़निंग (100 अंक) को भूल जाना।~Forgetting general awareness and reasoning (100 marks) in Paper 1.
+# ssc-steno
+L c | ग्रेड D=लेवल 4, ₹25,500~Grade D=Level 4, ₹25,500 | ग्रेड C=लेवल 6-7, ₹35,400-44,900~Grade C=Level 6-7, ₹35,400-44,900 | प्राइवेट सेक्रेटरी=प्रमोशन से, ₹44,900+~Private secretary=By promotion, ₹44,900+ | दूसरी जगह=कोर्ट, विधानसभा, मंत्रालय~Elsewhere=Courts, assemblies, ministries
+Q मुक़ाबला कम क्यों है?~Why is competition lower? | लाखों लोग लिखित देते हैं, पर शॉर्टहैंड कम को आती है। इसीलिए 8-12 महीने का अभ्यास सीधा फ़ायदा देता है।~Many write the exam but few know shorthand. That is why 8-12 months of practice pays off directly.
+Q हिंदी या अंग्रेज़ी शॉर्टहैंड?~Hindi or English shorthand? | जिस भाषा में वर्तनी पक्की हो। अंग्रेज़ी से ज़्यादा मंत्रालय खुलते हैं, हिंदी से राज्य और अदालतें।~The one in which your spelling is sure. English opens more ministries, Hindi more state offices and courts.
+X लिखित पास होने के बाद शॉर्टहैंड शुरू करना।~Beginning shorthand only after clearing the written exam.
+# rrb-ntpc
+L c | जूनियर क्लर्क=लेवल 2, ₹19,900~Junior clerk=Level 2, ₹19,900 | टिकट क्लर्क=लेवल 3, ₹21,700~Ticket clerk=Level 3, ₹21,700 | सीनियर क्लर्क, गुड्स मैनेजर=लेवल 5, ₹29,200~Senior clerk, goods manager=Level 5, ₹29,200 | स्टेशन मास्टर=लेवल 6, ₹35,400~Station master=Level 6, ₹35,400
+Q स्टेशन मास्टर के लिए अलग क्या है?~What is special for station master? | CBAT नाम का मानसिक टेस्ट और सख़्त नज़र। यह टेस्ट मेरिट में 30% गिना जाता है, इसलिए इसका अभ्यास अलग करें।~An aptitude test called CBAT and strict eyesight. CBAT counts for 30% of merit, so practise it separately.
+Q CBT-1 में कितने अंक सुरक्षित?~What is a safe CBT-1 score? | ज़ोन के हिसाब से बदलता है। सामान्य वर्ग में 100 में 75+ का लक्ष्य रखें।~It varies by zone. Aim for 75+ out of 100 in the general category.
+X GK को आख़िरी में पढ़ना, जबकि यही सबसे बड़ा हिस्सा है।~Leaving GK for last although it is the biggest section.
+# rrb-groupd
+L c | ट्रैक मेंटेनर, हेल्पर=लेवल 1, ₹18,000~Track maintainer, helper=Level 1, ₹18,000 | टेक्नीशियन=विभागीय परीक्षा से~Technician=By departmental exam | JE तक=LDCE परीक्षा, 5+ साल~Up to JE=LDCE exam, 5+ years | सुविधा=पास, अस्पताल, क्वार्टर~Benefits=Passes, hospital, quarters
+Q काम कैसा होता है?~What is the work like? | मेहनत का। ट्रैक मेंटेनर को धूप और रात में पटरी पर काम करना होता है। विभागीय परीक्षा से दफ़्तर या टेक्नीशियन में जा सकते हैं।~Physical. Track maintainers work outdoors, sometimes at night. Departmental exams can move you to office or technician posts.
+Q 10वीं पास कितने महीने में तैयार?~How long does a class 10 pass need? | विज्ञान 25, गणित 25, रीज़निंग 30, GK 20। रोज़ 4 घंटे से 5-6 महीने।~Science 25, maths 25, reasoning 30, GK 20. About 5-6 months at 4 hours a day.
+X शारीरिक परीक्षा (35 किलो वज़न, 1 किमी दौड़) की तैयारी न करना।~Not preparing for the physical test (35 kg carry, 1 km run).
+# rrb-alp
+L c | सहायक लोको पायलट=लेवल 2, ₹19,900 + भत्ता~Assistant loco pilot=Level 2, ₹19,900 + allowance | लोको पायलट (गुड्स)=लगभग 5-8 साल~Loco pilot (goods)=About 5-8 years | पैसेंजर, मेल=आगे प्रमोशन~Passenger, mail=Later promotions | हाथ में=रनिंग भत्ते से ₹40-50 हज़ार~In hand=₹40-50 thousand with running allowance
+Q चश्मा है तो भर सकते हैं?~Can someone with glasses apply? | A-1 मेडिकल में दूर की नज़र 6/6 बिना चश्मे चाहिए और लेज़र ऑपरेशन मान्य नहीं। पहले जाँच कराएँ।~The A-1 medical needs 6/6 distance vision without glasses, and laser surgery is not accepted. Get tested first.
+Q CBT-2 में क्या पढ़ें?~What to study for CBT-2? | भाग A (100 सवाल) से मेरिट, भाग B आपकी ट्रेड का, उसमें 35% पास होना ज़रूरी।~Part A (100 questions) counts for merit; Part B is your trade, where 35% is needed.
+X CBAT के हर हिस्से में न्यूनतम 42 अंक की शर्त भूल जाना।~Forgetting that each CBAT battery needs at least 42.
+# ibps-clerk
+L c | शुरुआत=मूल लगभग ₹24,050~Start=Basic about ₹24,050 | हाथ में=लगभग ₹35-40 हज़ार~In hand=About ₹35-40 thousand | अफ़सर (विभागीय परीक्षा)=3-5 साल~Officer (internal exam)=3-5 years | मैनेजर=8-10 साल~Manager=8-10 years
+Q किस राज्य से फ़ॉर्म भरें?~Which state should we apply from? | वही राज्य चुनें जिसकी भाषा पढ़-लिख सकते हैं; भाषा की परीक्षा में फ़ेल हुए तो चयन रद्द होता है।~Choose a state whose language you can read and write; failing the language test cancels selection.
+Q PO छोड़कर क्लर्क क्यों लें?~Why take clerk over PO? | अपने राज्य में पोस्टिंग और कम दबाव। बाद में अंदर की परीक्षा से अफ़सर बन सकते हैं।~Home-state posting and less pressure. You can still become an officer through the internal exam.
+X मेन्स के कंप्यूटर और बैंकिंग वाले हिस्से को छोड़ देना।~Skipping the computer and banking parts of mains.
+# rrb-gramin
+L c | ऑफ़िस असिस्टेंट=मूल लगभग ₹24,050~Office assistant=Basic about ₹24,050 | ऑफ़िसर स्केल 1=मूल लगभग ₹48,480~Officer Scale 1=Basic about ₹48,480 | स्केल 2=अनुभव या प्रमोशन से~Scale 2=By experience or promotion | इंटरव्यू=सिर्फ़ ऑफ़िसर के लिए~Interview=Only for officers
+Q IBPS से आसान है?~Is it easier than IBPS? | प्रीलिम्स में अंग्रेज़ी नहीं होती, सिर्फ़ रीज़निंग और गणित। हिंदी माध्यम वालों के लिए यह बड़ा फ़ायदा है।~Prelims has no English, only reasoning and maths. That is a big help for Hindi-medium students.
+Q पोस्टिंग गाँव में ही होगी?~Will the posting be in a village? | ज़्यादातर गाँव और क़स्बे में, पर उसी राज्य में। घर के पास रहने वालों के लिए अच्छा विकल्प है।~Mostly in villages and small towns, but within the state. Good for those who want to stay near home.
+X 80 सवाल 45 मिनट में करने की गति का अभ्यास न करना।~Not practising the speed of 80 questions in 45 minutes.
+# rbi-gradeb
+L c | ग्रेड B शुरुआत=मूल लगभग ₹78,450~Grade B start=Basic about ₹78,450 | कुल मासिक=₹1.5 लाख के आसपास~Gross a month=Around ₹1.5 lakh | ग्रेड C=लगभग 7-9 साल~Grade C=About 7-9 years | ग्रेड D और ऊपर=15 साल से~Grade D and above=From 15 years
+Q किसे देना चाहिए?~Who should attempt it? | जिसे अर्थव्यवस्था और वित्त में रुचि हो। UPSC की तैयारी वालों का ESI पेपर पहले से आधा तैयार रहता है।~Those keen on economy and finance. UPSC aspirants already have half of the ESI paper ready.
+Q फ़ेज़ 1 के बाद कितना समय मिलता है?~How long after Phase 1? | लगभग एक महीना। इसलिए ESI, वित्त-प्रबंधन और अंग्रेज़ी लेखन पहले से तैयार रखें।~About a month. Keep ESI, finance-management and English writing ready beforehand.
+X RBI की रिपोर्ट, बजट और आर्थिक सर्वेक्षण को न पढ़ना।~Not reading RBI reports, the Budget and the Economic Survey.
+# lic-insurance
+L c | असिस्टेंट=मूल लगभग ₹18,000-20,000 से~Assistant=Basic from about ₹18,000-20,000 | ADO=मूल लगभग ₹35,650 + प्रोत्साहन~ADO=Basic about ₹35,650 + incentives | AAO=मूल लगभग ₹88,635~AAO=Basic about ₹88,635 | एजेंट=कमीशन, कोई तय वेतन नहीं~Agent=Commission, no fixed pay
+Q एजेंट और अफ़सर में भ्रम कैसे न हो?~How to avoid confusing agent and officer posts? | AAO, ADO और असिस्टेंट licindia.in पर परीक्षा से होते हैं। "सीधी भर्ती" का फ़ोन अक्सर एजेंट के काम का होता है।~AAO, ADO and assistant posts come through exams on licindia.in. A call offering "direct joining" is usually agency work.
+Q बैंक की तैयारी काम आएगी?~Does bank preparation help? | हाँ, पाठ्यक्रम लगभग वही है; ऊपर से बीमा की जानकारी जोड़ें।~Yes, the syllabus is nearly the same; add insurance awareness.
+X ADO को दफ़्तर की नौकरी समझना; इसमें बिक्री के लक्ष्य होते हैं।~Thinking ADO is a desk job; it has sales targets.
+# post-office
+L c | ABPM / डाक सेवक=₹10,000 से (TRCA)~ABPM / Dak Sevak=From ₹10,000 (TRCA) | BPM=₹12,000 से (TRCA)~BPM=From ₹12,000 (TRCA) | पोस्टमैन=लेवल 3, ₹21,700~Postman=Level 3, ₹21,700 | पोस्टल असिस्टेंट=लेवल 4, ₹25,500~Postal assistant=Level 4, ₹25,500
+Q 4-5 घंटे का काम है तो फ़ायदा क्या?~What is the use of a 4-5 hour job? | गाँव में रहकर पढ़ाई के लिए पूरा दिन मिलता है और विभागीय परीक्षा से पोस्टमैन व MTS बन सकते हैं।~You stay in the village with the day free to study, and can become postman or MTS through departmental exams.
+Q मेरिट कैसे बनती है?~How is merit made? | सिर्फ़ 10वीं के अंकों से। 90% से ऊपर वालों का मौक़ा अच्छा है; कम अंक हों तो पद ज़्यादा वाले डिवीज़न चुनें।~Only on class 10 marks. Chances are good above 90%; with less, choose divisions with more posts.
+X GDS को पूरे वेतनमान वाली पक्की सरकारी नौकरी समझ लेना।~Assuming GDS is a regular government post on a full pay scale.

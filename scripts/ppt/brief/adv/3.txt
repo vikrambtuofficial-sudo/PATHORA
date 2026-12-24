@@ -1,0 +1,185 @@
+# jee-numbers
+L n | Main देने वाले हर 100 में=16 Advanced के योग्य~Of every 100 in Main=16 eligible for Advanced | हर 100 में IIT सीट=1.2~IIT seats per 100=1.2 | IIT+NIT+IIIT+GFTI=हर 100 में 4.4~IIT+NIT+IIIT+GFTI=4.4 per 100 | राज्य और निजी कॉलेज=बाक़ी लगभग सभी~State and private colleges=Nearly everyone else
+Q 4% में नहीं आए तो इंजीनियर नहीं बनेंगे?~Not in the 4% means no engineering? | ऐसा नहीं है। देश के ज़्यादातर इंजीनियर राज्य और निजी कॉलेज से हैं। वहाँ हुनर और इंटर्नशिप से वही कंपनियाँ मिलती हैं।~Not so. Most Indian engineers come from state and private colleges; skills and internships reach the same companies.
+Q लड़कियों को क्या फ़ायदा है?~What advantage do girls have? | IIT और NIT में 20% अतिरिक्त सीटें सिर्फ़ लड़कियों के लिए हैं, इसलिए कट-ऑफ़ कुछ नीचे जाती है।~IITs and NITs have 20% supernumerary seats for girls, so their cut-offs are somewhat lower.
+X सिर्फ़ JEE के भरोसे REAP और दूसरे फ़ॉर्म न भरना।~Relying only on JEE and skipping REAP and other forms.
+# jee-pattern
+L p | जनवरी=Main सत्र 1~January=Main session 1 | अप्रैल=Main सत्र 2, बेहतर स्कोर गिना जाता है~April=Main session 2, the better score counts | मई=Advanced, दो पेपर एक ही दिन~May=Advanced, two papers in a day | जून-जुलाई=JoSAA, फिर CSAB~June-July=JoSAA, then CSAB
+Q दोनों सत्र देने चाहिए?~Should both sessions be taken? | हाँ। पहला अनुभव देता है, दूसरे में औसतन सुधार होता है और बेहतर स्कोर ही गिना जाता है।~Yes. The first gives experience, many improve in the second, and only the better score counts.
+Q 75% का नियम क्या है?~What is the 75% rule? | NIT-IIT के दाख़िले के लिए 12वीं में 75% या बोर्ड के शीर्ष 20 पर्सेंटाइल (SC/ST 65%)। बोर्ड को हल्का न लें।~For NIT-IIT admission: 75% in class 12 or the board's top 20 percentile (SC/ST 65%). Do not neglect boards.
+X JoSAA में कम पसंद भरना; जितनी ज़्यादा उतना अच्छा, क्रम सही हो।~Filling few JoSAA choices; more is better if the order is right.
+# jee-percentile
+L n | 99.5+=ऊपर के NIT में CSE की उम्मीद~99.5+=Hope of CSE in top NITs | 97-99=NIT की कोर ब्रांच, अच्छे IIIT~97-99=Core branches in NITs, good IIITs | 90-97=नए NIT, GFTI, राज्य के सबसे अच्छे~90-97=Newer NITs, GFTIs, best state colleges | 90 से नीचे=REAP और निजी कॉलेज~Below 90=REAP and private colleges
+Q गृह राज्य का कितना फ़ायदा है?~How much does home state help? | बहुत। MNIT की आधी सीटें राजस्थान वालों की हैं और कई ब्रांच में हज़ारों रैंक का फ़र्क़ पड़ता है।~A lot. Half of MNIT's seats are for Rajasthan, often making a difference of thousands of ranks.
+Q 85 पर्सेंटाइल पर क्या करें?~What at 85 percentile? | REAP से सरकारी कॉलेज में मनपसंद ब्रांच देखें, साथ में ऐसा BCA/BSc जिसमें प्रोजेक्ट हों।~Look for a liked branch in government colleges through REAP, or a project-based BCA/BSc.
+X पिछले साल की क्लोज़िंग रैंक को इस साल की गारंटी मानना।~Treating last year's closing rank as a guarantee.
+# jee-problems
+L p | रोज़=6-7 घंटे ख़ुद की पढ़ाई, 60-80 सवाल~Daily=6-7 hours self-study, 60-80 questions | हफ़्ते में=1 पूरा मॉक + 3 घंटे विश्लेषण~Weekly=1 full mock + 3 hours analysis | महीने में=पिछले अध्यायों की पूरी दोहराई~Monthly=Full revision of old chapters | लक्ष्य=मॉक में ग़लतियाँ हर बार 10% कम~Goal=10% fewer mistakes each mock
+Q तीनों विषय बराबर नहीं हो रहे?~The three subjects are not balanced? | हफ़्ते के घंटे 40-30-30 में बाँटें: कमज़ोर को 40%। रसायन से सबसे जल्दी अंक बढ़ते हैं।~Split weekly hours 40-30-30, with 40% for the weak one. Chemistry raises marks fastest.
+Q कोचिंग की रफ़्तार से पीछे रह गए?~Fallen behind the coaching pace? | छूटे अध्याय की सूची बनाएँ, हर रविवार एक पकड़ें। चालू अध्याय को छोड़कर पुराना न पकड़ें।~List missed chapters and catch up on one each Sunday. Do not drop the current one for old ones.
+X मॉक के बाद ग़लत सवालों की कॉपी न बनाना।~Not keeping a mistake notebook after mocks.
+# jee-fail
+L n | राज्य का इंजीनियरिंग कॉलेज=4 साल, ₹2-5 लाख (सरकारी)~State engineering college=4 years, ₹2-5 lakh (government) | BCA / BSc CS=3-4 साल, ₹0.5-3 लाख~BCA / BSc CS=3-4 years, ₹0.5-3 lakh | BSc + IIT JAM=IIT में MSc~BSc + IIT JAM=MSc at an IIT | NDA, CDS=PCM का सीधा फ़ायदा~NDA, CDS=Direct use of PCM
+Q तीसरी बार कोशिश करें?~Try a third time? | JEE Main 12वीं के बाद तीन साल तक मिलता है, पर तीसरा साल तभी जब पर्सेंटाइल 95+ हो और कॉलेज में दाख़िला साथ हो।~JEE Main is allowed for three years after class 12, but take a third only with 95+ percentile and a college seat in hand.
+Q रिश्तेदारों को क्या कहें?~What do we tell relatives? | एक वाक्य तय करें: "अब यह कोर्स कर रहा हूँ।" सफ़ाई देने की ज़रूरत नहीं।~Fix one sentence: "I am now doing this course." You owe no explanation.
+X निराशा में बिना जाँचे महँगे कॉलेज की सीट ले लेना।~Taking an expensive college seat unchecked, out of despair.
+# neet-pattern
+L n | हर सवाल पर समय=1 मिनट~Time per question=1 minute | जीव विज्ञान=45 मिनट में 90~Biology=90 in 45 minutes | रसायन=50 मिनट में 45~Chemistry=45 in 50 minutes | भौतिकी=60 मिनट + 25 जाँच~Physics=60 minutes + 25 to check
+Q कंप्यूटर परीक्षा से क्या बदलेगा?~What changes with a computer exam? | सवाल वही, पर कई पाली में हो सकती है और नॉर्मलाइज़ेशन लगेगा। हफ़्ते में एक मॉक स्क्रीन पर दें।~The questions stay, but there may be several shifts with normalisation. Take one on-screen mock a week.
+Q NCERT कितनी काफ़ी है?~How far does NCERT go? | जीव विज्ञान में लगभग पूरी, अकार्बनिक रसायन में भी। भौतिकी में NCERT के साथ सवालों की किताब चाहिए।~Almost fully in biology and inorganic chemistry. Physics needs a question book too.
+X कागज़ पर ही मॉक देना और स्क्रीन पर पढ़ने की आदत न बनाना।~Doing only paper mocks and never getting used to the screen.
+# neet-400
+L n | सरकारी MBBS, सामान्य=520-560+ के आसपास~Government MBBS, general=Around 520-560+ | निजी MBBS=₹50 लाख-1 करोड़~Private MBBS=₹50 lakh-1 crore | सरकारी BAMS=400 के आसपास मौक़ा~Government BAMS=A chance around 400 | BSc नर्सिंग=₹20 हज़ार-1 लाख सालाना~BSc Nursing=₹20 thousand-1 lakh a year
+Q एक साल और दें?~One more year? | 400 से 550 जाने के लिए 38 सवाल और सही चाहिए। अगर भौतिकी 60 से नीचे है और सुधार दिख रहा है, तो एक बार ठीक है।~From 400 to 550 needs 38 more right answers. If physics is below 60 and improving, one try is reasonable.
+Q 400 पर कौन-सी सीट ढूँढें?~Which seats suit 400? | राज्य कोटे में BDS, BAMS, BVSc और निजी में मैनेजमेंट सीट। पहले पाँच साल की कुल फ़ीस जोड़ें।~State quota BDS, BAMS, BVSc, and management seats in private colleges. First total five years of fees.
+X एजेंट को "सीट पक्की" के लिए पैसे देना।~Paying an agent to "confirm a seat".
+# neet-courses
+L m | सरकारी MBBS=₹10 हज़ार-1 लाख सालाना~Government MBBS=₹10 thousand-1 lakh a year | निजी MBBS=₹10-25 लाख सालाना~Private MBBS=₹10-25 lakh a year | BAMS / BHMS निजी=₹2-5 लाख सालाना~BAMS / BHMS private=₹2-5 lakh a year | BVSc सरकारी=₹20-80 हज़ार सालाना~BVSc government=₹20-80 thousand a year
+Q BDS या BAMS?~BDS or BAMS? | BDS में अपना क्लिनिक जल्दी पर शुरुआती कमाई कम। BAMS में सरकारी पद और कुछ राज्यों में सीमित एलोपैथी। अपने राज्य के नियम देखें।~BDS leads to a clinic sooner with modest early income. BAMS has government posts and limited allopathy in some states. Check your state.
+Q BVSc क्यों कम सुना है?~Why is BVSc less known? | लोग भूल जाते हैं। पशु चिकित्सा अधिकारी की सरकारी नौकरी और डेयरी के कारण राजस्थान में माँग अच्छी है।~People overlook it. In Rajasthan, veterinary officer posts and dairy create good demand.
+X सिर्फ़ MBBS का फ़ॉर्म भरना और AACCC (आयुष) की तारीख़ निकल जाना।~Applying only for MBBS and missing AACCC (AYUSH) dates.
+# medical-colleges
+L m | AIIMS दिल्ली=पूरे कोर्स में ₹6 हज़ार के आसपास~AIIMS Delhi=Around ₹6 thousand for the course | राजस्थान सरकारी=₹50-80 हज़ार सालाना~Rajasthan government=₹50-80 thousand a year | RajMES मैनेजमेंट=₹9-10 लाख सालाना~RajMES management=₹9-10 lakh a year | निजी=₹15-25 लाख सालाना~Private=₹15-25 lakh a year
+Q नया AIIMS या पुराना राज्य कॉलेज?~New AIIMS or an old state college? | पुराने कॉलेज में मरीज़ ज़्यादा और बॉन्ड साफ़। नए AIIMS में फ़ीस कम और नाम। अस्पताल में रोज़ कितने मरीज़ आते हैं, यह पूछें।~Old colleges have more patients; new AIIMS have low fees and the name. Ask how many patients come daily.
+Q राजस्थान में बॉन्ड है?~Is there a bond in Rajasthan? | नियम बदलते रहते हैं। काउंसलिंग पुस्तिका में सेवा के साल और रक़म पढ़कर ही सीट लें।~Rules change. Read service years and the amount in the counselling booklet before taking a seat.
+X रैंकिंग देखकर ऐसे कॉलेज को चुनना जहाँ MBBS होता ही नहीं (PGIMER, SGPGI)।~Choosing by rank a college with no MBBS (PGIMER, SGPGI).
+# neet-counselling
+L p | नतीजे के 1-2 हफ़्ते=MCC और राज्य, दोनों में पंजीकरण~1-2 weeks after result=Register with both MCC and state | राउंड 1=सपनों वाली सीटें ऊपर~Round 1=Dream seats on top | राउंड 2=सावधान, सीट छोड़ने के नियम सख़्त~Round 2=Careful, exit rules tighten | राउंड 3 और स्ट्रे=न जॉइन करने पर रोक लग सकती है~Round 3 and stray=Not joining can bring a ban
+Q दोनों काउंसलिंग साथ कर सकते हैं?~Can we do both counsellings? | हाँ, पर एक सीट जॉइन करने के बाद दूसरे के नियम बदल जाते हैं। हर राउंड से पहले पुस्तिका देखें।~Yes, but joining one seat changes the rules of the other. Read the booklet before each round.
+Q कितने कॉलेज भरें?~How many colleges to fill? | जितने में जाना मंज़ूर हो, सब। ऊपर पसंद के, नीचे सुरक्षित। जिसमें न जाना हो उसे न भरें।~All you would accept: favourites on top, safe ones below. Leave out any you would refuse.
+X मूल काग़ज़ और सिक्योरिटी राशि तैयार न रखना।~Not keeping originals and the security deposit ready.
+# neet-problems
+L p | सुबह=भौतिकी के 30 सवाल~Morning=30 physics questions | दोपहर=रसायन: एक भाग + 30 सवाल~Afternoon=Chemistry: one part + 30 questions | शाम=जीव विज्ञान की NCERT 10 पन्ने~Evening=10 pages of biology NCERT | रात=20 मिनट ग़लतियों की कॉपी~Night=20 minutes with the mistake notebook
+Q मॉक में अंक ऊपर-नीचे होते हैं?~Mock marks keep swinging? | तीन मॉक का औसत देखें, एक का नहीं। ग़लतियों को तीन हिस्सों में बाँटें: नहीं आता था, जल्दबाज़ी, समय ख़त्म।~Look at the average of three mocks. Sort mistakes: did not know, hurried, ran out of time.
+Q हॉस्टल में मन नहीं लगता?~Unhappy in the hostel? | रोज़ एक तय समय घर फ़ोन, एक दोस्त, 20 मिनट खेल। दो हफ़्ते से ज़्यादा उदासी रहे तो घर लौटने या 14416 पर बात करने में शर्म नहीं।~One fixed call home, one friend, 20 minutes of play. If sadness lasts two weeks, coming home or calling 14416 is no shame.
+X जीव विज्ञान पसंद है इसलिए सिर्फ़ वही पढ़ना।~Studying only biology because you like it.
+# neet-fail
+L m | BSc नर्सिंग=शुरू ₹20-30 हज़ार, सरकारी ₹70 हज़ार+~BSc Nursing=₹20-30 thousand to start, ₹70 thousand+ in government | BPT=शुरू ₹15-25 हज़ार~BPT=₹15-25 thousand to start | B.Pharm=शुरू ₹18-30 हज़ार~B.Pharm=₹18-30 thousand to start | BSc + MSc बायोटेक=₹25-40 हज़ार~BSc + MSc biotech=₹25-40 thousand
+Q तीन साल बीत गए, अब उम्र का क्या?~Three years have passed. What about age? | 21-22 साल में नया कोर्स शुरू करना आम है। 25-26 तक नौकरी लग जाती है। असली नुक़सान अगला साल भी बिना योजना के गँवाना है।~Starting afresh at 21-22 is common, with a job by 25-26. The real loss is another unplanned year.
+Q NEET की पढ़ाई कहाँ काम आएगी?~Where does NEET study help? | CUET, नर्सिंग और पैरामेडिकल की परीक्षा, कृषि और सरकारी परीक्षाओं के विज्ञान में।~In CUET, nursing and paramedical exams, agriculture and the science in government exams.
+X दोस्तों के MBBS से तुलना करके कोर्स को छोटा समझना।~Belittling your course by comparing with friends in MBBS.
+# after-10
+L m | PCM / PCB + कोचिंग=₹50 हज़ार-2 लाख सालाना~PCM / PCB + coaching=₹50 thousand-2 lakh a year | कॉमर्स=₹10-60 हज़ार~Commerce=₹10-60 thousand | आर्ट्स=₹5-30 हज़ार~Arts=₹5-30 thousand | सरकारी ITI / पॉलिटेक्निक=₹3-20 हज़ार~Government ITI / polytechnic=₹3-20 thousand
+Q अंक 90% हैं, साइंस ही लें?~With 90%, must it be science? | अंक बताते हैं कि आप ले सकते हैं, यह नहीं कि लेना चाहिए। दो हफ़्ते 11वीं का भौतिकी और अर्थशास्त्र पढ़कर देखें।~Marks show you can, not that you should. Read class 11 physics and economics for two weeks and compare.
+Q गणित छोड़ने से क्या बंद होता है?~What does dropping maths close? | BTech, BCA (कई जगह), पायलट, आर्किटेक्ट और सांख्यिकी। पक्का न हो तो साथ में गणित रखें।~BTech, BCA in many places, pilot, architecture and statistics. If unsure, keep maths.
+X स्कूल में जो विषय उपलब्ध हों, उन्हीं को अपना भविष्य मान लेना।~Letting whatever the school offers decide your future.
+# pcm-no-jee
+L c | BCA / BSc CS + हुनर=शुरू ₹2.5-6 लाख सालाना~BCA / BSc CS + skills=₹2.5-6 lakh a year to start | राज्य कॉलेज से BTech=शुरू ₹3-7 लाख~BTech, state college=₹3-7 lakh to start | पायलट (CPL)=ख़र्च ₹60 लाख-1 करोड़~Pilot (CPL)=Costs ₹60 lakh-1 crore | NDA अफ़सर=₹56,100 मूल~NDA officer=₹56,100 basic
+Q BSc गणित में भविष्य है?~Does BSc maths have a future? | हाँ: डेटा, सांख्यिकी, IIT JAM, शिक्षक, बैंक और CGL का सांख्यिकी पद। साथ में Python सीखें।~Yes: data, statistics, IIT JAM, teaching, banks and CGL's statistical post. Learn Python alongside.
+Q BTech बनाम BCA?~BTech or BCA? | कोर इंजीनियरिंग चाहिए तो BTech ही। सॉफ़्टवेयर चाहिए और बजट कम है तो BCA + MCA भी अच्छा है।~For core engineering, only BTech. For software on a small budget, BCA + MCA works well.
+X JEE के नतीजे तक CUET, NDA और REAP के फ़ॉर्म न देखना।~Ignoring CUET, NDA and REAP forms until the JEE result.
+# commerce-12
+L c | CA बनने पर=₹7-12 लाख सालाना से~As a CA=From ₹7-12 lakh a year | BCom + Tally/GST=₹12-20 हज़ार महीना से~BCom + Tally/GST=From ₹12-20 thousand a month | BBA + MBA (अच्छा कॉलेज)=₹6-15 लाख~BBA + MBA (good college)=₹6-15 lakh | बैंक PO=₹48,480 मूल~Bank PO=₹48,480 basic
+Q CA में बहुत लोग फ़ेल होते हैं?~Do most people fail CA? | हाँ, एक बार में पास प्रतिशत अक्सर 10-20 के आसपास। इसलिए BCom साथ रखें और एक स्तर पर दो-तीन से ज़्यादा कोशिश हो तो दोबारा सोचें।~Yes, pass rates are often around 10-20%. Keep BCom alongside and rethink after two or three failed attempts at one level.
+Q बिना गणित वाला क्या करे?~What if there was no maths? | CA, CS, BCom, BBA, LLB सब खुले हैं। IPM और अर्थशास्त्र ऑनर्स में गणित चाहिए।~CA, CS, BCom, BBA and LLB are open. IPM and Economics Honours need maths.
+X सिर्फ़ BCom की डिग्री लेकर कोई हुनर न सीखना।~Finishing BCom without any skill.
+# arts-12
+L c | लेखन, मीडिया=₹15-25 हज़ार महीना से~Writing, media=From ₹15-25 thousand a month | वकील=पहले 3 साल कम, फिर बढ़त~Lawyer=Low for 3 years, then growth | शिक्षक (सरकारी)=₹33,800 मूल से~Teacher (government)=From ₹33,800 basic | डिज़ाइनर (NID/NIFT)=₹4-8 लाख सालाना से~Designer (NID/NIFT)=From ₹4-8 lakh a year
+Q आर्ट्स से नौकरी नहीं मिलती?~Is there no job after arts? | डिग्री अकेली कम है। BA के साथ अंग्रेज़ी, कंप्यूटर और एक हुनर हो तो रास्ते किसी से कम नहीं।~The degree alone is thin. With English, computers and one skill, the routes are as many as any stream's.
+Q कौन-से विषय लें?~Which subjects should we take? | UPSC/RAS के लिए राजनीति विज्ञान, भूगोल, इतिहास। नौकरी के लिए मनोविज्ञान, अर्थशास्त्र, कंप्यूटर।~For UPSC/RAS: political science, geography, history. For jobs: psychology, economics, computers.
+X तीन साल आराम से निकालना और आख़िरी साल में रास्ता सोचना।~Relaxing for three years and thinking of a path only at the end.
+# iti-poly
+L c | ITI + अप्रेंटिस=वज़ीफ़ा ₹7-10 हज़ार, फिर ₹12-20 हज़ार~ITI + apprenticeship=Stipend ₹7-10 thousand, then ₹12-20 thousand | डिप्लोमा=₹15-25 हज़ार महीना से~Diploma=From ₹15-25 thousand a month | सरकारी JE=₹35,400 मूल~Government JE=₹35,400 basic | डिप्लोमा + BTech=कुल 6 साल~Diploma + BTech=6 years in all
+Q 10वीं के बाद डिप्लोमा या 11वीं-12वीं?~Diploma or class 11-12 after class 10? | जल्दी कमाना हो और मशीन पसंद हो तो डिप्लोमा। अभी पक्का नहीं या NEET/NDA सोचना हो तो 11वीं।~Diploma if you want to earn soon and like machines. Class 11 if unsure, or thinking of NEET/NDA.
+Q पास में कौन-सी कंपनियाँ हैं?~Which companies are nearby? | नीमराना, बहरोड़, शाहजहाँपुर, भिवाड़ी और मानेसर के कारख़ाने, जहाँ अप्रेंटिस हर साल लिए जाते हैं।~Factories in Neemrana, Behror, Shahjahanpur, Bhiwadi and Manesar take apprentices every year.
+X ऐसा निजी ITI लेना जहाँ मशीन नहीं, सिर्फ़ सर्टिफ़िकेट मिलता है।~Joining a private ITI that has certificates but no machines.
+# after-bca
+L c | नौकरी अभी=₹2.5-5 लाख सालाना~Job now=₹2.5-5 lakh a year | MCA (NIT)=₹8-15 लाख सालाना~MCA (NIT)=₹8-15 lakh a year | MCA (साधारण कॉलेज)=₹3-6 लाख~MCA (ordinary college)=₹3-6 lakh | MBA (IIM)=₹15 लाख+~MBA (IIM)=₹15 lakh+
+Q MCA करने से फ़ायदा कब है?~When is MCA worth it? | जब NIMCET से NIT या अच्छा विश्वविद्यालय मिले। साधारण कॉलेज से MCA से बेहतर है दो साल का काम और प्रोजेक्ट।~When NIMCET brings an NIT or a good university. Two years of work beat an MCA from an ordinary college.
+Q NIMCET की तैयारी कैसे?~How to prepare for NIMCET? | गणित के 600 में से अंक सबसे भारी हैं। 11वीं-12वीं का गणित, रीज़निंग और कंप्यूटर, छह महीने।~Maths carries the most, 600 marks. Class 11-12 maths, reasoning and computers for six months.
+X कोडिंग से बचने के लिए MBA लेना।~Taking an MBA only to escape coding.
+# bca-streams
+L c | वेब / ऐप डेवलपर=₹2.5-6 लाख~Web / app developer=₹2.5-6 lakh | डेटा एनालिस्ट=₹3-6 लाख~Data analyst=₹3-6 lakh | क्लाउड सपोर्ट=₹3-6 लाख~Cloud support=₹3-6 lakh | साइबर सुरक्षा (SOC)=₹3-6 लाख~Cyber security (SOC)=₹3-6 lakh
+Q स्पेशलाइज़ेशन की ज़्यादा फ़ीस देनी चाहिए?~Is it worth paying more for a specialisation? | कम ही। पहले दो साल सब में एक जैसे होते हैं। सामान्य BCA लेकर वही हुनर ₹500-5000 के कोर्स से सीख सकते हैं।~Rarely. The first two years are the same. Take general BCA and learn the skill from a ₹500-5,000 course.
+Q कौन-सा सबसे सुरक्षित है?~Which is safest? | सामान्य BCA + एक मज़बूत भाषा। बाज़ार बदलता है, नींव नहीं।~General BCA with one strong language. Markets change, basics do not.
+X AI का नाम देखकर ऐसे कॉलेज जाना जहाँ पढ़ाने वाला ही नहीं।~Joining for the AI label a college with no one to teach it.
+# admission
+L n | सरकारी कॉलेज=₹1-15 हज़ार सालाना~Government college=₹1-15 thousand a year | केंद्रीय विश्वविद्यालय=₹5-25 हज़ार~Central university=₹5-25 thousand | निजी BTech=₹80 हज़ार-3 लाख~Private BTech=₹80 thousand-3 lakh | हॉस्टल=₹40 हज़ार-1.2 लाख~Hostel=₹40 thousand-1.2 lakh
+Q कितने फ़ॉर्म भरें?~How many forms should we fill? | 2 सपने वाले, 3 संभावित, 2 पक्के। हर एक की आख़िरी तारीख़ एक पन्ने पर लिखें।~2 dream, 3 likely, 2 sure. Write every last date on one page.
+Q सीट छोड़ने पर फ़ीस लौटती है?~Is the fee refunded if we leave? | UGC के नियम से तय तारीख़ तक लगभग पूरी। रसीद और आवेदन लिखित में रखें।~Under UGC rules, almost all of it up to a set date. Keep receipts and the request in writing.
+X मूल मार्कशीट निजी कॉलेज में जमा छोड़ देना।~Leaving original marksheets with a private college.
+# cuet
+L n | DU के लिए सुरक्षित, BCom (H)=लगभग 95%+ स्कोर~Safe for DU BCom (H)=About 95%+ score | BHU, BA=70-80% स्कोर~BHU, BA=70-80% score | राजस्थान केंद्रीय विश्वविद्यालय=55-70%~Central University of Rajasthan=55-70% | सालाना फ़ीस=₹5-25 हज़ार~Annual fee=₹5-25 thousand
+Q बोर्ड के अंक किसी काम के हैं?~Do board marks still matter? | पास होना और न्यूनतम अंक चाहिए; बराबरी होने पर भी देखे जाते हैं। दाख़िला CUET स्कोर से।~You need to pass and meet a minimum; they also break ties. Admission is by CUET score.
+Q GAT देना चाहिए?~Should we take GAT? | हाँ, कई कोर्स (BBA, BCA, कुछ BA) सिर्फ़ भाषा + GAT से खुलते हैं।~Yes, several courses (BBA, BCA, some BA) open with language + GAT.
+X वे विषय चुनना जो 12वीं में पढ़े ही नहीं।~Choosing subjects you did not study in class 12.
+# after-ba
+L c | कंटेंट / ग्राहक सेवा=₹15-25 हज़ार महीना~Content / customer service=₹15-25 thousand a month | SSC, बैंक=₹25,500-48,480 मूल~SSC, bank=₹25,500-48,480 basic | B.Ed + सरकारी शिक्षक=₹33,800-44,900 मूल~B.Ed + government teacher=₹33,800-44,900 basic | MBA (अच्छा कॉलेज)=₹6-15 लाख सालाना~MBA (good college)=₹6-15 lakh a year
+Q MA करें या तैयारी?~MA or exam preparation? | दोनों साथ हो सकते हैं। MA प्राइवेट या IGNOU से करें और दिन तैयारी को दें; UGC NET भी खुल जाता है।~Both can go together. Do MA privately or from IGNOU and give the day to preparation; UGC NET opens too.
+Q एक साल में क्या हो सकता है?~What is possible in one year? | SSC, रेलवे और बैंक की 4-5 परीक्षाएँ, या छह महीने का हुनर और पहली नौकरी।~4-5 exams across SSC, railways and banks, or a six-month skill and a first job.
+X BA के बाद बिना दिशा के MA में नाम लिखा देना।~Joining an MA without any direction.
+# after-bsc
+L c | MSc (IIT)=₹6-12 लाख सालाना~MSc (IIT)=₹6-12 lakh a year | डेटा एनालिस्ट=₹3-6 लाख~Data analyst=₹3-6 lakh | क्वालिटी / लैब=₹15-25 हज़ार महीना~Quality / lab=₹15-25 thousand a month | JRF=₹37,000 महीना~JRF=₹37,000 a month
+Q IIT JAM कितनी कठिन है?~How hard is IIT JAM? | हर विषय में लगभग 10-20 हज़ार लोग, और सीटें कुल 3,000 के आसपास। JEE से काफ़ी आसान मौक़ा है IIT पहुँचने का।~About 10-20 thousand per subject for around 3,000 seats in all. It is a far easier way to an IIT than JEE.
+Q B.Ed कब करें?~When should one do B.Ed? | पढ़ाना सच में पसंद हो तो। MSc के बाद B.Ed से PGT (₹47,600) खुलता है।~If you truly like teaching. B.Ed after MSc opens PGT (₹47,600).
+X आख़िरी साल में JAM / CUET PG का फ़ॉर्म चूक जाना।~Missing the JAM / CUET PG form in the final year.
+# after-bcom
+L c | अकाउंटेंट=₹12-22 हज़ार महीना~Accountant=₹12-22 thousand a month | GST प्रैक्टिस (2-3 साल बाद)=₹30-60 हज़ार~GST practice (after 2-3 years)=₹30-60 thousand | बैंक PO=₹48,480 मूल~Bank PO=₹48,480 basic | CA=₹7-12 लाख सालाना से~CA=From ₹7-12 lakh a year
+Q MCom करें?~Is MCom worth it? | सिर्फ़ तब, जब पढ़ाना हो (NET)। नौकरी के लिए GST, Excel और CA Inter ज़्यादा काम के हैं।~Only if you want to teach (NET). For jobs, GST, Excel and CA Inter help more.
+Q CA सीधे इंटर से कैसे?~How does direct entry to CA Inter work? | BCom में 55% हो तो फ़ाउंडेशन नहीं देना पड़ता। पर पहले महीने में इंटर की किताब पढ़कर मन पक्का करें।~With 55% in BCom you skip Foundation. Read the Inter books for a month before deciding.
+X Tally सीखकर रुक जाना; आज GST और Excel के बिना बढ़त नहीं।~Stopping at Tally; growth now needs GST and Excel.
+# after-btech
+L c | IT सर्विस कंपनी=₹3.5-5 लाख~IT services=₹3.5-5 lakh | प्रोडक्ट कंपनी=₹10-25 लाख~Product company=₹10-25 lakh | PSU=₹12-20 लाख~PSU=₹12-20 lakh | सरकारी JE / AE=₹35,400-56,100 मूल~Government JE / AE=₹35,400-56,100 basic
+Q कोर ब्रांच वाला IT में जाए?~Should core branches move to IT? | जा सकते हैं, पर पहले अपनी ब्रांच में CAD, PLC, EV या चिप डिज़ाइन देखें। वहाँ मुक़ाबला कम है।~You can, but first look at CAD, PLC, EV or chip design in your branch, where competition is lower.
+Q एक साल से नौकरी नहीं है?~No job for a year? | एक भूमिका चुनें, 90 दिन में दो प्रोजेक्ट, हर हफ़्ते 20 आवेदन और 5 लोगों से LinkedIn पर बात।~Pick one role, build two projects in 90 days, apply to 20 jobs a week and talk to 5 people on LinkedIn.
+X GATE, CAT और UPSC तीनों की तैयारी एक साथ।~Preparing for GATE, CAT and UPSC together.
+# mba
+L m | IIM (शीर्ष)=फ़ीस ₹20-27 लाख, मीडियन ₹28-35 लाख~Top IIM=Fee ₹20-27 lakh, median ₹28-35 lakh | FMS, JBIMS=फ़ीस कम, मीडियन ₹25 लाख+~FMS, JBIMS=Low fee, median ₹25 lakh+ | मध्यम निजी=फ़ीस ₹8-15 लाख, मीडियन ₹6-10 लाख~Mid private=Fee ₹8-15 lakh, median ₹6-10 lakh | साधारण कॉलेज=फ़ीस ₹3-6 लाख, मीडियन ₹2.5-4 लाख~Ordinary college=Fee ₹3-6 lakh, median ₹2.5-4 lakh
+Q MBA लायक़ है या नहीं, कैसे तय करें?~How do we decide if an MBA is worth it? | सीधा नियम: कॉलेज का मीडियन पैकेज कुल फ़ीस के बराबर या ज़्यादा हो। नहीं तो पहले दो साल नौकरी करें।~A simple rule: the median package should equal or exceed the total fee. Otherwise work for two years first.
+Q सीधे ग्रेजुएशन के बाद या अनुभव के साथ?~Straight after graduation or with experience? | दो-तीन साल का अनुभव हो तो अच्छे पद और बेहतर समझ मिलती है। IIM दोनों को लेते हैं।~Two to three years of experience brings better roles and understanding. IIMs take both.
+X "100% प्लेसमेंट" में से मीडियन न पूछना।~Not asking for the median behind "100% placement".
+# law
+L c | ज़िला अदालत में जूनियर=₹5-15 हज़ार महीना~Junior in district court=₹5-15 thousand a month | कॉर्पोरेट फ़र्म (शीर्ष NLU)=₹12-18 लाख सालाना~Corporate firm (top NLU)=₹12-18 lakh a year | सिविल जज=₹77,840 मूल~Civil judge=₹77,840 basic | अपनी प्रैक्टिस, 7-10 साल=बहुत अलग-अलग~Own practice, 7-10 years=Varies widely
+Q CLAT नहीं निकला, फिर भी LLB करें?~No CLAT. Is LLB still worth it? | हाँ, DU, BHU, राजस्थान विश्वविद्यालय या सरकारी लॉ कॉलेज से। वकालत में कॉलेज से ज़्यादा सीनियर वकील का साथ मायने रखता है।~Yes, from DU, BHU, Rajasthan University or a government law college. In practice, a good senior matters more than the college.
+Q लड़की के लिए यह क्षेत्र कैसा?~How is this field for a girl? | बहुत अच्छा। न्यायिक सेवा में कई राज्यों में चुनी गई लड़कियाँ आधे से ज़्यादा रही हैं।~Very good. In several states more than half of new judges have been women.
+X रोज़ क्लास के बिना या बिना BCI मान्यता के LLB करना।~Doing an LLB without regular classes or BCI approval.
+# ca
+L m | कुल पंजीकरण और परीक्षा=लगभग ₹75 हज़ार-1 लाख~Registration and exams=About ₹75 thousand-1 lakh | कोचिंग=₹1-3 लाख~Coaching=₹1-3 lakh | आर्टिकलशिप वज़ीफ़ा=₹5-15 हज़ार महीना~Articleship stipend=₹5-15 thousand a month | पहला पैकेज=₹7-12 लाख सालाना~First package=₹7-12 lakh a year
+Q कितने साल मानकर चलें?~How many years should we plan for? | सबसे तेज़ 4.5 साल, आम तौर पर 5-7 साल। घर वालों को यह पहले दिन बता दें।~4.5 years at the fastest, usually 5-7. Tell the family this on day one.
+Q छोटे शहर में आर्टिकलशिप ठीक है?~Is articleship in a small town fine? | सीखने को हर तरह का काम मिलता है। बड़ी कंपनी का लक्ष्य हो तो जयपुर या दिल्ली की मध्यम फ़र्म चुनें।~You learn every kind of work. For big companies, choose a mid-size firm in Jaipur or Delhi.
+X BCom की डिग्री छोड़ देना।~Giving up the BCom degree.
+# ai-courses
+L c | डेटा / AI ट्रेनी=₹4-8 लाख~Data / AI trainee=₹4-8 lakh | मशीन लर्निंग इंजीनियर=2-3 साल, ₹10-20 लाख~Machine learning engineer=2-3 years, ₹10-20 lakh | रिसर्च=MTech / PhD ज़रूरी~Research=Needs MTech / PhD | AI टूल से दूसरा काम=हर क्षेत्र में~AI tools in other work=In every field
+Q BTech AI या CSE?~BTech AI or CSE? | अच्छे कॉलेज में CSE ज़्यादा लचीला है। AI नाम की डिग्री तभी लें जब उस कॉलेज के शिक्षक और लैब मज़बूत हों।~CSE at a good college is more flexible. Take an AI-named degree only where faculty and labs are strong.
+Q गणित से बचकर AI हो सकता है?~Can one do AI without maths? | AI का इस्तेमाल हाँ; AI बनाना नहीं। प्रायिकता, मैट्रिक्स और कैलकुलस की नींव चाहिए।~Using AI, yes; building it, no. It needs probability, matrices and calculus.
+X ₹2-3 लाख के "AI मास्टर" कोर्स में बिना आधार के कूदना।~Jumping into a ₹2-3 lakh "AI master" course without basics.
+# new-courses
+L c | ड्रोन पायलट=कोर्स ₹30-70 हज़ार, 5-7 दिन~Drone pilot=Course ₹30-70 thousand, 5-7 days | EV टेक्नीशियन=₹15-25 हज़ार महीना~EV technician=₹15-25 thousand a month | चिप (VLSI)=BTech ECE, ₹5-12 लाख~Chip design (VLSI)=BTech ECE, ₹5-12 lakh | सोलर=₹12-25 हज़ार, या अपना काम~Solar=₹12-25 thousand, or own work
+Q नया कोर्स सच में नौकरी देगा या फ़ैशन है?~Will a new course bring jobs or is it a fad? | नौकरी की साइट पर वही नाम खोजें। आपके 200 किमी के दायरे में 20 विज्ञापन न मिलें तो रुकें।~Search that title on job sites. If you cannot find 20 adverts within 200 km, wait.
+Q डिग्री के साथ क्या जोड़ें?~What should go with the degree? | एक ही चीज़, छह महीने: साइबर, ड्रोन, डेटा या EV। हर महीने नया कोर्स बदलना किसी काम का नहीं।~One thing for six months: cyber, drones, data or EV. Switching each month is useless.
+X नए नाम वाली डिग्री लेना जो भर्ती के नियमों में दर्ज ही नहीं।~Taking a new-named degree that recruitment rules do not list.
+# journalism
+L c | स्थानीय रिपोर्टर=₹10-20 हज़ार महीना~Local reporter=₹10-20 thousand a month | डिजिटल डेस्क / वीडियो=₹20-35 हज़ार~Digital desk / video=₹20-35 thousand | सीनियर, 5-8 साल=₹50 हज़ार-1 लाख~Senior, 5-8 years=₹50 thousand-1 lakh | सरकारी PRO=₹44,900 मूल~Government PRO=₹44,900 basic
+Q मोबाइल पत्रकारिता से शुरू कर सकते हैं?~Can one start with mobile journalism? | हाँ। अपने क़स्बे की हफ़्ते में दो सच्ची ख़बरें, नाम और सबूत के साथ। छह महीने में यही पोर्टफ़ोलियो है।~Yes. Two true stories a week from your town, with names and proof. In six months that is your portfolio.
+Q IIMC में कैसे जाएँ?~How to get into IIMC? | PG डिप्लोमा और MA में CUET PG से। लिखने की आदत और करंट अफ़ेयर्स सबसे ज़रूरी हैं।~Through CUET PG for its PG diploma and MA. Writing and current affairs matter most.
+X कैमरे के सामने आने की जल्दी, लिखना और जाँचना सीखे बिना।~Rushing on camera before learning to write and verify.
+# money-study
+L m | पोस्ट मैट्रिक=फ़ीस + गुज़ारा भत्ता~Post-matric=Fees + maintenance | सेंट्रल सेक्टर=₹12,000 सालाना, ग्रेजुएशन~Central sector=₹12,000 a year, UG | प्रगति / सक्षम=₹50,000 सालाना~Pragati / Saksham=₹50,000 a year | INSPIRE=₹80,000 सालाना~INSPIRE=₹80,000 a year
+Q छात्रवृत्ति और लोन में से पहले क्या?~Scholarship or loan first? | पहले सस्ता सरकारी कॉलेज, फिर छात्रवृत्ति, फिर पार्ट-टाइम काम, आख़िर में लोन। क्रम यही रखें।~First a low-cost government college, then scholarships, then part-time work, and loans last.
+Q राजस्थान में और क्या है?~What else is there in Rajasthan? | मुख्यमंत्री उच्च शिक्षा छात्रवृत्ति, कालीबाई भील स्कूटी योजना और अनुप्रति मुफ़्त कोचिंग। ताज़ा शर्तें SSO पोर्टल पर देखें।~CM Higher Education scholarship, Kalibai Bheel scooty scheme and Anuprati free coaching. Check current terms on the SSO portal.
+X साहूकार या ऐप से ऊँचे ब्याज का लोन लेना।~Borrowing at high interest from lenders or apps.
+# fake-college
+L n | विश्वविद्यालय=ugc.gov.in की सूची~University=ugc.gov.in list | BTech, MBA, BCA=aicte-india.org | नर्सिंग=indiannursingcouncil.org~Nursing=indiannursingcouncil.org | फ़ार्मेसी=pci.gov.in~Pharmacy=pci.gov.in
+Q कॉलेज कहता है "मान्यता आने वाली है"?~The college says "approval is coming"? | तो आप भी अगले साल आइए। बिना लिखित मान्यता संख्या के एक रुपया न दें।~Then come back next year. Pay nothing without a written approval number.
+Q ग़लत कॉलेज में फँस गए तो?~What if we are already trapped? | फ़ीस की रसीद के साथ UGC की ई-समाधान हेल्पलाइन, उपभोक्ता अदालत और पुलिस में शिकायत करें।~With fee receipts, complain on UGC e-Samadhan, in consumer court and to the police.
+X "एक साल में डिग्री" या "बिना परीक्षा पास" के वादे मानना।~Believing "degree in one year" or "pass without exams".
+# pcb-no-neet
+L c | लैब / रेडियोलॉजी=₹15-25 हज़ार महीना~Lab / radiology=₹15-25 thousand a month | B.Pharm=₹18-30 हज़ार~B.Pharm=₹18-30 thousand | कृषि (AFO, सरकारी)=₹48,480 मूल~Agriculture (AFO, government)=₹48,480 basic | BSc + MSc=₹25-40 हज़ार~BSc + MSc=₹25-40 thousand
+Q बिना NEET कौन-सा कोर्स सबसे जल्दी नौकरी देता है?~Which non-NEET course brings a job soonest? | मेडिकल लैब, रेडियोलॉजी और डायलिसिस का डिप्लोमा, दो साल में। हर अस्पताल और जाँच केंद्र में ज़रूरत है।~Diplomas in medical lab, radiology and dialysis, in two years. Every hospital and lab needs them.
+Q कृषि को गंभीरता से लें?~Should we take agriculture seriously? | हाँ। BSc Ag से बैंक AFO, कृषि पर्यवेक्षक, और UPSC तक। राजस्थान में JET से दाख़िला होता है।~Yes. BSc Ag leads to bank AFO, agriculture supervisor and even UPSC. Rajasthan admits through JET.
+X बिना परिषद की मान्यता वाले पैरामेडिकल कोर्स में पैसे लगाना।~Paying for a paramedical course without council recognition.
+# btech-branches
+L c | CSE / IT=₹4-15 लाख~CSE / IT=₹4-15 lakh | ECE=₹4-12 लाख, चिप में बढ़त~ECE=₹4-12 lakh, growing in chips | इलेक्ट्रिकल, मैकेनिकल=₹3-8 लाख + PSU~Electrical, mechanical=₹3-8 lakh + PSU | सिविल=₹2.5-6 लाख + सबसे ज़्यादा सरकारी पद~Civil=₹2.5-6 lakh + most government posts
+Q सब CSE ले रहे हैं, भीड़ नहीं हो जाएगी?~Everyone takes CSE. Will it be overcrowded? | औसत वालों के लिए हाँ। कोडिंग सच में पसंद हो तभी लें; ECE और इलेक्ट्रिकल से दोनों तरफ़ के रास्ते खुले रहते हैं।~For average students, yes. Take it only if you enjoy coding; ECE and electrical keep both sides open.
+Q सरकारी नौकरी का लक्ष्य हो तो?~What if the goal is a government job? | सिविल, इलेक्ट्रिकल, मैकेनिकल: JE, AE, रेलवे और PSU के सबसे ज़्यादा पद इन्हीं में हैं।~Civil, electrical, mechanical: most JE, AE, railway and PSU posts are here.
+X ब्रांच का नाम देखकर चुनना, चार साल क्या पढ़ना है यह न देखना।~Picking a branch by name without reading its four-year syllabus.
+# bca-btech
+L m | BCA कुल=₹60 हज़ार-3 लाख~BCA total=₹60 thousand-3 lakh | BTech सरकारी=₹2-8 लाख~BTech government=₹2-8 lakh | BTech निजी=₹4-15 लाख~BTech private=₹4-15 lakh | BCA + MCA=5 साल, BTech के बराबर मान~BCA + MCA=5 years, valued like BTech
+Q बड़ी कंपनी BCA को लेती है?~Do big companies hire BCA graduates? | TCS, Infosys, Wipro जैसी कंपनियाँ BCA/BSc के लिए अलग भर्ती करती हैं, वेतन कुछ कम। प्रोजेक्ट हों तो स्टार्टअप फ़र्क़ नहीं करते।~TCS, Infosys and Wipro have separate BCA/BSc hiring at slightly lower pay. Start-ups do not mind if you have projects.
+Q साधारण निजी BTech या अच्छा BCA?~Ordinary private BTech or a good BCA? | अच्छा BCA, और बचे पैसे से MCA या हुनर।~A good BCA, using the money saved for MCA or skills.
+X लोन लेकर ऐसे BTech में जाना जहाँ मीडियन पैकेज ₹3 लाख से कम है।~Taking a loan for a BTech with a median below ₹3 lakh.
+# lateral-entry
+L p | डिप्लोमा साल 3=LEET / राज्य का फ़ॉर्म~Diploma year 3=LEET / state form | जुलाई=REAP लेटरल काउंसलिंग~July=REAP lateral counselling | पहला सेमेस्टर=गणित और भौतिकी का अंतर भरें~First semester=Close the maths and physics gap | आख़िरी साल=GATE या JE~Final year=GATE or JE
+Q सबसे बड़ी दिक़्क़त क्या आती है?~What is the hardest part? | इंजीनियरिंग गणित। दाख़िले से पहले के दो महीने 11वीं-12वीं का कैलकुलस और मैट्रिक्स पढ़ लें।~Engineering maths. Study class 11-12 calculus and matrices in the two months before joining.
+Q नौकरी करें या BTech?~Job or BTech? | सरकारी JE मिल रही हो तो नौकरी लें और आगे पढ़ाई साथ करें। निजी में ₹15 हज़ार हो तो BTech बेहतर है।~If you get a government JE post, take it and study alongside. If the job pays ₹15 thousand, BTech is better.
+X मान्यता वाले विश्वविद्यालय के बजाय "वीकेंड BTech" लेना।~Taking a "weekend BTech" instead of an approved one.

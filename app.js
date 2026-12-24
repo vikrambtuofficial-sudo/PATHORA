@@ -4,7 +4,7 @@ import { getFirestore, doc as fdoc, collection as fcol, getDoc, getDocs, setDoc,
 import { firebaseConfig } from "./firebase-config.js";
 import { GCAT, GOLD, GUIDES_X, STORIES_X, BOOKCAT, BOOKS, FBOOKS, EXAMS } from "./content.js?v=6";
 import { PCAT, GUIDE_PPT, prepare, pptFind, pptSuggest } from "./ppt.js";
-import { TCAT, SCALE, HELP, LV, okAns, order, score, level, report, parseTag, packForm, readForm } from "./tests.js";
+import { TCAT, SCALE, HELP, LV, okAns, enc, cut, order, score, level, report, full, parseTag, packForm, readForm } from "./tests.js?v=2";
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -885,7 +885,7 @@ async function stInvite(){
 
 /* ---------- 53 टेस्ट: छात्र #tests / #t/<id>; expert और टीम chat से भेजें, नतीजे की रिपोर्ट chat में ---------- */
 let TS=null,tsP=null,ttUi={q:'',c:'all'},tk={id:null},ttBusy=false;
-const loadTests=()=>tsP||(tsP=import('./tests-data.js').then(m=>{prepare(m.TESTS.map(t=>t.g={t,id:t.id,k:t.w}).map(g=>Object.assign(g,{T:g.t,t:g.t.t,s:[],b:'',c:g.t.c})));return TS=m.TESTS}).catch(e=>{tsP=null;throw e}));
+const loadTests=()=>tsP||(tsP=Promise.all([import('./tests-data.js?v=2'),loadTadv()]).then(([m])=>{prepare(m.TESTS.map(t=>t.g={t,id:t.id,k:t.w}).map(g=>Object.assign(g,{T:g.t,t:g.t.t,s:[],b:'',c:g.t.c})));return TS=m.TESTS}).catch(e=>{tsP=null;throw e}));
 const tsErr=()=>`<div class="empty">${T('Could not load the tests. Check the internet and open this again.','टेस्ट नहीं खुले। Internet देखें और दोबारा खोलें।')}</div>`;
 const tById=id=>(TS||[]).find(x=>x.id===id);
 const tFind=q=>pptFind(TS.map(t=>t.g),q).map(x=>x.g.T);
@@ -955,6 +955,7 @@ function ttBub(g,m,side){
 }
 const li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
 function ttReport(t,a,f,at){
+  t=cut(t,a);
   const R=report(t,a,f,L),e=esc,cid=pptConv(),K=(team.files||{})[cid]||{},nm=((route()==='xp'?xp.inbox:team.inbox)||[]).find(x=>x.id===cid)?.name;
   const bio=[[T('Name','नाम'),route()==='xp'?String(nm||'').split(/\s+/)[0]:nm],[T('Class / work','कक्षा / काम'),f.c],[T('Marks','अंक'),f.m],[T('Place','जगह'),f.p||K.city],[T('Goal','लक्ष्य'),f.g||K.goal]].filter(x=>x[1]);
   const pl=R.ppt.map(id=>(ppts||[]).find(p=>p.id===id)).filter(Boolean);
@@ -966,6 +967,7 @@ function ttReport(t,a,f,at){
    <div class="rsg"><h5>✅ ${T('Suggest this','आप यह suggest करें')}</h5>${li(R.sug.map(([x,y])=>`<b>${e(x)}</b>: ${e(y)}`))}</div>
    <h5>❓ ${T('Ask next','आगे यह पूछें')}</h5>${li(R.ask.map(e))}
    ${pl.length?`<h5>📤 ${T('Send these PPTs (tap)','ये PPT भेजें (दबाएँ)')}</h5><div class="chips">${pl.map(p=>`<button type="button" class="chip" data-ppt="send|${p.id}">📊 ${e(L(p.t))}</button>`).join('')}</div>`:''}
+   <details><summary>📄 ${T('Full report the student sees','छात्र को दिखने वाली पूरी रिपोर्ट')}</summary>${repFull(t,a,f,at)}</details>
    <details data-rq="${at}"${rqOpen.has(String(at))?' open':''}><summary>${T('All questions and answers','सारे सवाल और जवाब')} (${t.q.length})</summary><ol>${t.q.map((q,i)=>`<li>${e(L(q[0]))}<br><b>→ ${e(L(t.k==='c'?q[1][a.charCodeAt(i)-97]:SCALE[+a[i]]))}</b></li>`).join('')}</ol></details>
    <small>${T('A guide for the talk, not a diagnosis or a final decision.','यह बातचीत के लिए मदद है, बीमारी की जाँच या अंतिम फ़ैसला नहीं।')}</small></div>`;
 }
@@ -973,6 +975,19 @@ const rqOpen=new Set();document.addEventListener('toggle',e=>{const k=e.target.d
 const ttBars=(t,R)=>`<div class="stbars">${t.a.map((x,i)=>`<div><span>${esc(L(x[0]))}</span><i><em style="width:${R.pct[i]}%;background:${t.k==='c'?(i===R.rank[0]?'#4338ca':'#a5b4fc'):['#16a34a','#f59e0b','#dc2626'][level(R.pct[i])]}"></em></i><b>${t.k==='c'?R.n[i]:R.pct[i]+'%'}</b></div>`).join('')}</div>${t.k==='r'?`<p class="m" style="margin:0 0 8px">${T('Higher % means more difficulty.','ज़्यादा % मतलब ज़्यादा दिक़्क़त।')}</p>`:''}`;
 /* छात्र का टेस्ट */
 const vTake=()=>`<div class="wrap pg st" style="max-width:640px"><a class="back" href="#${canPpt()?'tests':'chat'}">← ${canPpt()?T('All tests','सभी टेस्ट'):T('Back to chat','चैट पर वापस')}</a><div id="tkbox"><p class="m">${T('Loading…','लोड हो रहा है…')}</p></div></div>`;
+/* पूरी रिपोर्ट: छात्र के नतीजे में और expert की रिपोर्ट के अंदर एक जैसी */
+let TADV=null;const loadTadv=()=>TADV?Promise.resolve():import('./tests-adv.js?v=2').then(m=>{TADV=m.TADV}).catch(()=>{});
+const TKT={c:['Posts and pay','पद और कमाई'],p:['What to do when','कब क्या करें'],n:['Key numbers','ज़रूरी आँकड़े'],m:['Money','पैसे का हिसाब']};
+function repFull(t,a,f,at,old){
+  const F=full(t,a,f,L,TADV,old),e=esc,c=t.k==='c';
+  const info=i=>`<div class="rin"><b>${e(i.t)}</b><b class="rk">${e(L(TKT[i.k]))}</b><dl>${i.l.map(([k,v])=>`<div><dt>${e(k)}</dt><dd>${e(v)}</dd></div>`).join('')}</dl><p class="rbad">⚠️ <b>${T('Biggest mistake','सबसे बड़ी ग़लती')}:</b> ${e(i.x)}</p></div>`;
+  return `${F.sure?`<p class="rsure s${F.conf}">${e(F.sure)}</p>`:''}${F.was?`<p class="rsure s1">🔁 ${e(F.was)}</p>`:''}
+   ${F.why.length?`<h5>🔎 ${T('Why this result: your own answers','यह नतीजा क्यों: आपके अपने जवाब')}</h5><ul>${F.why.slice(0,5).map(([q,x])=>`<li>${e(q)} <b>→ ${e(x)}</b></li>`).join('')}</ul>`:''}
+   ${F.areas.map((x,j)=>`<div class="rar"><h5>${c?(j?'🥈 '+T('Second option','दूसरा विकल्प'):'🥇 '+T('First option','पहला विकल्प')):LV[x.lv][2]+' '+T('Work on this','इस पर काम करें')}: ${e(x.name)} <small>${x.pct}%</small></h5><p>${e(x.tip)}</p>${F.safe?'':x.info.map(info).join('')}${!F.safe&&x.info[0]?`<details><summary>${T('Common questions','अक्सर पूछे सवाल')}</summary>${x.info.flatMap(i=>i.q).slice(0,3).map(([q,z])=>`<p><b>${e(q)}</b><br>${e(z)}</p>`).join('')}</details>`:''}</div>`).join('')}
+   <h5>🗓️ ${T('Your 30-day plan','आपका 30 दिन का प्लान')}</h5><ol class="rpl">${F.plan.map(([w,d])=>`<li><b>${w}</b>${e(d)}</li>`).join('')}</ol>
+   <div class="rsg"><h5>👨‍👩‍👧 ${T('For parents','माता-पिता के लिए')}</h5><p>${e(F.home)}</p></div>
+   <p class="m rnt">${T('Amounts are rough estimates and vary by city, college and skill. Check the official notice before applying.','रक़म मोटा अनुमान है; शहर, कॉलेज और हुनर से बदलती है। फ़ॉर्म भरने से पहले आधिकारिक सूचना देखें।')}</p>`;
+}
 const tkLang=()=>`<div class="tkl"><button type="button" class="chip ${LANG==='hi'?'on':''}" data-lang="hi">हिंदी</button><button type="button" class="chip ${LANG==='en'?'on':''}" data-lang="en">English</button></div>`;
 function drawTake(){
   const B=$('#tkbox');if(!B||!TS)return;if(!ready)return;
@@ -992,11 +1007,12 @@ function drawTake(){
     B.innerHTML=tkLang()+`<h2 class="stq">${T('A little about you','थोड़ा अपने बारे में')}</h2><p class="m">${T('Optional, but your expert can help better.','ज़रूरी नहीं, पर इससे expert बेहतर मदद कर पाएँगे।')}</p><div class="form">${F('c',T('Class or work now','अभी कक्षा या काम'),T('For example: 12th PCM, BA 2nd year, shop job','जैसे: 12वीं PCM, BA 2nd year, दुकान में नौकरी'),60)}${F('m',T('Last marks or result','पिछले अंक या नतीजा'),T('For example: 72%','जैसे: 72%'),40)}${F('p',T('City and state','शहर और राज्य'),'',50)}${F('g',T('Your goal','आपका लक्ष्य'),'',80)}
      <div style="grid-column:1/-1"><label class="f" for="tk-w">${T('Your problem in your own words','अपनी समस्या अपने शब्दों में')}</label><textarea class="in" id="tk-w" maxlength="300">${esc(tk.f.w||'')}</textarea></div></div><button type="button" class="btn y" style="width:100%;margin-top:14px" data-tt="done">✅ ${T('See result','नतीजा देखें')}${tk.inv?' · '+T('send to expert','expert को भेजें'):''}</button>`;return}
   if(tk.step==='res'&&sv&&okAns(t,sv.a)){
-    const R=report(t,sv.a,sv.f||{},L),bad=R.sug.slice(0,3);
-    B.innerHTML=tkLang()+`${R.alert.length?`<div class="ral">🤝 <b>${T('You are not alone.','आप अकेले नहीं हैं।')}</b> ${esc(L(HELP))}</div>`:''}<div class="stres" style="--c:${t.k==='c'?'#4338ca':['#15803d','#b45309','#b91c1c'][level(R.all)]}"><small>${esc(L(t.t))}</small><h2>${esc(t.k==='c'?L(t.a[R.rank[0]][0]):L(LV[level(R.all)]))}</h2></div>
-     <p class="stread">${esc(R.gist[0])}</p>${ttBars(t,R)}<div class="panel sttip"><b>💡 ${T('Start with this','इससे शुरू करें')}</b>${bad.map(([x,y])=>`<div><b>${esc(x)}</b>: ${esc(y)}</div>`).join('')}</div>
+    const R=report(t,sv.a,sv.f||{},L),vf=sv.f||{},vb=[[T('Class / work','कक्षा / काम'),vf.c],[T('Marks','अंक'),vf.m],[T('Place','जगह'),vf.p],[T('Goal','लक्ष्य'),vf.g],[T('Date','तारीख़'),fmtD(sv.at)]].filter(x=>x[1]);
+    B.innerHTML=`<div class="noprint">${tkLang()}</div>${R.alert.length?`<div class="ral">🤝 <b>${T('You are not alone.','आप अकेले नहीं हैं।')}</b> ${esc(L(HELP))}</div>`:''}<div class="stres" style="--c:${t.k==='c'?'#4338ca':['#15803d','#b45309','#b91c1c'][level(R.all)]}"><small>${esc(L(t.t))}</small><h2>${esc(t.k==='c'?L(t.a[R.rank[0]][0]):L(LV[level(R.all)]))}</h2></div>
+     <p class="stread">${esc(R.gist[0])}</p>${ttBars(t,R)}<div class="panel rpt rpfull"><div class="rph"><b>${T('Pathora personal report','Pathora व्यक्तिगत रिपोर्ट')}</b><span>${vb.map(([k,v])=>`${k}: <b>${esc(v)}</b>`).join(' · ')}</span></div>${repFull(t,sv.a,vf,sv.at,sv.old)}<details><summary>${T('All my answers','मेरे सारे जवाब')} (${R.t.q.length})</summary><ol>${R.t.q.map((q,i)=>`<li>${esc(L(q[0]))}<br><b>→ ${esc(L(t.k==='c'?q[1][sv.a.charCodeAt(i)-97]:SCALE[+sv.a[i]]))}</b></li>`).join('')}</ol></details></div>
+     <button type="button" class="btn s o noprint" style="width:100%;margin:6px 0" data-print>🖨️ ${T('Save report as PDF / print','रिपोर्ट PDF में सेव / प्रिंट करें')}</button><div class="noprint">
      ${sv.sent?`<p class="stok">✅ ${T('Sent to your expert in chat','चैट में आपके expert को भेज दिया')}</p><a class="btn y" style="width:100%" href="#chat">💬 ${T('Back to chat','चैट पर वापस')}</a>`:stCanSend()?`<button type="button" class="btn y" style="width:100%;margin:6px 0" data-tt="sendres">📤 ${T('Send result to my expert','नतीजा मेरे expert को भेजें')}</button>`:`<p class="note">${T('Your result is saved on this phone. Start a chat with an expert and send it from here.','नतीजा इस phone में सेव है। Expert से chat शुरू करें और यहीं से भेजें।')}</p><a class="btn y" style="width:100%" href="#experts">💬 ${T('Talk to an expert','Expert से बात करें')}</a>`}
-     <div class="acts2" style="margin-top:10px"><button type="button" class="btn s o" data-tt="start">🔁 ${T('Take again','दोबारा दें')}</button></div>
+     <div class="acts2" style="margin-top:10px"><button type="button" class="btn s o" data-tt="start">🔁 ${T('Take again','दोबारा दें')}</button></div></div>
      <p class="note">${T('This is guidance, not a diagnosis or a final decision.','यह मार्गदर्शन है, बीमारी की जाँच या अंतिम फ़ैसला नहीं।')}</p>`;return}
   B.innerHTML=tkLang()+`<h2>${t.e} ${esc(L(t.t))}</h2><ul class="gul"><li>${N} ${T('questions, result at once','सवाल, तुरंत नतीजा')}</li><li>${T('There is no right or wrong answer. Choose what is true for you.','कोई जवाब सही या गलत नहीं। जो आपके लिए सच है, वही चुनें।')}</li><li>${tk.inv?T('Your expert will see your answers and result.','आपके जवाब और नतीजा आपके expert देखेंगे।'):T('Nobody sees the result until you send it.','जब तक आप न भेजें, नतीजा कोई नहीं देखता।')}</li></ul>
    <button type="button" class="btn y" style="width:100%;font-size:18px" data-tt="start">▶️ ${T('Start the test','टेस्ट शुरू करें')}</button>${sv?`<button type="button" class="btn s o" style="width:100%;margin-top:10px" data-tt="last">📊 ${T('See my last result','मेरा पिछला नतीजा देखें')}</button>`:''}`;
@@ -1006,7 +1022,7 @@ async function tkSend(id){
   const t=tById(id),v=tkSaved()[id];if(!t||!v||ttBusy)return;
   if(!stCanSend())return toast(T('Open a chat session to send the result to your expert','नतीजा expert को भेजने के लिए चैट सेशन चालू करें'),3500);
   const R=report(t,v.a,v.f||{},L);ttBusy=true;
-  try{await withTimeout(pushMsg(uid,'s',`📊 ${T('Test result','टेस्ट का नतीजा')}: ${L(t.t)}\n${R.gist[0]}\n${packForm(v.f||{})}`.trim().slice(0,950)+`\n[result:${id}:${v.a}]`));tkSave(id,{...v,sent:1});toast(T('Result sent to your expert ✓','नतीजा आपके expert को भेज दिया ✓'))}
+  try{await withTimeout(pushMsg(uid,'s',`📊 ${T('Test result','टेस्ट का नतीजा')}: ${L(t.t)}\n${R.gist[0]}\n${packForm(v.f||{})}`.trim().slice(0,950)+`\n[result:${id}:${enc(v.a)}]`));tkSave(id,{...v,sent:1});toast(T('Result sent to your expert ✓','नतीजा आपके expert को भेज दिया ✓'))}
   catch(e){toast(T('Could not send. Is your session open?','नहीं भेज सके। क्या आपका सेशन चालू है?'),3500)}finally{ttBusy=false;drawTake()}
 }
 function ttClick(v){
@@ -1019,7 +1035,7 @@ function ttClick(v){
   else if(a==='last')tk.step='res';
   else if(a==='back'){if(tk.i)tk.i--}
   else if(a==='o'){if(tk.wait)return;tk.a=tk.a.slice(0,tk.i)+x+tk.a.slice(tk.i+1);tk.wait=1;drawTake();const me=tk;setTimeout(()=>{me.wait=0;if(me!==tk)return;if(tk.i<t.q.length-1)tk.i++;else tk.step='f';drawTake();scrollTo(0,0)},180);return}
-  else if(a==='done'){tkForm();if(hasContact(packForm(tk.f)))return toast(noContactMsg());tkSave(tk.id,{a:tk.a,f:tk.f,at:Date.now(),sent:0});tk.step='res';drawTake();scrollTo(0,0);if(tk.inv&&stCanSend())tkSend(tk.id);return}
+  else if(a==='done'){tkForm();if(hasContact(packForm(tk.f)))return toast(noContactMsg());{const p=tkSaved()[tk.id];tkSave(tk.id,{a:tk.a,f:tk.f,at:Date.now(),sent:0,...(p?.a&&p.a!==tk.a?{old:p.a}:p?.old?{old:p.old}:{})})};tk.step='res';drawTake();scrollTo(0,0);if(tk.inv&&stCanSend())tkSend(tk.id);return}
   else if(a==='sendres')return tkSend(tk.id);
   drawTake();scrollTo(0,0);
 }

@@ -1,0 +1,205 @@
+# iti-trades
+L c | इलेक्ट्रीशियन=₹12-20 हज़ार, अपना काम ज़्यादा~Electrician=₹12-20 thousand, more on your own | वेल्डर (खाड़ी में)=₹35-60 हज़ार~Welder (Gulf)=₹35-60 thousand | फ़िटर (रेलवे)=₹19,900 मूल~Fitter (railway)=₹19,900 basic | COPA=₹10-18 हज़ार~COPA=₹10-18 thousand
+Q सरकारी भर्ती के लिए सबसे अच्छी ट्रेड?~Best trade for government jobs? | इलेक्ट्रीशियन और फ़िटर। रेलवे ALP, टेक्नीशियन, बिजली विभाग और PSU, चारों में माँग है।~Electrician and fitter: railway ALP, technician, power departments and PSUs all want them.
+Q लड़कियों के लिए?~For girls? | COPA, सिलाई, इलेक्ट्रॉनिक्स और ड्राफ़्ट्समैन। कई राज्यों में फ़ीस माफ़ और 30% सीटें अलग हैं।~COPA, sewing, electronics and draughtsman. Many states waive fees and reserve 30% seats.
+X NCVT मान्यता देखे बिना दाख़िला।~Joining without checking NCVT affiliation.
+# nios
+L p | मार्च-सितंबर=दाख़िला (ब्लॉक 1)~March-September=Admission (block 1) | अप्रैल-मई=मुख्य परीक्षा~April-May=Main exam | अक्टूबर-नवंबर=दूसरी परीक्षा~October-November=Second exam | ऑन डिमांड=तैयार हों तो बीच में भी~On demand=In between, when ready
+Q NIOS से NEET/JEE दे सकते हैं?~Can one take NEET/JEE after NIOS? | हाँ, ज़रूरी विषय और प्रैक्टिकल के साथ। नौकरी और कॉलेज में भी मान्य है।~Yes, with the needed subjects and practicals. It is valid for jobs and colleges too.
+Q राजस्थान में RSOS या NIOS?~RSOS or NIOS in Rajasthan? | दोनों मान्य। RSOS राज्य का है, हिंदी में और सस्ता, लड़कियों के लिए अक्सर फ़ीस माफ़।~Both are valid. RSOS is the state's, in Hindi and cheaper, often free for girls.
+X असाइनमेंट (TMA) और प्रैक्टिकल की तारीख़ चूकना।~Missing assignment (TMA) and practical dates.
+# science-arts
+L p | हफ़्ता 1=कमी विषय में है या पढ़ाई के तरीक़े में?~Week 1=Is it the subject or the method? | हफ़्ता 2=आर्ट्स की NCERT पढ़कर देखें~Week 2=Try the arts NCERT | हफ़्ता 3=दो लोगों से बात~Week 3=Talk to two people | हफ़्ता 4=फ़ैसला और स्कूल में आवेदन~Week 4=Decide and apply at school
+Q साल बर्बाद होगा?~Will a year be lost? | 11वीं के पहले 2-3 महीने में बदलें तो नहीं। 12वीं के बाद बदलने में भी कोई साल नहीं जाता।~Not if you change in the first 2-3 months of class 11. Changing after class 12 costs no year either.
+Q लोग कहेंगे साइंस नहीं हुई?~People will say they could not do science? | दो साल बाद लोग नतीजा देखेंगे, विषय नहीं। आर्ट्स में 85% साइंस के 50% से ज़्यादा दरवाज़े खोलता है।~In two years people see results, not subjects. 85% in arts opens more doors than 50% in science.
+X एक ख़राब टेस्ट के बाद उसी दिन बदलने का फ़ैसला।~Deciding to switch the day after one bad test.
+# humanities-subjects
+L n | UPSC, RAS=राजनीति, इतिहास, भूगोल~UPSC, RAS=Polity, history, geography | मनोविज्ञानी=मनोविज्ञान + अंग्रेज़ी~Psychologist=Psychology + English | डेटा, बैंक, MBA=अर्थशास्त्र + गणित~Data, banks, MBA=Economics + maths | मीडिया, भाषा=साहित्य + राजनीति~Media, languages=Literature + polity
+Q सबसे ज़्यादा अंक किसमें आते हैं?~Which subject scores highest? | भूगोल और मनोविज्ञान में, क्योंकि चित्र, नक़्शे और प्रैक्टिकल हैं। पर रुचि पहले देखें।~Geography and psychology, thanks to maps, diagrams and practicals. But put interest first.
+Q गणित रख सकते हैं?~Can maths be kept? | हाँ, कई स्कूल आर्ट्स में गणित देते हैं। इससे अर्थशास्त्र ऑनर्स, BCA और डेटा के रास्ते खुले रहते हैं।~Yes, many schools offer it with arts. It keeps Economics Honours, BCA and data open.
+X CUET में उसी विषय की ज़रूरत होगी, यह भूलकर विषय चुनना।~Forgetting that CUET will need the same subjects.
+# maths-bio
+L n | PCM=तकनीक, सेना, पायलट~PCM=Technology and defence doors | PCB=चिकित्सा, कृषि, लैब~PCB=Medicine, agriculture, labs | PCMB=रोज़ 1.5-2 घंटे ज़्यादा~PCMB=1.5-2 hours more daily | अतिरिक्त विषय=गणित 6वें विषय में~Extra subject=Maths as the sixth subject
+Q दोनों रखकर बाद में तय करें?~Keep both and decide later? | तभी, जब 10वीं में दोनों में 85%+ हों। अगस्त तक तय कर लें कि मुख्य कौन-सा है।~Only with 85%+ in both in class 10. Decide the main one by August.
+Q बायो के बाद गणित की ज़रूरत पड़े तो?~What if biology students need maths later? | NIOS से अतिरिक्त विषय में गणित दे सकते हैं। BCA और NDA (थल सेना) के रास्ते भी देखें।~Take maths as an extra subject through NIOS. Look at BCA and NDA (Army) too.
+X डॉक्टर या इंजीनियर, बस इन्हीं दो के नाम पर चुनाव।~Choosing only between "doctor" and "engineer".
+# low-marks
+L p | पहले 7 दिन=पुनर्मूल्यांकन का फ़ॉर्म~First 7 days=Re-evaluation form | 1-2 महीने=सप्लीमेंट्री परीक्षा~1-2 months=Supplementary exam | अगले साल=सुधार परीक्षा (इम्प्रूवमेंट)~Next year=Improvement exam | साथ में=ITI, डिप्लोमा, ओपन स्कूल~Alongside=ITI, diploma, open school
+Q 45% पर कॉलेज मिलेगा?~Will 45% get a college? | हाँ, BA/BCom और कई BCA में। CUET वाले विश्वविद्यालय में बोर्ड से ज़्यादा CUET का स्कोर चलता है।~Yes, BA/BCom and many BCAs. In CUET universities, the CUET score matters more than boards.
+Q नौकरी में ये अंक पूछे जाते हैं?~Do jobs ask for these marks? | SSC, पुलिस, रेलवे में सिर्फ़ पास। निजी कंपनी में दो साल के अनुभव के बाद कोई नहीं पूछता।~SSC, police and railways only need a pass. After two years' experience private firms do not ask.
+X मार्कशीट आते ही घर में ताने; बच्चा उस हफ़्ते सबसे कमज़ोर होता है।~Taunts at home on result day, when the child is weakest.
+# after-12-short
+L m | Tally + GST=₹5-15 हज़ार, 3-6 महीने~Tally + GST=₹5-15 thousand, 3-6 months | DMLT=₹40 हज़ार-1.5 लाख, 2 साल~DMLT=₹40 thousand-1.5 lakh, 2 years | डिजिटल मार्केटिंग=मुफ़्त से ₹40 हज़ार~Digital marketing=Free to ₹40 thousand | वीडियो एडिटिंग=₹5-30 हज़ार, 3 महीने~Video editing=₹5-30 thousand, 3 months
+Q कौन-सा सबसे पहले पैसा देता है?~Which earns first? | वीडियो एडिटिंग और Tally, 3-6 महीने में। पक्की लंबी नौकरी DMLT और D.Pharm से।~Video editing and Tally in 3-6 months. DMLT and D.Pharm give steadier long-term work.
+Q डिग्री छोड़ दें?~Skip the degree? | नहीं। BA/BCom प्राइवेट या IGNOU से साथ रखें; तीन साल बाद सरकारी फ़ॉर्म इसी से भरेंगे।~No. Keep BA/BCom privately or through IGNOU; government forms will need it in three years.
+X हर महीने नया कोर्स शुरू करना।~Starting a new course every month.
+# sanskrit-hindi
+L c | शिक्षक (TGT)=₹44,900 मूल~Teacher (TGT)=₹44,900 basic | अनुवादक (JHT)=₹35,400-44,900 मूल~Translator (JHT)=₹35,400-44,900 basic | राजभाषा अधिकारी, बैंक=₹48,480 मूल~Rajbhasha officer, bank=₹48,480 basic | सेना में धर्म गुरु (JCO)=₹35,400 मूल~Religious teacher (JCO)=₹35,400 basic
+Q संस्कृत लेने का फ़ायदा?~What is the benefit of Sanskrit? | शिक्षक भर्ती में मुक़ाबला कम, UPSC में छोटा वैकल्पिक, और राजस्थान में अलग संस्कृत शिक्षा विभाग की भर्ती।~Less competition in teacher recruitment, a compact UPSC optional, and a separate Sanskrit education department in Rajasthan.
+Q राजभाषा अधिकारी के लिए क्या चाहिए?~What does a Rajbhasha officer need? | MA हिंदी जिसमें ग्रेजुएशन में अंग्रेज़ी रही हो (या उलटा)। यह शर्त BA में ही ध्यान रखें।~An MA in Hindi with English at graduation (or the reverse). Plan for it during BA.
+X BA में अंग्रेज़ी विषय छोड़ देना।~Dropping English in BA.
+# home-science
+L c | आंगनवाड़ी सुपरवाइज़र=राजस्थान लेवल 7 के पास~Anganwadi supervisor=Near Rajasthan Level 7 | डाइटीशियन=₹15-30 हज़ार से~Dietitian=From ₹15-30 thousand | CDPO=अधिकारी, राज्य सेवा~CDPO=Officer, state service | अपना काम (बुटीक, बेकरी)=मौसम पर~Own work (boutique, bakery)=By season
+Q क्या यह सिर्फ़ लड़कियों का विषय है?~Is it only for girls? | नहीं। पोषण, वस्त्र और होटल में लड़के भी काम करते हैं।~No. Men work in nutrition, textiles and hospitality too.
+Q सरकारी नौकरी के लिए क्या जोड़ें?~What to add for a government job? | B.Ed या MSc पोषण। गृह विज्ञान की शिक्षक और सुपरवाइज़र भर्ती देखें।~B.Ed or MSc nutrition. Watch home science teacher and supervisor recruitment.
+X प्रैक्टिकल और इंटर्नशिप को हल्का लेना।~Taking practicals and internships lightly.
+# bba
+L c | BBA के बाद सेल्स, HR=₹2.5-5 लाख~Sales, HR after BBA=₹2.5-5 lakh | BCom के बाद अकाउंट्स=₹2-4 लाख~Accounts after BCom=₹2-4 lakh | IPM (IIM)=₹15 लाख+~IPM (IIM)=₹15 lakh+ | BBA + MBA=कॉलेज पर निर्भर~BBA + MBA=Depends on the college
+Q BBA के बाद MBA ज़रूरी है?~Is an MBA needed after BBA? | तेज़ बढ़त के लिए अक्सर हाँ। इसलिए BBA सस्ता रखें और पैसा अच्छे MBA के लिए बचाएँ।~Often, for faster growth. Keep the BBA cheap and save for a good MBA.
+Q सरकारी नौकरी में दोनों बराबर?~Equal for government jobs? | हाँ, SSC, बैंक और UPSC में कोई फ़र्क़ नहीं। CA की सोच हो तो BCom।~Yes, no difference in SSC, banks and UPSC. For CA, choose BCom.
+X ₹8-10 लाख का BBA लेना जिसका मीडियन पैकेज ₹3 लाख है।~Buying an ₹8-10 lakh BBA with a ₹3 lakh median.
+# agriculture-course
+L c | कृषि पर्यवेक्षक=राजस्थान लेवल 5, ₹20,800~Agriculture supervisor=Rajasthan Level 5, ₹20,800 | बैंक AFO=₹48,480 मूल~Bank AFO=₹48,480 basic | बीज-खाद कंपनी=₹3-6 लाख सालाना~Seed-fertiliser firm=₹3-6 lakh a year | ARS वैज्ञानिक=₹57,700 मूल~ARS scientist=₹57,700 basic
+Q राजस्थान में दाख़िला कैसे?~How is admission in Rajasthan? | JET Agriculture से जोबनेर, बीकानेर, उदयपुर, जोधपुर, कोटा के कृषि विश्वविद्यालय।~Through JET Agriculture to universities at Jobner, Bikaner, Udaipur, Jodhpur and Kota.
+Q निजी कॉलेज चलेगा?~Is a private college fine? | सिर्फ़ ICAR से मान्य। नहीं तो MSc और कुछ भर्ती में दिक़्क़त आती है।~Only if ICAR-accredited; otherwise MSc and some recruitments become a problem.
+X बिना ICAR मान्यता के BSc Ag करना।~Doing BSc Ag without ICAR accreditation.
+# open-university
+L m | IGNOU BA/BCom=₹4-5 हज़ार सालाना~IGNOU BA/BCom=₹4-5 thousand a year | VMOU (राजस्थान)=₹3-6 हज़ार~VMOU (Rajasthan)=₹3-6 thousand | ऑनलाइन डिग्री (निजी)=₹30-80 हज़ार~Online degree (private)=₹30-80 thousand | पूरा करने का समय=3 से 6 साल~Time to finish=3 to 6 years
+Q सरकारी नौकरी में चलेगी?~Is it valid for government jobs? | हाँ, UGC-DEB मान्य हो तो रेगुलर के बराबर। UPSC, SSC, बैंक सब में।~Yes, if UGC-DEB approved, it equals a regular degree for UPSC, SSC and banks.
+Q दो डिग्री साथ?~Two degrees together? | UGC अब अनुमति देता है: एक रेगुलर और एक दूरस्थ, समय न टकराए तो।~UGC now allows it: one regular and one distance, if timings do not clash.
+X BTech, MBBS, नर्सिंग या LLB दूर से करने का विज्ञापन मानना।~Believing adverts for distance BTech, MBBS, nursing or LLB.
+# scholarship
+L m | पोस्ट मैट्रिक=फ़ीस + ₹2,500-13,500 भत्ता~Post-matric=Fees + ₹2,500-13,500 allowance | सेंट्रल सेक्टर=₹12,000 सालाना~Central sector=₹12,000 a year | INSPIRE=₹80,000 सालाना~INSPIRE=₹80,000 a year | प्रगति (लड़कियाँ)=₹50,000 सालाना~Pragati (girls)=₹50,000 a year
+Q एक साथ दो छात्रवृत्ति ले सकते हैं?~Can we take two scholarships? | सरकारी में आम तौर पर एक ही। निजी (जैसे कंपनी की) साथ में मिल सकती है, शर्त पढ़ें।~Usually only one government scholarship. A private one may be combined; read the terms.
+Q पैसा नहीं आया?~The money has not come? | आधार-बैंक सीडिंग (DBT) जाँचें, फिर कॉलेज के नोडल अधिकारी से "verified" स्थिति पूछें।~Check Aadhaar-bank seeding (DBT), then ask the college nodal officer for the "verified" status.
+X कॉलेज के सत्यापन का इंतज़ार करते-करते आख़िरी तारीख़ निकल जाना।~Letting the last date pass while waiting for college verification.
+# education-loan
+L m | ब्याज (सरकारी बैंक)=8.5-11%~Interest (public bank)=8.5-11% | छूट का समय=कोर्स + 1 साल~Moratorium=Course + 1 year | ₹10 लाख, 10 साल=लगभग ₹13,200 किस्त~₹10 lakh, 10 years=About ₹13,200 EMI | टैक्स में छूट=ब्याज पर, धारा 80E~Tax benefit=On interest, section 80E
+Q कितना लोन सुरक्षित है?~How much loan is safe? | कॉलेज का मीडियन सालाना पैकेज जितना, उससे ज़्यादा नहीं। तब किस्त वेतन के चौथाई के अंदर रहती है।~No more than the college's median yearly package. The EMI then stays within a quarter of the salary.
+Q PM विद्यालक्ष्मी क्या है?~What is PM Vidyalaxmi? | चुने हुए अच्छे संस्थानों के लिए बिना गारंटी लोन, और ₹8 लाख तक की पारिवारिक आय पर 3% ब्याज में छूट।~Collateral-free loans for selected good institutions, with 3% interest relief for family income up to ₹8 lakh.
+X छूट के समय में ब्याज न भरना, जिससे लोन चुपचाप बढ़ता है।~Not paying interest during the moratorium, so the loan quietly grows.
+# tally-accounts
+L c | ट्रेनी=₹8-12 हज़ार महीना~Trainee=₹8-12 thousand a month | अकाउंटेंट, 2 साल=₹15-25 हज़ार~Accountant, 2 years=₹15-25 thousand | सीनियर + GST=₹25-45 हज़ार~Senior + GST=₹25-45 thousand | 15 दुकानों का हिसाब=₹30 हज़ार+ अपना काम~Books of 15 shops=₹30 thousand+ on your own
+Q सर्टिफ़िकेट या काम?~Certificate or practice? | काम। एक CA या दुकान के यहाँ तीन महीने असली बिल चढ़ाना किसी भी सर्टिफ़िकेट से बड़ा है।~Practice. Three months of entering real bills with a CA or shop beats any certificate.
+Q AI से यह काम जाएगा?~Will AI take this work? | बिल चढ़ाना घटेगा; GST मिलान, नोटिस का जवाब और सलाह बढ़ेगी। वही सीखें।~Data entry will shrink; GST reconciliation, replying to notices and advice will grow. Learn those.
+X GST रिटर्न की तारीख़ चूककर ग्राहक पर जुर्माना लगवाना।~Missing GST dates and causing a client's penalty.
+# computer-course
+L m | RS-CIT=लगभग ₹4-5 हज़ार, 3 महीने~RS-CIT=About ₹4-5 thousand, 3 months | CCC=₹590 परीक्षा फ़ीस, ख़ुद पढ़ें~CCC=₹590 exam fee, self-study | O लेवल=1 साल, सरकारी मान्य~O Level=1 year, valid for government | PGDCA=1 साल, ग्रेजुएशन के बाद~PGDCA=1 year, after graduation
+Q राजस्थान की भर्ती में कौन-सा चलेगा?~Which one works in Rajasthan? | RS-CIT लगभग हर जगह; साथ में O लेवल, COPA, BCA या 12वीं में कंप्यूटर विषय भी मान्य हैं।~RS-CIT almost everywhere; O Level, COPA, BCA or class 12 computer science also count.
+Q निजी नौकरी के लिए?~For private jobs? | सर्टिफ़िकेट से ज़्यादा Excel। VLOOKUP, पिवट टेबल और साफ़ रिपोर्ट सीखें।~Excel over certificates. Learn VLOOKUP, pivot tables and clean reports.
+X किसी गली के सेंटर का बिना मान्यता वाला "डिप्लोमा" लेना।~Taking an unrecognised "diploma" from a street-corner centre.
+# study-abroad
+L m | जर्मनी (सरकारी)=फ़ीस लगभग शून्य, रहना ₹11-12 लाख सालाना~Germany (public)=Almost no fee, living ₹11-12 lakh a year | UK, 1 साल MSc=₹25-40 लाख~UK, 1-year MSc=₹25-40 lakh | कनाडा=₹20-35 लाख सालाना~Canada=₹20-35 lakh a year | USA=₹35-60 लाख सालाना~USA=₹35-60 lakh a year
+Q 12वीं के बाद या ग्रेजुएशन के बाद?~After class 12 or graduation? | मध्यम परिवार के लिए ग्रेजुएशन के बाद MS/MSc: कम साल, छात्रवृत्ति और नौकरी का बेहतर मौक़ा।~For a middle-income family, after graduation: fewer years, scholarships and better job chances.
+Q एजेंट पर भरोसा करें?~Can we trust agents? | एजेंट कॉलेज से कमीशन लेता है। ख़ुद कॉलेज की वेबसाइट से आवेदन करें और वीज़ा के नियम दूतावास की साइट पर पढ़ें।~Agents earn commission from colleges. Apply on the college site and read visa rules on the embassy's site.
+X पढ़ाई के नाम पर पार्ट-टाइम कमाई के भरोसे लोन लेना।~Taking a loan counting on part-time earnings.
+# mca-msc
+L c | MCA (NIT)=₹8-15 लाख~MCA (NIT)=₹8-15 lakh | MCA (राज्य)=₹3-7 लाख~MCA (state)=₹3-7 lakh | MSc IT / CS=₹3-6 लाख~MSc IT / CS=₹3-6 lakh | पढ़ाना (NET)=₹57,700 मूल~Teaching (NET)=₹57,700 basic
+Q कंपनियाँ किसे ज़्यादा लेती हैं?~Whom do companies prefer? | MCA को, क्योंकि कैंपस में BTech के साथ बैठने का मौक़ा मिलता है। MSc रिसर्च और पढ़ाने के लिए अच्छा है।~MCA, as it often sits with BTech in campus hiring. MSc suits research and teaching.
+Q बिना कंप्यूटर पृष्ठभूमि के MCA?~MCA without a computer background? | हो सकता है, गणित हो तो। पहले तीन महीने ब्रिज कोर्स और एक भाषा पर लगाएँ।~Possible with maths. Spend the first three months on the bridge course and one language.
+X दो साल में एक भी असली प्रोजेक्ट न बनाना।~Building no real project in two years.
+# clat
+L n | शीर्ष 3 NLU, सामान्य=रैंक लगभग 1-250~Top 3 NLUs, general=Ranks about 1-250 | सभी NLU=रैंक 2,500-3,000 तक~All NLUs=Up to ranks 2,500-3,000 | फ़ीस=₹2-3.5 लाख सालाना~Fee=₹2-3.5 lakh a year | राजस्थान=NLU जोधपुर~Rajasthan=NLU Jodhpur
+Q हिंदी माध्यम वाला दे सकता है?~Can a Hindi-medium student take it? | पेपर अंग्रेज़ी में है। एक साल रोज़ संपादकीय पढ़ें; नहीं तो DU, BHU और राज्य के लॉ कॉलेज अच्छे विकल्प हैं।~The paper is in English. Read editorials daily for a year; otherwise DU, BHU and state law colleges are good options.
+Q तैयारी कब से?~When to begin? | 11वीं के अंत से। 10-12 महीने और 40 मॉक काफ़ी हैं।~From the end of class 11. 10-12 months and 40 mocks are enough.
+X क़ानून रटना; पेपर में नियम दिया होता है, बस लागू करना है।~Memorising laws; the paper gives the rule, you only apply it.
+# cat-exam
+L n | 99+ पर्सेंटाइल=शीर्ष IIM की उम्मीद~99+ percentile=Hope of top IIMs | 95-98=नए IIM, IIT के MBA~95-98=Newer IIMs, IIT MBAs | 85-94=अच्छे निजी कॉलेज~85-94=Good private colleges | 99 के लिए=लगभग 50-55% अंक~For 99=About 50-55% of marks
+Q इंजीनियर को ही फ़ायदा?~Do only engineers benefit? | गणित में थोड़ा, पर IIM गैर-इंजीनियर और लड़कियों को अतिरिक्त अंक देते हैं।~A little in maths, but IIMs give extra points to non-engineers and women.
+Q नौकरी के साथ?~Along with a job? | हाँ, 7-8 महीने, रोज़ 2 घंटे और रविवार को मॉक। रोज़ एक लेख पढ़ना मत छोड़ें।~Yes, 7-8 months, 2 hours daily and a Sunday mock. Never skip one article a day.
+X 10वीं, 12वीं और ग्रेजुएशन के अंक कितने गिने जाते हैं, यह न जानना।~Not knowing how much past marks count.
+# college-backlog
+L p | हफ़्ता 1=हर बैक पेपर, उसकी तारीख़ और फ़ीस लिखें~Week 1=List each backlog, its date and fee | हफ़्ता 2-6=दो सबसे आसान पेपर~Weeks 2-6=The two easiest papers | हफ़्ता 7-12=एक कठिन पेपर, 5 साल के सवाल~Weeks 7-12=One hard paper, 5 years of questions | हर हफ़्ते=सीनियर या शिक्षक से एक मुलाक़ात~Weekly=One meeting with a senior or teacher
+Q कंपनी बैकलॉग पूछती है?~Do companies ask about backlogs? | कई पूछती हैं कि अभी कोई चालू बैकलॉग है या नहीं। साफ़ हो चुके हों तो ज़्यादातर जगह दिक़्क़त नहीं।~Many ask about active backlogs. Cleared ones are rarely a problem.
+Q घर पर बताएँ या छिपाएँ?~Tell the family or hide it? | बताएँ, पर योजना के साथ: "ये तीन पेपर हैं, इस तारीख़ तक साफ़ करूँगा।"~Tell them, with a plan: "These three papers, cleared by this date."
+X विश्वविद्यालय की अधिकतम अवधि (N+2) पूछे बिना रुकना।~Waiting without asking the maximum duration (N+2).
+# internship
+L m | PM इंटर्नशिप=₹5,000 महीना से, 12 महीने~PM Internship=From ₹5,000 a month, 12 months | IT / डिज़ाइन=₹5-25 हज़ार~IT / design=₹5-25 thousand | NGO, मीडिया=₹0-10 हज़ार~NGO, media=₹0-10 thousand | आवेदन से जवाब=लगभग 5-10%~Replies to applications=About 5-10%
+Q मुफ़्त वाली करें?~Should we take an unpaid one? | एक-दो महीने, अगर सच में काम सिखाए। तीन महीने से ज़्यादा मुफ़्त काम न करें।~One or two months if it truly teaches. Do not work free beyond three.
+Q छोटे शहर में कहाँ मिले?~Where in a small town? | CA दफ़्तर, अख़बार, अस्पताल, सरकारी दफ़्तर और स्थानीय दुकान की ऑनलाइन बिक्री। या घर से ऑनलाइन।~CA offices, newspapers, hospitals, government offices, a shop's online sales, or remote work.
+X इंटर्नशिप "सर्टिफ़िकेट" ख़रीदना।~Buying an internship "certificate".
+# apprenticeship
+L m | 10वीं-12वीं पास=₹6,000-8,000 के आसपास~Class 10-12 pass=Around ₹6,000-8,000 | ITI=₹8,000-10,000~ITI=₹8,000-10,000 | डिप्लोमा=₹10,900 तक~Diploma=Up to ₹10,900 | ग्रेजुएट=₹12,300 तक~Graduate=Up to ₹12,300
+Q इसके बाद नौकरी पक्की?~Is a job certain after it? | कंपनी पर निर्भर है। पर रेलवे और PSU की भर्ती में अप्रेंटिस वालों को छूट या अलग सीटें मिलती हैं।~It depends on the company, but railways and PSUs give apprentices relaxation or separate seats.
+Q कहाँ पंजीकरण करें?~Where to register? | ITI और फ़्रेशर apprenticeshipindia.gov.in पर, डिप्लोमा और डिग्री nats.education.gov.in पर।~ITI and freshers on apprenticeshipindia.gov.in; diploma and degree on nats.education.gov.in.
+X अनुबंध पोर्टल पर दर्ज कराए बिना काम शुरू करना।~Starting work before the contract is registered on the portal.
+# doctor
+L c | MBBS इंटर्न=₹14-35 हज़ार महीना (राज्य पर)~MBBS intern=₹14-35 thousand a month (by state) | सरकारी मेडिकल ऑफ़िसर=₹56,100 मूल~Government medical officer=₹56,100 basic | MD/MS रेज़िडेंट=₹70 हज़ार-1.2 लाख~MD/MS resident=₹70 thousand-1.2 lakh | विशेषज्ञ=₹1.5-4 लाख+~Specialist=₹1.5-4 lakh+
+Q पक्की कमाई कितनी उम्र में?~By what age is income stable? | MBBS से 24-25 में शुरू, विशेषज्ञ बनकर 29-31 में। घर इतने साल के लिए तैयार रहे।~It begins at 24-25 after MBBS and settles at 29-31 as a specialist. The family must plan for that.
+Q लड़की के लिए बहुत लंबा नहीं है?~Is it too long for a girl? | पढ़ाई और शादी साथ चल सकती है; आज MBBS में आधी से ज़्यादा लड़कियाँ हैं।~Study and marriage can go together; over half of MBBS students today are women.
+X सिर्फ़ इज़्ज़त के लिए डॉक्टर बनना, ख़ून और रात की ड्यूटी देखे बिना।~Choosing medicine for status without seeing night duty and wards.
+# nurse
+L c | निजी अस्पताल=₹12-25 हज़ार~Private hospital=₹12-25 thousand | राजस्थान नर्सिंग ऑफ़िसर=लेवल 11, ₹37,800~Rajasthan nursing officer=Level 11, ₹37,800 | AIIMS / केंद्र=₹44,900 मूल~AIIMS / central=₹44,900 basic | विदेश (खाड़ी, जर्मनी)=₹60 हज़ार-2.5 लाख~Abroad (Gulf, Germany)=₹60 thousand-2.5 lakh
+Q GNM या BSc नर्सिंग?~GNM or BSc Nursing? | हो सके तो BSc: बिना अनुभव NORCET, आगे MSc और विदेश। GNM वाले बाद में पोस्ट बेसिक कर सकते हैं।~BSc if possible: NORCET without experience, then MSc and abroad. GNMs can do Post Basic later.
+Q लड़के नर्सिंग कर सकते हैं?~Can boys do nursing? | हाँ, ICU, ऑपरेशन थिएटर और सेना में माँग है। AIIMS में 20% सीटें पुरुषों की हैं।~Yes, they are needed in ICUs, theatres and the forces. AIIMS keeps 20% seats for men.
+X INC और राज्य परिषद की सूची देखे बिना दाख़िला।~Joining without checking the INC and state council lists.
+# physio
+L c | शुरुआत=₹12-22 हज़ार~Start=₹12-22 thousand | 3-5 साल=₹25-45 हज़ार~3-5 years=₹25-45 thousand | घर जाकर इलाज=₹300-800 एक बार~Home visits=₹300-800 each | अपना क्लिनिक=₹3-8 लाख में शुरू~Own clinic=Starts with ₹3-8 lakh
+Q "डॉ." लिख सकते हैं?~Can they write "Dr"? | इस पर नियम और विवाद बदलते रहे हैं। पहचान के लिए "PT" लिखें और परिषद का पंजीकरण रखें।~Rules on this keep changing. Use "PT" and keep your council registration.
+Q MPT करना चाहिए?~Is MPT needed? | खेल, न्यूरो या अस्पताल में आगे बढ़ना हो तो हाँ। पहले एक-दो साल काम करके शाखा चुनें।~Yes for sports, neuro or hospital growth. Work a year or two before choosing the branch.
+X शुरुआती कम वेतन देखकर एक साल में क्षेत्र छोड़ना।~Leaving within a year because of low starting pay.
+# lab-tech
+L c | निजी लैब=₹10-18 हज़ार~Private lab=₹10-18 thousand | रेडियोलॉजी / CT-MRI=₹18-35 हज़ार~Radiology / CT-MRI=₹18-35 thousand | सरकारी (राजस्थान)=लेवल 8, ₹26,300~Government (Rajasthan)=Level 8, ₹26,300 | AIIMS, रेलवे=₹35,400 मूल~AIIMS, railways=₹35,400 basic
+Q कौन-सी शाखा में माँग सबसे ज़्यादा?~Which branch is most in demand? | रेडियोलॉजी, डायलिसिस और ऑपरेशन थिएटर। लैब में लोग ज़्यादा हैं पर जगहें भी ज़्यादा हैं।~Radiology, dialysis and OT. Labs have more people but also more openings.
+Q डिप्लोमा या डिग्री?~Diploma or degree? | जल्दी नौकरी के लिए डिप्लोमा; विदेश और सरकारी ऊँचे पद के लिए BSc।~A diploma for a quick job; BSc for abroad and higher government posts.
+X राजस्थान पैरामेडिकल काउंसिल में पंजीकरण न होने वाला कोर्स।~A course that cannot be registered with the Rajasthan Paramedical Council.
+# vet
+L c | पशु चिकित्सा अधिकारी=₹56,100 मूल~Veterinary officer=₹56,100 basic | निजी प्रैक्टिस (शहर)=₹40 हज़ार-1.5 लाख~Private practice (city)=₹40 thousand-1.5 lakh | डेयरी, दवा कंपनी=₹35-60 हज़ार~Dairy, pharma=₹35-60 thousand | LSA (डिप्लोमा)=पशुधन सहायक~LSA (diploma)=Livestock assistant
+Q राजस्थान में दाख़िला?~Admission in Rajasthan? | RAJUVAS की RPVT / NEET आधारित काउंसलिंग से, बीकानेर, जयपुर और नवानिया में।~Through RAJUVAS counselling (RPVT / NEET), at Bikaner, Jaipur and Navania.
+Q कुत्ते-बिल्ली या गाय-भैंस?~Pets or cattle? | शहर में पालतू पशुओं से कमाई ज़्यादा, गाँव में सरकारी नौकरी और डेयरी से स्थिरता।~Pets pay more in cities; government jobs and dairy give stability in villages.
+X दो साल के पशुधन सहायक डिप्लोमा को डॉक्टर की डिग्री समझना।~Confusing the two-year livestock diploma with the doctor's degree.
+# pharmacist
+L c | दवा की दुकान पर=₹12-20 हज़ार~At a chemist=₹12-20 thousand | अपनी दुकान=₹4-10 लाख लगाकर~Own shop=₹4-10 lakh invested | कंपनी (B.Pharm)=₹18-30 हज़ार~Company (B.Pharm)=₹18-30 thousand | सरकारी फ़ार्मासिस्ट=राजस्थान लेवल 10, ₹33,800~Government pharmacist=Rajasthan Level 10, ₹33,800
+Q लाइसेंस किराए पर देना ठीक है?~Is renting out a licence fine? | नहीं, यह ग़ैरक़ानूनी है और पंजीकरण रद्द हो सकता है।~No, it is illegal and can cancel your registration.
+Q D.Pharm के बाद एक और परीक्षा?~Another exam after D.Pharm? | हाँ, नए नियम में पंजीकरण के लिए एग्ज़िट परीक्षा (DPEE) है। कॉलेज से इसकी तैयारी पूछें।~Yes, new rules bring an exit exam (DPEE) for registration. Ask the college how it prepares students.
+X PCI की मान्यता वाले साल न जाँचना।~Not checking which years the PCI approval covers.
+# bpharm-vs-nursing
+L c | BSc नर्सिंग=₹15-25 हज़ार, सरकारी ₹44,900 मूल~BSc Nursing=₹15-25 thousand; ₹44,900 basic in government | B.Pharm=₹18-30 हज़ार~B.Pharm=₹18-30 thousand | रेडियोलॉजी=₹18-35 हज़ार~Radiology=₹18-35 thousand | BOptom=₹15-30 हज़ार, या अपनी दुकान~BOptom=₹15-30 thousand, or own shop
+Q सबसे ज़्यादा सरकारी पद किसमें?~Which has the most government posts? | नर्सिंग में, बहुत आगे। फिर लैब और फ़ार्मासिस्ट।~Nursing, by far. Then lab and pharmacist.
+Q मरीज़ों से दूर रहना हो तो?~What if one prefers not to handle patients? | B.Pharm या लैब: कंपनी, क्वालिटी और रिसर्च का काम।~B.Pharm or lab: company, quality and research work.
+X 12वीं में 45-50% PCB की शर्त न देखना।~Not checking the 45-50% PCB condition.
+# mbbs-abroad
+L m | कुल ख़र्च (6 साल)=₹25-50 लाख~Total cost (6 years)=₹25-50 lakh | FMGE पास प्रतिशत=अक्सर 20-30% के आसपास~FMGE pass rate=Often around 20-30% | लौटकर=परीक्षा + 1 साल इंटर्नशिप~On return=Exam + 1 year internship | भारत में निजी=₹70 लाख-1.2 करोड़~Private in India=₹70 lakh-1.2 crore
+Q किसे जाना चाहिए?~Who should go? | जिसका NEET पास हो, जो ख़ुद पढ़ सके और जिसके घर पर ₹10 लाख का अतिरिक्त सहारा हो। भीड़ देखकर नहीं।~One who has qualified NEET, can study alone and has ₹10 lakh of spare support. Not because others go.
+Q कौन-सा देश?~Which country? | देश नहीं, कॉलेज देखें: FMGE में उसका पिछला नतीजा, अंग्रेज़ी में पढ़ाई और 54 महीने की पढ़ाई।~Look at the college, not the country: its FMGE record, English teaching and 54 months of study.
+X एजेंट के "पास कराने की गारंटी" पर एडवांस देना।~Paying an advance on an agent's "pass guarantee".
+# dentist
+L c | क्लिनिक में सहायक=₹15-25 हज़ार~Associate at a clinic=₹15-25 thousand | अपना क्लिनिक=₹8-20 लाख लगाकर~Own clinic=₹8-20 lakh invested | सरकारी डेंटल सर्जन=₹56,100 मूल~Government dental surgeon=₹56,100 basic | MDS के बाद=₹50 हज़ार-1.5 लाख~After MDS=₹50 thousand-1.5 lakh
+Q BDS में भीड़ है?~Is BDS overcrowded? | बड़े शहरों में हाँ, क़स्बों में नहीं। कोटपूतली जैसे क़स्बे में अच्छा क्लिनिक 3-4 साल में जम जाता है।~In big cities, yes; not in small towns, where a good clinic settles in 3-4 years.
+Q MDS ज़रूरी है?~Is MDS necessary? | क्लिनिक के लिए नहीं। दाँत सीधे करना या सर्जरी करनी हो तो हाँ।~Not for a clinic. For orthodontics or surgery, yes.
+X निजी BDS पर ₹25 लाख लगाकर ₹20 हज़ार की नौकरी से चुकाने की योजना।~Spending ₹25 lakh on private BDS and hoping to repay from a ₹20 thousand job.
+# ayurveda
+L c | निजी अस्पताल=₹18-35 हज़ार~Private hospital=₹18-35 thousand | सरकारी आयुष अधिकारी=₹56,100 मूल (राज्य पर)~Government AYUSH officer=₹56,100 basic (by state) | CHO (NHM)=₹25-40 हज़ार~CHO (NHM)=₹25-40 thousand | MD के बाद पढ़ाना=₹57,700 मूल~Teaching after MD=₹57,700 basic
+Q एलोपैथी लिख सकते हैं?~Can they prescribe allopathy? | राज्य के नियम पर निर्भर और अदालत में विवादित। अपनी पद्धति में मज़बूत बनना ही सुरक्षित रास्ता है।~It depends on state rules and is disputed in court. Being strong in your own system is the safe path.
+Q BAMS या BHMS?~BAMS or BHMS? | सरकारी पद और पंचकर्म के कारण BAMS के मौक़े ज़्यादा हैं। BHMS में अपना क्लिनिक कम ख़र्च में।~BAMS has more openings through government posts and panchakarma. BHMS allows a low-cost clinic.
+X NCISM की मान्यता और हर साल की सीट मंज़ूरी न देखना।~Not checking NCISM approval and yearly seat permission.
+# nutritionist
+L c | अस्पताल=₹15-30 हज़ार~Hospital=₹15-30 thousand | जिम, ऐप=₹20-40 हज़ार~Gym, app=₹20-40 thousand | ऑनलाइन ग्राहक=₹1,000-5,000 महीना प्रति व्यक्ति~Online clients=₹1,000-5,000 a month each | सरकारी (पोषण अभियान)=₹20-45 हज़ार~Government (Poshan)=₹20-45 thousand
+Q छोटे कोर्स से डाइटीशियन बन सकते हैं?~Can a short course make a dietitian? | जानकार बन सकते हैं, अस्पताल का डाइटीशियन नहीं। उसके लिए BSc, इंटर्नशिप और RD।~You can gain knowledge, but a hospital dietitian needs BSc, internship and RD.
+Q साइंस नहीं थी तो?~What if there was no science? | गृह विज्ञान से BSc/BA का रास्ता देखें; RD के लिए शर्तें पहले पढ़ें।~See the home science route to BSc/BA; read the RD conditions first.
+X बीमार व्यक्ति को बिना डॉक्टर से पूछे डाइट देना।~Giving a diet to a sick person without the doctor.
+# neet-biology
+L p | राउंड 1-2=NCERT समझकर, चित्र बनाकर~Rounds 1-2=NCERT with understanding and diagrams | राउंड 3=हर अध्याय पर 100 सवाल~Round 3=100 questions per chapter | राउंड 4=सिर्फ़ ग़लत हुई लाइनें~Round 4=Only the lines you got wrong | राउंड 5=90 सवाल 45 मिनट में~Round 5=90 questions in 45 minutes
+Q 300 से 340 कैसे?~How to go from 300 to 340? | NCERT के उदाहरण, सारणी, चित्र के नीचे की लाइन और सारांश। यहीं से 8-10 सवाल छूटते हैं।~NCERT examples, tables, captions and summaries; 8-10 questions are lost there.
+Q कौन-से अध्याय भारी हैं?~Which chapters weigh most? | आनुवंशिकी, मानव शरीर क्रिया, पारिस्थितिकी और कोशिका। मिलाकर आधे से ज़्यादा।~Genetics, human physiology, ecology and cell. Together, over half.
+X तीन गाइड पढ़ना और NCERT की लाइन भूल जाना।~Reading three guides and forgetting the NCERT line.
+# neet-physics
+L p | महीना 1=गणित के औज़ार, इकाई, गति~Month 1=Maths tools, units, motion | महीना 2-3=आधुनिक भौतिकी, विद्युत धारा, ऊष्मा~Months 2-3=Modern physics, current, heat | महीना 4-5=यांत्रिकी, स्थिर विद्युत, प्रकाश~Months 4-5=Mechanics, electrostatics, optics | महीना 6=पिछले 15 साल के सवाल~Month 6=15 years of past questions
+Q लक्ष्य कितना रखें?~What target is right? | 180 में 100-120। 30 सही और 5 से कम ग़लत। यही सरकारी सीट और न मिलने का फ़र्क़ है।~100-120 of 180: 30 right and under 5 wrong. That is the gap between a seat and none.
+Q सूत्र याद नहीं रहते?~Formulas do not stick? | हर अध्याय का एक पन्ना, रोज़ सुबह 10 मिनट। हर सूत्र पर एक सवाल हल करें।~One page per chapter, 10 minutes each morning, with one solved question per formula.
+X हल देखकर समझ लेना और ख़ुद न करना।~Understanding a solution by reading instead of solving.
+# jee-maths
+L p | पहले=कैलकुलस, निर्देशांक ज्यामिति~First=Calculus, coordinate geometry | फिर=सदिश, 3D, मैट्रिक्स (आसान अंक)~Then=Vectors, 3D, matrices (easy marks) | बीच में=बीजगणित, प्रायिकता~Middle=Algebra, probability | आख़िर में=30 पुराने शिफ़्ट पेपर~Last=30 past shift papers
+Q समय ज़्यादा लगता है?~Taking too much time? | पहले 60 सेकंड में सोचें: तरीक़ा सूझा तो करें, नहीं तो आगे। 25 में 15 सही भी 95+ पर्सेंटाइल दे सकते हैं।~Give 60 seconds: go if you see a method, else move on. Even 15 right out of 25 can give 95+ percentile.
+Q Advanced के लिए अलग क्या?~What is different for Advanced? | एक सवाल में दो-तीन अध्याय मिलते हैं। हर हफ़्ते 10 कठिन सवाल बिना हल देखे।~Questions mix two or three chapters. Do 10 hard ones a week without looking at solutions.
+X 11वीं के अध्याय भूल जाना; वे लगभग 45% हैं।~Forgetting class 11 chapters, which make up about 45%.
+# state-eng-exam
+L m | BITS पिलानी=फ़ीस ₹5.5-6 लाख सालाना~BITS Pilani=Fee ₹5.5-6 lakh a year | VIT=₹2-5 लाख सालाना (रैंक पर)~VIT=₹2-5 lakh a year (by rank) | राज्य के सरकारी=₹30 हज़ार-1.2 लाख~State government=₹30 thousand-1.2 lakh | फ़ॉर्म फ़ीस=₹1,000-3,500 हर एक~Form fee=₹1,000-3,500 each
+Q कितनी परीक्षाएँ दें?~How many exams should one take? | JEE Main, अपना राज्य, और दो निजी। इससे ज़्यादा में फ़ीस और थकान बढ़ती है।~JEE Main, your state and two private ones. More only adds fees and fatigue.
+Q राजस्थान में अलग परीक्षा है?~Does Rajasthan have its own exam? | नहीं, REAP में JEE Main का स्कोर और 12वीं के अंक चलते हैं।~No, REAP uses JEE Main scores and class 12 marks.
+X बिट्सैट में अंग्रेज़ी और लॉजिकल रीज़निंग को भूलना।~Forgetting English and logical reasoning in BITSAT.
+# civil-eng
+L c | साइट इंजीनियर=₹15-25 हज़ार~Site engineer=₹15-25 thousand | JEN (राजस्थान)=लेवल 10, ₹33,800~JEN (Rajasthan)=Level 10, ₹33,800 | AEN (RPSC)=लेवल 14, ₹56,100~AEN (RPSC)=Level 14, ₹56,100 | ठेकेदारी=पंजीकरण + पूँजी~Contracting=Registration + capital
+Q निजी नौकरी में वेतन कम क्यों?~Why is private pay low? | साइट पर लोग ज़्यादा हैं। AutoCAD, Revit, STAAD और क्वांटिटी सर्वे सीखने से दो साल में वेतन दोगुना हो सकता है।~There are many site hands. AutoCAD, Revit, STAAD and quantity surveying can double pay in two years.
+Q सरकारी नौकरी के लिए सबसे अच्छी ब्रांच?~The best branch for government jobs? | पदों की संख्या में हाँ: PWD, सिंचाई, जलदाय, रेलवे, SSC JE।~By number of posts, yes: PWD, irrigation, water supply, railways, SSC JE.
+X साइट पर एक दिन बिताए बिना यह ब्रांच लेना।~Choosing the branch without spending a day on site.
+# mechanical-eng
+L c | प्रोडक्शन ट्रेनी=₹15-25 हज़ार~Production trainee=₹15-25 thousand | डिज़ाइन (CAD/CAE)=₹3-7 लाख सालाना~Design (CAD/CAE)=₹3-7 lakh a year | PSU=₹12-20 लाख~PSU=₹12-20 lakh | JE / AE=₹35,400-56,100 मूल~JE / AE=₹35,400-56,100 basic
+Q EV से मौक़े घटेंगे?~Will EVs reduce openings? | इंजन का काम घटेगा; बैटरी ठंडी रखने, ढाँचे और ऑटोमेशन का बढ़ेगा। बेसिक इलेक्ट्रॉनिक्स जोड़ें।~Engine work will shrink; battery cooling, structures and automation will grow. Add basic electronics.
+Q पास में नौकरी कहाँ?~Where are jobs nearby? | नीमराना, भिवाड़ी, मानेसर, गुरुग्राम की ऑटो कंपनियाँ। अप्रेंटिस से शुरुआत अच्छी है।~Auto firms in Neemrana, Bhiwadi, Manesar and Gurugram. Apprenticeship is a good start.
+X चार साल में एक भी मशीन या प्रोजेक्ट अपने हाथ से न बनाना।~Never building a machine or project yourself in four years.
+# electrical-eng
+L c | EE: बिजली कंपनी JE=₹33,800-35,400 मूल~EE: power company JE=₹33,800-35,400 basic | ECE: एम्बेडेड=₹3.5-8 लाख~ECE: embedded=₹3.5-8 lakh | चिप डिज़ाइन=₹8-20 लाख (अच्छा कॉलेज)~Chip design=₹8-20 lakh (good college) | सोलर, EV=₹3-7 लाख~Solar, EV=₹3-7 lakh
+Q EE या ECE?~EE or ECE? | सरकारी पद और बिजली: EE। चिप, मोबाइल, सॉफ़्टवेयर: ECE।~EE for government and power; ECE for chips, mobiles and software.
+Q चिप उद्योग का सच क्या है?~What is the truth about the chip industry? | गुजरात और असम में कारख़ाने बन रहे हैं, पर डिज़ाइन की नौकरी VLSI और Verilog से मिलती है। यह तीसरे साल से सीखें।~Plants are coming up in Gujarat and Assam, but design jobs need VLSI and Verilog. Start in year three.
+X प्रैक्टिकल लैब की कॉपी दूसरे से उतारना।~Copying lab records from others.

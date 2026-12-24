@@ -1,0 +1,385 @@
+# exam-stress
+L p | परीक्षा से 1 महीना=रोज़ का समय तय, नया विषय नहीं~1 month before=Fixed routine, no new topics | 1 हफ़्ता=नींद 7 घंटे, हल्की दोहराई~1 week=7 hours of sleep, light revision | 1 दिन=काग़ज़ तैयार, टहलना~1 day=Papers ready, a walk | पेपर में घबराहट=60 सेकंड धीमी साँस~Panic in the paper=60 seconds of slow breathing
+Q तनाव और बीमारी में फ़र्क़ कैसे करें?~How do we tell stress from illness? | परीक्षा के बाद हल्का हो जाए तो तनाव। दो हफ़्ते नींद, भूख और मन न लौटे तो डॉक्टर या 14416।~If it eases after the exam, it is stress. If sleep, appetite and mood stay low for two weeks, see a doctor or call 14416.
+Q बच्चा कहे "मुझसे नहीं होगा"?~What if the child says "I can't do it"? | तुरंत समझाएँ नहीं, पहले सुनें। पूछें: "सबसे भारी क्या लग रहा है?" फिर उसी को छोटे हिस्से में बाँटें।~Do not advise at once; listen. Ask, "What feels heaviest?" Then break that into parts.
+X "पूरे मोहल्ले में नाक कट जाएगी" जैसी बात कहना।~Saying things like "you will shame us".
+# drop-year
+L m | कोचिंग + हॉस्टल=₹1.5-3.5 लाख~Coaching + hostel=₹1.5-3.5 lakh | घर से + टेस्ट सीरीज़=₹10-30 हज़ार~Home + test series=₹10-30 thousand | साथ में दाख़िला (BSc/BA)=₹5-20 हज़ार~Enrol alongside (BSc/BA)=₹5-20 thousand | समीक्षा=हर 3 महीने, लिखित~Review=Every 3 months, in writing
+Q कितने अंक के फ़ासले पर ड्रॉप ठीक है?~What gap justifies a drop? | NEET में 80-100 अंक, JEE में 8-10 पर्सेंटाइल तक, और यह पता हो कि कमी कहाँ थी।~Up to 80-100 marks in NEET or 8-10 percentile in JEE, and you know what was lacking.
+Q ड्रॉप से नौकरी में दिक़्क़त आती है?~Does a drop hurt later? | एक साल का कोई असर नहीं। दो से ज़्यादा हों तो साथ में कोर्स या काम दिखाना पड़ता है।~One year has no effect. Beyond two you need a course or work to show.
+X बिना टाइमटेबल और बिना टेस्ट के ड्रॉप।~A drop without a timetable or tests.
+# parents
+L p | दिन 1=माता-पिता का डर लिखें~Day 1=Write down your parents' fears | दिन 2-7=हर डर का आँकड़ा खोजें~Days 2-7=Find a fact for each fear | दिन 8=शांत शाम, 20 मिनट बात~Day 8=A calm evening, 20 minutes | 6 महीने=तय नतीजे पर दोबारा बात~6 months=Review against an agreed result
+Q वे सुनने को तैयार ही नहीं?~What if they will not listen at all? | जिसकी बात वे मानते हैं (चाचा, शिक्षक, काउंसलर) उसे साथ बैठाएँ। लड़ाई नहीं, छह महीने का मौक़ा माँगें।~Bring someone they respect: an uncle, teacher or counsellor. Ask for six months, not a fight.
+Q दोनों की बात रखनी हो तो?~How can both sides be met? | एक साझा रास्ता: घर की पसंद वाली डिग्री + अपनी पसंद का हुनर, या उलटा।~A shared path: the family's degree with your own skill, or the reverse.
+X ग़ुस्से में घर छोड़ने या पढ़ाई बंद करने की धमकी।~Threatening to leave home or stop studying.
+# job-study
+L p | सुबह 5:30-7:00=सबसे कठिन विषय~5:30-7:00 am=The hardest subject | सफ़र=GK, ऑडियो, फ़्लैशकार्ड~Commute=GK, audio, flashcards | रात 9:00-10:30=अभ्यास के सवाल~9:00-10:30 pm=Practice questions | रविवार=मॉक + पूरे हफ़्ते की दोहराई~Sunday=Mock + weekly revision
+Q नौकरी छोड़कर तैयारी करें?~Quit the job to prepare? | तब तक नहीं जब तक प्री न निकले या मॉक कट-ऑफ़ के पास न हों। आख़िरी 45 दिन छुट्टी लेना बेहतर है।~Not until you clear prelims or mocks are near the cut-off. Better take leave for the last 45 days.
+Q थकान में क्या करें?~What about fatigue? | हफ़्ते में एक शाम पूरी छुट्टी। 6 घंटे से कम सोकर पढ़ा याद नहीं रहता।~One full evening off a week. Study on under 6 hours of sleep does not stick.
+X दफ़्तर में सबको बता देना कि आप छोड़ने वाले हैं।~Telling the whole office you plan to leave.
+# govt-private
+L n | शुरुआती कमाई=सरकारी ₹35-75 हज़ार, निजी ₹15-60 हज़ार~Starting income=Government ₹35-75 thousand, private ₹15-60 thousand | बढ़त=सरकारी तय, निजी हुनर से~Growth=Fixed in government, by skill in private | चयन=1-5% बनाम लगातार मौक़े~Selection=1-5% versus constant openings | पेंशन=NPS/UPS बनाम PF~Pension=NPS/UPS versus PF
+Q घर वाले सिर्फ़ सरकारी चाहते हैं?~The family wants only a government job? | समझौता: दो साल निजी नौकरी के साथ तैयारी। आमदनी भी, कोशिश भी।~A compromise: two years of preparation with a private job. Income and effort together.
+Q निजी में सुरक्षा कैसे बनाएँ?~How to build security in private work? | 6 महीने की बचत, स्वास्थ्य बीमा, और हर साल एक नया हुनर।~Six months' savings, health insurance and a new skill each year.
+X 30 की उम्र तक बिना किसी अनुभव के सिर्फ़ फ़ॉर्म भरते रहना।~Only filling forms until 30 with no work experience.
+# govt-fail
+L m | कोचिंग में पढ़ाना=₹10-40 हज़ार~Teaching at coaching=₹10-40 thousand | कंटेंट / टेस्ट बनाना=₹10-30 हज़ार~Content / test making=₹10-30 thousand | बैंक, बीमा, NBFC=₹18-30 हज़ार~Banks, insurance, NBFC=₹18-30 thousand | NGO, सरकारी मिशन=₹18-35 हज़ार~NGO, government missions=₹18-35 thousand
+Q इंटरव्यू में खाली साल पूछेंगे?~Will interviews ask about the gap? | कहें: "मैंने तीन साल गंभीर तैयारी की, इससे लेखन, GK और अनुशासन आया; अब मैं यह काम करना चाहता/चाहती हूँ।"~Say: "I prepared seriously for three years and gained writing, GK and discipline; now I want this work."
+Q पूरी तरह छोड़ दें?~Give up fully? | नौकरी शुरू करें और उम्र बची हो तो एक-दो परीक्षा साथ दें।~Start a job, and if age allows sit one or two exams alongside.
+X पहली नौकरी की तनख़्वाह को पुराने सपने से तौलना।~Weighing the first salary against the old dream.
+# focus
+L p | हफ़्ता 1=दिन में 4 राउंड × 25 मिनट~Week 1=4 rounds × 25 minutes a day | हफ़्ता 2=6 राउंड~Week 2=6 rounds | हफ़्ता 3=8 राउंड~Week 3=8 rounds | हफ़्ता 4=50 मिनट के 4 राउंड~Week 4=4 rounds of 50 minutes
+Q फ़ोन में ही पढ़ाई होती है तो?~What if study is on the phone? | वीडियो पहले डाउनलोड करें, इंटरनेट बंद करें, और फ़ोकस मोड में सिर्फ़ वही ऐप रखें।~Download videos, turn off the internet and allow only that app in focus mode.
+Q मन भटके तो?~When the mind wanders? | बग़ल में काग़ज़ रखें, विचार लिखें और लौट आएँ। भटकना नहीं, लौटना गिनें।~Keep a sheet, note the thought and return. Count the returns, not the lapses.
+X बिस्तर पर लेटकर पढ़ना।~Studying lying in bed.
+# resume
+L n | पढ़ने में लगने वाला समय=पहली बार 10 सेकंड से कम~Time it gets=Under 10 seconds at first | लंबाई=1 पन्ना~Length=1 page | संख्या में नतीजे=कम से कम 3~Results in numbers=At least 3 | 100 आवेदन पर=5-10 कॉल, सामान्य~Per 100 applications=5-10 calls is normal
+Q अनुभव नहीं है तो क्या लिखें?~What if there is no experience? | कॉलेज का प्रोजेक्ट, किसी दुकान में मदद, NCC, आयोजन: जो किया, उसका नतीजा लिखें।~College project, helping at a shop, NCC, an event: write what you did and its result.
+Q फ़ोटो और जन्मतिथि डालें?~Add photo and birth date? | ज़रूरी नहीं। नाम, फ़ोन, ईमेल, शहर, हुनर, काम, पढ़ाई काफ़ी हैं।~Not needed. Name, phone, email, city, skills, work and education suffice.
+X एक ही रिज़्यूमे हर कंपनी को भेजना।~Sending the same resume everywhere.
+# boss
+L p | दिन 1-7=घटनाएँ तारीख़ के साथ लिखें~Days 1-7=Note incidents with dates | हफ़्ता 2=अकेले में शांत बात~Week 2=A calm private talk | हफ़्ता 3-4=ईमेल से सार भेजें~Weeks 3-4=Email a summary | महीना 2=HR या विभाग बदलना~Month 2=HR or a change of team
+Q बात कैसे शुरू करें?~How to begin the talk? | "मुझे यह काम बेहतर करना है। आपकी तीन सबसे ज़रूरी अपेक्षाएँ क्या हैं?" शिकायत नहीं, सवाल से।~"I want to do this better. What are your three main expectations?" Start with a question, not a complaint.
+Q कब छोड़ दें?~When to leave? | गाली, धमकी, वेतन रोकना या उत्पीड़न हो तो। सिर्फ़ सख़्ती हो तो छह महीने सीखें।~If there is abuse, threats, withheld pay or harassment. If only strictness, learn for six months.
+X दफ़्तर के ग्रुप में बॉस की बुराई।~Criticising the boss in office groups.
+# salary
+L n | सालाना बढ़ोतरी=6-10%~Yearly raise=6-10% | कंपनी बदलने पर=20-40%~On changing company=20-40% | नया हुनर + सबूत=15-30%~New skill + proof=15-30% | बात करने का सही समय=अप्रेज़ल से 2 महीने पहले~Best time to ask=2 months before appraisal
+Q क्या बोलें?~What to say? | "इस साल मैंने ये तीन काम किए, इनसे इतना फ़ायदा हुआ। बाज़ार में इस काम का वेतन इतना है।" फिर चुप रहें।~"I did these three things this year, with this gain. The market pays this much." Then stay quiet.
+Q मना कर दें तो?~If they refuse? | पूछें: "छह महीने में क्या दिखाऊँ?" लिखित लक्ष्य लें और चुपचाप बाहर भी देखें।~Ask, "What should I show in six months?" Get it in writing and quietly look outside.
+X घर के ख़र्च या दूसरे का वेतन बताकर माँगना।~Asking on the basis of home expenses or a colleague's pay.
+# job-switch
+L p | महीना 1=हुनर की कमी पूरी करें~Month 1=Close skill gaps | महीना 2=20 कंपनियों की सूची, प्रोफ़ाइल~Month 2=List 20 companies, fix profile | महीना 3=इंटरव्यू, ऑफ़र लिखित~Month 3=Interviews, written offer | फिर=इस्तीफ़ा, नोटिस, काम सौंपना~Then=Resign, notice, handover
+Q कितने समय में बदलना ठीक?~How often is it fine to switch? | पहली नौकरी में कम से कम एक साल, फिर 2-3 साल। हर छह महीने बदलने से शक होता है।~At least a year in the first job, then every 2-3 years. Every six months looks doubtful.
+Q ऑफ़र के बाद मुकर जाएँ तो?~What if the offer is withdrawn? | इसीलिए ऑफ़र लेटर, जॉइनिंग तारीख़ और वेतन ईमेल पर आने के बाद ही इस्तीफ़ा दें।~That is why you resign only after letter, date and pay arrive by email.
+X अनुभव पत्र और PF ट्रांसफ़र छोड़कर निकल जाना।~Leaving without the experience letter and PF transfer.
+# away-home
+L m | कमरा (PG)=₹4-10 हज़ार~Room (PG)=₹4-10 thousand | खाना=₹3-5 हज़ार~Food=₹3-5 thousand | सफ़र, फ़ोन=₹1.5-2.5 हज़ार~Travel, phone=₹1.5-2.5 thousand | बचत=वेतन का 20%~Savings=20% of salary
+Q पहले महीने अकेलापन?~Lonely in the first month? | रोज़ तय समय घर फ़ोन, एक पार्क या पुस्तकालय, और दफ़्तर का एक साथी। तीन महीने में जगह अपनी लगने लगती है।~A fixed daily call home, a park or library, and one colleague. In three months it feels like yours.
+Q कमरा लेते समय क्या देखें?~What to check in a room? | लिखित एग्रीमेंट, जमा रक़म लौटाने की शर्त, पुलिस सत्यापन, और रात में गली कैसी है।~A written agreement, deposit terms, police verification, and how the street feels at night.
+X पहले ही महीने किस्त पर फ़ोन या बाइक लेना।~Buying a phone or bike on EMI in the first month.
+# harassment
+L p | आज=संदेश, तारीख़, गवाह सुरक्षित रखें~Today=Save messages, dates, witnesses | 90 दिन के अंदर=IC को लिखित शिकायत~Within 90 days=Written complaint to the IC | 90 दिन में=जाँच पूरी~In 90 days=Inquiry completed | कभी भी=181, 112, पुलिस~Any time=181, 112, police
+Q नौकरी जाने का डर है?~Afraid of losing the job? | शिकायत करने वाले को हटाना या सताना क़ानून के ख़िलाफ़ है। जाँच के दौरान छुट्टी या तबादला माँग सकते हैं।~Removing or punishing a complainant is illegal. You can ask for leave or transfer during the inquiry.
+Q लड़के के साथ हो तो?~What if it happens to a man? | HR की आचार संहिता और पुलिस में शिकायत हो सकती है। चुप रहना ज़रूरी नहीं।~He can complain under HR's code of conduct and to the police. Silence is not required.
+X सबूत मिटा देना या अकेले सामना करने जाना।~Deleting evidence or confronting the person alone.
+# job-lost
+L p | दिन 1-3=काग़ज़, बक़ाया, PF~Days 1-3=Papers, dues, PF | दिन 4-7=ख़र्च आधा, रिज़्यूमे~Days 4-7=Halve expenses, resume | हफ़्ता 2-6=रोज़ 5-10 आवेदन, 2 फ़ोन~Weeks 2-6=5-10 applications and 2 calls daily | महीना 2=अस्थायी काम भी चलेगा~Month 2=Temporary work is fine too
+Q घर पर कैसे बताएँ?~How to tell the family? | उसी दिन, शांत होकर: क्या हुआ, कितने महीने का पैसा है, और अगले 30 दिन की योजना।~The same day, calmly: what happened, how many months of money, and the 30-day plan.
+Q ESI से कुछ मिलता है?~Does ESI help? | ESI में योगदान रहा हो तो अटल बीमित व्यक्ति कल्याण योजना में कुछ महीने का भत्ता मिल सकता है।~If ESI was paid, the Atal Beemit Vyakti Kalyan Yojana may give an allowance for some months.
+X शर्म से दोस्तों को न बताना; ज़्यादातर नौकरी जान-पहचान से मिलती है।~Hiding it from friends; many jobs come through contacts.
+# confidence
+L p | हफ़्ता 1=आईने के सामने 2 मिनट बोलना~Week 1=Speak 2 minutes to the mirror | हफ़्ता 2=दुकान, बैंक में ख़ुद बात~Week 2=Do the talking at a shop or bank | हफ़्ता 3=क्लास में एक सवाल~Week 3=One question in class | हफ़्ता 4=5 लोगों के सामने 2 मिनट~Week 4=2 minutes before 5 people
+Q बच्चे का भरोसा कैसे बढ़ाएँ?~How to build a child's confidence? | छोटी ज़िम्मेदारी दें, जैसे बिल भरना, और ग़लती पर हँसें नहीं। कोशिश की तारीफ़ करें।~Give small responsibilities such as paying a bill, and never mock mistakes. Praise effort.
+Q अंग्रेज़ी न आने से डर?~Afraid because of English? | भरोसा भाषा से नहीं, तैयारी से आता है। हिंदी में साफ़ बोलना भी असर छोड़ता है।~Confidence comes from preparation, not language. Clear Hindi also impresses.
+X दूसरों के सामने बच्चे की कमी गिनाना।~Listing a child's faults before others.
+# lonely
+L p | आज=एक इंसान को फ़ोन~Today=Call one person | इस हफ़्ते=3 बार घर से बाहर~This week=Go out 3 times | इस महीने=एक समूह: खेल, भजन, पुस्तकालय~This month=One group: sport, music, library | 2 हफ़्ते बाद भी वैसा=14416 या डॉक्टर~Same after 2 weeks=14416 or a doctor
+Q दोस्त हैं, फिर भी अकेलापन?~Lonely despite friends? | क्योंकि मन की बात नहीं हो रही। एक दोस्त से कहें: "आज सलाह नहीं, बस सुनना।"~Because the real talk is missing. Tell one friend: "No advice today, just listen."
+Q यह कमज़ोरी है?~Is this weakness? | नहीं। यह शरीर का इशारा है कि अपनों की ज़रूरत है, जैसे प्यास पानी की।~No. It is the body asking for people, as thirst asks for water.
+X पूरी रात रील देखकर अकेलापन भरना।~Filling loneliness with reels all night.
+# english-fear
+L p | महीना 1=रोज़ 10 वाक्य, ज़ोर से पढ़ना~Month 1=10 sentences daily, read aloud | महीना 2=2 मिनट की रिकॉर्डिंग रोज़~Month 2=A 2-minute recording daily | महीना 3-4=एक साथी से 10 मिनट बात~Months 3-4=10 minutes with a partner | महीना 5-6=मॉक इंटरव्यू~Months 5-6=Mock interviews
+Q व्याकरण पहले या बोलना?~Grammar first or speaking? | बोलना पहले। तीन काल और 1,000 शब्द से काम चल जाता है; व्याकरण साथ-साथ सुधरता है।~Speaking first. Three tenses and 1,000 words are enough to start; grammar improves along the way.
+Q महँगी स्पोकन क्लास?~Costly spoken classes? | पहले 60 दिन मुफ़्त अभ्यास करें। क्लास तभी लें जब वहाँ हर दिन आपको बोलने को मिले।~Practise free for 60 days. Join only where you get to speak every day.
+X हर वाक्य पहले हिंदी में बनाकर अनुवाद करना।~Making every sentence in Hindi first and translating.
+# comparison
+L p | पहला हफ़्ता=तुलना कराने वाले 5 खाते छिपाएँ~Week 1=Mute 5 accounts that trigger comparison | रोज़=अपनी 1 जीत लिखें~Daily=Write 1 win of yours | हर महीने=अपने पिछले महीने से तुलना~Monthly=Compare with your last month | साल में=अपने लक्ष्य की समीक्षा~Yearly=Review your own goal
+Q माता-पिता तुलना करते हैं, क्या कहें?~Parents compare. What to say? | "उससे तुलना से मेरा मन टूटता है। आप मेरा पिछला टेस्ट देखिए, मैं कहाँ बढ़ा हूँ।" शांत होकर।~"That comparison hurts. Please look at my last test and where I improved." Say it calmly.
+Q जलन होना ग़लत है?~Is envy wrong? | नहीं, वह बताती है कि आपको क्या चाहिए। उस चीज़ को अपने अगले क़दम में बदल दें।~No, it shows what you want. Turn it into your next step.
+X दूसरे की अंतिम तस्वीर को अपनी शुरुआत से मिलाना।~Comparing someone's finish with your start.
+# anger
+L p | 0-90 सेकंड=चुप, पानी, धीमी साँस~0-90 seconds=Silence, water, slow breath | 10 मिनट=जगह बदलें, टहलें~10 minutes=Change place, walk | 1 घंटा=लिखें कि बुरा क्या लगा~1 hour=Write what hurt | अगले दिन="मुझे" से बात शुरू~Next day=Begin with "I felt"
+Q ग़ुस्से में हाथ उठ जाता है?~What if anger turns physical? | यह रेखा है। तुरंत दूर हों, माफ़ी माँगें और काउंसलर या 14416 से मदद लें।~That is the line. Step away, apologise and get help from a counsellor or 14416.
+Q घर का माहौल ही ऐसा है?~What if the home itself is angry? | आप सबको नहीं बदल सकते। झगड़े के समय कमरा बदलें और एक सुरक्षित बड़े को बताएँ। ख़तरा हो तो 1098 / 181 / 112।~You cannot change everyone. Move rooms during fights and tell a safe adult. In danger: 1098 / 181 / 112.
+X ग़ुस्से में संदेश भेज देना।~Sending a message in anger.
+# time-table
+L n | हफ़्ते के घंटे=168~Hours in a week=168 | स्कूल + नींद + खाना=लगभग 125~School + sleep + meals=About 125 | बचे=लगभग 43~Left=About 43 | पढ़ाई के लिए सच में=25-28~Realistic for study=25-28
+Q टाइमटेबल टूट जाता है?~The timetable keeps breaking? | क्योंकि उसमें ख़ाली जगह नहीं। हर दिन एक घंटा "छूटा काम" के नाम रखें।~Because it has no slack. Keep an hour a day for "leftover work".
+Q कमज़ोर विषय कब?~When to do the weak subject? | जब दिमाग़ सबसे ताज़ा हो, अक्सर सुबह। आसान विषय शाम को।~When the mind is freshest, usually morning. Easy ones in the evening.
+X 15 मिनट के टुकड़ों वाला रंगीन, पर नामुमकिन टाइमटेबल।~A colourful but impossible timetable in 15-minute pieces.
+# breakup
+L p | दिन 1-7=रोना ठीक है, अकेले न रहें~Days 1-7=Crying is fine, do not stay alone | दिन 8-14=संपर्क और फ़ोटो दूर~Days 8-14=Contact and photos away | दिन 15-21=पढ़ाई के 2 घंटे वापस~Days 15-21=2 study hours back | दिन 22-30=एक नया काम या खेल~Days 22-30=One new activity or sport
+Q परीक्षा पास है और मन नहीं लगता?~Exams are near and focus is gone? | लक्ष्य आधा कर दें, बंद न करें। रोज़ दो घंटे भी सिलसिला बचा लेते हैं।~Halve the target, do not stop. Even two hours a day saves the rhythm.
+Q मरने जैसा लगे तो?~If it feels like not wanting to live? | अभी किसी के पास जाएँ और 14416 या 112 पर फ़ोन करें। यह दर्द घटता है, और आप अकेले नहीं हैं।~Go to someone now and call 14416 or 112. This pain does lessen, and you are not alone.
+X निजी फ़ोटो या चैट से बदला लेना; यह अपराध है।~Taking revenge with private photos or chats; it is a crime.
+# mudra
+L m | ₹50 हज़ार, 3 साल=लगभग ₹1,600 किस्त~₹50 thousand, 3 years=About ₹1,600 EMI | ₹2 लाख, 5 साल=लगभग ₹4,350~₹2 lakh, 5 years=About ₹4,350 | ₹5 लाख, 5 साल=लगभग ₹10,900~₹5 lakh, 5 years=About ₹10,900 | PMEGP सब्सिडी=15-35%~PMEGP subsidy=15-35%
+Q बैंक मना कर दे तो?~What if the bank refuses? | कारण लिखित में माँगें, दूसरा बैंक और JanSamarth पोर्टल आज़माएँ। CIBIL 700 के पास और छोटा प्रोजेक्ट रिपोर्ट मदद करते हैं।~Ask for the reason in writing, try another bank and JanSamarth. A CIBIL near 700 and a short project report help.
+Q मुद्रा या PMEGP?~Mudra or PMEGP? | चल रहा काम बढ़ाना हो तो मुद्रा; नई इकाई और सब्सिडी चाहिए तो PMEGP।~Mudra to grow existing work; PMEGP for a new unit with subsidy.
+X धंधे के लोन से शादी या गाड़ी।~Using a business loan for a wedding or vehicle.
+# online-earn
+L m | वीडियो एडिटिंग=₹500-3,000 एक वीडियो~Video editing=₹500-3,000 a video | ऑनलाइन ट्यूशन=₹150-500 घंटा~Online tuition=₹150-500 an hour | लेखन=₹0.3-1.5 प्रति शब्द~Writing=₹0.3-1.5 a word | पहले 3 महीने=अक्सर ₹0-5 हज़ार~First 3 months=Often ₹0-5 thousand
+Q पहला ग्राहक कहाँ से?~Where from does the first client come? | जान-पहचान की दुकान, स्कूल या YouTuber से। तीन काम सस्ते में करें और लिखित राय लें।~A known shop, school or YouTuber. Do three jobs cheaply and take written feedback.
+Q पैसा सुरक्षित कैसे लें?~How to receive money safely? | 50% पहले। UPI में पैसा पाने के लिए PIN कभी नहीं डालना पड़ता।~50% first. You never enter a PIN to receive money on UPI.
+X "लाइक करो, पैसे कमाओ" टास्क में अपना पैसा डालना।~Putting your own money in "like and earn" tasks.
+# dairy
+L m | एक मुर्रा भैंस=₹80 हज़ार-1.3 लाख~One Murrah buffalo=₹80 thousand-1.3 lakh | दूध=8-14 लीटर रोज़~Milk=8-14 litres a day | चारा-दवा=₹200-300 रोज़~Feed and medicine=₹200-300 a day | 2 पशु, साफ़ बचत=₹8-18 हज़ार महीना~2 animals, net saving=₹8-18 thousand a month
+Q दूध कहाँ बेचें?~Where to sell milk? | सरस डेयरी समिति में पक्का दाम; होटल और घरों में ₹8-15 लीटर ज़्यादा। दोनों रखें।~The Saras dairy society gives a sure price; hotels and homes pay ₹8-15 a litre more. Keep both.
+Q सूखे के दिनों का क्या?~What about dry months? | दो पशु अलग समय पर ब्याने वाले लें, ताकि साल भर दूध रहे।~Buy two animals that calve at different times so milk flows all year.
+X टीका, बीमा और टैग के बिना पशु ख़रीदना।~Buying animals without vaccination, insurance and tag.
+# start-business
+L m | सामान=पूँजी का 50%~Stock=50% of capital | दुकान, सजावट=20%~Shop, fittings=20% | 3 महीने का ख़र्च=20%~3 months' expenses=20% | अचानक ज़रूरत=10%~Emergencies=10%
+Q कौन-सा धंधा चलेगा?~Which business will work? | जिसकी शिकायत आपके मोहल्ले में रोज़ सुनाई दे। 20 लोगों से पूछें कि इसके लिए कितने पैसे देंगे।~The one whose lack people complain of daily. Ask 20 people what they would pay for it.
+Q साझेदारी करें?~Take a partner? | लिखित में: किसका कितना पैसा, कौन क्या काम करेगा, निकलने का नियम। दोस्ती बचानी हो तो यह ज़रूरी है।~In writing: who puts how much, who does what, and how to exit. It saves the friendship.
+X पहले महीने की बिक्री को मुनाफ़ा समझकर ख़र्च कर देना।~Spending the first month's sales as if they were profit.
+# modern-farming
+L m | गेहूँ, 1 एकड़=₹15-30 हज़ार बचत~Wheat, 1 acre=₹15-30 thousand net | सब्ज़ी, 1 एकड़=₹50 हज़ार-1.5 लाख, जोखिम ज़्यादा~Vegetables, 1 acre=₹50 thousand-1.5 lakh, higher risk | ड्रिप=50-75% सब्सिडी~Drip=50-75% subsidy | पॉलीहाउस=50-70% सब्सिडी~Polyhouse=50-70% subsidy
+Q दाम गिर जाए तो?~What if prices crash? | पूरी ज़मीन पर एक फ़सल न लें। दो-तीन फ़सल, थोड़ा भंडारण और e-NAM के भाव देखें।~Do not put all land under one crop. Grow two or three, store a little and watch e-NAM prices.
+Q सब्सिडी पहले मिलती है?~Does subsidy come first? | नहीं, ज़्यादातर मंज़ूरी के बाद काम पूरा होने पर। मंज़ूरी से पहले सामान न ख़रीदें।~No, mostly after approval and completion. Do not buy before approval.
+X पड़ोसी की खाद की मात्रा देखकर अपनी तय करना।~Copying a neighbour's fertiliser dose.
+# love-family
+L p | पहले=अपनी पढ़ाई और कमाई का समय तय~First=Set a time for study and income | फिर=एक भरोसेमंद बड़े से बात~Then=Talk to one trusted elder | फिर=घर में शांत बातचीत~Then=A calm talk at home | क़ानून=लड़की 18, लड़का 21~Law=Woman 18, man 21
+Q पढ़ाई और रिश्ते में संतुलन?~Balancing study and love? | तय करें कि परीक्षा से पहले के दो महीने फ़ोन का समय आधा रहेगा। जो साथ दे वही सही साथी है।~Agree to halve phone time for two months before exams. A partner who supports that is the right one.
+Q दबाव या धमकी मिले?~Facing pressure or threats? | "ना" का मतलब ना है। ब्लैकमेल पर पैसे न दें; 1930, 181 या 112 पर बताएँ।~No means no. Do not pay a blackmailer; tell 1930, 181 or 112.
+X भरोसे के नाम पर पासवर्ड या निजी फ़ोटो देना।~Sharing passwords or private photos in the name of trust.
+# procrastination
+L p | 1 मिनट=काम का पहला छोटा क़दम लिखें~1 minute=Write the first tiny step | 5 मिनट=बस शुरू करें~5 minutes=Just begin | 25 मिनट=एक राउंड~25 minutes=One round | रात=कल का पहला काम तय~Night=Fix tomorrow's first task
+Q मूड बनने का इंतज़ार करें?~Wait for the right mood? | मूड काम के बाद आता है, पहले नहीं। पाँच मिनट के बाद ज़्यादातर लोग रुकते नहीं।~Mood follows action. After five minutes most people do not stop.
+Q घर वाले कैसे मदद करें?~How can family help? | "पढ़ा कि नहीं?" की जगह "पहला सवाल कौन-सा है?" पूछें।~Ask "Which question is first?" instead of "Have you studied?"
+X काम टालने के लिए नया टाइमटेबल बनाना।~Making a new timetable to avoid work.
+# memory-tips
+L n | एक बार पढ़कर, 1 दिन बाद=ज़्यादातर भूल जाते हैं~Read once, after 1 day=Most is forgotten | 4 बार दोहराकर=महीनों याद~Revised 4 times=Lasts for months | ख़ुद से पूछना=दोबारा पढ़ने से असरदार~Self-testing=Beats rereading | नींद=याद पक्की करती है~Sleep=Fixes memory
+Q नाम और तारीख़ कैसे याद हों?~How to remember names and dates? | कहानी या छोटा वाक्य बनाएँ, और फ़्लैशकार्ड पर सवाल एक तरफ़, जवाब दूसरी तरफ़।~Make a story or short phrase, and flashcards with question and answer on opposite sides.
+Q दिमाग़ तेज़ करने की दवा?~Pills for memory? | नहीं चाहिए। नींद, पानी, मेवे-दाल, खेल और दोहराई ही काम करते हैं।~Not needed. Sleep, water, proper food, exercise and revision do the job.
+X रंगीन पेन से पूरा पन्ना रँग देना।~Highlighting the whole page.
+# hindi-medium
+L n | UPSC, RAS, SSC, रेलवे=पेपर हिंदी में~UPSC, RAS, SSC, railways=Paper in Hindi | NEET, JEE Main, CUET=हिंदी में भी~NEET, JEE Main, CUET=Also in Hindi | बैंक मेन्स, CDS, CAT=अंग्रेज़ी ज़रूरी~Bank mains, CDS, CAT=English needed | सॉफ़्टवेयर=पढ़ने लायक़ अंग्रेज़ी~Software=Reading English
+Q बीच में अंग्रेज़ी माध्यम ले लें?~Switch to English medium midway? | 11वीं से पहले नहीं तो मत बदलें। माध्यम वही रखें, अंग्रेज़ी अलग से रोज़ 30 मिनट।~Not after class 11. Keep the medium and add 30 minutes of English daily.
+Q कॉलेज में अंग्रेज़ी में लेक्चर हों तो?~What if college lectures are in English? | पहले सेमेस्टर में विषय के 500 शब्दों की अपनी शब्दावली बनाएँ। छह महीने में आसान हो जाता है।~Build a glossary of 500 subject words in the first semester. It eases in six months.
+X अंग्रेज़ी को प्रतिभा समझ लेना।~Mistaking English for talent.
+# money-problem
+L m | NCERT, SWAYAM, DIKSHA=मुफ़्त~NCERT, SWAYAM, DIKSHA=Free | 2 बच्चों की ट्यूशन=₹1,500-4,000 महीना~Tuition for 2 children=₹1,500-4,000 a month | सरकारी कॉलेज=₹1-15 हज़ार सालाना~Government college=₹1-15 thousand a year | सरकारी छात्रावास=मुफ़्त या बहुत कम~Government hostel=Free or very cheap
+Q पढ़ाई छोड़कर काम करें?~Leave study to work? | पूरी तरह नहीं। ओपन स्कूल या प्राइवेट से पढ़ाई साथ चलाएँ; दो साल बाद कमाई उसी से बढ़ेगी।~Not fully. Continue through open school or privately; it raises income in two years.
+Q मुफ़्त कोचिंग कहाँ?~Where is free coaching? | राजस्थान की अनुप्रति योजना, समाज कल्याण विभाग और कई ज़िला पुस्तकालय। SSO पोर्टल पर देखें।~Rajasthan's Anuprati scheme, the social welfare department and district libraries. See the SSO portal.
+X फ़ीस न भर पाने की बात स्कूल से छिपाना; छूट माँगी जा सकती है।~Hiding fee trouble from school; relief can be asked for.
+# girls-study
+L p | हफ़्ता 1=माता-पिता के साथ हॉस्टल देखना~Week 1=Visit the hostel with parents | हफ़्ता 2=वहाँ पढ़ती एक लड़की से बात~Week 2=Talk to a girl studying there | हफ़्ता 3=ख़र्च और छात्रवृत्ति का पन्ना~Week 3=A page on costs and scholarships | पहले 3 महीने=हर हफ़्ते घर~First 3 months=Home every week
+Q शादी का दबाव है?~Pressure to marry? | 18 से पहले शादी अपराध है: 1098। 18 के बाद भी पढ़ाई पूरी होने तक का समय माँगें और नौकरी से घर का फ़ायदा दिखाएँ।~Marriage before 18 is a crime: call 1098. After 18, ask for time to finish and show how a job helps the home.
+Q पास में रहकर क्या हो सकता है?~What can be done from home? | स्थानीय कॉलेज + CET/SSC की तैयारी, या IGNOU। पढ़ाई रुके नहीं, यही सबसे ज़रूरी है।~A local college with CET/SSC preparation, or IGNOU. What matters is not stopping.
+X झूठ बोलकर दाख़िला लेना; भरोसा टूटे तो पढ़ाई भी रुकती है।~Enrolling with a lie; broken trust can end the studies.
+# after-marriage
+L p | सुबह=1 घंटा, घर उठने से पहले~Morning=1 hour before the house wakes | दोपहर=1 घंटा, बच्चों की नींद में~Afternoon=1 hour while children nap | 6 महीने=CET, REET या एक हुनर~6 months=CET, REET or a skill | 1 साल=पहली कमाई या परीक्षा~1 year=First income or exam
+Q सालों बाद पढ़ाई शुरू कैसे हो?~How to restart after years? | एक आसान विषय और पुरानी NCERT से। पहले 15 दिन सिर्फ़ आदत बनाना लक्ष्य रखें।~With one easy subject and an old NCERT. For 15 days aim only at the habit.
+Q घर का साथ न मिले?~No support at home? | एक काम बाँटने की बात से शुरू करें और एक महीने का नतीजा दिखाएँ। मायके या सहेली का साथ लें।~Start by asking to share one chore and show a month's result. Take support from parents or a friend.
+X अपने काग़ज़ (मार्कशीट, निवास, नाम बदलाव) ससुराल-मायके में बिखरे छोड़ना।~Leaving marksheets, domicile and name-change papers scattered.
+# age-over
+L n | राजस्थान की ज़्यादातर भर्ती=40 साल तक~Most Rajasthan recruitment=Up to 40 | UP, MP, हरियाणा PCS=40-42~UP, MP, Haryana PCS=40-42 | शिक्षक, निजी नौकरी=अक्सर कोई सीमा नहीं~Teaching, private jobs=Often no limit | वकालत, अपना काम=कोई सीमा नहीं~Law, own work=No limit
+Q 30 के बाद नया करियर?~A new career after 30? | हाँ। पुराना अनुभव जोड़ने वाला रास्ता चुनें: सेना से सुरक्षा, दुकान से सेल्स, पढ़ाने से HR।~Yes. Pick one that uses past experience: army to security, shop to sales, teaching to HR.
+Q उम्र में छूट कैसे गिनें?~How is relaxation counted? | OBC 3 साल, SC/ST 5 साल (केंद्र); राज्य में नियम अलग। सूचना की कट-ऑफ़ तारीख़ से गिनें।~OBC 3 years, SC/ST 5 (centre); states differ. Count from the notice's cut-off date.
+X "अब क्या होगा" सोचते-सोचते दो और साल निकाल देना।~Losing two more years wondering "what now".
+# addiction-game
+L p | दिन 1=इस्तेमाल का समय लिखें~Day 1=Note current screen time | दिन 2-7=सिर्फ़ शाम, 1 घंटा~Days 2-7=Evenings only, 1 hour | दिन 8-21=खेल, दोस्त, संगीत से जगह भरें~Days 8-21=Fill the gap with sport, friends, music | दिन 30=45 मिनट या उससे कम~Day 30=45 minutes or less
+Q फ़ोन छीन लें?~Take the phone away? | अचानक छीनने से झूठ और ग़ुस्सा बढ़ता है। साथ बैठकर समय तय करें और ख़ुद भी उसी समय फ़ोन रखें।~Snatching breeds lies and anger. Agree on hours together and keep your own phone away too.
+Q कब डॉक्टर?~When to see a doctor? | पढ़ाई, नींद और खाना तीनों बिगड़ें या पैसे चोरी होने लगें। यह बीमारी है, चरित्र की कमी नहीं।~When study, sleep and food all suffer or money is stolen. It is an illness, not bad character.
+X रात को फ़ोन तकिए के पास रखना।~Keeping the phone near the pillow.
+# betting-debt
+L p | आज=ऐप हटाएँ, UPI सीमा घटाएँ~Today=Delete the app, cut the UPI limit | कल=एक अपने को पूरी रक़म बताएँ~Tomorrow=Tell one person the full amount | हफ़्ता 1=क़र्ज़ की सूची, ऊँचा ब्याज पहले~Week 1=List debts, high interest first | 6-12 महीने=किस्तों में चुकाना~6-12 months=Repay in instalments
+Q हारा पैसा वापस जीत सकते हैं?~Can the lost money be won back? | यही सोच सबसे ज़्यादा डुबोती है। खेल ऐसे बने होते हैं कि लंबे समय में खिलाड़ी हारे।~That thought sinks people deepest. These games are built so players lose over time.
+Q वसूली वाले धमकाएँ?~Recovery agents threaten? | धमकी, गाली या फ़ोटो भेजना ग़ैरक़ानूनी है। 1930, पुलिस और RBI के सचेत पोर्टल पर शिकायत करें।~Threats, abuse and sending photos are illegal. Complain to 1930, the police and RBI's Sachet portal.
+X एक लोन ऐप का क़र्ज़ दूसरे से चुकाना।~Paying one loan app with another.
+# hostel-life
+L p | पहला हफ़्ता=कमरा जमाएँ, 3 नाम याद करें~Week 1=Set up the room, learn 3 names | महीना 1=एक क्लब या खेल~Month 1=One club or sport | महीना 2=पहली बार घर जाना~Month 2=First visit home | महीना 3=अपनी दिनचर्या~Month 3=Your own routine
+Q रोज़ रोकर फ़ोन करे तो?~What if the child cries on calls daily? | पहले 2-3 हफ़्ते आम है। "तुरंत लौट आओ" या "रोना बंद करो", दोनों न कहें। पूछें: "आज एक अच्छी बात क्या हुई?"~Common for 2-3 weeks. Say neither "come back now" nor "stop crying". Ask, "What was one good thing today?"
+Q रैगिंग हो तो?~In case of ragging? | 1800-180-5522, नाम छिपाकर भी। वार्डन को लिखित दें। यह अपराध है।~1800-180-5522, even without giving your name. Write to the warden. It is a crime.
+X हर शाम कमरे में अकेले बंद रहना।~Staying shut in the room every evening.
+# sleep-health
+L n | नींद (14-17 साल)=8-10 घंटे~Sleep (14-17 years)=8-10 hours | नींद (18+)=7-9 घंटे~Sleep (18+)=7-9 hours | स्क्रीन=सोने से 1 घंटा पहले बंद~Screen=Off 1 hour before bed | हर 50 मिनट=5 मिनट चलना~Every 50 minutes=Walk 5 minutes
+Q रात में पढ़ना बेहतर या सुबह?~Is night or morning study better? | जिस समय आप रोज़ नियम से जाग सकें। नींद पूरी हो तो दोनों ठीक हैं।~Whichever you can keep daily. Both work if sleep is full.
+Q चाय-कॉफ़ी से जागना?~Staying awake on tea or coffee? | दिन में दो कप तक, शाम 5 के बाद नहीं। एनर्जी ड्रिंक से दूर रहें।~Up to two cups a day, none after 5 pm. Avoid energy drinks.
+X परीक्षा से पहले की पूरी रात जागना।~Staying up the whole night before an exam.
+# decide-career
+L p | हफ़्ता 1=4 सवालों के जवाब, टेस्ट~Week 1=Answer 4 questions, take the test | हफ़्ता 2=3 विकल्प, 3 लोगों से बात~Week 2=3 options, talk to 3 people | हफ़्ता 3=हर विकल्प का 1 दिन~Week 3=One day in each option | हफ़्ता 4=एक चुनें, 6 महीने टिकें~Week 4=Pick one, stay 6 months
+Q ग़लत चुन लिया तो?~What if we choose wrong? | पहला चुनाव आख़िरी नहीं होता। ज़्यादातर लोग 30 तक एक बार दिशा बदलते हैं। हुनर साथ जाते हैं।~The first choice is not the last. Many change direction once before 30. Skills travel along.
+Q शौक़ को करियर बनाएँ?~Make a hobby a career? | तीन कसौटी: रोज़ कर सकते हैं? कोई पैसे देगा? 10 साल बाद भी? दो "हाँ" हों तो आज़माएँ।~Three tests: can you do it daily, will someone pay, and for ten years? Try it on two yeses.
+X 15 विकल्प लेकर एक साल सोचते रहना।~Thinking for a year with 15 options.
+# plan-b
+L n | UPSC=साथ में RAS, EPFO, CAPF~UPSC=With RAS, EPFO, CAPF | SSC CGL=साथ में बैंक, रेलवे~SSC CGL=With banks, railways | REET=साथ में CTET, KVS~REET=With CTET, KVS | सबके साथ=1 घंटा हुनर~With all=1 hour of a skill
+Q प्लान B से ध्यान बँटता है?~Does Plan B distract? | उलटा, डर कम होता है और मुख्य परीक्षा बेहतर होती है। समय का 80-20 बाँटें।~It lowers fear and helps the main exam. Split time 80-20.
+Q कब बदलें?~When to switch? | तारीख़ पहले लिखें: "इस दिन तक प्री न निकला तो नौकरी शुरू।" तब भावना नहीं, नियम फ़ैसला करेगा।~Write the date now: "If prelims is not cleared by this day, I start a job." Then a rule decides, not emotion.
+X प्लान B सिर्फ़ मन में रखना, काग़ज़ पर नहीं।~Keeping Plan B in the head, not on paper.
+# self-study
+L m | कोचिंग=₹30 हज़ार-2 लाख~Coaching=₹30 thousand-2 lakh | घर पर किताबें=₹2-5 हज़ार~Books at home=₹2-5 thousand | टेस्ट सीरीज़=₹300-2,000~Test series=₹300-2,000 | समय की बचत=रोज़ 2-3 घंटे सफ़र~Time saved=2-3 hours of travel daily
+Q शंका कौन दूर करे?~Who will clear doubts? | दिन भर की शंकाएँ एक कॉपी में, रविवार को शिक्षक, सीनियर या Pathora के एक्सपर्ट से।~Collect doubts in one notebook; on Sunday ask a teacher, a senior or a Pathora expert.
+Q घर पर अनुशासन?~Discipline at home? | पुस्तकालय जाएँ या परिवार से तय करें कि 6-9 बजे कोई नहीं बुलाएगा।~Go to a library, or agree that nobody calls you between 6 and 9.
+X एक साथ चार YouTube चैनल से एक ही विषय।~The same subject from four YouTube channels.
+# failure-comeback
+L p | दिन 1-3=आराम, फ़ैसला नहीं~Days 1-3=Rest, no decisions | दिन 4-10=कॉपी या स्कोर की जाँच~Days 4-10=Review the paper or score | दिन 11-30=सबसे कमज़ोर हिस्सा~Days 11-30=The weakest part | दिन 31-90=हर हफ़्ते टेस्ट~Days 31-90=A test every week
+Q बार-बार वही नतीजा क्यों?~Why the same result again? | क्योंकि तरीक़ा वही है। इस बार एक चीज़ बदलें: पढ़ने का समय घटाकर टेस्ट बढ़ाएँ।~Because the method is the same. Change one thing: less reading, more testing.
+Q कब रास्ता बदलना सही है?~When is it right to change path? | तीन कोशिश, और सुधार 5% से कम। यह हारना नहीं, समझदारी है।~After three attempts with under 5% improvement. That is wisdom, not defeat.
+X नाकामी को अपनी पहचान बना लेना।~Making failure your identity.
+# exam-hall
+L p | रात पहले=काग़ज़, 2 पेन, पानी, रास्ता~Night before=Papers, 2 pens, water, route | 1 घंटा पहले=केंद्र पर~1 hour before=At the centre | राउंड 1=जो 60 सेकंड में हो~Round 1=What takes 60 seconds | राउंड 2=बाक़ी, 2 मिनट की सीमा~Round 2=The rest, 2-minute limit
+Q दिमाग़ ख़ाली हो जाए?~What if the mind goes blank? | क़लम रखें, चार धीमी साँस, और सबसे आसान सवाल पर जाएँ। याद दो मिनट में लौटती है।~Put the pen down, take four slow breaths, go to the easiest question. Memory returns in two minutes.
+Q OMR में ग़लती से कैसे बचें?~How to avoid OMR errors? | हर पाँच सवाल पर संख्या मिलाएँ और आख़िरी 10 मिनट सिर्फ़ जाँच के रखें।~Match numbers every five questions and keep the last 10 minutes for checking.
+X एक कठिन सवाल पर 8 मिनट अटकना।~Losing 8 minutes on one hard question.
+# interview-tips
+L p | 1 दिन पहले=कंपनी की 5 बातें~1 day before=5 facts about the company | अपना परिचय=60-90 सेकंड~Your introduction=60-90 seconds | उदाहरण=3 कहानियाँ: समस्या, काम, नतीजा~Examples=3 stories: problem, action, result | अंत में=2 सवाल आप पूछें~At the end=Ask 2 questions
+Q "कमज़ोरी" पर क्या कहें?~What to say on "weakness"? | एक सच्ची, पर काम न बिगाड़ने वाली, और उसे कैसे सुधार रहे हैं। "मैं बहुत मेहनती हूँ" न कहें।~A real one that does not hurt the job, and how you are improving. Not "I work too hard".
+Q वेतन पूछें तो?~If they ask about salary? | "बाज़ार और इस काम के हिसाब से ₹X से ₹Y।" पहले तीन जगह से दर पता कर लें।~"From ₹X to ₹Y, by the market and this role." Check rates from three sources first.
+X पुरानी कंपनी की बुराई करना।~Speaking ill of a past employer.
+# group-discussion
+L n | समूह=8-12 लोग~Group=8-12 people | समय=10-15 मिनट~Time=10-15 minutes | आपका हिस्सा=कुल 90-120 सेकंड~Your share=90-120 seconds in all | देखते हैं=बात, सुनना, साथ~They judge=Content, listening, teamwork
+Q सबसे पहले बोलना ज़रूरी?~Must one speak first? | तभी, जब विषय पता हो। दूसरे या तीसरे नंबर पर एक आँकड़ा देकर बोलना भी उतना ही अच्छा है।~Only if you know the topic. Coming in second or third with a fact is just as good.
+Q सब चिल्ला रहे हों तो?~When everyone shouts? | हाथ हल्का उठाएँ, कहें "मैं इसमें एक बात जोड़ूँ", और दो बातों को मिलाकर रखें।~Raise a hand lightly, say "Let me add to that", and connect two points.
+X दूसरे की बात काटना या मज़ाक़ उड़ाना।~Cutting in or mocking others.
+# public-speaking
+L p | तैयारी=हर मिनट के लिए 10 मिनट~Preparation=10 minutes per minute | शुरुआत=सवाल, कहानी या आँकड़ा~Opening=A question, story or number | बीच में=सिर्फ़ 3 बातें~Middle=Only 3 points | अंत=एक वाक्य जो याद रहे~Ending=One line to remember
+Q हाथ-पैर काँपते हैं?~Hands and legs shake? | दो मिनट पहले धीमी साँस और दोनों पैर ज़मीन पर। पहला वाक्य ज़ुबानी याद रखें; 30 सेकंड बाद डर घटता है।~Slow breaths two minutes before, both feet on the ground. Know the first line by heart; fear drops after 30 seconds.
+Q भूल जाएँ तो?~If you forget? | रुकें, पानी पिएँ, तीन शब्दों वाली पर्ची देखें। सुनने वालों को पता भी नहीं चलता।~Pause, sip water, glance at a three-word card. Listeners do not even notice.
+X पूरा भाषण पढ़कर सुना देना।~Reading out the whole speech.
+# notes-making
+L n | 20 पन्ने का अध्याय=1 पन्ना नोट~20-page chapter=1 page of notes | पहली बार=सिर्फ़ पढ़ें~First reading=Only read | दूसरी बार=नोट बनाएँ~Second reading=Make notes | परीक्षा से पहले=सिर्फ़ नोट दोहराएँ~Before the exam=Revise only notes
+Q किताब पर ही निशान लगाएँ?~Mark the book itself? | हाँ, जब समय कम हो। हर पन्ने के किनारे तीन शब्द लिखें; वही नोट हैं।~Yes, when time is short. Three words in the margin of each page are your notes.
+Q फ़ोन या कॉपी?~Phone or notebook? | याद के लिए हाथ से लिखना बेहतर, करंट अफ़ेयर्स के लिए फ़ोन ठीक।~Handwriting is better for memory; the phone is fine for current affairs.
+X किताब की पूरी नक़ल।~Copying out the book.
+# maths-fear
+L p | महीना 1=पहाड़े, भिन्न, प्रतिशत~Month 1=Tables, fractions, percentage | महीना 2=अनुपात, औसत, लाभ-हानि, समय~Month 2=Ratio, average, profit-loss, time | महीना 3=बीजगणित, ज्यामिति, आँकड़े~Month 3=Algebra, geometry, data | रोज़=20 सवाल, 5 पुराने~Daily=20 questions, 5 old ones
+Q बच्चा कहता है "मेरे दिमाग़ में गणित नहीं"?~The child says "I have no head for maths"? | ऐसा दिमाग़ होता ही नहीं; कहीं एक पुराना अध्याय छूटा है। कक्षा 6 से जाँचकर वही पकड़ें।~There is no such head; an old chapter is missing. Test from class 6 and fix that.
+Q ट्रिक सीखें?~Learn tricks? | पहले तरीक़ा समझें, फिर ट्रिक। नहीं तो सवाल बदलते ही ट्रिक फ़ेल।~Understand first, trick later. Otherwise a small change breaks the trick.
+X हल देखकर "समझ आ गया" मान लेना।~Seeing a solution and believing you understood.
+# reasoning-prep
+L p | हफ़्ता 1=श्रृंखला, कोडिंग, रक्त संबंध~Week 1=Series, coding, blood relations | हफ़्ता 2=दिशा, क्रम, वेन, न्याय वाक्य~Week 2=Direction, ranking, Venn, syllogism | हफ़्ता 3=बैठक व्यवस्था, पहेली~Week 3=Seating, puzzles | हफ़्ता 4=मिले-जुले टेस्ट, समय से~Week 4=Mixed timed tests
+Q पहेली में समय क्यों जाता है?~Why do puzzles take time? | पक्की जानकारी पहले भरें, "या" वाली बाद में। दो मिनट में तीन सुराग़ न जुड़ें तो छोड़ें।~Fill definite clues first, "either-or" later. If three clues do not fit in two minutes, skip.
+Q कितने अंक का लक्ष्य?~What target is right? | SSC में 25 में 22+, बैंक प्रीलिम्स में 35 में 28+।~22+ out of 25 in SSC, 28+ out of 35 in bank prelims.
+X रोज़ वही आसान सवाल करना।~Doing the same easy questions daily.
+# food-business
+L m | टिफ़िन, 20 ग्राहक=₹8-18 हज़ार महीना बचत~Tiffin, 20 customers=₹8-18 thousand a month net | ठेला=₹30-80 हज़ार में शुरू~Food cart=Starts with ₹30-80 thousand | क्लाउड किचन=₹1.5-4 लाख~Cloud kitchen=₹1.5-4 lakh | ऐप कमीशन=18-28%~App commission=18-28%
+Q दाम कैसे तय करें?~How to set prices? | कच्चे माल को तीन से गुणा करें। ₹30 का सामान हो तो ₹90; इसमें गैस, मेहनत और बचत आती है।~Multiply ingredients by three. ₹30 of ingredients means ₹90, covering gas, labour and margin.
+Q लाइसेंस में कितना समय?~How long does the licence take? | FSSAI का बेसिक पंजीकरण ₹100 सालाना, foscos.fssai.gov.in पर, अक्सर एक हफ़्ते में।~FSSAI basic registration is ₹100 a year on foscos.fssai.gov.in, often within a week.
+X मेन्यू में 40 चीज़ें; शुरू में 5 काफ़ी हैं।~Forty items on the menu; five are enough at first.
+# kirana-shop
+L m | शुरुआती माल=₹1-3 लाख~Opening stock=₹1-3 lakh | रोज़ की बिक्री=₹5-15 हज़ार~Daily sales=₹5-15 thousand | मासिक बचत=₹12-35 हज़ार~Monthly net=₹12-35 thousand | उधार की सीमा=बिक्री का 10%~Credit limit=10% of sales
+Q ऑनलाइन और मॉल से कैसे बचें?~How to face online stores and malls? | घर पहुँचाना, थोड़ी मात्रा, जान-पहचान और ताज़ा सामान। WhatsApp पर ऑर्डर लें।~Home delivery, small quantities, familiarity and freshness. Take orders on WhatsApp.
+Q ज़्यादा मुनाफ़ा किसमें?~What gives more margin? | मसाले, मेवा, स्टेशनरी, सौंदर्य सामान (15-30%)। आटा-चीनी में कम, पर ग्राहक वही लाते हैं।~Spices, dry fruit, stationery, cosmetics (15-30%). Flour and sugar earn little but bring customers.
+X हिसाब जेब में, कॉपी में नहीं।~Keeping accounts in the pocket, not a book.
+# online-selling
+L m | कमीशन + भाड़ा=दाम का 15-35%~Commission + shipping=15-35% of price | वापसी (कपड़े)=15-30%~Returns (clothes)=15-30% | पहले 3 महीने=मुनाफ़ा लगभग शून्य~First 3 months=Nearly zero profit | फ़ोटो=कम से कम 5~Photos=At least 5
+Q Meesho या Amazon?~Meesho or Amazon? | सस्ते कपड़े-घरेलू सामान: Meesho। ब्रांड और ऊँचा दाम: Amazon। GST बिना भी कुछ जगह राज्य के अंदर बेच सकते हैं, शर्त देखें।~Low-priced clothes and home goods: Meesho. Brands and higher prices: Amazon. Some allow sales within the state without GST; check.
+Q राजस्थान का क्या बिकता है?~What sells from Rajasthan? | ब्लॉक प्रिंट, जूती, लाख की चूड़ी, मसाले, मिट्टी के बर्तन।~Block prints, juttis, lac bangles, spices, pottery.
+X वापसी का ख़र्च जोड़े बिना दाम रखना।~Setting prices without counting returns.
+# csc-cyber
+L m | कंप्यूटर + प्रिंटर=₹40-70 हज़ार~Computer + printer=₹40-70 thousand | एक फ़ॉर्म=₹30-100~One form=₹30-100 | बैंकिंग (BC)=₹5-15 हज़ार कमीशन~Banking (BC)=₹5-15 thousand commission | मासिक बचत=₹12-35 हज़ार~Monthly net=₹12-35 thousand
+Q e-Mitra कैसे मिलता है?~How to get an e-Mitra? | SSO पर कियोस्क के लिए आवेदन, या ज़िले के अधिकृत LSP से। 12वीं/RS-CIT, पुलिस सत्यापन और दुकान चाहिए।~Apply on SSO or through the district's authorised LSP. You need class 12/RS-CIT, police verification and a shop.
+Q भीड़ कब रहती है?~When is it busy? | भर्ती, दाख़िला और छात्रवृत्ति के दिनों में। एक कैलेंडर दीवार पर लगाएँ।~During recruitment, admission and scholarship seasons. Put a calendar on the wall.
+X ग्राहक का पासवर्ड या अँगूठा अपने पास सहेजना।~Keeping customers' passwords or thumbprints.
+# franchise
+L m | मिल्क पार्लर=₹2-6 लाख~Milk parlour=₹2-6 lakh | कूरियर=₹0.5-2 लाख~Courier=₹0.5-2 lakh | पैथोलॉजी कलेक्शन=₹1-3 लाख~Pathology collection=₹1-3 lakh | फ़ास्ट फ़ूड ब्रांड=₹10-40 लाख~Fast food brand=₹10-40 lakh
+Q असली ब्रांड कैसे पहचानें?~How to spot a genuine brand? | GST और कंपनी नंबर जाँचें, तीन चालू दुकानों के मालिक से अकेले में बात करें।~Check GST and company number, and speak privately with owners of three running outlets.
+Q रॉयल्टी कितनी ठीक?~What royalty is fair? | बिक्री का 4-8%। इससे ज़्यादा हो तो मुनाफ़ा नहीं बचता।~4-8% of sales. Beyond that profit disappears.
+X "घर बैठे ₹1 लाख महीना" वाली फ़्रैंचाइज़ी का एडवांस।~Paying an advance for "₹1 lakh a month from home" franchises.
+# startup
+L p | महीना 1=20 ग्राहकों से बात~Month 1=Talk to 20 customers | महीना 2-3=सबसे छोटा रूप~Months 2-3=The smallest version | महीना 4-6=पहले 10 पैसे देने वाले~Months 4-6=First 10 paying customers | महीना 6+=कंपनी, DPIIT, iStart~Month 6+=Company, DPIIT, iStart
+Q कंपनी पहले बनाएँ?~Register the company first? | नहीं, पहले ग्राहक। पैसे आने लगें या निवेशक मिले तब प्राइवेट लिमिटेड।~No, customers first. Form a private limited company when money or an investor arrives.
+Q राजस्थान में मदद?~Help in Rajasthan? | iStart: मेंटर, मुफ़्त जगह, और चुने गए को आइडिया स्तर पर भत्ता व आगे फ़ंड।~iStart: mentors, free space, an idea-stage allowance and later funds for those selected.
+X छह महीने ऐप बनाना और एक भी ग्राहक से न पूछना।~Building an app for six months without asking one customer.
+# goat-farming
+L m | 10+1 बकरी=₹80 हज़ार-1.5 लाख~10+1 goats=₹80 thousand-1.5 lakh | शेड=₹20-50 हज़ार~Shed=₹20-50 thousand | साल में बच्चे=12-18~Kids a year=12-18 | साल की बचत=₹40-90 हज़ार~Yearly net=₹40-90 thousand
+Q कोटपूतली के इलाक़े में कौन-सी नस्ल?~Which breed suits this region? | सिरोही: गर्मी सहती है, वज़न अच्छा, और बाज़ार पास है।~Sirohi: heat-tolerant, good weight and a nearby market.
+Q सबसे अच्छा बेचने का समय?~The best time to sell? | बकरीद से एक महीना पहले और सर्दी में। वज़न से बेचें, अंदाज़े से नहीं।~A month before Bakrid and in winter. Sell by weight, not by guess.
+X PPR का टीका न लगवाना; पूरा झुंड जा सकता है।~Skipping the PPR vaccine; the whole herd can be lost.
+# mushroom
+L m | 100 बैग (ऑयस्टर)=₹6-10 हज़ार लागत~100 bags (oyster)=₹6-10 thousand cost | उपज=150-200 किलो~Yield=150-200 kg | दाम=₹80-150 किलो~Price=₹80-150 a kg | 2 महीने की बचत=₹6-15 हज़ार~2-month net=₹6-15 thousand
+Q बिकेगा कहाँ?~Where will it sell? | होटल, ढाबे, सब्ज़ी मंडी और शादी। उगाने से पहले पाँच ख़रीदार लिखें; बचा हुआ सुखाकर बेचें।~Hotels, dhabas, the vegetable market and weddings. List five buyers first; dry the surplus.
+Q राजस्थान की गर्मी?~What about Rajasthan's heat? | अक्टूबर-मार्च ऑयस्टर और बटन; गर्मी में मिल्की। कमरे में नमी रखें।~Oyster and button in October-March; milky in summer. Keep the room humid.
+X घटिया बीज (स्पॉन) से शुरू करना।~Starting with poor spawn.
+# organic-farming
+L m | पहले 2 साल=उपज 10-25% कम~First 2 years=Yield down 10-25% | दाम=15-40% ज़्यादा, बाज़ार हो तो~Price=15-40% more, with a market | PGS सर्टिफ़िकेट=लगभग मुफ़्त, समूह में~PGS certificate=Almost free, in a group | निर्यात वाला (NPOP)=महँगा~Export (NPOP)=Costly
+Q पूरे खेत में करें?~Convert the whole farm? | नहीं। एक बीघा घर के अनाज-सब्ज़ी से शुरू करें, दो साल बाद बढ़ाएँ।~No. Start with one bigha for home food and expand after two years.
+Q ग्राहक कैसे मिलें?~How to find buyers? | शहर के 20-30 परिवार जो हर हफ़्ते टोकरी लें। भरोसे के लिए खेत दिखाएँ।~20-30 city families taking a weekly basket. Show them the farm to build trust.
+X रासायनिक सामान को "जैविक" बताकर बेचना।~Selling chemical produce as "organic".
+# beekeeping
+L m | 10 बक्से=₹35-50 हज़ार~10 boxes=₹35-50 thousand | शहद=15-30 किलो प्रति बक्सा सालाना~Honey=15-30 kg a box a year | थोक दाम=₹90-150 किलो~Wholesale=₹90-150 a kg | सीधा दाम=₹300-500 किलो~Direct sale=₹300-500 a kg
+Q सरसों का इलाक़ा फ़ायदा देता है?~Do mustard areas help? | बहुत। अलवर-भरतपुर की सरसों में नवंबर-फ़रवरी सबसे अच्छा समय है, और किसान की उपज भी बढ़ती है।~Very much. November-February in the mustard belt of Alwar-Bharatpur is best, and farmers' yields rise too.
+Q गर्मी में?~And in summer? | बक्से फूल वाले इलाक़े में ले जाने पड़ते हैं या चीनी का घोल देना पड़ता है। यह ख़र्च जोड़ें।~Boxes must move to flowering areas or be fed syrup. Count that cost.
+X पास के खेत में कीटनाशक छिड़काव की ख़बर न रखना।~Not tracking pesticide spraying nearby.
+# export-import
+L p | हफ़्ता 1-2=IEC (₹500), बैंक खाता~Weeks 1-2=IEC (₹500), bank account | महीना 1-2=1 सामान, 1 देश, HS कोड~Months 1-2=1 product, 1 country, HS code | महीना 3-4=नमूना, RCMC~Months 3-4=Sample, RCMC | महीना 5-8=पहला छोटा ऑर्डर~Months 5-8=First small order
+Q पैसा डूबे नहीं, इसके लिए?~How to avoid losing money? | एडवांस या LC पर ही भेजें और ECGC का बीमा लें।~Ship only on advance or LC, and take ECGC insurance.
+Q छोटा निर्यात कैसे?~How to export small? | डाक घर निर्यात केंद्र और कूरियर से हस्तशिल्प के छोटे पार्सल भेजे जा सकते हैं।~Post Office export centres and couriers can ship small handicraft parcels.
+X बिना नमूना पास हुए पूरा माल बना लेना।~Producing the full order before the sample is approved.
+# work-stress
+L p | रोज़=काम बंद करने का तय समय~Daily=A fixed stopping time | हफ़्ता=1 दिन बिना काम के फ़ोन~Weekly=1 day without work calls | महीना=बॉस से काम का क्रम तय~Monthly=Agree priorities with the boss | 1 महीने न सुधरे=डॉक्टर, काउंसलर~No change in a month=Doctor, counsellor
+Q "ना" कैसे कहें?~How to say no? | "यह करूँगा तो वह काम कल होगा। पहले कौन-सा?" इससे फ़ैसला बॉस का रहता है।~"If I do this, that moves to tomorrow. Which first?" The boss then decides.
+Q नौकरी ही छोड़ दें?~Just quit? | पहले दो हफ़्ते नींद, छुट्टी और बातचीत आज़माएँ। तबीयत बिगड़ रही हो तो इलाज पहले, नौकरी बाद में।~First try two weeks of sleep, leave and talk. If health is failing, treatment comes before the job.
+X तनाव को शराब या देर रात के फ़ोन से दबाना।~Numbing stress with alcohol or late-night scrolling.
+# fresher-first-job
+L p | हफ़्ता 1=नाम, नियम, सुनना~Week 1=Names, rules, listening | महीना 1=एक काम पूरा अपने दम पर~Month 1=One task done on your own | महीना 2=एक काम तेज़ या बेहतर~Month 2=Make one task faster | महीना 3=बॉस से 15 मिनट की राय~Month 3=15 minutes of feedback
+Q ग़लती हो जाए तो?~What if I make a mistake? | एक घंटे के अंदर बताएँ, हल के साथ। छिपी ग़लती नौकरी लेती है, बताई ग़लती भरोसा देती है।~Report it within an hour, with a fix. Hidden errors cost jobs; reported ones build trust.
+Q पहली तनख़्वाह?~The first salary? | 20% बचत, स्वास्थ्य बीमा, माता-पिता के लिए कुछ, और बाक़ी ख़र्च। किस्त पर कुछ नहीं।~20% saved, health insurance, something for parents, then expenses. Nothing on EMI.
+X पहले महीने से पुराने कर्मचारियों की गुटबाज़ी में पड़ना।~Joining office groups in the first month.
+# salary-not-paid
+L p | दिन 7=ईमेल से याद दिलाना~Day 7=Reminder by email | दिन 15=दूसरा ईमेल, तारीख़ माँगें~Day 15=Second email asking a date | दिन 30=लिखित नोटिस~Day 30=Written notice | उसके बाद=श्रम विभाग, समाधान पोर्टल~After that=Labour department, Samadhan portal
+Q ऑफ़र लेटर नहीं है?~No offer letter? | बैंक में आया वेतन, हाज़िरी, दफ़्तर के संदेश और साथी की गवाही भी सबूत हैं।~Bank credits, attendance, office messages and a colleague's statement are proof too.
+Q वकील ज़रूरी है?~Is a lawyer needed? | शुरू में नहीं। ज़िला विधिक सेवा प्राधिकरण (15100) से मुफ़्त सलाह मिलती है।~Not at first. The District Legal Services Authority (15100) gives free advice.
+X ग़ुस्से में कंपनी का लैपटॉप या डेटा रोक लेना।~Withholding the company's laptop or data in anger.
+# job-scam
+L n | असली कंपनी की फ़ीस=₹0~Fee at a real company=₹0 | ईमेल=कंपनी के नाम वाला, gmail नहीं~Email=Company domain, not gmail | धोखे के 1 घंटे में 1930=पैसा रुकने का सबसे अच्छा मौक़ा~1930 within 1 hour=Best chance to stop the money | शिकायत=cybercrime.gov.in~Complaint=cybercrime.gov.in
+Q पहचानने का सबसे आसान तरीक़ा?~The easiest test? | तीन बातें: पैसे माँगे, जल्दी मचाए, इंटरव्यू न ले। एक भी हो तो रुक जाएँ।~Three signs: asks for money, rushes you, holds no interview. Even one means stop.
+Q सरकारी भर्ती का फ़र्ज़ी लेटर?~A fake government letter? | भर्ती विभाग की वेबसाइट पर रोल नंबर देखें। असली नियुक्ति बिना परीक्षा के फ़ोन पर नहीं होती।~Check the roll number on the department's site. Real appointments are not made on the phone without an exam.
+X "रिफ़ंडेबल सिक्योरिटी" मानकर पैसे भेजना।~Sending money believing it is a "refundable security".
+# gulf-jobs
+L c | मज़दूर, हेल्पर=₹20-30 हज़ार~Labour, helper=₹20-30 thousand | वेल्डर, इलेक्ट्रीशियन=₹35-60 हज़ार~Welder, electrician=₹35-60 thousand | नर्स=₹70 हज़ार-1.5 लाख~Nurse=₹70 thousand-1.5 lakh | एजेंट की क़ानूनी फ़ीस=₹30,000 + GST तक~Legal agent fee=Up to ₹30,000 + GST
+Q एजेंट असली है या नहीं?~Is the agent genuine? | emigrate.gov.in पर लाइसेंस नंबर देखें। पासपोर्ट अपने पास रखें, फ़ोटो कॉपी दें।~Check the licence on emigrate.gov.in. Keep your passport; give copies.
+Q वहाँ दिक़्क़त हो तो?~Trouble there? | भारतीय दूतावास, MADAD पोर्टल और प्रवासी भारतीय सहायता केंद्र 1800-11-3090।~The Indian embassy, the MADAD portal and the Pravasi Bharatiya Sahayata Kendra 1800-11-3090.
+X टूरिस्ट वीज़ा पर काम करने जाना।~Going to work on a tourist visa.
+# work-from-home
+L c | कस्टमर सपोर्ट=₹12-22 हज़ार~Customer support=₹12-22 thousand | ऑनलाइन शिक्षक=₹150-500 घंटा~Online teacher=₹150-500 an hour | डेटा, लेखा=₹12-25 हज़ार~Data, accounts=₹12-25 thousand | डेवलपर, डिज़ाइनर=₹25-80 हज़ार~Developer, designer=₹25-80 thousand
+Q बिना हुनर के मिलेगा?~Possible without a skill? | ग्राहक सेवा में हाँ, अगर हिंदी-अंग्रेज़ी साफ़ और इंटरनेट ठीक हो। बाक़ी के लिए 3-6 महीने सीखें।~In customer support, yes, with clear Hindi-English and good internet. For the rest, learn for 3-6 months.
+Q घर में काम कैसे हो?~How to work at home? | तय कोना, तय घंटे, और घर वालों को बताएँ कि इस समय आप दफ़्तर में हैं।~A fixed corner and hours, and tell the family you are "at the office".
+X "फ़ॉर्म भरो, पेज टाइप करो" के नाम पर जमा रक़म देना।~Paying a deposit for "form filling" or "page typing".
+# promotion
+L p | महीना 1=अगले पद के 5 काम पूछें~Month 1=Ask the 5 duties of the next post | महीना 2-8=उनमें से 3 करके दिखाएँ~Months 2-8=Do 3 of them | हर तिमाही=नतीजा संख्या में ईमेल~Each quarter=Email results in numbers | महीना 10=सीधी बात~Month 10=A direct talk
+Q दूसरे को मिल गया, मुझे क्यों नहीं?~Why did someone else get it? | बॉस से पूछें: "मुझमें क्या कमी रही?" बिना बहस सुनें। छह महीने का लिखित लक्ष्य माँगें।~Ask the boss, "What was I missing?" Listen without arguing and get a written six-month goal.
+Q चापलूसी ज़रूरी है?~Is flattery needed? | नहीं, पर काम दिखना ज़रूरी है। चुपचाप किया अच्छा काम किसी को पता नहीं चलता।~No, but visibility is. Good work done silently goes unnoticed.
+X अपनी जगह किसी को तैयार न करना, जिससे बॉस आपको हिला ही नहीं पाता।~Training no one to replace you, so the boss cannot move you up.
+# govt-job-unhappy
+L p | महीना 1-6=काम समझें, फ़ैसला नहीं~Months 1-6=Learn the work, no decision | महीना 6=विभाग या शाखा बदलने की अर्ज़ी~Month 6=Apply for a change of section | साल 1-3=NOC लेकर अगली परीक्षा~Years 1-3=Next exam with an NOC | साथ में=एक शौक़ या पढ़ाई~Alongside=A hobby or study
+Q छोड़ दें तो लोग हँसेंगे?~Will people laugh if I quit? | छोड़ने से पहले अगला रास्ता पक्का करें। लियन हो तो दो-तीन साल लौटने का मौक़ा भी रह सकता है।~Secure the next path first. With a lien, a return may stay possible for two to three years.
+Q घर से दूर पोस्टिंग?~Posted far from home? | तबादला नीति, पति-पत्नी आधार, म्यूचुअल ट्रांसफ़र पोर्टल: तीनों की अर्ज़ी साथ लगाएँ।~Transfer policy, spouse ground, mutual transfer portal: apply under all three.
+X NOC के बिना दूसरी परीक्षा दे देना।~Sitting another exam without an NOC.
+# pf-esi
+L n | PF, आपका हिस्सा=मूल + DA का 12%~PF, your share=12% of basic + DA | कंपनी का=12% (8.33% पेंशन में)~Company's share=12% (8.33% to pension) | PF ब्याज=लगभग 8.25%~PF interest=About 8.25% | ESI=वेतन ₹21,000 तक~ESI=Salary up to ₹21,000
+Q PF निकालें या रहने दें?~Withdraw PF or leave it? | रहने दें, ट्रांसफ़र करें। 25 साल में छोटी रक़म भी कई गुना होती है। बीमारी, घर या पढ़ाई के लिए आंशिक निकासी संभव है।~Leave and transfer it. Small sums multiply in 25 years. Part withdrawal is possible for illness, house or study.
+Q ग्रेच्युटी कब?~When is gratuity due? | आम तौर पर पाँच साल पर; नए श्रम संहिता में तय अवधि वालों को एक साल पर। हर साल का लगभग 15 दिन का वेतन।~Usually after five years; under the new labour codes, fixed-term staff after one. About 15 days' pay per year.
+X हर नौकरी में नया UAN बनवाना।~Creating a new UAN in every job.
+# linkedin
+L p | हफ़्ता 1=फ़ोटो, शीर्षक, 5 हुनर~Week 1=Photo, headline, 5 skills | हफ़्ता 2=30 लोग: कॉलेज, अपने क्षेत्र के~Week 2=30 people from college and your field | हफ़्ता 3=एक पोस्ट: क्या सीखा~Week 3=One post on what you learnt | हर हफ़्ते=10 आवेदन, 3 संदेश~Weekly=10 applications, 3 messages
+Q अनजान को क्या लिखें?~What to write to a stranger? | "नमस्ते, मैं BCA का छात्र हूँ। आपका काम देखा। क्या मैं एक सवाल पूछ सकता/सकती हूँ?" सीधे नौकरी न माँगें।~"Hello, I am a BCA student. I saw your work. May I ask one question?" Do not ask for a job at once.
+Q नौकरी डॉट कॉम या LinkedIn?~Naukri or LinkedIn? | दोनों। Naukri पर हर सोमवार प्रोफ़ाइल अपडेट करें, इससे ऊपर दिखते हैं।~Both. Update Naukri every Monday to appear higher.
+X झूठा अनुभव लिखना; एक फ़ोन में पकड़ा जाता है।~Writing false experience; one call exposes it.
+# first-savings
+L m | ₹15,000 वेतन=₹3,000 बचत~₹15,000 salary=₹3,000 saved | ₹1,000 SIP, 10 साल, 12%=लगभग ₹2.3 लाख~₹1,000 SIP, 10 years, 12%=About ₹2.3 lakh | वही 20 साल=लगभग ₹10 लाख~Same for 20 years=About ₹10 lakh | टर्म बीमा, 25 साल=₹600-1,000 महीना~Term cover at 25=₹600-1,000 a month
+Q FD या म्यूचुअल फ़ंड?~FD or mutual fund? | तीन साल से कम के लिए FD/RD, पाँच साल से ज़्यादा के लिए इंडेक्स फ़ंड। फ़ंड में उतार-चढ़ाव होता है।~FD/RD for under three years, index funds for over five. Funds go up and down.
+Q पहले क़र्ज़ या बचत?~Debt or savings first? | क्रेडिट कार्ड और ऐप लोन (24-40%) पहले चुकाएँ। साथ में ₹5-10 हज़ार हाथ में रखें।~Clear credit cards and app loans (24-40%) first, keeping ₹5-10 thousand in hand.
+X रिश्तेदार के कहने पर बीमा को निवेश समझकर ख़रीदना।~Buying insurance as an investment on a relative's advice.
+# cyber-safety
+L n | पहला घंटा=पैसा रुकने का सबसे अच्छा मौक़ा~First hour=Best chance to freeze money | UPI की दैनिक सीमा=घटाकर ₹5-10 हज़ार~UPI daily limit=Cut to ₹5-10 thousand | पासवर्ड=12+ अक्षर, हर जगह अलग~Password=12+ characters, different everywhere | 2-स्टेप=WhatsApp, Gmail पर चालू~2-step=On for WhatsApp, Gmail
+Q "डिजिटल अरेस्ट" का फ़ोन आए?~A "digital arrest" call? | भारत में ऐसा कोई क़ानून नहीं। फ़ोन काटें और 1930 पर बताएँ। पुलिस वीडियो कॉल पर गिरफ़्तार नहीं करती।~No such law exists. Hang up and tell 1930. Police never arrest over video call.
+Q घर के बुज़ुर्ग?~What about elders at home? | एक नियम: पैसे भेजने से पहले घर में एक फ़ोन। स्क्रीन शेयर करने वाला ऐप कभी न डालें।~One rule: a call home before sending money. Never install a screen-sharing app.
+X अनजान लिंक से APK डालना (शादी का कार्ड, चालान)।~Installing an APK from an unknown link (wedding card, challan).
+# parents-guide
+L p | कक्षा 8-9=रुचियाँ देखें, लिखें~Classes 8-9=Watch and note interests | कक्षा 10=3 रास्ते, 3 लोगों से बात~Class 10=3 paths, meet 3 people | कक्षा 11-12=कॉलेज, ख़र्च, दूसरा रास्ता~Classes 11-12=Colleges, costs, second path | कॉलेज=हुनर और अपनी ज़िम्मेदारी~College=Skill and responsibility
+Q ख़ुद पढ़े-लिखे नहीं, कैसे मदद करें?~We are not educated. How can we help? | आपको विषय नहीं, समय देना है। रोज़ 10 मिनट बात, सुबह उठाना, और काउंसलर के पास साथ जाना काफ़ी है।~Give time, not lessons: 10 minutes of talk daily, waking them, and going along to a counsellor.
+Q अपनी अधूरी इच्छा बच्चे पर?~Our own unfulfilled dream? | बता सकते हैं, थोप नहीं सकते। पूछें: "अगर मैं न कहता, तो तुम क्या चुनते?"~You may share it, not impose it. Ask, "What would you choose if I had said nothing?"
+X दूसरे के बच्चे का नाम लेकर समझाना।~Using someone else's child as the example.
+# gap-year-explain
+L n | जवाब की लंबाई=30-40 सेकंड~Length of answer=30-40 seconds | ढाँचा=कारण, सीख, अब क्या~Structure=Reason, learning, now what | रिज़्यूमे में=एक साफ़ लाइन~In the resume=One clear line | सबूत=कोर्स, अंक या काम~Proof=A course, score or work
+Q तैयारी में 4 साल गए, कैसे कहें?~How to explain 4 years of preparation? | "मैंने UPSC की तैयारी की, दो बार मेन्स दिया। लेखन और विश्लेषण मज़बूत हुआ। अब इसी क्षेत्र में काम करना चाहता/चाहती हूँ।"~"I prepared for UPSC and wrote mains twice. My writing and analysis grew. Now I want to work in this field."
+Q बीमारी बतानी चाहिए?~Must illness be disclosed? | बस इतना: "सेहत के कारण रुका, अब पूरी तरह ठीक हूँ।" विवरण देना ज़रूरी नहीं।~Only: "I paused for health reasons and am now fully fit." Details are not required.
+X फ़र्ज़ी अनुभव पत्र लगाना।~Submitting a fake experience letter.
+# poultry-fish
+L m | 1,000 ब्रॉयलर=₹1.8-2.2 लाख लागत~1,000 broilers=₹1.8-2.2 lakh cost | एक खेप की बचत=₹15-35 हज़ार~Net per batch=₹15-35 thousand | मछली, 1 एकड़ तालाब=₹1-2 लाख सालाना~Fish, 1-acre pond=₹1-2 lakh a year | सब्सिडी (PMMSY)=40-60%~Subsidy (PMMSY)=40-60%
+Q कंपनी के साथ (कॉन्ट्रैक्ट) करें?~Contract farming with a company? | नए के लिए अच्छा: चूज़ा और दाना कंपनी का, आपको प्रति किलो मेहनताना। भाव गिरने का जोखिम कम।~Good for beginners: the company gives chicks and feed and pays per kg. Price risk is lower.
+Q राजस्थान में पानी कम है?~Water is scarce in Rajasthan? | मछली तभी जब साल में 8-9 महीने पानी रहे। नहीं तो मुर्गी या बकरी।~Fish only with 8-9 months of water. Otherwise poultry or goats.
+X बीमारी फैलने पर मरी मुर्गी खुले में फेंकना।~Dumping dead birds in the open during disease.
+# tuition-centre
+L m | 20 बच्चे × ₹500=₹10,000 महीना~20 children × ₹500=₹10,000 a month | किराया, बिजली=₹3-6 हज़ार~Rent, power=₹3-6 thousand | दूसरे साल, 60 बच्चे=₹25-40 हज़ार~Year 2, 60 children=₹25-40 thousand | पहला ख़र्च=₹10-40 हज़ार~First outlay=₹10-40 thousand
+Q बच्चे कैसे आएँ?~How do students come? | पहले 5 को इतना अच्छा पढ़ाएँ कि वे 5 और लाएँ। हर महीने माता-पिता को एक पन्ने की रिपोर्ट दें।~Teach the first 5 so well that they bring 5 more. Give parents a one-page monthly report.
+Q नियम क्या हैं?~What are the rules? | 16 से कम उम्र और "गारंटी" वाले विज्ञापन पर केंद्र के दिशा-निर्देश हैं; राज्य में पंजीकरण देखें।~The centre has guidelines on under-16s and "guarantee" adverts; check state registration.
+X सभी विषय अकेले पढ़ाने की कोशिश।~Trying to teach every subject alone.
+# farmer-schemes
+L m | PM-KISAN=₹6,000 सालाना~PM-KISAN=₹6,000 a year | राजस्थान की अतिरिक्त राशि=राज्य योजना, स्थिति देखें~Rajasthan top-up=State scheme, check status | KCC=₹3 लाख+ तक, समय पर 4% ब्याज~KCC=Up to ₹3 lakh+, 4% if repaid on time | सोलर पंप (KUSUM)=60% तक सहायता~Solar pump (KUSUM)=Up to 60% support
+Q किस्त रुक गई, क्यों?~Why has an instalment stopped? | तीन कारण: e-KYC, आधार-बैंक जोड़, ज़मीन का रिकॉर्ड। CSC पर एक ही दिन में तीनों जाँचें।~Three causes: e-KYC, Aadhaar-bank link, land record. Check all in one CSC visit.
+Q फ़सल ख़राब हो तो?~If the crop is damaged? | 72 घंटे के अंदर Crop Insurance ऐप या 14447 पर सूचना दें, फ़ोटो के साथ।~Report within 72 hours on the Crop Insurance app or 14447, with photos.
+X एजेंट को OTP या हिस्सा देना।~Giving an agent your OTP or a cut.
