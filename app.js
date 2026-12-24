@@ -3,6 +3,7 @@ import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signO
 import { getFirestore, doc as fdoc, collection as fcol, getDoc, getDocs, setDoc, deleteDoc, addDoc, onSnapshot, query, where, orderBy, limitToLast, writeBatch, increment } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
 import { GCAT, GOLD, GUIDES_X, STORIES_X, BOOKCAT, BOOKS, EXAMS } from "./content.js?v=5";
+import { PCAT, GUIDE_PPT, prepare, pptFind, pptSuggest } from "./ppt.js";
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -212,7 +213,7 @@ function render(soft,force){
   if(r!=='chat')stopChat();
   if(r!=='team')stopTeamChat();
   if(r!=='xp')stopXp();
-  const v={enquiry:vEnquiry,my:vMy,team:vTeam,experts:vCons,call:vCons,expert:vExpert,chat:vChat,book:vBook,news:vNews,help:vHelp,guides:vGuides,guide:vGuide,n:vNewsItem,stories:vStories,story:vStory,books:vBooks,lg:vLive,ns:vNs,plans:vPlans,services:vServices,me:vMe,xp:vXp,join:vJoin,test:vTest,delete:vDel}[r]||vHome;
+  const v={enquiry:vEnquiry,my:vMy,team:vTeam,experts:vCons,call:vCons,expert:vExpert,chat:vChat,book:vBook,news:vNews,help:vHelp,guides:vGuides,guide:vGuide,n:vNewsItem,ppt:vPpt,stories:vStories,story:vStory,books:vBooks,lg:vLive,ns:vNs,plans:vPlans,services:vServices,me:vMe,xp:vXp,join:vJoin,test:vTest,delete:vDel}[r]||vHome;
   if(soft&&r==='team'&&!force)return;
   $('#app').innerHTML=(GATED.includes(r)&&configured&&!uid)?vGate(r):v();if(!soft)window.scrollTo(0,0);
   if(r==='team'&&teamOpen())teamBody();
@@ -229,6 +230,8 @@ function render(soft,force){
   if(r==='story')drawWpIntro();
   if(r==='xp')xpBody();
   if(r==='test')drawTest();
+  closeDeck();
+  if(r==='ppt'||r==='guide')loadPpt().then(()=>{drawPptLib();drawGuidePpt()}).catch(()=>{const E=$('#pptlist');if(E)E.innerHTML=pptErr()});
   if($('#pin1'))$('#pin1').focus();
 }
 addEventListener('hashchange',()=>render());
@@ -571,7 +574,7 @@ function vGuide(){
     <ul>${x.map(i=>`<li>✔️ ${esc(L(i))}</li>`).join('')}<li>✔️ ${T('Answers to your own questions, one to one','आपके अपने सवालों के जवाब, आमने-सामने')}</li></ul>
     <div class="acts2"><a class="btn y" href="#experts">💬 ${T('Ask an expert','Expert से पूछें')}</a><a class="btn o" href="#book">📅 ${T('Book a session','Session Booking')}</a></div></div>
    ${g.id==='stream10'||g.c==='st'?`<a class="btn o" style="width:100%;margin-top:10px" href="#test">📝 ${T('Take the free 10-question stream test','10 सवालों का मुफ़्त Stream Test दें')}</a>`:''}
-   <div id="grel"></div>
+   <div id="gppt"></div><div id="grel"></div>
    <p class="note">${T('This is general guidance. Always check the latest official notification for dates and rules.','यह सामान्य जानकारी है। तारीख़ और नियमों के लिए हमेशा नया official notification देखें।')}</p></div>`;
 }
 /* ---------- Login के बाद ही: गाइड, live guide, कहानियाँ, किताबें (Home और खबरें सबके लिए खुली) ---------- */
@@ -923,6 +926,7 @@ function vMe(){
    <div class="li"><i>🌐</i><span>${T('Language','भाषा')}</span><span class="lang inl"><button data-lang="en" class="${LANG==='en'?'on':''}">English</button><button data-lang="hi" class="${LANG==='hi'?'on':''}">हिंदी</button></span></div>
    ${'Notification' in window&&Notification.permission!=='granted'?btn('data-notify','🔔',T('Turn on notifications','Notification चालू करें')):''}
    ${myX?row('#xp','🧑‍🏫',T('Expert dashboard','Expert डैशबोर्ड')):''}
+   ${canPpt()?row('#ppt','📊',T('PPT library (for experts)','PPT लाइब्रेरी (Expert के लिए)')):''}
    ${isTeam?row('#team','🛠️',T('Team dashboard','टीम डैशबोर्ड')):''}
    ${myX?'':row('#join','🧑‍🏫',T('Join Pathora as an expert','Pathora से Expert के रूप में जुड़ें'))}
    ${row('privacy.html','🔒','Privacy Policy')}
@@ -1744,16 +1748,18 @@ function drawMsgs(side){
     return dh+`<div class="bub ${my?'me':'them'}${m.by==='ai'?' aib':''}">${whoLbl(m,my,side)}${m.file&&okUrl(m.file.u)?fileCard(m.file)+(m.t.includes('\n')?`<div style="margin-top:6px">${linkify(m.t.slice(m.t.indexOf('\n')+1))}</div>`:''):linkify(m.t)}${side==='s'&&(m.by==='t'||m.by==='e')&&String(m.t).startsWith(ST_INV)?`<button class="btn y stinv" data-st="inv">📝 ${T('Start the test','टेस्ट शुरू करें')}</button>`:''}<small>${dt.toLocaleTimeString(LOC(),{hour:'numeric',minute:'2-digit'})}</small></div>`}).join('');
   if(side==='s'&&aiBusy)M.innerHTML+=`<div class="bub them aib"><b class="who2">🤖 Pathora AI</b><span class="dots">${T('typing','लिख रहा है')}…</span></div>`;
   if(near||aiBusy){M.scrollTop=M.scrollHeight;M._init=1}
+  if(side!=='s')drawPptSug(arr);
 }
 /* ---------- PPT / PDF / file link (Expert → छात्र) ---------- */
 function fileIcon(f){const x=((f.n||'')+' '+(f.u||'')).toLowerCase();
   return /\.pptx?\b|presentation|slides|canva/.test(x)?'📊':/\.pdf\b/.test(x)?'📄':/\.(docx?|txt)\b|document/.test(x)?'📝':/\.(xlsx?|csv)\b|spreadsheets/.test(x)?'📈':/\.(png|jpe?g|webp)\b/.test(x)?'🖼️':/youtu/.test(x)?'▶️':'📎'}
 const okUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(String(u||''));
 function fileCard(f){if(!f||!okUrl(f.u))return '';
+  const did=deckId(f.u);if(did)return deckCard(did,f);
   return `<a class="fatt" href="${esc(f.u)}" target="_blank" rel="noopener noreferrer"><span class="fi">${fileIcon(f)}</span><span class="fn"><b>${esc(f.n)}</b><small>${T('Tap to open','खोलने के लिए tap करें')}</small></span><span class="fo">↗</span></a>`}
 function drawDocs(){
   const E=$('#cdocs');if(!E)return;
-  const fs=(chat.msgs||[]).filter(m=>m.by==='t'&&m.file&&okUrl(m.file.u)).reverse();
+  const fs=(chat.msgs||[]).filter(m=>(m.by==='t'||m.by==='e')&&m.file&&okUrl(m.file.u)).reverse();
   if(!fs.length){E.innerHTML='';return}
   E.innerHTML=`<details class="panel" style="margin-bottom:14px" ${E.dataset.op?'open':''}><summary><b>📂 ${T('Files from your expert','आपके Expert की भेजी Files')}</b> (${fs.length})</summary>
    <div class="flist">${fs.map(m=>fileCard(m.file)+`<small class="m">${fmtDT(m.at)}</small>`).join('')}</div></details>`;
@@ -1761,7 +1767,7 @@ function drawDocs(){
 }
 function sendFileForm(){
   const E=$('#tsendf');if(!E)return;
-  if(E.innerHTML){E.innerHTML='';return}
+  if($('#sendff')){E.innerHTML='';return}
   E.innerHTML=`<form id="sendff" class="panel slotf" style="margin-top:12px"><b>📎 ${T('Send PPT / PDF / file','PPT / PDF / File भेजें')}</b>
    <p class="m" style="margin:4px 0 8px">${T('Upload the file to Google Drive (or Slides / OneDrive / Canva) → Share → "Anyone with the link" → Copy link, and paste it here.','File को Google Drive (या Slides / OneDrive / Canva) पर डालें → Share → "Anyone with the link" → Copy link, और यहाँ paste करें।')}</p>
    <input class="in" id="sf-n" maxlength="120" required placeholder="${T('File name, e.g. NEET study plan.pptx','File का नाम, जैसे NEET study plan.pptx')}">
@@ -1783,6 +1789,97 @@ async function sendFile(){
     $('#tsendf').innerHTML='';toast(T('File sent ✓','File भेज दी ✓'));
   }catch(e){b.disabled=false;toast(T('Failed. Publish the new Firestore rules and try again.','नहीं हो सका। नई Firestore rules publish करके फिर कोशिश करें।'))}
 }
+/* ---------- PPT लाइब्रेरी: Expert/टीम keyword से खोजकर छात्र की live chat में भेजें ----------
+   फ़ाइलें ppt/ में हैं: pdf/ (भेजने वाली), pptx/ (बदलने लायक), s/ (स्लाइड की फ़ोटो: 1-4 हिंदी, 5-8 English; t0/t1 छोटी cover) */
+let ppts=null,pptP=null,pptUi={q:'',c:'all'},deckL=0;
+const canPpt=()=>isTeam||!!myX;
+const loadPpt=()=>pptP||(pptP=fetch('ppt/index.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(j=>ppts=prepare(j)).catch(e=>{pptP=null;throw e}));
+const pptErr=()=>`<div class="empty">${T('Could not load the PPTs. Check the internet and open this again.','PPT नहीं खुलीं। Internet देखें और दोबारा खोलें।')}</div>`;
+const pptBase=()=>new URL('ppt/',location.origin+location.pathname).href;
+const pptUrl=(id,k='pdf')=>pptBase()+k+'/'+id+'.'+k;
+const deckId=u=>{const b=pptBase();if(!String(u).startsWith(b))return '';const m=String(u).slice(b.length).match(/^(?:pdf|pptx)\/([a-z0-9-]+)\.(?:pdf|pptx)$/);return m?m[1]:''};
+const deckImg=(id,l)=>`<img class="dkt" src="ppt/s/${id}-t${l}.webp" alt="" loading="lazy" width="320" height="180">`;
+const dLang=()=>LANG==='hi'?0:1;
+const deckCard=(id,f)=>`<div class="deck"><button type="button" data-ppt="view|${id}">${deckImg(id,dLang())}<b>${esc(f.n)}</b><small>▶️ ${T('Tap to see the slides (Hindi & English)','स्लाइड देखने के लिए दबाएँ (हिंदी और English)')}</small></button><a href="${esc(f.u)}" target="_blank" rel="noopener noreferrer">${/\.pptx$/.test(f.u)?'📊 PPT':'📄 PDF'} ${T('open / save','खोलें / save करें')} ↗</a></div>`;
+const pptConv=()=>route()==='xp'?xp.cid:route()==='team'?team.cid:null;
+function vPpt(){
+  const head=`<div class="pg"><div class="wrap"><a class="back" href="#me">← ${T('Profile','Profile')}</a><h2>📊 ${T('PPT library','PPT लाइब्रेरी')}</h2>`;
+  if(!ready)return head+`<p>${T('Loading…','लोड हो रहा है…')}</p></div></div>`;
+  if(!uid)return head+loginBox(T('Login with your expert or team Gmail.','अपने Expert या टीम वाले Gmail से Login करें।'))+`</div></div>`;
+  if(!$('#pptcats'))pptUi={q:'',c:'all'};
+  if(!canPpt())return head+`<div class="panel empty">${T('This section is only for Pathora experts. Ask your question in chat and the expert will send you the right PPT.','यह हिस्सा सिर्फ़ Pathora experts के लिए है। Chat में अपना सवाल पूछें, expert सही PPT भेज देंगे।')}</div></div></div>`;
+  return head+`<p class="lead">${T('To send one to a student, open their chat and tap "Send a PPT / PDF".','छात्र को भेजने के लिए उनकी chat खोलें और "PPT / PDF भेजें" दबाएँ।')}</p>${pptPanel()}</div></div>`;
+}
+const pptPanel=()=>`<input class="in" id="pptq" type="search" autocomplete="off" value="${esc(pptUi.q)}" placeholder="${T('Search: 12th maths, after BCA, NEET 400, RAS…','खोजें: 12वीं maths, BCA के बाद, NEET 400, RAS…')}">
+  <div class="chips hs" id="pptcats" style="margin:10px 0"></div><div id="pptlist"><p class="m">${T('Loading…','लोड हो रहा है…')}</p></div>`;
+function pptRow(g){
+  const send=!!pptConv(),l=dLang();
+  return `<div class="pptr"><button type="button" class="pv" data-ppt="view|${g.id}" aria-label="${T('See slides','स्लाइड देखें')}">${deckImg(g.id,l)}</button><div><b>${esc(L(g.t))}</b><div class="acts2">${send?`<button type="button" class="btn s y" data-ppt="send|${g.id}">📤 ${T('Send PDF','PDF भेजें')}</button><button type="button" class="btn s o" data-ppt="sendx|${g.id}">${T('Send PPT','PPT भेजें')}</button>`
+   :`<button type="button" class="btn s y" data-ppt="share|${g.id}">📤 ${T('Share PDF','PDF Share करें')}</button><a class="btn s o" href="${pptUrl(g.id,'pptx')}" download="Pathora-${g.id}.pptx">⬇ PPT</a>`}</div></div></div>`;
+}
+function drawPptLib(){
+  const E=$('#pptlist'),C=$('#pptcats');if(!E||!C||!ppts)return;
+  const n=c=>c==='all'?ppts.length:ppts.filter(g=>g.c===c).length;
+  C.innerHTML=[['all',['📚',['All','सभी']]],...Object.entries(PCAT)].map(([k,[ic,t]])=>`<button type="button" class="chip ${pptUi.c===k?'on':''}" data-ppt="cat|${k}">${ic} ${esc(L(t))} (${n(k)})</button>`).join('');
+  const q=pptUi.q.trim(),ok=g=>pptUi.c==='all'||g.c===pptUi.c;
+  if(q){const r=pptFind(ppts,q).map(x=>x.g).filter(ok).slice(0,12);
+    E.innerHTML=r.length?`<div class="pptl">${r.map(pptRow).join('')}</div>`:`<div class="empty">${T('No PPT found for this word. Try the exam or course name, or pick a section above.','इस शब्द पर PPT नहीं मिली। परीक्षा या कोर्स का नाम लिखें, या ऊपर से section चुनें।')}</div>`;return}
+  E.innerHTML=Object.entries(PCAT).filter(([k])=>pptUi.c==='all'||pptUi.c===k).map(([k,[ic,t]])=>`<h3 class="subh">${ic} ${esc(L(t))}</h3><div class="pptl">${ppts.filter(g=>g.c===k).map(pptRow).join('')}</div>`).join('');
+}
+const lastAsk=arr=>{const m=(arr||[]).filter(m=>m.by==='s').slice(-1)[0];return m?String(m.t):''};
+function pptOpen(){
+  const E=$('#tsendf');if(!E)return;
+  if($('#pptq')){E.innerHTML='';return}
+  const ask=lastAsk(route()==='xp'?xp.cmsgs:team.cmsgs);
+  loadPpt().then(()=>{pptUi={q:ask&&pptSuggest(ppts,ask).length?ask.slice(0,120):'',c:'all'};
+    E.innerHTML=`<div class="panel pptbox"><div class="ppth"><b>📊 ${T('Find a PPT and send it','PPT खोजें और भेजें')}</b><button type="button" class="btn s o" data-ppt="open">✖ ${T('Close','बंद करें')}</button></div>${pptPanel()}</div>`;
+    drawPptLib();E.scrollIntoView({block:'nearest',behavior:'smooth'})}).catch(()=>toast(T('Could not load the PPTs. Check the internet.','PPT नहीं खुलीं। Internet देखें।')));
+}
+/* छात्र के आख़िरी सवाल से मिलती PPT: input के ठीक ऊपर, एक tap में भेजें */
+function drawPptSug(arr){
+  const E=$('#pptsug');if(!E||!canPpt())return;
+  const ask=lastAsk(arr);if(!ask){E.innerHTML='';return}
+  if(!ppts){loadPpt().then(()=>drawPptSug(arr)).catch(()=>{});return}
+  const sent=new Set((arr||[]).map(m=>m.file&&deckId(m.file.u)).filter(Boolean)),r=pptSuggest(ppts,ask).filter(g=>!sent.has(g.id));
+  E.innerHTML=r.length?`<div class="pptsug"><small>📊 ${T('PPTs for this question (tap to send)','इस सवाल की PPT (दबाते ही जाएगी)')}</small><div class="chips hs">${r.map(g=>`<button type="button" class="chip" data-ppt="send|${g.id}">📤 ${esc(L(g.t))}</button>`).join('')}</div></div>`:'';
+}
+let pptBusy=false;
+async function pptSend(id,k){
+  const cid=pptConv(),g=(ppts||[]).find(x=>x.id===id);if(!cid||!g||pptBusy)return;
+  const side=route()==='xp'?'e':'t';
+  if(side==='e'){const c=(xp.inbox||[]).find(x=>x.id===cid)||{};if(!isOpen(c)&&!c.live)return toast(T('This student has no open session. They need to start a paid session or live chat first.','इस छात्र का कोई सेशन चालू नहीं है। पहले उन्हें paid सेशन या Live Chat शुरू करना होगा।'))}
+  pptBusy=true;
+  try{await withTimeout(pushMsg(cid,side,'📊 '+L(g.t)+'\n'+T('4 slides in Hindi and the same 4 in English.','4 स्लाइड हिंदी में और वही 4 English में।'),{n:L(g.t).slice(0,120),u:pptUrl(id,k)}));
+    if($('#pptq'))$('#tsendf').innerHTML='';toast(T('PPT sent ✓','PPT भेज दी ✓'))}
+  catch(e){console.warn(e);toast(T('Not sent, try again','नहीं गया, फिर कोशिश करें'))}
+  finally{pptBusy=false}
+}
+async function pptShare(id){
+  const g=(ppts||[]).find(x=>x.id===id);if(!g)return;const u=pptUrl(id);
+  try{const f=new File([await (await fetch(u)).blob()],'Pathora-'+id+'.pdf',{type:'application/pdf'});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:L(g.t)});return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);toast(T('PDF saved ✓','PDF save हो गई ✓'))}
+  catch(e){if(e.name==='AbortError')return;window.open(u,'_blank','noopener')}
+}
+function closeDeck(){const D=$('#deckv');if(D){D.remove();document.body.style.overflow=''}}
+function openDeck(id,l){
+  deckL=l;let D=$('#deckv');if(!D){D=document.createElement('div');D.id='deckv';D.setAttribute('role','dialog');D.setAttribute('aria-modal','true');document.body.appendChild(D);document.body.style.overflow='hidden'}
+  D.innerHTML=`<div class="dkh"><span class="lang inl">${[['हिंदी',0],['English',1]].map(([n,i])=>`<button type="button" data-ppt="lang|${id}|${i}" class="${l===i?'on':''}">${n}</button>`).join('')}</span><a class="btn s y" href="${pptUrl(id)}" target="_blank" rel="noopener noreferrer">📄 PDF</a><button type="button" class="btn s o" data-ppt="close" aria-label="${T('Close','बंद करें')}">✖</button></div>
+   <div class="dks">${[1,2,3,4].map(i=>`<img src="ppt/s/${id}-${i+4*l}.webp" alt="${T('Slide','स्लाइड')} ${i}" width="1000" height="563">`).join('')}</div>`;
+}
+function drawGuidePpt(){
+  const E=$('#gppt');if(!E||!ppts||!canPpt())return;
+  const r=(GUIDE_PPT[decodeURIComponent(location.hash.split('/')[1]||'')]||[]).map(id=>ppts.find(g=>g.id===id)).filter(Boolean);
+  E.innerHTML=r.length?`<h3 class="subh">📊 ${T('PPTs on this topic (only experts see this)','इस विषय की PPT (सिर्फ़ experts को दिखती है)')}</h3><div class="pptl">${r.map(pptRow).join('')}</div>`:'';
+}
+function pptClick(v){
+  const [a,id,x]=v.split('|');
+  if(a==='open')return pptOpen();if(a==='close')return closeDeck();
+  if(a==='view')return openDeck(id,dLang());if(a==='lang')return openDeck(id,+x);
+  if(a==='cat'){pptUi.c=id;return drawPptLib()}
+  if(a==='send')return pptSend(id,'pdf');if(a==='sendx')return pptSend(id,'pptx');if(a==='share')return pptShare(id);
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDeck()});
 async function pushMsg(cid,side,t,file){
   const now=Date.now();t=String(t).slice(0,1000);
   const meta={last:t.slice(0,120),lastAt:now,lastBy:side};
@@ -2121,7 +2218,7 @@ function drawXInbox(){
 }
 function drawXConv(){
   const B=$('#xbody');if(!B)return;
-  B.innerHTML=`<div id="tsendf"></div><div id="chatwrap" class="chat"><div class="chd" id="xhead"></div><div class="msgs" id="msgs"></div>${chatInput()}</div>`;
+  B.innerHTML=`<div id="tsendf"></div><div id="chatwrap" class="chat"><div class="chd" id="xhead"></div><div class="msgs" id="msgs"></div><div id="pptsug"></div>${chatInput()}</div>`;
   drawXHead();drawMsgs('e');
   if(!xp.cUnsub)xp.cUnsub=db.collection('chats/'+xp.cid+'/msgs').last('at',300,q=>{xp.cmsgs=q.docs.map(d=>d.data());drawMsgs('e');xSeen()},()=>{xp.cmsgs=[];drawMsgs('e')});
 }
@@ -2132,7 +2229,8 @@ function drawXHead(){
   const startBtn=k=>{const r=rate(c.cat||'school',k);return c.cat&&!FREE()?`<button class="btn s ${c.liveReq&&c.liveReqKind===k?'y':'o'}" data-xstart="${k}">▶️ ${T('Start','शुरू')} ${L(LIVEN[k])} (${rupee(r)}${T('/min','/मिनट')})</button>`:''};
   H.innerHTML=`<button class="x" data-xback aria-label="${T('Back','वापस')}">←</button>
    <div style="flex:1;min-width:140px"><b>${esc(String(c.name||T('Student','छात्र')).split(/\s+/)[0])}</b><div class="m">${sessTag(c)}</div></div>
-   <button class="btn s o" data-sfile>📎 ${T('Send PPT / file','PPT / File भेजें')}</button>
+   <button class="btn s y" data-ppt="open">📊 ${T('Send a PPT / PDF','PPT / PDF भेजें')}</button>
+   <button class="btn s o" data-sfile>📎 ${T('Other file link','दूसरी File का link')}</button>
    <button class="btn s o" data-st="push">📝 ${T('Send Stream Test','Stream Test भेजें')}</button>
    ${c.sessKind==='sess'&&isOpen(c)?`<div style="flex-basis:100%"></div><div class="panel bookcard" style="flex-basis:100%;margin:6px 0"><b>📅 ${T('Booked session','Booked सेशन')}: ${+c.sessMin||30} ${T('min','मिनट')} · ${rupee(+c.sessFee||0)} ${T('paid by the student','छात्र ने pay किया')}</b>
     <div class="acts2" style="margin-top:8px">${c.sessGo?`<span class="m">🟢 ${T('Running','चल रहा है')} · ⏳ <b data-left="${c.sessGo+(+c.sessMin||30)*60000}"></b></span>`:`<button class="btn s y" data-xgo>▶️ ${T('Start session now','सेशन अभी शुरू करें')}</button>`}<button class="btn s ok" data-vcall>📹 ${T('Video call in app','App में Video call')}</button><button class="btn s o" data-xslot>🕒 ${T('Set time / meeting link','समय / Meeting link')}</button></div>
@@ -2236,7 +2334,7 @@ function ensureConv(){
 function markSeenT(){const c=(team.inbox||[]).find(x=>x.id===team.cid);if(c&&msgUnread(c)){c.seenT=Date.now();drawUnread();db.doc('chats/'+team.cid).set({seenT:c.seenT},true).catch(()=>{})}}
 function drawConv(){
   const B=$('#tbody');if(!B)return;
-  B.innerHTML=`<div id="tfile" style="margin-top:12px"></div><div id="tsendf"></div><div id="chatwrap" class="chat" style="margin-top:12px"><div class="chd" id="convhead"></div><div class="msgs" id="msgs"></div>${chatInput()}</div>`;
+  B.innerHTML=`<div id="tfile" style="margin-top:12px"></div><div id="tsendf"></div><div id="chatwrap" class="chat" style="margin-top:12px"><div class="chd" id="convhead"></div><div class="msgs" id="msgs"></div><div id="pptsug"></div>${chatInput()}</div>`;
   drawConvHead();ensureConv();drawMsgs('t');drawTFile();
 }
 /* टीम: Student file देखें, download करें, slot दें */
@@ -2294,7 +2392,8 @@ function drawConvHead(){
    <div style="flex:1;min-width:140px"><b>${esc(c.name||row?.e.name||T('Student','छात्र'))}</b><div class="m">${row?esc(row.e.rid)+' · ':''}${sessTag(c)}</div>${subLine(team.cid)}<div class="m">👛 Wallet: <b>${w===undefined?'…':rupee(w?.bal||0)}</b></div></div>
    ${c.live?'':c.open?`<button class="btn s y" data-sclose>✅ ${T('End session','सेशन पूरा करें')}</button>`:`<button class="btn s o" data-sopen>🔓 ${T('Open session (no payment)','सेशन खोलें (बिना payment)')}</button>`}
    <button class="btn s o" data-svc2>📹 ${T('Send video link','Video link भेजें')}</button>
-   <button class="btn s o" data-sfile>📎 ${T('Send PPT / file','PPT / File भेजें')}</button>
+   <button class="btn s y" data-ppt="open">📊 ${T('Send a PPT / PDF','PPT / PDF भेजें')}</button>
+   <button class="btn s o" data-sfile>📎 ${T('Other file link','दूसरी File का link')}</button>
    <button class="btn s o" data-st="push">📝 ${T('Send Stream Test','Stream Test भेजें')}</button>
    <span class="acts2"><select class="in s" id="as-cons" style="width:auto;padding:6px 10px"><option value="">👩‍🏫 ${T('Expert: none','Expert: कोई नहीं')}</option>${consActive().map(x=>`<option value="${esc(x.id)}" ${c.consId===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select><button class="btn s o" data-assign>${T('Assign','सौंपें')}</button></span>
    ${ph?`<a class="btn s o" href="tel:+91${esc(ph)}">📞 Call</a><a class="btn s o" href="https://wa.me/91${esc(ph)}" target="_blank" rel="noopener">WhatsApp</a>`:''}${row?`<button class="btn s o" data-open="${esc(row.id)}">Enquiry</button>`:''}
@@ -2590,6 +2689,7 @@ document.addEventListener('click',ev=>{
   if(t.id==='ed'){closeEd();return}
   if(t.closest('[data-login]')){login();return}
   if(t.closest('[data-logout]')){logout();return}
+  {const pp=t.closest('[data-ppt]');if(pp){pptClick(pp.dataset.ppt);return}}
   {const st=t.closest('[data-st]');if(st){stClick(st.dataset.st);return}}
   if(t.closest('[data-sback]')){ev.preventDefault();location.hash=backHash||'';return}
   const b=t.closest('button[data-lang],[data-spk],[data-nlg],[data-install],[data-oldchat],[data-delchat],[data-aigo],[data-vcall],[data-vend],[data-vmic],[data-vcam],[data-vjoin],[data-xgo],[data-xslot],[data-gcont],[data-book],[data-xfee],[data-tellus],[data-dept],[data-rs],[data-jf],[data-jedit],[data-ast],[data-aok],[data-sfile],[data-xconv],[data-xback],[data-xstart],[data-xend],[data-xlive],[data-assign],[data-hf],[data-callgo],[data-ccall],[data-uncons],[data-lreq],[data-lcancel],[data-lend],[data-tlend],[data-tlive],[data-topup],[data-gcat],[data-gtopic],[data-gkind],[data-gfree],[data-gplan],[data-pcat],[data-sclose],[data-sopen],[data-svc2],[data-unpref],[data-jitsi],[data-tchat],[data-tab],[data-conv],[data-convback],[data-cf],[data-cchat],[data-cedit],[data-cfield],[data-csave],[data-cdel],[data-cpdel],[data-gfil],[data-bcat],[data-bmed],[data-smore],[data-bopen],[data-plan],[data-copy],[data-rzp],[data-fpick],[data-clive],[data-fileed],[data-filecancel],[data-fdl],[data-pact],[data-prej],[data-delreq],[data-delcancel],[data-delwipe],[data-deldone],[data-subsre],[data-sset],[data-notify],[data-quick],[data-svc],[data-pick],[data-int],[data-print],[data-reload],[data-f],[data-open],[data-close],[data-save]');if(!b)return;
@@ -2707,6 +2807,7 @@ async function consPhoto(inp){
   }catch(e){toast(T('Could not read this photo. Try another.','यह फ़ोटो नहीं खुली। दूसरी चुनें।'))}
 }
 document.addEventListener('input',ev=>{const t=ev.target;
+  if(t.id==='pptq'){pptUi.q=t.value;drawPptLib();return}
   if(t.id==='cq'){conQ.q=t.value;drawCons()}
   if(t.id==='cin'){t.style.height='';t.style.height=Math.min(t.scrollHeight,140)+'px'}
   if(t.id==='tq'){team.q=t.value;drawTeam()}
