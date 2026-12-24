@@ -139,7 +139,7 @@ Firebase का free (Spark) plan शुरुआत के लिए काफ�
 
 ### कोई दूसरी File (Google Drive link)
 1. PPT / PDF को Google Drive (या Google Slides / OneDrive / Canva) पर डालें → **Share** → General access: **"Anyone with the link"** → **Copy link**।
-2. Team dashboard → **Chat** → छात्र की chat खोलें → **"📎 Other file link"** → File का नाम + link paste करें (चाहें तो संदेश) → **Send to student**।
+2. Team dashboard → **Chat** → छात्र की chat खोलें → **"📊 PPT / PDF भेजें"** → **"📱 मेरे फ़ोन से"** → **"File बड़ी है? link भेजें"** → File का नाम + link paste करें (चाहें तो संदेश) → **Send to student**।
 3. छात्र को chat में file का card दिखता है (tap करके खुलती है) और Chat page पर **"📂 Files from your expert"** में सारी files एक जगह मिलती हैं।
 - Link `https://` से शुरू होना चाहिए। Link private होगा तो छात्र खोल नहीं पाएगा।
 - (फ़ोन से सीधे file upload के लिए Firebase Storage चाहिए, जो Blaze plan पर ही मिलता है; अभी link वाला तरीका free है।)

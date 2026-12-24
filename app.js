@@ -1616,7 +1616,6 @@ function drawChatHead(){
   if(chat.sel.cons&&!isOpen(c)&&!c.live)b.push(`<span class="badge" style="background:var(--soft)">👩‍🏫 ${esc(chat.sel.cons.name)} <button class="lg xs" data-uncons aria-label="${T('Remove','हटाएँ')}">×</button></span>`);
   if(httpsOk(r.meet))b.push(`<a class="btn s y" href="${esc(r.meet)}" target="_blank" rel="noopener noreferrer">📹 ${T('Join video call','Video Call join करें')}</a>`);
   if(site.phone)b.push(`<a class="btn s d" href="tel:+91${esc(digits(site.phone))}">📞 ${T('Call Pathora','Pathora को Call करें')}</a>`);
-  if(site.wa)b.push(`<a class="btn s o" href="https://wa.me/91${esc(digits(site.wa))}" target="_blank" rel="noopener">WhatsApp</a>`);
   if(isOpen(c)||c.live)b.push(`<button class="btn s o" data-quick="call">📞 ${T('Request a call-back','मुझे Call-back चाहिए')}</button>`);
   b.push(notifyBtn());
   const aiNote=aiUsed()>=AI_SESS_MAX&&!mine.enq?`<div class="note" style="margin:0 0 12px">✅ ${T('Your report is ready. Our expert will contact you soon.','आपकी report तैयार है। हमारा expert जल्द संपर्क करेगा।')}<br><a class="btn s y" href="#enquiry" style="margin-top:8px">📝 ${T('Fill the Enquiry form','Enquiry form भरें')}</a></div>`:isOpen(c)&&!c.live&&!aiQuiet(c)&&site.aiOn?(aiFor(c)&&aiUsed()<AI_SESS_MAX?`<p class="note" style="margin:0 0 12px">🤖 ${T('Our team is offline right now, so <b>Pathora AI</b> will answer and ask a few details to make your file. The team will then give you a session slot. AI can make mistakes; check important things with the team.','अभी टीम offline है, इसलिए <b>Pathora AI</b> जवाब देगा और आपकी file बनाने के लिए कुछ details पूछेगा। फिर टीम आपको session का slot देगी। AI से ग़लती हो सकती है; ज़रूरी बातें टीम से पक्की करें।')}</p>`:`<p class="note" style="margin:0 0 12px">⏳ ${T('Our team is offline right now and will reply as soon as possible.','अभी टीम offline है, जल्द से जल्द जवाब देगी।')}</p>`):'';
@@ -2310,7 +2309,6 @@ function drawXHead(){
   H.innerHTML=`<button class="x" data-xback aria-label="${T('Back','वापस')}">←</button>
    <div style="flex:1;min-width:140px"><b>${esc(String(c.name||T('Student','छात्र')).split(/\s+/)[0])}</b><div class="m">${sessTag(c)}</div></div>
    <button class="btn s y" data-ppt="open">📊 ${T('Send a PPT / PDF','PPT / PDF भेजें')}</button>
-   <button class="btn s o" data-sfile>📎 ${T('Other file link','दूसरी File का link')}</button>
    <button class="btn s o" data-st="push">📝 ${T('Send Stream Test','Stream Test भेजें')}</button>
    ${c.sessKind==='sess'&&isOpen(c)?`<div style="flex-basis:100%"></div><div class="panel bookcard" style="flex-basis:100%;margin:6px 0"><b>📅 ${T('Booked session','Booked सेशन')}: ${+c.sessMin||30} ${T('min','मिनट')} · ${rupee(+c.sessFee||0)} ${T('paid by the student','छात्र ने pay किया')}</b>
     <div class="acts2" style="margin-top:8px">${c.sessGo?`<span class="m">🟢 ${T('Running','चल रहा है')} · ⏳ <b data-left="${c.sessGo+(+c.sessMin||30)*60000}"></b></span>`:`<button class="btn s y" data-xgo>▶️ ${T('Start session now','सेशन अभी शुरू करें')}</button>`}<button class="btn s ok" data-vcall>📹 ${T('Video call in app','App में Video call')}</button><button class="btn s o" data-xslot>🕒 ${T('Set time / meeting link','समय / Meeting link')}</button></div>
@@ -2473,10 +2471,9 @@ function drawConvHead(){
    ${c.live?'':c.open?`<button class="btn s y" data-sclose>✅ ${T('End session','सेशन पूरा करें')}</button>`:`<button class="btn s o" data-sopen>🔓 ${T('Open session (no payment)','सेशन खोलें (बिना payment)')}</button>`}
    <button class="btn s o" data-svc2>📹 ${T('Send video link','Video link भेजें')}</button>
    <button class="btn s y" data-ppt="open">📊 ${T('Send a PPT / PDF','PPT / PDF भेजें')}</button>
-   <button class="btn s o" data-sfile>📎 ${T('Other file link','दूसरी File का link')}</button>
    <button class="btn s o" data-st="push">📝 ${T('Send Stream Test','Stream Test भेजें')}</button>
    <span class="acts2"><select class="in s" id="as-cons" style="width:auto;padding:6px 10px"><option value="">👩‍🏫 ${T('Expert: none','Expert: कोई नहीं')}</option>${consActive().map(x=>`<option value="${esc(x.id)}" ${c.consId===x.id?'selected':''}>${esc(x.name)}</option>`).join('')}</select><button class="btn s o" data-assign>${T('Assign','सौंपें')}</button></span>
-   ${ph?`<a class="btn s o" href="tel:+91${esc(ph)}">📞 Call</a><a class="btn s o" href="https://wa.me/91${esc(ph)}" target="_blank" rel="noopener">WhatsApp</a>`:''}${row?`<button class="btn s o" data-open="${esc(row.id)}">Enquiry</button>`:''}
+   ${ph?`<a class="btn s o" href="tel:+91${esc(ph)}">📞 Call</a>`:''}${row?`<button class="btn s o" data-open="${esc(row.id)}">Enquiry</button>`:''}
    <div style="flex-basis:100%"></div>${c.live?liveBar(c,w,'t')+`<span class="m">${T('Student has paid for','छात्र ने भुगतान किया')} ${c.paidMin||0} ${T('min','मिनट')}</span>`:live}`;
 }
 async function setSess(open){
