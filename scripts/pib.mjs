@@ -25,23 +25,24 @@ export function parsePage(h) {
   const hr = d ? (+d[4] % 12) + (/pm/i.test(d[6]) ? 12 : 0) : 0;
   return { t: el('Titleh2', 'h1'), m: el('MinistryName', 'div'), x, d: d ? Date.parse(`${d[1]} ${d[2]} ${d[3]} ${String(hr).padStart(2, '0')}:${d[5]}:00 GMT+0530`) : 0 };
 }
-async function get(u) { const r = await fetch(u, { headers: UA, signal: AbortSignal.timeout(25000) }); if (!r.ok) throw new Error(r.status + ' ' + u); return r.text(); }
+async function get(u) { const r = await fetch(u, { headers: UA, signal: AbortSignal.timeout(12000) }); if (!r.ok) throw new Error(r.status + ' ' + u); return r.text(); }
 
 // old: {id: [पैराग्राफ़]}, items: पुराने PIB items; pick(title) → category या ''
 export async function pib(oldItems, oldText, pick, max = 120, perRun = 40) {
   const items = (oldItems || []).filter(i => pick(i.t)), text = { ...(oldText || {}) }, have = new Set(items.map(i => i.p));
-  let n = 0;
+  let n = 0, bad = 0;const end = Date.now() + 90000;   // PIB अटके तो बाक़ी खबरें न रुकें
+  const over = () => bad >= 4 || Date.now() > end;
   for (const [lang, g] of [[2, 'hi'], [1, 'en']]) {
-    let list; try { list = parseList(await get(`${B}/RssMain.aspx?ModId=6&reg=3&lang=${lang}`)); } catch (e) { console.warn('pib list failed', e.message); continue; }
+    let list; try { list = parseList(await get(`${B}/RssMain.aspx?ModId=6&reg=3&lang=${lang}`)); } catch (e) { bad += 2; console.warn('pib list failed', e.message, e.cause?.code || ''); if (over()) break; continue; }
     const want = list.filter(x => !have.has(x.p) && pick(x.t)).slice(0, perRun);
-    for (let i = 0; i < want.length; i += 4) await Promise.all(want.slice(i, i + 4).map(async x => {
+    for (let i = 0; i < want.length && !over(); i += 4) await Promise.all(want.slice(i, i + 4).map(async x => {
       try {
         const r = parsePage(await get(`${B}/PressReleasePage.aspx?PRID=${x.p}`));
         // तस्वीर वाली या बहुत छोटी release छोड़ो: app में पढ़ने लायक कुछ नहीं होगा
         if (!r || !r.d || !r.t || r.x.join(' ').length < 300) return;
         items.push({ t: r.t, l: `${B}/PressReleasePage.aspx?PRID=${x.p}`, s: g === 'hi' ? 'PIB, भारत सरकार' : 'PIB, Government of India', m: r.m, d: r.d, c: pick(r.t) || pick(x.t), g, p: x.p });
         have.add(x.p); text[x.p] = r.x; n++;
-      } catch (e) { console.warn('pib', x.p, e.message); }
+      } catch (e) { bad++; console.warn('pib', x.p, e.message); }
     }));
   }
   items.sort((a, b) => b.d - a.d); items.length = Math.min(items.length, max);

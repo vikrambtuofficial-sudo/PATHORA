@@ -167,7 +167,7 @@ async function main() {
   }
   const old = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : null;
   const oldT = existsSync(FULL) ? JSON.parse(readFileSync(FULL, 'utf8')) : {};
-  const gov = await pib(old?.gov, oldT, pibCat);
+  console.log('pib start'); const t0 = Date.now(), gov = await pib(old?.gov, oldT, pibCat); console.log('pib', gov.added, 'new,', Math.round((Date.now() - t0) / 1000) + 's');
   const st = (await grab(SQ, '30d')).filter(i => isStory(i.t)).concat(items.filter(i => i.c === 'story').map(({ c, ...i }) => i));
   const gd = (await grab(GQ, '14d')).filter(i => GUIDE.test(i.t) && !GUIDE_NO.test(i.t));
   const bk = (await grab(BQ, '30d')).filter(i => BOOK.test(i.t));
