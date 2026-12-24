@@ -214,7 +214,7 @@ function render(soft,force){
   if(r!=='chat')stopChat();
   if(r!=='team')stopTeamChat();
   if(r!=='xp')stopXp();
-  const v={enquiry:vEnquiry,my:vMy,team:vTeam,experts:vCons,call:vCons,expert:vExpert,chat:vChat,book:vBook,news:vNews,help:vHelp,guides:vGuides,guide:vGuide,n:vNewsItem,ppt:vPpt,stories:vStories,story:vStory,books:vBooks,lg:vLive,ns:vNs,plans:vPlans,services:vServices,me:vMe,xp:vXp,join:vJoin,test:vTest,tests:vTests,t:vTake,delete:vDel}[r]||vHome;
+  const v={enquiry:vEnquiry,my:vMy,team:vTeam,experts:vCons,call:vCons,expert:vExpert,chat:vChat,book:vBook,news:vNews,help:vHelp,guides:vGuides,guide:vGuide,n:vNewsItem,ppt:vPpt,stories:vStories,story:vStory,books:vBooks,ncert:vNcert,lg:vLive,ns:vNs,plans:vPlans,services:vServices,me:vMe,xp:vXp,join:vJoin,test:vTest,tests:vTests,t:vTake,delete:vDel}[r]||vHome;
   if(soft&&r==='team'&&!force)return;
   $('#app').innerHTML=(GATED.includes(r)&&configured&&!uid)?vGate(r):v();if(!soft)window.scrollTo(0,0);
   if(r==='team'&&teamOpen())teamBody();
@@ -229,6 +229,7 @@ function render(soft,force){
   if(r==='news'||r==='n'||['guides','guide','stories','story','books','lg','ns'].includes(r))loadNews();
   if(['','guides','stories','story'].includes(r))drawWp();
   if(r==='story')drawStory();
+  if(r==='ncert')drawNcert();
   if(r==='xp')xpBody();
   if(r==='test')drawTest();
   if(r==='tests'||r==='t')loadTests().then(()=>{drawTests();drawTake()}).catch(()=>{const E=$('#tslist')||$('#tkbox');if(E)E.innerHTML=tsErr()});
@@ -581,6 +582,7 @@ function bookSec(){
    <p class="m" style="margin:-4px 0 10px">${T('Hand-picked books for each stage of life, with the author\u2019s name. Ask a Pathora expert which one to start with.','ज़िंदगी के हर पड़ाव के लिए चुनी हुई किताबें, लेखक के नाम के साथ। कौन-सी पहले पढ़ें, Pathora expert से पूछें।')}</p>
    <div class="chips" style="margin-bottom:8px">${[['all',T('Hindi + English','हिंदी + English')],['hi',T('Hindi medium','हिंदी माध्यम')],['en',T('English medium','English माध्यम')]].map(([k,t])=>`<button class="chip ${bMed===k?'on':''}" data-bmed="${k}">${t}</button>`).join('')}</div>
    <div class="chips hs" style="margin-bottom:12px">${[['all',['📚',['All','सभी']]],...Object.entries(BOOKCAT)].map(([k,[ic,t]])=>`<button class="chip ${bCat===k?'on':''}" data-bcat="${k}">${ic} ${esc(L(t))}</button>`).join('')}</div>
+   <a class="panel bcard fb" href="#ncert" style="margin:0 0 14px"><span class="bk">📘</span><div><b>${T('All NCERT books: Class 1 to 12','NCERT की सभी किताबें: कक्षा 1 से 12')}</b><span class="m">${T('Free PDF of every chapter, in Hindi and English','हर अध्याय की मुफ़्त PDF, हिंदी और English में')}</span><span class="bgo">📖 ${T('Choose your class','अपनी कक्षा चुनें')} →</span></div></a>
    ${fbSec()}
    ${cats.map(([k,[ic,t]])=>{const bs=BOOKS.filter(b=>b.c===k&&ok(b));return bs.length?`<h3 class="subh">${ic} ${esc(L(t))}</h3><div class="blist">${bs.map(bCard).join('')}</div>`:''}).join('')}
    <div id="bnew"></div></section>`;
@@ -588,9 +590,24 @@ function bookSec(){
 /* मुफ़्त किताबें: इनका copyright ख़त्म हो चुका है, इसलिए पूरी PDF app में ही है (books/) */
 const fbSec=()=>{const fs=FBOOKS.filter(b=>bMed==='all'||b.g===bMed);return `<h3 class="subh">🆓 ${T('Free: read the whole book here','मुफ़्त: पूरी किताब यहीं पढ़ें')} <small class="m">(PDF)</small></h3><div class="blist">${fs.map(b=>`<a class="panel bcard fb" href="books/${b.f}.pdf" target="_blank" rel="noopener"><span class="bk">📗</span><div><b>${esc(b.t)}</b><span class="au">✍️ ${esc(b.a)}</span><span class="m">${esc(L(b.w))}</span><span class="badge">${b.g==='hi'?'हिंदी':'English'} · ${b.n} ${T('pages','पेज')} · ${b.mb} MB</span><span class="bgo">📖 ${T('Read now','अभी पढ़ें')}</span></div></a>`).join('')}</div>`};
 /* NCERT की किताबें उसकी अपनी site पर मुफ़्त हैं (हिंदी + English), पर दोबारा छापने का हक़ सिर्फ़ NCERT का है */
-const bLink=b=>/^NCERT$/.test(b.a)?['https://ncert.nic.in/textbook.php',T('Free on the NCERT site','NCERT site पर मुफ़्त')]:['https://www.google.com/search?tbm=bks&q='+encodeURIComponent((b.m==='hi'?b.h:b.t||b.h)+' '+b.a),T('See this book','किताब देखें')];
+const bLink=b=>/^NCERT$/.test(b.a)?['#ncert/'+(b.c==='k12'?12:10),T('Read chapter by chapter (PDF)','अध्याय चुनकर पढ़ें (PDF)')]:['https://www.google.com/search?tbm=bks&q='+encodeURIComponent((b.m==='hi'?b.h:b.t||b.h)+' '+b.a),T('See this book','किताब देखें')];
 const bCard=b=>{const [bu,bl]=bLink(b),hi=LANG==='hi'||bMed==='hi',t1=hi?(b.h||b.t):(b.t||b.h),t2=hi?(b.h&&b.t?b.t:''):(b.t&&b.h?b.h:'');
-  return `<div class="panel bcard"><span class="bk">📕</span><div><b>${esc(t1)}</b>${t2?`<span class="m">${esc(t2)}</span>`:''}<span class="au">✍️ ${esc(b.a)}</span><span class="m">${esc(L(b.w))}</span>${b.m==='both'?`<span class="badge">${T('Hindi & English','हिंदी और English')}</span>`:b.m==='hi'?`<span class="badge">हिंदी</span>`:''}<a class="bgo" href="${esc(bu)}" target="_blank" rel="noopener noreferrer">🔗 ${bl} ↗</a></div></div>`};
+  return `<div class="panel bcard"><span class="bk">📕</span><div><b>${esc(t1)}</b>${t2?`<span class="m">${esc(t2)}</span>`:''}<span class="au">✍️ ${esc(b.a)}</span><span class="m">${esc(L(b.w))}</span>${b.m==='both'?`<span class="badge">${T('Hindi & English','हिंदी और English')}</span>`:b.m==='hi'?`<span class="badge">हिंदी</span>`:''}${bu[0]==='#'?`<a class="bgo" href="${bu}">📖 ${bl} →</a>`:`<a class="bgo" href="${esc(bu)}" target="_blank" rel="noopener noreferrer">🔗 ${bl} ↗</a>`}</div></div>`};
+/* ---------- NCERT: कक्षा → भाषा → किताब → अध्याय। PDF NCERT के server से ही खुलती है (सूची: ncert.js) ---------- */
+let ncM=null;
+function vNcert(){return `<div class="wrap pg" style="max-width:760px"><a class="back" href="#books">← ${T('All books','सभी किताबें')}</a><h2>📘 ${T('NCERT books','NCERT की किताबें')}</h2><div id="ncbox"><p class="m">${T('Loading…','लोड हो रहा है…')}</p></div></div>`}
+function drawNcert(){
+  if(!ncM){import('./ncert.js').then(m=>{ncM=m;if(route()==='ncert')drawNcert()}).catch(()=>{const E=$('#ncbox');if(E)E.innerHTML=`<p class="m">${T('Could not load. Check your internet.','लोड नहीं हुआ। Internet देखें।')}</p>`});return}
+  const E=$('#ncbox');if(!E)return;
+  const [,c0,l0]=location.hash.split('/'),c=Math.min(12,Math.max(1,+c0||10)),all=ncM.NBOOKS.filter(b=>b[0]===c),lgs=['hi','en','sa'].filter(l=>all.some(b=>b[5]===l)),lg=lgs.includes(l0)?l0:LANG;
+  const U='https://ncert.nic.in/textbook/pdf/',LN={hi:'हिंदी',en:'English',sa:'संस्कृत'},A=(f,t,k='')=>`<a class="btn s o ${k}" href="${U+f}" target="_blank" rel="noopener noreferrer">${t}</a>`;
+  const bs=all.filter(b=>b[5]===lg);
+  E.innerHTML=`<p class="m" style="margin:0 0 8px">${T('Choose class and medium, then tap a book to see its chapters.','कक्षा और माध्यम चुनें, फिर किताब दबाकर अध्याय देखें।')}</p>
+   <div class="chips" style="margin-bottom:8px">${Array.from({length:12},(_,i)=>i+1).map(n=>`<a class="chip ${n===c?'on':''}" href="#ncert/${n}/${lg}">${T('Class','कक्षा')} ${n}</a>`).join('')}</div>
+   <div class="chips" style="margin-bottom:12px">${lgs.map(l=>`<a class="chip ${l===lg?'on':''}" href="#ncert/${c}/${l}">${LN[l]}</a>`).join('')}</div>
+   ${[...new Set(bs.map(b=>b[1]))].map(s=>`<h3 class="subh">${esc(L(ncM.NSUB[s]))}</h3>`+bs.filter(b=>b[1]===s).sort((a,b)=>a[8]-b[8]).map(([,,t,k,n,,ps,zip,old])=>`<details class="panel ncb"><summary><span class="bk">📗</span><span><b>${esc(t)}</b><span class="m">${n} ${T('chapters','अध्याय')}${old?' · '+T('old edition','पुराना संस्करण'):''}</span></span></summary><div class="ncc">${ps?A(k+'ps.pdf',T('Contents','विषय-सूची'),'w'):''}${Array.from({length:n},(_,i)=>A(k+String(i+1).padStart(2,'0')+'.pdf',T('Chapter ','अध्याय ')+(i+1))).join('')}${zip?A(k+'dd.zip','⬇️ '+T('Whole book','पूरी किताब')+` (ZIP, ${zip} MB)`,'w'):''}</div></details>`).join('')).join('')}
+   <p class="note" style="margin-top:16px">${T('Source: NCERT (ncert.nic.in). The PDFs open from NCERT\u2019s own server, free of cost, so you always get the latest version.','स्रोत: NCERT (ncert.nic.in)। PDF NCERT के अपने server से मुफ़्त खुलती हैं, इसलिए हमेशा नई वाली मिलती है।')}</p>`;
+}
 function vGuides(){
   return `<div class="wrap pg" style="max-width:980px"><a class="back" href="#">← ${T('Home','होम')}</a>${guideSec()}</div>`;
 }
@@ -611,9 +628,9 @@ function vGuide(){
    <p class="note">${T('This is general guidance. Always check the latest official notification for dates and rules.','यह सामान्य जानकारी है। तारीख़ और नियमों के लिए हमेशा नया official notification देखें।')}</p></div>`;
 }
 /* ---------- Login के बाद ही: गाइड, live guide, कहानियाँ, किताबें (Home और खबरें सबके लिए खुली) ---------- */
-const GATED=['guides','guide','lg','stories','story','ns','books'];
+const GATED=['guides','guide','lg','stories','story','ns','books','ncert'];
 function vGate(r){
-  const M={guides:['📚',['Career & life guide','करियर और जीवन गाइड']],guide:['📚',['Career & life guide','करियर और जीवन गाइड']],lg:['🔴',['Live guide','Live गाइड']],stories:['✨',['Inspiring stories','प्रेरक कहानियाँ']],story:['✨',['Inspiring stories','प्रेरक कहानियाँ']],ns:['✨',['Inspiring stories','प्रेरक कहानियाँ']],books:['📖',['Books to read','पढ़ने लायक किताबें']]}[r];
+  const M={guides:['📚',['Career & life guide','करियर और जीवन गाइड']],guide:['📚',['Career & life guide','करियर और जीवन गाइड']],lg:['🔴',['Live guide','Live गाइड']],stories:['✨',['Inspiring stories','प्रेरक कहानियाँ']],story:['✨',['Inspiring stories','प्रेरक कहानियाँ']],ns:['✨',['Inspiring stories','प्रेरक कहानियाँ']],books:['📖',['Books to read','पढ़ने लायक किताबें']],ncert:['📘',['NCERT books','NCERT की किताबें']]}[r];
   return `<div class="wrap pg" style="max-width:640px"><a class="back" href="#">← ${T('Home','होम')}</a><h2 style="text-align:center">${M[0]} ${esc(L(M[1]))}</h2>
    ${ready?loginBox(T('Please login to open this. It is free and takes one tap with Google.','इसे खोलने के लिए पहले Login करें। यह मुफ़्त है और Google से एक tap में हो जाता है।')):`<p class="m" style="text-align:center">${T('Loading…','लोड हो रहा है…')}</p>`}</div>`;
 }
@@ -3071,7 +3088,7 @@ function openLink(){
   return keep||(nav==='navigate'&&location.hash!==last);
 }
 // पहली बार खुलने पर Home (browser पिछला page, जैसे किसी expert की profile, फिर से खोल देता है)
-if(['expert','experts','call','services','me','news','book','help','guides','guide','stories','story','books','lg','ns','n'].includes(route())){
+if(['expert','experts','call','services','me','news','book','help','guides','guide','stories','story','books','ncert','lg','ns','n'].includes(route())){
   if(!openLink())history.replaceState(null,'',location.pathname+location.search);
 }
 staticText();
