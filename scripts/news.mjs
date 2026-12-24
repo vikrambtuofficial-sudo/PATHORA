@@ -1,8 +1,10 @@
 // ताज़ा खबरें: Google News RSS से Pathora की हर category (शिक्षा, भर्ती, रिश्ते, सेहत, जीवन, business, कृषि) की headlines लेकर news.json बनाता है।
 // GitHub Action (.github/workflows/news.yml) इसे हर 3 घंटे चलाता है। हाथ से: node scripts/news.mjs
 import { writeFileSync, readFileSync, existsSync } from 'node:fs';
+import { pib } from './pib.mjs';
 
 const OUT = new URL('../news.json', import.meta.url);
+const FULL = new URL('../news-full.json', import.meta.url);   // PIB की पूरी खबरें, सिर्फ़ खोलने पर load होती हैं
 const Y = new Date().getFullYear();
 // [खोज, भाषा, default category] — category न पहचानी जाए तो default लगती है
 const Q = [
@@ -133,6 +135,15 @@ export function cat(t) {
   return '';
 }
 
+// PIB की release का विषय: छात्र, नौकरी, योजना, खेती, व्यापार, सेहत
+const PIB_NO = /suo motu|shares an article|लेख साझा|reports of the|संसदीय स्थायी समिति|condol|शोक|greets|बधाई|pays tribute|श्रद्धांजलि|visit|प्रवास|दौरे|nuclear|परमाणु|missile|court|अदालत|न्यायालय|cyclone|चक्रवात|sewer|सीवर/i;
+export const pibCat = t => PIB_NO.test(t) || DARK.test(t) ? '' : /professional success|पेशेवर सफलता|success stor|सफलता की कहानी/i.test(t) ? 'story'
+  : /\bssc\b|upsc|recruit|भर्ती|rozgar|रोज़गार|रोजगार|employment|vacanc/i.test(t) ? 'job'
+  : /education|शिक्षा|student|छात्र|university|विश्वविद्यालय|school|विद्यालय|\biit|\bnta\b|admission|vidya/i.test(t) ? 'edu'
+  : /msme|एमएसएमई|vishwakarma|विश्वकर्मा|svanidhi|स्वनिधि|entrepreneur|उद्यमि|pmegp|पीएमईजीपी|loan|ऋण/i.test(t) ? 'biz'
+  : /yuva|युवा|youth|skill|कौशल|scholarship|छात्रवृत्ति|internship|इंटर्नशिप|training program|प्रशिक्षण/i.test(t) ? 'career'
+  : (cat(t) === 'story' ? '' : cat(t));
+
 async function main() {
   const all = [];
   for (const [q, hl, def] of Q) {
@@ -155,6 +166,8 @@ async function main() {
     if (items.length >= 220) break;
   }
   const old = existsSync(OUT) ? JSON.parse(readFileSync(OUT, 'utf8')) : null;
+  const oldT = existsSync(FULL) ? JSON.parse(readFileSync(FULL, 'utf8')) : {};
+  const gov = await pib(old?.gov, oldT, pibCat);
   const st = (await grab(SQ, '30d')).filter(i => isStory(i.t)).concat(items.filter(i => i.c === 'story').map(({ c, ...i }) => i));
   const gd = (await grab(GQ, '14d')).filter(i => GUIDE.test(i.t) && !GUIDE_NO.test(i.t));
   const bk = (await grab(BQ, '30d')).filter(i => BOOK.test(i.t));
@@ -163,11 +176,13 @@ async function main() {
     stories: keep(old?.stories, st, 150),
     guides: keep(old?.guides, gd, 150),
     books: keep(old?.books, bk, 80),
+    gov: gov.items,
   };
-  if (!out.items.length && !out.stories.length) { console.warn('nothing fetched, keeping old news.json'); return; }
-  if (old && ['items', 'stories', 'guides', 'books'].every(k => JSON.stringify(old[k] || []) === JSON.stringify(out[k]))) { console.log('no change'); return; }
+  if (!out.items.length && !out.stories.length && !out.gov.length) { console.warn('nothing fetched, keeping old news.json'); return; }
+  if (old && ['items', 'stories', 'guides', 'books', 'gov'].every(k => JSON.stringify(old[k] || []) === JSON.stringify(out[k]))) { console.log('no change'); return; }
+  writeFileSync(FULL, JSON.stringify(gov.text) + '\n');
   writeFileSync(OUT, JSON.stringify({ updated: Date.now(), ...out }, null, 0) + '\n');
-  console.log('wrote', out.items.length, 'items,', out.stories.length, 'stories,', out.guides.length, 'guides,', out.books.length, 'books');
+  console.log('wrote', out.items.length, 'items,', out.stories.length, 'stories,', out.guides.length, 'guides,', out.books.length, 'books,', out.gov.length, 'full PIB releases');
 }
 
 if (import.meta.url === `file://${process.argv[1]}`) main();

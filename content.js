@@ -923,3 +923,20 @@ export const EXAMS = [
   ['teacher', '\\bctet\\b|\\btet\\b|teacher|शिक्षक|kvs|nvs', 'Teacher (CTET / TET / KVS)', 'https://ctet.nic.in', ['Teacher eligibility and recruitment', 'शिक्षक पात्रता और भर्ती']],
   ['psc', '\\b[a-z]{1,3}psc\\b|लोक सेवा आयोग|पीसीएस|\\bpcs\\b', 'State PSC', '', ['State civil services and other state posts', 'राज्य सिविल सेवा और राज्य के दूसरे पद']],
 ];
+
+/* पूरी किताबें (books/*.pdf), जिनका copyright भारत में ख़त्म हो चुका है: लेखक के निधन को 60 साल से ज़्यादा। n = पेज */
+export const FBOOKS = [
+ {"f": "godan", "t": "गोदान", "a": "मुंशी प्रेमचंद", "g": "hi", "n": 696, "mb": 5.7, "w": ["Premchand's greatest novel, on the life of a poor farmer.", "प्रेमचंद का सबसे महान उपन्यास, एक ग़रीब किसान के जीवन पर।"]},
+ {"f": "nirmala", "t": "निर्मला", "a": "मुंशी प्रेमचंद", "g": "hi", "n": 259, "mb": 2.3, "w": ["A moving novel on dowry and an unequal marriage.", "दहेज और बेमेल शादी पर दिल छूने वाला उपन्यास।"]},
+ {"f": "karmabhumi", "t": "कर्मभूमि", "a": "मुंशी प्रेमचंद", "g": "hi", "n": 584, "mb": 4.8, "w": ["A novel on youth, duty and the freedom struggle.", "युवाओं, कर्तव्य और आज़ादी की लड़ाई पर उपन्यास।"]},
+ {"f": "saptsaroj", "t": "सप्तसरोज", "a": "मुंशी प्रेमचंद", "g": "hi", "n": 104, "mb": 1.0, "w": ["Seven stories, with Panch Parmeshwar and Namak ka Daroga.", "सात कहानियाँ, जिनमें पंच परमेश्वर और नमक का दारोगा भी हैं।"]},
+ {"f": "prem-dwadashi", "t": "प्रेम-द्वादशी", "a": "मुंशी प्रेमचंद", "g": "hi", "n": 225, "mb": 2.0, "w": ["Twelve stories chosen by Premchand himself.", "प्रेमचंद की अपनी चुनी हुई बारह कहानियाँ।"]},
+ {"f": "akashdeep", "t": "आकाश-दीप", "a": "जयशंकर प्रसाद", "g": "hi", "n": 148, "mb": 1.2, "w": ["Nineteen beautiful stories by Jaishankar Prasad.", "जयशंकर प्रसाद की उन्नीस सुंदर कहानियाँ।"]},
+ {"f": "as-a-man-thinketh", "t": "As a Man Thinketh", "a": "James Allen", "g": "en", "n": 37, "mb": 0.1, "w": ["A tiny book on how your thoughts shape your life.", "आपके विचार आपका जीवन कैसे बनाते हैं, इस पर छोटी-सी किताब।"]},
+ {"f": "up-from-slavery", "t": "Up from Slavery", "a": "Booker T. Washington", "g": "en", "n": 288, "mb": 0.9, "w": ["From slavery to building a college: a true life story.", "ग़ुलामी से कॉलेज बनाने तक का सच्चा जीवन।"]},
+ {"f": "franklin", "t": "Autobiography of Benjamin Franklin", "a": "Benjamin Franklin", "g": "en", "n": 294, "mb": 1.0, "w": ["A printer’s boy who became a scientist and leader.", "छापेख़ाने के लड़के से वैज्ञानिक और नेता बनने की कहानी।"]},
+ {"f": "gitanjali", "t": "Gitanjali", "a": "Rabindranath Tagore", "g": "en", "n": 77, "mb": 0.2, "w": ["The poems that won the Nobel Prize.", "वे कविताएँ जिन पर Nobel पुरस्कार मिला।"]},
+ {"f": "hungry-stones", "t": "The Hungry Stones and Other Stories", "a": "Rabindranath Tagore", "g": "en", "n": 210, "mb": 0.6, "w": ["Tagore’s stories, with Cabuliwallah.", "टैगोर की कहानियाँ, जिनमें काबुलीवाला भी है।"]},
+ {"f": "aesop", "t": "Three Hundred Aesop’s Fables", "a": "Aesop", "g": "en", "n": 218, "mb": 0.7, "w": ["Very short stories with a lesson; good for learning English.", "सीख वाली बहुत छोटी कहानियाँ; English सीखने के लिए अच्छी।"]},
+ {"f": "indian-fairy-tales", "t": "Indian Fairy Tales", "a": "Joseph Jacobs", "g": "en", "n": 248, "mb": 0.9, "w": ["Old Indian folk tales in simple English.", "भारत की पुरानी लोककथाएँ, सरल English में।"]}
+];

@@ -2,7 +2,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebas
 import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { getFirestore, doc as fdoc, collection as fcol, getDoc, getDocs, setDoc, deleteDoc, addDoc, onSnapshot, query, where, orderBy, limitToLast, writeBatch, increment, Bytes } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
-import { GCAT, GOLD, GUIDES_X, STORIES_X, BOOKCAT, BOOKS, EXAMS } from "./content.js?v=5";
+import { GCAT, GOLD, GUIDES_X, STORIES_X, BOOKCAT, BOOKS, FBOOKS, EXAMS } from "./content.js?v=6";
 import { PCAT, GUIDE_PPT, prepare, pptFind, pptSuggest } from "./ppt.js";
 import { TCAT, SCALE, HELP, LV, okAns, order, score, level, report, parseTag, packForm, readForm } from "./tests.js";
 
@@ -287,7 +287,31 @@ const nLang=x=>x.g||(/[\u0900-\u097F]/.test(x.t)?'hi':'en');let newsLg='all';
 const NCAT={all:['All','सभी'],story:['Success stories','सफलता की कहानियाँ'],job:['Vacancies','भर्ती'],result:['Results','रिज़ल्ट'],admit:['Admit cards','एडमिट कार्ड'],exam:['Exams','परीक्षा'],edu:['Admissions','एडमिशन'],career:['Career','करियर'],love:['Relationships','रिश्ते'],well:['Wellness','सेहत'],life:['Life & growth','जीवन और प्रेरणा'],biz:['Business','Business'],agri:['Agriculture','कृषि']};
 function loadNews(force){
   if(news&&!force&&Date.now()-news._at<10*60000)return drawNews();
-  fetch('news.json?'+Math.floor(Date.now()/600000)).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{news={...j,_at:Date.now()};drawNews()}).catch(()=>{news=news||{items:[],_at:0,err:1};drawNews()});
+  fetch('news.json?'+Math.floor(Date.now()/600000)).then(r=>r.ok?r.json():Promise.reject(r.status)).then(j=>{news=newsJoin({...j,_at:Date.now()});drawNews()}).catch(()=>{news=news||{items:[],_at:0,err:1};drawNews()});
+}
+/* PIB (भारत सरकार) की खबरें app में पूरी खुलती हैं; बाक़ी का सिर्फ़ छोटा brief और link, क्योंकि लेख पर हक़ उसके publisher का है */
+const newsJoin=j=>{const g=(j.gov||[]).filter(x=>x&&x.p);j.items=[...g.filter(x=>x.c!=='story'),...(j.items||[])].sort((a,b)=>b.d-a.d);j.stories=[...g.filter(x=>x.c==='story'),...(j.stories||[])];return j};
+const nTag=x=>x.p?`<span class="badge nfull">📖 ${T('Read in full here','पूरी यहीं पढ़ें')}</span>`:'';
+const NBRIEF={job:['This is about a recruitment. Before applying, check the post, eligibility, age limit, fee and last date.','यह खबर भर्ती के बारे में है। Apply करने से पहले पद, योग्यता, उम्र, फ़ीस और आख़िरी तारीख़ ज़रूर देखें।'],
+ result:['This is about a result, merit list or answer key. Keep your roll number ready and see the result only on the official website.','यह खबर result, merit list या answer key के बारे में है। Roll number तैयार रखें और result सिर्फ़ official website पर देखें।'],
+ admit:['This is about an admit card. Check your name, photo, exam centre and reporting time on it.','यह खबर admit card के बारे में है। उस पर नाम, photo, परीक्षा केंद्र और पहुँचने का समय जाँच लें।'],
+ exam:['This is about an exam. Look for the date, pattern and syllabus.','यह खबर परीक्षा के बारे में है। तारीख़, pattern और syllabus पर ध्यान दें।'],
+ edu:['This is about admission or studies. Look for the form dates, eligibility and counselling steps.','यह खबर admission या पढ़ाई के बारे में है। फ़ॉर्म की तारीख़, योग्यता और counselling के चरण देखें।'],
+ career:['This is about careers, skills or scholarships.','यह खबर करियर, skill या scholarship के बारे में है।'],
+ biz:['This is about business, startups or loan schemes.','यह खबर business, startup या loan योजना के बारे में है।'],
+ agri:['This is about farming or schemes for farmers.','यह खबर खेती या किसानों की योजना के बारे में है।'],
+ well:['This is about health and wellness. For any illness, ask a doctor.','यह खबर सेहत के बारे में है। बीमारी हो तो डॉक्टर से पूछें।'],
+ love:['This is about relationships and family.','यह खबर रिश्तों और परिवार के बारे में है।'],
+ life:['This is about life and personal growth.','यह खबर जीवन और आगे बढ़ने के बारे में है।'],
+ story:['This is a real person\u2019s success story.','यह किसी की असली सफलता की कहानी है।']};
+const nBrief=x=>`<div class="xbox"><b>📝 ${T('In brief','संक्षेप में')}</b><p style="margin:8px 0 0">${NBRIEF[x.c]?L(NBRIEF[x.c])+' ':''}${T(`Published by ${esc(x.s||'a news site')}${x.d?', '+nAgo(x.d):''}.`,`${esc(x.s||'एक news site')} ने ${x.d?nAgo(x.d)+' ':''}छापी।`)}</p></div>`;
+const nText=x=>`<div class="ntext" data-pib="${esc(x.p)}"><p class="m">${T('Loading…','लोड हो रहा है…')}</p></div><p class="note" style="margin-top:12px">${T('Source','स्रोत')}: ${T('Press Information Bureau (PIB), Government of India','पत्र सूचना कार्यालय (PIB), भारत सरकार')}${x.m?' · '+esc(x.m):''} · <a href="${esc(x.l)}" target="_blank" rel="noopener noreferrer">${T('Original release','मूल विज्ञप्ति')} ↗</a></p>`;
+let nFull=null;
+function drawText(){
+  const E=$('.ntext[data-pib]');if(!E)return;
+  const put=()=>{const x=nFull[E.dataset.pib];E.innerHTML=x?x.map(p=>/^\u2022/.test(p)?`<p class="li">${esc(p)}</p>`:`<p>${esc(p)}</p>`).join(''):`<p class="m">${T('The full text is not here. Open the original release below.','पूरा लेख यहाँ नहीं मिला। नीचे से मूल विज्ञप्ति खोलें।')}</p>`};
+  if(nFull&&nFull[E.dataset.pib])return put();
+  fetch('news-full.json?'+(news&&news.updated||0)).then(q=>q.ok?q.json():Promise.reject(q.status)).then(j=>{nFull=j;if(E.isConnected)put()}).catch(()=>{if(E.isConnected)E.innerHTML=`<p class="m">${T('Could not load. Check your internet.','लोड नहीं हुआ। Internet देखें।')}</p>`});
 }
 const nid=x=>{let h=7;for(const ch of String(x.l||x.t))h=(h*31+ch.charCodeAt(0))|0;return (h>>>0).toString(36)};
 /* परीक्षा पहचानकर official website दिखाओ */
@@ -316,24 +340,26 @@ function vNewsItem(){
 }
 function drawNewsItem(){
   const E=$('#nitem');if(!E||!news)return;
-  const id=decodeURIComponent(location.hash.split('/')[1]||''),all=news.items||[],x=all.find(i=>nid(i)===id);
+  const id=decodeURIComponent(location.hash.split('/')[1]||''),all=news.items||[],x=[...all,...(news.guides||[]),...(news.books||[]),...(news.stories||[])].find(i=>nid(i)===id);
   if(!x){E.innerHTML=`<div class="panel empty">${T('This news is no longer available.','यह खबर अब उपलब्ध नहीं है।')} <a href="#news">${T('See latest news →','ताज़ा खबरें देखें →')}</a></div>`;return}
   const off=offOf(x),ok=/^https:\/\//.test(String(x.l||''));
   const rel=all.filter(i=>i!==x&&(off.length?off.some(o=>o[0].test(i.t)):i.c===x.c)).slice(0,5);
   E.innerHTML=`<div class="nbig">${nCov(x.c,L(NCAT[x.c]||NCAT.all))}</div>
    <h2 style="margin:16px 0 6px;line-height:1.35">${esc(x.t)}</h2><p class="m" style="margin:0 0 14px">${esc(x.s||'')}${x.d?' · '+nAgo(x.d):''}</p>
-   <div class="acts2">${ok?`<a class="btn y" href="${esc(x.l)}" target="_blank" rel="noopener noreferrer">📰 ${T('Read full news','पूरी खबर पढ़ें')} ↗</a>`:''}${off.map(o=>`<a class="btn o" href="${o[2]}" target="_blank" rel="noopener noreferrer">🏛️ ${esc(o[1])} ${T('official website','official website')} ↗</a>`).join('')}</div>
-   <p class="note" style="margin-top:14px">${T('This is a news headline from Google News. Dates, fees and eligibility can change: always confirm on the official website before you apply.','यह Google News से ली गई खबर है। तारीख़, फ़ीस और योग्यता बदल सकती है: apply करने से पहले official website पर ज़रूर जाँचें।')}</p>
+   ${x.p?nText(x):nTag(x)+nBrief(x)}
+   <div class="acts2" style="margin-top:14px">${ok&&!x.p?`<a class="btn y" href="${esc(x.l)}" target="_blank" rel="noopener noreferrer">📰 ${T('Read full news','पूरी खबर पढ़ें')} ↗</a>`:''}${off.map(o=>`<a class="btn o" href="${o[2]}" target="_blank" rel="noopener noreferrer">🏛️ ${esc(o[1])} ${T('official website','official website')} ↗</a>`).join('')}</div>
+   <p class="note" style="margin-top:14px">${x.p?T('Always confirm dates and eligibility on the official website before you apply.','Apply करने से पहले तारीख़ और योग्यता official website पर ज़रूर जाँचें।'):T('This is a news headline from Google News. Dates, fees and eligibility can change: always confirm on the official website before you apply.','यह Google News से ली गई खबर है। तारीख़, फ़ीस और योग्यता बदल सकती है: apply करने से पहले official website पर ज़रूर जाँचें।')}</p>
    <div class="band" style="margin-top:16px"><div><h2>${T('Need help with this?','इसमें मदद चाहिए?')}</h2><div>${T('Ask a Pathora expert: eligibility, preparation, form filling.','Pathora expert से पूछें: योग्यता, तैयारी, फ़ॉर्म भरना।')}</div></div><a class="btn d" href="#book">📅 ${T('Book a session','Session Booking')}</a></div>
    ${rel.length?`<div class="shead"><h2>${T('Related news','इससे जुड़ी खबरें')}</h2></div><div class="nlist">${rel.map(nRow).join('')}</div>`:''}
-   ${ok?`<a class="btn y" style="width:100%;margin-top:18px" href="${esc(x.l)}" target="_blank" rel="noopener noreferrer">📰 ${T('Open the full news','पूरी खबर खोलें')} ↗</a>`:''}`;
+   ${ok&&!x.p?`<a class="btn y" style="width:100%;margin-top:18px" href="${esc(x.l)}" target="_blank" rel="noopener noreferrer">📰 ${T('Open the full news','पूरी खबर खोलें')} ↗</a>`:''}`;
+  drawText();
 }
-const nRow=x=>`<a class="panel nitem" href="#n/${nid(x)}">${nCov(x.c,'')}<div class="ntx"><span class="badge">${L(NCAT[x.c]||NCAT.all)}</span><b>${esc(x.t)}</b><span class="m">${esc(x.s||'')}${x.d?' · '+nAgo(x.d):''}</span></div></a>`;
+const nRow=x=>`<a class="panel nitem" href="#n/${nid(x)}">${nCov(x.c,'')}<div class="ntx"><span class="badge">${L(NCAT[x.c]||NCAT.all)}</span>${nTag(x)}<b>${esc(x.t)}</b><span class="m">${esc(x.s||'')}${x.d?' · '+nAgo(x.d):''}</span></div></a>`;
 function vNews(){
   return `<div class="pg"><div class="wrap" style="max-width:860px"><a class="back" href="#">← ${T('Home','होम')}</a><div class="phead"><div><h2>📰 ${T('Latest news','ताज़ा खबरें')}</h2><p class="m" style="margin:0">${T('Updated every hour','हर घंटे नई खबरें')}</p></div><img src="${UI('newspaper')}" alt=""></div>
    <p class="m" style="margin:0 0 12px;display:none">${T('News for every Pathora category: vacancies, forms (like IIT JEE, NEET), results, relationships, wellness, inspiring stories, business and agriculture. Updated automatically from Google News every hour. Always check the official website before applying.','Pathora की हर category की खबरें: भर्ती, फ़ॉर्म (जैसे IIT JEE, NEET), रिज़ल्ट, रिश्ते, सेहत, प्रेरक कहानियाँ, business और कृषि। Google News से हर घंटे अपने-आप। Apply करने से पहले हमेशा official website ज़रूर देखें।')}</p>
    <div class="chips" style="margin-bottom:8px">${[['all',T('Both languages','दोनों भाषा')],['hi','हिंदी'],['en','English']].map(([k,t])=>`<button class="chip ${newsLg===k?'on':''}" data-nlg="${k}">${t}</button>`).join('')}</div>
-   <div class="chips" style="margin-bottom:12px">${Object.keys(NCAT).map(k=>`<button class="chip ${newsF===k?'on':''}" data-ncat="${k}">${L(NCAT[k])}</button>`).join('')}</div>
+   <div class="chips" style="margin-bottom:12px">${['full',...Object.keys(NCAT)].map(k=>`<button class="chip ${newsF===k?'on':''}" data-ncat="${k}">${k==='full'?T('📖 Full in app','📖 App में पूरी'):L(NCAT[k])}</button>`).join('')}</div>
    <div id="nlist"><p class="m">${T('Loading…','लोड हो रहा है…')}</p></div>
    <div class="band" style="margin-top:20px"><div><h2>${T('Confused which one to apply for?','कौनसी भर्ती चुनें, उलझन है?')}</h2><div>${T('Ask a Pathora expert or Pathora AI in chat.','Pathora expert या Pathora AI से Chat में पूछें।')}</div></div><a class="btn d" href="#chat">💬 ${T('Ask now','अभी पूछें')}</a></div></div></div>`;
 }
@@ -345,7 +371,7 @@ function drawHomeNews(){
 function drawNews(){
   drawHomeNews();drawNewsItem();drawGuideExtras();
   const E=$('#nlist');if(!E||!news)return;
-  const it=(news.items||[]).filter(x=>(newsF==='all'||x.c===newsF)&&(newsLg==='all'||nLang(x)===newsLg));
+  const it=(news.items||[]).filter(x=>(newsF==='all'||(newsF==='full'?x.p:x.c===newsF))&&(newsLg==='all'||nLang(x)===newsLg));
   const ago=d=>{const m=Math.max(1,Math.round((Date.now()-d)/60000));return m<60?m+T(' min ago',' मिनट पहले'):m<1440?Math.round(m/60)+T(' h ago',' घंटे पहले'):Math.round(m/1440)+T(' d ago',' दिन पहले')};
   const safe=u=>/^https:\/\//.test(String(u||''))?u:'#news';
   E.innerHTML=it.length?`<div class="nlist">${it.slice(0,60).map(nRow).join('')}</div>`
@@ -541,12 +567,12 @@ function drawNs(){
   const nx=mix[i+1]||mix[0],ok=/^https:\/\//.test(String(x.l||''));
   E.innerHTML=`<div class="shero"><span class="ph big" style="background:linear-gradient(135deg,#fde68a,#fbbf24)"><img class="ill" src="${UI('success')}" alt=""></span><div><small>🆕 ${T('New success story','नई सफलता की कहानी')}</small><p style="margin-top:4px">${esc(x.s||'')}${x.d?' · '+nAgo(x.d):''}</p></div></div>
    <h2 style="margin-top:18px;line-height:1.35">${esc(x.t)}</h2>
-   ${ok?`<a class="btn y" style="width:100%;margin-top:6px" href="${esc(x.l)}" target="_blank" rel="noopener noreferrer">📰 ${T('Read the full story','पूरी कहानी पढ़ें')} ↗</a>`:''}
-   <p class="note" style="margin-top:12px">${T(`This story was published by ${esc(x.s||'a news site')}. The full story opens on their website.`,`यह कहानी ${esc(x.s||'एक news site')} पर छपी है। पूरी कहानी उनकी website पर खुलेगी।`)}</p>
+   ${x.p?nText(x):nTag(x)+nBrief({...x,c:'story'})}
+   ${ok&&!x.p?`<a class="btn y" style="width:100%;margin-top:12px" href="${esc(x.l)}" target="_blank" rel="noopener noreferrer">📰 ${T('Read the full story','पूरी कहानी पढ़ें')} ↗</a>`:''}
    <div class="xbox"><b>💡 ${T('You can do it too','आप भी कर सकते हैं')}</b><p style="margin:8px 0 12px">${T('Every success like this starts with the right plan. Talk to a Pathora expert and make yours.','ऐसी हर सफलता सही plan से शुरू होती है। Pathora expert से बात करके अपना plan बनाइए।')}</p>
     <div class="acts2"><a class="btn y" href="#experts">💬 ${T('Talk to an expert','Expert से बात करें')}</a><a class="btn o" href="#book">📅 ${T('Book a session','Session Booking')}</a></div></div>
    ${nx?`<a class="panel scard" style="margin-top:14px" href="${nx.n?'#ns/'+nid(nx.n):'#story/'+nx.p.id}">${nx.n?`<span class="ph" style="background:#fde68a"><img class="ill" src="${UI('success')}" alt=""></span>`:pPhoto(nx.p)}<div><span class="m">${T('Next story','अगली कहानी')} →</span><b>${esc(nx.n?nx.n.t:L(nx.p.s))}</b></div></a>`:''}`;
-  drawWp();
+  drawWp();drawText();
 }
 function bookSec(){
   const ok=b=>bMed==='all'||(bMed==='hi'?b.m!=='en':b.m!=='hi');
@@ -555,11 +581,16 @@ function bookSec(){
    <p class="m" style="margin:-4px 0 10px">${T('Hand-picked books for each stage of life, with the author\u2019s name. Ask a Pathora expert which one to start with.','ज़िंदगी के हर पड़ाव के लिए चुनी हुई किताबें, लेखक के नाम के साथ। कौन-सी पहले पढ़ें, Pathora expert से पूछें।')}</p>
    <div class="chips" style="margin-bottom:8px">${[['all',T('Hindi + English','हिंदी + English')],['hi',T('Hindi medium','हिंदी माध्यम')],['en',T('English medium','English माध्यम')]].map(([k,t])=>`<button class="chip ${bMed===k?'on':''}" data-bmed="${k}">${t}</button>`).join('')}</div>
    <div class="chips hs" style="margin-bottom:12px">${[['all',['📚',['All','सभी']]],...Object.entries(BOOKCAT)].map(([k,[ic,t]])=>`<button class="chip ${bCat===k?'on':''}" data-bcat="${k}">${ic} ${esc(L(t))}</button>`).join('')}</div>
+   ${fbSec()}
    ${cats.map(([k,[ic,t]])=>{const bs=BOOKS.filter(b=>b.c===k&&ok(b));return bs.length?`<h3 class="subh">${ic} ${esc(L(t))}</h3><div class="blist">${bs.map(bCard).join('')}</div>`:''}).join('')}
    <div id="bnew"></div></section>`;
 }
-const bCard=b=>{const hi=LANG==='hi'||bMed==='hi',t1=hi?(b.h||b.t):(b.t||b.h),t2=hi?(b.h&&b.t?b.t:''):(b.t&&b.h?b.h:'');
-  return `<div class="panel bcard"><span class="bk">📕</span><div><b>${esc(t1)}</b>${t2?`<span class="m">${esc(t2)}</span>`:''}<span class="au">✍️ ${esc(b.a)}</span><span class="m">${esc(L(b.w))}</span>${b.m==='both'?`<span class="badge">${T('Hindi & English','हिंदी और English')}</span>`:b.m==='hi'?`<span class="badge">हिंदी</span>`:''}</div></div>`};
+/* मुफ़्त किताबें: इनका copyright ख़त्म हो चुका है, इसलिए पूरी PDF app में ही है (books/) */
+const fbSec=()=>{const fs=FBOOKS.filter(b=>bMed==='all'||b.g===bMed);return `<h3 class="subh">🆓 ${T('Free: read the whole book here','मुफ़्त: पूरी किताब यहीं पढ़ें')} <small class="m">(PDF)</small></h3><div class="blist">${fs.map(b=>`<a class="panel bcard fb" href="books/${b.f}.pdf" target="_blank" rel="noopener"><span class="bk">📗</span><div><b>${esc(b.t)}</b><span class="au">✍️ ${esc(b.a)}</span><span class="m">${esc(L(b.w))}</span><span class="badge">${b.g==='hi'?'हिंदी':'English'} · ${b.n} ${T('pages','पेज')} · ${b.mb} MB</span><span class="bgo">📖 ${T('Read now','अभी पढ़ें')}</span></div></a>`).join('')}</div>`};
+/* NCERT की किताबें उसकी अपनी site पर मुफ़्त हैं (हिंदी + English), पर दोबारा छापने का हक़ सिर्फ़ NCERT का है */
+const bLink=b=>/^NCERT$/.test(b.a)?['https://ncert.nic.in/textbook.php',T('Free on the NCERT site','NCERT site पर मुफ़्त')]:['https://www.google.com/search?tbm=bks&q='+encodeURIComponent((b.m==='hi'?b.h:b.t||b.h)+' '+b.a),T('See this book','किताब देखें')];
+const bCard=b=>{const [bu,bl]=bLink(b),hi=LANG==='hi'||bMed==='hi',t1=hi?(b.h||b.t):(b.t||b.h),t2=hi?(b.h&&b.t?b.t:''):(b.t&&b.h?b.h:'');
+  return `<div class="panel bcard"><span class="bk">📕</span><div><b>${esc(t1)}</b>${t2?`<span class="m">${esc(t2)}</span>`:''}<span class="au">✍️ ${esc(b.a)}</span><span class="m">${esc(L(b.w))}</span>${b.m==='both'?`<span class="badge">${T('Hindi & English','हिंदी और English')}</span>`:b.m==='hi'?`<span class="badge">हिंदी</span>`:''}<a class="bgo" href="${esc(bu)}" target="_blank" rel="noopener noreferrer">🔗 ${bl} ↗</a></div></div>`};
 function vGuides(){
   return `<div class="wrap pg" style="max-width:980px"><a class="back" href="#">← ${T('Home','होम')}</a>${guideSec()}</div>`;
 }
@@ -621,7 +652,7 @@ function drawLive(){
    <p class="note">${T('Made automatically from news headlines. Dates and rules can change: always confirm on the official website.','यह खबरों से अपने-आप बना है। तारीख़ और नियम बदल सकते हैं: हमेशा official website पर पक्का करें।')}</p>`;
 }
 /* ---------- खबरों वाले हिस्से: guide / story / books पेज और Home पर ---------- */
-const aRow=(x,ic)=>`<a class="panel arow" href="${/^https:\/\//.test(String(x.l||''))?esc(x.l):'#news'}" target="_blank" rel="noopener noreferrer"><i>${ic}</i><div><b>${esc(x.t)}</b><span class="m">${esc(x.s||'')}${x.d?' · '+nAgo(x.d):''}</span></div></a>`;
+const aRow=(x,ic)=>`<a class="panel arow" href="#n/${nid(x)}"><i>${ic}</i><div><b>${esc(x.t)}</b><span class="m">${esc(x.s||'')}${x.d?' · '+nAgo(x.d):''}</span></div></a>`;
 function drawGuideExtras(){
   if(!news)return;
   const lg=liveGuides(),st=news.stories||[],gd=news.guides||[],bk=news.books||[];
@@ -2903,7 +2934,7 @@ document.addEventListener('click',ev=>{
   {const pp=t.closest('[data-ppt]');if(pp){pptClick(pp.dataset.ppt);return}}
   {const st=t.closest('[data-st]');if(st){stClick(st.dataset.st);return}}
   if(t.closest('[data-sback]')){ev.preventDefault();location.hash=backHash||'';return}
-  const b=t.closest('button[data-lang],[data-spk],[data-nlg],[data-install],[data-oldchat],[data-delchat],[data-aigo],[data-vcall],[data-vend],[data-vmic],[data-vcam],[data-vjoin],[data-xgo],[data-xslot],[data-gcont],[data-book],[data-xfee],[data-tellus],[data-dept],[data-rs],[data-jf],[data-jedit],[data-ast],[data-aok],[data-sfile],[data-xconv],[data-xback],[data-xstart],[data-xend],[data-xlive],[data-assign],[data-hf],[data-callgo],[data-ccall],[data-uncons],[data-lreq],[data-lcancel],[data-lend],[data-tlend],[data-tlive],[data-topup],[data-gcat],[data-gtopic],[data-gkind],[data-gfree],[data-gplan],[data-pcat],[data-sclose],[data-sopen],[data-svc2],[data-unpref],[data-jitsi],[data-tchat],[data-tab],[data-conv],[data-convback],[data-cf],[data-cchat],[data-cedit],[data-cfield],[data-csave],[data-cdel],[data-cpdel],[data-gfil],[data-bcat],[data-bmed],[data-smore],[data-bopen],[data-plan],[data-copy],[data-rzp],[data-fpick],[data-clive],[data-fileed],[data-filecancel],[data-fdl],[data-pact],[data-prej],[data-delreq],[data-delcancel],[data-delwipe],[data-deldone],[data-subsre],[data-sset],[data-notify],[data-quick],[data-svc],[data-pick],[data-int],[data-print],[data-reload],[data-f],[data-open],[data-close],[data-save]');if(!b)return;
+  const b=t.closest('button[data-lang],[data-ncat],[data-spk],[data-nlg],[data-install],[data-oldchat],[data-delchat],[data-aigo],[data-vcall],[data-vend],[data-vmic],[data-vcam],[data-vjoin],[data-xgo],[data-xslot],[data-gcont],[data-book],[data-xfee],[data-tellus],[data-dept],[data-rs],[data-jf],[data-jedit],[data-ast],[data-aok],[data-sfile],[data-xconv],[data-xback],[data-xstart],[data-xend],[data-xlive],[data-assign],[data-hf],[data-callgo],[data-ccall],[data-uncons],[data-lreq],[data-lcancel],[data-lend],[data-tlend],[data-tlive],[data-topup],[data-gcat],[data-gtopic],[data-gkind],[data-gfree],[data-gplan],[data-pcat],[data-sclose],[data-sopen],[data-svc2],[data-unpref],[data-jitsi],[data-tchat],[data-tab],[data-conv],[data-convback],[data-cf],[data-cchat],[data-cedit],[data-cfield],[data-csave],[data-cdel],[data-cpdel],[data-gfil],[data-bcat],[data-bmed],[data-smore],[data-bopen],[data-plan],[data-copy],[data-rzp],[data-fpick],[data-clive],[data-fileed],[data-filecancel],[data-fdl],[data-pact],[data-prej],[data-delreq],[data-delcancel],[data-delwipe],[data-deldone],[data-subsre],[data-sset],[data-notify],[data-quick],[data-svc],[data-pick],[data-int],[data-print],[data-reload],[data-f],[data-open],[data-close],[data-save]');if(!b)return;
   const d=b.dataset,has=k=>k in d;
   if(has('lang')){tkForm();setLang(d.lang);return}
   if(has('nlg')){newsLg=d.nlg;render(true);return}
