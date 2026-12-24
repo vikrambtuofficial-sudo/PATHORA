@@ -1,0 +1,372 @@
+# upscready exam r 🏛️ | Am I ready for UPSC / RAS / PCS? | क्या मैं UPSC / RAS / PCS के लिए तैयार हूँ? | upsc ras pcs ias preparation
+> Reading & syllabus | पढ़ाई और syllabus | Keep the printed syllabus on the desk and finish one standard book per subject. | syllabus सामने रखें और हर विषय की एक मानक किताब पूरी करें। | upsc-pattern upsc-books
+> Answer writing & revision | उत्तर लेखन और revision | Write one answer a day and revise the same notes every week. | रोज़ एक उत्तर लिखें और हर हफ़्ते वही notes दोहराएँ। | answer-writing notes-making
+> Time, money & backup | समय, पैसा और backup | Fix the number of attempts and a second exam now. | attempts की संख्या और दूसरी परीक्षा अभी तय करें। | plan-b upsc-early
+= 1 I study without checking the syllabus | syllabus देखे बिना पढ़ाई होती है
+= 1 I miss the newspaper or current affairs | अख़बार या current affairs छूट जाते हैं
+= 1 I keep changing books or teachers | किताबें या teacher बदलते रहते हैं
+= 2 I avoid writing answers | उत्तर लिखना टलता रहता है
+= 2 I forget what I read last month | पिछले महीने का पढ़ा भूल जाता है
+= 3 Money or family pressure disturbs my study | पैसे या घर के दबाव से पढ़ाई बिगड़ती है
+= 3 I have no second plan if this does not work | यह न हुआ तो दूसरा प्लान नहीं है
+= 3 I doubt why I am preparing | यह तैयारी क्यों है, इस पर शक होता है
+# jeeready exam r ⚙️ | JEE preparation check | JEE की तैयारी की जाँच | jee iit engineering physics maths
+> Concepts | concepts | Go back to NCERT and one module; solve examples without looking. | NCERT और एक module पर लौटें; examples बिना देखे हल करें। | jee-pattern jee-problems
+> Practice & mocks | अभ्यास और mock | Take a weekly mock and keep an error notebook. | हर हफ़्ते mock दें और गलतियों की कॉपी बनाएँ। | jee-numbers negative-marking
+> Routine & pressure | routine और दबाव | Balance school, coaching and sleep on one timetable. | स्कूल, coaching और नींद को एक ही timetable में रखें। | time-table exam-stress
+= 1 I remember formulas but cannot use them | formula याद हैं पर लगाना नहीं आता
+= 1 One subject is far behind the others | एक विषय बाक़ी से बहुत पीछे है
+= 1 I open the solution before trying enough | पूरी कोशिश से पहले solution खोल लेते हैं
+= 2 I skip mocks or do not check mistakes | mock छूटते हैं या गलतियाँ नहीं देखते
+= 2 Silly mistakes cost me marks | छोटी गलतियों से अंक कटते हैं
+= 2 I run out of time in the paper | paper में समय कम पड़ता है
+= 3 Backlog of chapters keeps growing | छूटे अध्याय बढ़ते जा रहे हैं
+= 3 I sleep less than 6 hours to study | पढ़ाई के लिए 6 घंटे से कम नींद
+# neetready exam r 🩺 | NEET preparation check | NEET की तैयारी की जाँच | neet doctor biology medical
+> Biology & NCERT | Biology और NCERT | Read NCERT Biology line by line and test yourself on every page. | NCERT Biology लाइन दर लाइन पढ़ें और हर page पर ख़ुद से सवाल करें। | neet-biology neet-pattern
+> Physics & Chemistry | Physics और Chemistry | Solve numericals daily, starting with the easy chapters. | रोज़ numericals करें, आसान अध्यायों से शुरू। | neet-physics neet-problems
+> Tests & pressure | test और दबाव | Mock at the real exam time and keep a Plan B course ready. | असली परीक्षा के समय पर mock दें और Plan B कोर्स तैयार रखें। | neet-400 neet-courses
+= 1 I have not finished NCERT Biology properly | NCERT Biology ठीक से पूरी नहीं हुई
+= 1 I forget names and diagrams | नाम और चित्र भूल जाते हैं
+= 2 Physics numericals scare me | Physics के numericals से डर लगता है
+= 2 Chemistry reactions get mixed up | Chemistry की reactions आपस में मिल जाती हैं
+= 2 I leave Physics for the end | Physics आख़िर के लिए छोड़ देते हैं
+= 3 My mock score is not moving | mock के अंक नहीं बढ़ रहे
+= 3 I lose many marks to negative marking | negative marking में बहुत अंक जाते हैं
+= 3 I panic about how many attempts are left | attempts सोचकर घबराहट होती है
+# sscready exam r 🏦 | SSC / Bank / Railway preparation check | SSC / बैंक / रेलवे तैयारी की जाँच | ssc bank railway cgl reasoning
+> Maths & reasoning | maths और reasoning | Learn tables, squares and one method per topic, then time yourself. | पहाड़े, वर्ग और हर topic का एक तरीक़ा सीखें, फिर घड़ी लगाएँ। | reasoning-prep ssc-cgl
+> English & GK | English और GK | Do 20 minutes of each every day instead of once a week. | हफ़्ते में एक बार की जगह रोज़ 20-20 मिनट दें। | current-affairs english-fear
+> Speed & strategy | speed और रणनीति | Fix the order of sections and practise it in every mock. | sections का क्रम तय करें और हर mock में वही करें। | negative-marking exam-hall
+= 1 Calculation takes me too long | हिसाब में बहुत समय लगता है
+= 1 I get stuck in puzzles or series | puzzle या series में अटक जाते हैं
+= 2 English grammar or reading is weak | English grammar या reading कमज़ोर है
+= 2 GK does not stay in my memory | GK याद नहीं रहता
+= 3 I cannot finish the paper | paper पूरा नहीं होता
+= 3 I guess many answers | बहुत से जवाब तुक्के से देते हैं
+= 3 I prepare for many exams together | कई परीक्षाओं की तैयारी एक साथ
+= 3 I miss forms or last dates | form या आख़िरी तारीख़ छूट जाती है
+# whyfail exam r 🔍 | Why am I not clearing the exam? | परीक्षा क्यों नहीं निकल रही? | fail not selected cutoff attempt
+> Preparation gap | तैयारी में कमी | Compare your last scorecard with the cut-off, section by section. | पिछला scorecard और cut-off हर section में मिलाएँ। | govt-fail self-study
+> Exam-hall mistakes | परीक्षा हॉल की गलतियाँ | Sort mistakes into: did not know, silly, no time. Fix the biggest one. | गलतियाँ तीन भाग में बाँटें: नहीं आता, लापरवाही, समय नहीं। सबसे बड़ी पहले सुधारें। | exam-hall negative-marking
+> Mind & support | मन और साथ | Take a short break, then decide the next attempt with a date. | थोड़ा आराम लें, फिर तारीख़ के साथ अगला attempt तय करें। | failure-comeback plan-b
+= 1 I read a lot but revise little | पढ़ते बहुत हैं पर दोहराते कम
+= 1 I do not solve previous papers | पिछले साल के paper हल नहीं करते
+= 1 I know the weak topic but avoid it | कमज़ोर topic पता है पर टालते हैं
+= 2 I do better at home than in the hall | घर पर अच्छा, हॉल में ख़राब होता है
+= 2 I spend too long on hard questions | कठिन सवाल पर बहुत समय देते हैं
+= 3 After a failure I stop studying for weeks | असफल होने पर हफ़्तों पढ़ाई बंद
+= 3 I compare myself with those selected | चुने गए लोगों से तुलना करते हैं
+= 3 I have no one to guide me | मार्गदर्शन देने वाला कोई नहीं
+# drop exam r ⏸️ | Should I take a drop year? | क्या मुझे drop लेना चाहिए? | drop year gap repeat
+> Reason & score gap | कारण और अंकों का अंतर | A drop makes sense when the gap is clear and can be closed. | drop तभी सही है जब अंतर साफ़ हो और भरा जा सके। | drop-year neet-fail
+> Routine alone | अकेले routine | Try the full drop-year timetable for 15 days before deciding. | फ़ैसले से पहले 15 दिन drop वाला timetable जीकर देखें। | time-table self-study
+> Family & backup | परिवार और backup | Take admission or keep a second option alongside if possible. | हो सके तो साथ में दाख़िला या दूसरा विकल्प रखें। | gap-year-explain plan-b
+= 1 I do not know exactly why marks were low | अंक कम क्यों आए, ठीक से पता नहीं
+= 1 My score was very far from the cut-off | अंक cut-off से बहुत दूर थे
+= 1 I want a drop because friends are taking it | दोस्त ले रहे हैं इसलिए drop लेना है
+= 2 I cannot study alone for long | अकेले देर तक पढ़ाई नहीं होती
+= 2 My phone or friends break my routine | phone या दोस्त routine तोड़ते हैं
+= 3 My family is not in favour | घर वाले पक्ष में नहीं हैं
+= 3 I have no option if the drop year fails | drop साल न चला तो कोई विकल्प नहीं
+= 3 Thinking of another year makes me tense | एक और साल सोचकर तनाव होता है
+# caready exam r 📒 | CA / CS / CMA preparation check | CA / CS / CMA तैयारी की जाँच | ca foundation inter accounts
+> Concepts & practice | concepts और अभ्यास | Solve on paper by hand; reading solutions is not practice. | कॉपी पर ख़ुद हल करें; solution पढ़ना अभ्यास नहीं है। | ca tally-accounts
+> Law & theory writing | law और theory लिखना | Write answers in the institute's format and get them checked. | institute के ढंग से उत्तर लिखें और जँचवाएँ। | company-secretary notes-making
+> Stamina & balance | धैर्य और संतुलन | Plan attempts, articleship and rest on one calendar. | attempts, articleship और आराम एक calendar में रखें। | work-stress cma
+= 1 Accounts adjustments confuse me | Accounts के adjustment में उलझन होती है
+= 1 Costing, maths or statistics is weak | Costing, maths या statistics कमज़ोर है
+= 1 I have not solved past papers or mock tests | पिछले paper या mock हल नहीं किए
+= 2 I cannot write law answers in proper language | law के उत्तर सही भाषा में नहीं लिख पाते
+= 2 Theory subjects are left for the end | theory के विषय आख़िर में छूट जाते हैं
+= 3 College or articleship takes all my time | कॉलेज या articleship में सारा समय जाता है
+= 3 I feel like quitting the course | कोर्स छोड़ने का मन होता है
+= 3 Family asks why it is taking so long | घर वाले पूछते हैं इतना समय क्यों लग रहा है
+# habits study r 📚 | Study habits check | पढ़ने की आदतों की जाँच | padhai study habit routine man nahi lagta
+> Routine | routine | Start with the same time and place every day, even 45 minutes. | रोज़ एक ही समय और जगह से शुरू करें, चाहे 45 मिनट। | time-table procrastination
+> Method | तरीक़ा | Close the book and say or write what you remember. | किताब बंद करके जो याद है, बोलें या लिखें। | memory-tips notes-making
+> Place & energy | जगह और ऊर्जा | Clear the table, keep water near and the phone in another room. | मेज़ साफ़, पानी पास और phone दूसरे कमरे में रखें। | focus sleep-health
+= 1 I study only when exams are near | परीक्षा पास आने पर ही पढ़ाई होती है
+= 1 I make a timetable but do not follow it | timetable बनता है पर चलता नहीं
+= 1 I start one subject and jump to another | एक विषय शुरू करके दूसरे पर चले जाते हैं
+= 2 I only read, I do not write or test myself | सिर्फ़ पढ़ते हैं, लिखते या ख़ुद को जाँचते नहीं
+= 2 I do not revise within a week | एक हफ़्ते में दोहराना नहीं होता
+= 2 I do not ask when I have a doubt | doubt होने पर पूछते नहीं
+= 3 My place of study is noisy | पढ़ने की जगह पर शोर रहता है
+= 3 I feel sleepy or tired while studying | पढ़ते समय नींद या थकान आती है
+# focus study r 📱 | Focus and mobile check | ध्यान और मोबाइल की जाँच | phone mobile reels game dhyan concentration
+> Phone use | phone का इस्तेमाल | Turn off notifications and fix two phone times a day. | notification बंद करें और दिन में phone के दो समय तय करें। | focus addiction-game
+> Attention | ध्यान | Study 25 minutes, rest 5; increase slowly. | 25 मिनट पढ़ें, 5 मिनट आराम; धीरे-धीरे बढ़ाएँ। | procrastination time-table
+> Effect on life | जीवन पर असर | Bring back one offline activity you used to enjoy. | कोई एक पुराना offline शौक़ दोबारा शुरू करें। | sleep-health lonely
+= 1 I pick up the phone without any reason | बिना काम phone उठा लेते हैं
+= 1 Five minutes of reels become an hour | पाँच मिनट की reels एक घंटा बन जाती हैं
+= 1 I feel restless without my phone | phone के बिना बेचैनी होती है
+= 2 I read the same line again and again | एक ही लाइन बार-बार पढ़नी पड़ती है
+= 2 My mind goes to other thoughts | मन दूसरी बातों में चला जाता है
+= 3 I sleep late because of the phone | phone की वजह से देर से सोते हैं
+= 3 Family quarrels with me about the phone | phone को लेकर घर में झगड़ा होता है
+= 3 My marks have dropped because of it | इसकी वजह से अंक गिरे हैं
+# examfear study r 😰 | Exam fear check | परीक्षा के डर की जाँच | exam stress darr ghabrahat anxiety
+> Body signs | शरीर के संकेत | Breathe out slowly for a minute before you begin the paper. | paper शुरू करने से पहले एक मिनट धीरे-धीरे साँस छोड़ें। | exam-stress exam-hall
+> Thoughts | विचार | Write the fear on paper and one thing you can do about it. | डर काग़ज़ पर लिखें और उसके सामने एक काम लिखें। | exam-stress confidence
+> Preparation & pressure | तैयारी और दबाव | Do two mocks in real exam conditions; tell family what helps you. | असली हालात में दो mock दें; घर वालों को बताएँ क्या मदद करता है। | parents-guide time-table
+= 1 My heart beats fast or hands sweat before exams | परीक्षा से पहले धड़कन तेज़ या हाथ में पसीना
+= 1 I cannot sleep or eat before an exam | परीक्षा से पहले नींद या भूख नहीं लगती
+= 1 My mind goes blank in the hall | हॉल में दिमाग़ ख़ाली हो जाता है
+= 2 I keep thinking that I will fail | लगता है फ़ेल हो जाएँगे
+= 2 I worry about what people will say | लोग क्या कहेंगे, यह चिंता रहती है
+= 3 My syllabus is incomplete | syllabus अधूरा है
+= 3 My family expects more than I can do | घर की उम्मीद क्षमता से ज़्यादा है
+! 2 I feel there is no point in living if I fail | लगता है फ़ेल हुए तो जीने का मतलब नहीं
+# memory study r 🧠 | Memory check | याददाश्त की जाँच | yaad bhool memory revision
+> Revision | revision | Revise after 1 day, 7 days and 30 days. | 1 दिन, 7 दिन और 30 दिन बाद दोहराएँ। | memory-tips notes-making
+> Understanding | समझ | Explain the topic to someone in simple words. | topic किसी को आसान शब्दों में समझाएँ। | self-study memory-tips
+> Sleep & attention | नींद और ध्यान | Sleep well after study; it helps memory settle. | पढ़ने के बाद अच्छी नींद लें; इससे याद पक्की होती है। | sleep-health focus
+= 1 I forget within two or three days | दो-तीन दिन में भूल जाते हैं
+= 1 I revise only before exams | सिर्फ़ परीक्षा से पहले दोहराते हैं
+= 1 I have no short notes | छोटे notes नहीं हैं
+= 2 I learn by heart without understanding | बिना समझे रटते हैं
+= 2 I cannot explain what I have read | पढ़ा हुआ किसी को समझा नहीं पाते
+= 2 Similar topics get mixed up | मिलते-जुलते topics मिल जाते हैं
+= 3 I study with songs, chat or TV on | गाने, chat या TV के साथ पढ़ते हैं
+= 3 I sleep less than 6 hours | 6 घंटे से कम सोते हैं
+# maths study r ➗ | Fear of maths check | गणित के डर की जाँच | maths ganit darr weak
+> Basics | बुनियाद | Go back to the class where it became hard and start there. | जिस कक्षा से मुश्किल हुई, वहीं से शुरू करें। | maths-fear reasoning-prep
+> Practice | अभ्यास | Do 10 easy questions daily before one hard one. | एक कठिन से पहले रोज़ 10 आसान सवाल करें। | maths-fear self-study
+> Fear | डर | Treat a wrong answer as a clue, not as proof of being weak. | गलत जवाब को संकेत मानें, कमज़ोरी का सबूत नहीं। | confidence maths-fear
+= 1 Fractions, percent or tables trouble me | भिन्न, प्रतिशत या पहाड़े में दिक़्क़त
+= 1 I do not understand the language of the question | सवाल की भाषा समझ नहीं आती
+= 1 I missed the basics in earlier classes | पिछली कक्षाओं की बुनियाद छूटी है
+= 2 I look at solved answers without trying | कोशिश किए बिना हल देख लेते हैं
+= 2 I do maths less than three days a week | हफ़्ते में तीन दिन से कम maths
+= 3 I feel nervous when I see a maths paper | maths का paper देखकर घबराहट
+= 3 I believe I can never learn maths | लगता है maths कभी नहीं आएगी
+= 3 I am afraid to ask in class | class में पूछने से डर लगता है
+# english study r 🔤 | English confidence check | English में झिझक की जाँच | english speaking angrezi hindi medium
+> Speaking | बोलना | Speak aloud for 10 minutes daily, even alone. | रोज़ 10 मिनट ज़ोर से बोलें, चाहे अकेले। | english-fear public-speaking
+> Reading & words | पढ़ना और शब्द | Read one short news story and note five words. | एक छोटी ख़बर पढ़ें और पाँच शब्द लिखें। | hindi-medium english-fear
+> Hesitation | झिझक | Mistakes are normal; aim to be understood, not perfect. | गलती सामान्य है; लक्ष्य बात समझाना है, perfect होना नहीं। | confidence interview-tips
+= 1 I understand English but cannot speak it | English समझ आती है पर बोल नहीं पाते
+= 1 I translate each word from Hindi in my mind | हर शब्द मन में हिंदी से बदलते हैं
+= 2 I leave long English passages | लंबे English passage छोड़ देते हैं
+= 2 I do not know the meaning of many words | बहुत से शब्दों के अर्थ नहीं पता
+= 2 Grammar rules confuse me | grammar के नियम उलझाते हैं
+= 3 I fear people will laugh | डर लगता है लोग हँसेंगे
+= 3 I avoid interviews or forms because of English | English की वजह से interview या form टालते हैं
+= 3 I feel lower than English-medium students | English medium वालों से ख़ुद को कम मानते हैं
+# board study r 📝 | Board exam readiness (10th / 12th) | Board परीक्षा की तैयारी (10वीं / 12वीं) | board 10th 12th exam cbse rbse
+> Syllabus | syllabus | List the chapters left and finish high-weight ones first. | बचे अध्याय लिखें और ज़्यादा अंक वाले पहले करें। | time-table self-study
+> Writing practice | लिखने का अभ्यास | Solve three sample papers with a clock. | घड़ी लगाकर तीन sample paper हल करें। | exam-hall notes-making
+> Pressure | दबाव | Study in short blocks and keep one relaxed hour a day. | छोटे हिस्सों में पढ़ें और रोज़ एक घंटा आराम का रखें। | exam-stress low-marks
+= 1 Many chapters are still left | कई अध्याय बाक़ी हैं
+= 1 One subject may fail me | एक विषय में फ़ेल होने का डर है
+= 1 Practical or project work is pending | practical या project बाक़ी है
+= 2 I cannot finish a sample paper in time | sample paper समय पर पूरा नहीं होता
+= 2 My answers are too short or untidy | उत्तर बहुत छोटे या साफ़ नहीं होते
+= 2 I do not know the marking pattern | अंकों का pattern पता नहीं
+= 3 Home pressure about marks is high | अंकों को लेकर घर का दबाव ज़्यादा है
+= 3 I have not thought about what comes next | आगे क्या करना है, सोचा नहीं
+# time study r ⏰ | Time management check | समय संभालने की जाँच | time management busy timetable
+> Planning | प्लानिंग | Write only three main tasks for each day. | हर दिन के सिर्फ़ तीन मुख्य काम लिखें। | time-table job-study
+> Wasted time | बर्बाद समय | Track one normal day hour by hour; the leak will show. | एक दिन का हर घंटा लिखें; समय कहाँ जाता है दिख जाएगा। | focus procrastination
+> Balance | संतुलन | Learn to say no politely and protect your sleep. | विनम्रता से ना कहें और नींद बचाएँ। | work-stress sleep-health
+= 1 My day starts without a plan | दिन बिना प्लान शुरू होता है
+= 1 I plan more than I can do | जितना हो सके उससे ज़्यादा प्लान करते हैं
+= 1 I remember important work at the last minute | ज़रूरी काम आख़िरी समय याद आता है
+= 2 Hours go by on the phone or in talk | phone या बातों में घंटे निकल जाते हैं
+= 2 I wait for the right mood | सही मन होने का इंतज़ार करते हैं
+= 3 Home or job work leaves no time for study | घर या नौकरी से पढ़ाई का समय नहीं बचता
+= 3 I cannot say no to people | लोगों को ना नहीं कह पाते
+= 3 I have no time for rest or health | आराम या सेहत के लिए समय नहीं
+# hostel study r 🏠 | Living away from home check | घर से दूर रहने की जाँच | hostel kota pg room ghar yaad
+> Feeling at home | मन लगना | Fix a call time with family and make one friend this week. | घर से बात का समय तय करें और इस हफ़्ते एक दोस्त बनाएँ। | away-home lonely
+> Food, sleep & health | खाना, नींद और सेहत | Fix meal times; see a doctor early when ill. | खाने का समय तय करें; बीमार हों तो जल्दी डॉक्टर को दिखाएँ। | hostel-life sleep-health
+> Study & money | पढ़ाई और पैसा | Keep a weekly budget and a study partner. | हफ़्ते का budget और एक पढ़ाई का साथी रखें। | hostel-life first-savings
+= 1 I miss home and feel like going back | घर की याद आती है, लौटने का मन होता है
+= 1 I have no one to talk to here | यहाँ बात करने वाला कोई नहीं
+= 2 I skip meals or eat outside daily | खाना छूटता है या रोज़ बाहर का खाते हैं
+= 2 I fall ill often | अक्सर तबियत ख़राब रहती है
+= 3 Money finishes before the month ends | महीना पूरा होने से पहले पैसे ख़त्म
+= 3 Room-mates disturb my study | room-mate से पढ़ाई बिगड़ती है
+= 3 I hide problems from my parents | माता-पिता से दिक़्क़तें छिपाते हैं
+! 1 I feel unsafe, or someone troubles me here | यहाँ असुरक्षित लगता है या कोई परेशान करता है
+# confidence life r 💪 | Self-confidence check | आत्मविश्वास की जाँच | confidence himmat shy stage fear
+> Self-belief | ख़ुद पर भरोसा | Write one thing you did well every night. | हर रात एक अच्छा किया हुआ काम लिखें। | confidence comparison
+> Speaking & people | बोलना और लोग | Start with one question in class or office each week. | हर हफ़्ते class या दफ़्तर में एक सवाल पूछने से शुरू करें। | public-speaking interview-tips
+> Decisions | फ़ैसले | Take small decisions alone every day. | रोज़ छोटे फ़ैसले ख़ुद लें। | decide-career confidence
+= 1 I feel others are better than me | लगता है दूसरे मुझसे बेहतर हैं
+= 1 I think about my mistakes for days | अपनी गलतियों पर कई दिन सोचते हैं
+= 1 I do not like my looks, voice or background | अपना रूप, आवाज़ या पृष्ठभूमि पसंद नहीं
+= 2 I avoid speaking before people | लोगों के सामने बोलने से बचते हैं
+= 2 I cannot keep my point when someone objects | कोई टोके तो अपनी बात नहीं रख पाते
+= 3 I ask many people before a small decision | छोटे फ़ैसले से पहले कई लोगों से पूछते हैं
+= 3 I leave chances for fear of failing | असफल होने के डर से मौक़े छोड़ देते हैं
+= 3 I change my decision again and again | फ़ैसला बार-बार बदलते हैं
+# stress life r 🧘 | Stress check | तनाव की जाँच | stress tension depression pareshan anxiety
+> Body & sleep | शरीर और नींद | Walk for 20 minutes daily and fix the time to sleep. | रोज़ 20 मिनट टहलें और सोने का समय तय करें। | sleep-health work-stress
+> Mind | मन | Share it with one trusted person; see a doctor or counsellor if it lasts over two weeks. | किसी भरोसेमंद से बात करें; दो हफ़्ते से ज़्यादा रहे तो डॉक्टर या counsellor से मिलें। | exam-stress lonely
+> Causes around me | आसपास के कारण | Pick the one cause you can change this week. | वह एक कारण चुनें जिसे इस हफ़्ते बदल सकते हैं। | money-problem boss
+= 1 I cannot sleep well because of thoughts | विचारों से नींद ठीक नहीं आती
+= 1 I have headaches, tiredness or no appetite | सिरदर्द, थकान या भूख कम रहती है
+= 2 Small things make me cry or shout | छोटी बात पर रोना या चिल्लाना आ जाता है
+= 2 I do not enjoy things I used to like | पहले पसंद की चीज़ों में मन नहीं लगता
+= 3 Work or study feels too much | काम या पढ़ाई बहुत ज़्यादा लगती है
+= 3 Money worries stay on my mind | पैसे की चिंता मन में रहती है
+= 3 There is tension at home | घर में तनाव रहता है
+! 2 I feel hopeless, or think of harming myself | निराशा लगती है, या ख़ुद को नुक़सान पहुँचाने का ख़याल आता है
+# sleep life r 😴 | Sleep and health check | नींद और सेहत की जाँच | sleep neend health energy thakan
+> Sleep | नींद | Keep the same waking time, even on Sunday. | उठने का समय रोज़ एक रखें, रविवार को भी। | sleep-health hostel-life
+> Food & movement | खाना और चलना-फिरना | Do not skip breakfast; move for 30 minutes a day. | नाश्ता न छोड़ें; दिन में 30 मिनट शरीर चलाएँ। | nutritionist gym-trainer
+> Screen & tea/coffee | screen और चाय-कॉफ़ी | Keep the phone away one hour before sleep. | सोने से एक घंटा पहले phone दूर रखें। | focus addiction-game
+= 1 I sleep after midnight | आधी रात के बाद सोते हैं
+= 1 I wake up tired | उठने पर भी थकान रहती है
+= 1 I wake up many times at night | रात में कई बार नींद खुलती है
+= 2 I skip breakfast or meals | नाश्ता या खाना छूट जाता है
+= 2 I get almost no exercise | शरीर की कसरत लगभग नहीं होती
+= 2 I eat packaged or fried food daily | रोज़ packet या तला खाना खाते हैं
+= 3 I use the phone in bed | बिस्तर पर phone चलाते हैं
+= 3 I need tea or coffee to stay awake | जागने के लिए चाय या कॉफ़ी चाहिए
+# anger life r 😤 | Anger check | ग़ुस्से की जाँच | anger gussa fight ladai
+> Triggers | कारण | Write what happened just before the anger, for one week. | एक हफ़्ते लिखें कि ग़ुस्से से ठीक पहले क्या हुआ। | anger work-stress
+> Control | क़ाबू | Leave the place for 10 minutes before answering. | जवाब देने से पहले 10 मिनट वहाँ से हट जाएँ। | anger sleep-health
+> Effect on relations | रिश्तों पर असर | Say sorry for the way, and then explain the point calmly. | तरीक़े के लिए माफ़ी माँगें, फिर शांति से बात समझाएँ। | parents love-family
+= 1 Small delays or noise irritate me | छोटी देरी या शोर से चिढ़ होती है
+= 1 I get angry when someone corrects me | कोई टोके तो ग़ुस्सा आता है
+= 2 I shout before I think | सोचने से पहले चिल्ला देते हैं
+= 2 I break or throw things | चीज़ें तोड़ते या फेंकते हैं
+= 2 I stay angry for many days | कई दिन तक ग़ुस्सा रहता है
+= 3 I regret my words later | बाद में अपने शब्दों पर पछतावा होता है
+= 3 People have become distant from me | लोग मुझसे दूर हो गए हैं
+! 3 Anger reaches hitting, by me or by someone at home | ग़ुस्से में मारपीट होती है, मुझसे या घर में किसी से
+# lonely life r 🫂 | Loneliness check | अकेलेपन की जाँच | lonely akela friends dost
+> Company | साथ | Meet or call one old friend this week. | इस हफ़्ते एक पुराने दोस्त से मिलें या call करें। | lonely away-home
+> Being understood | समझा जाना | Tell one person plainly: I need you to listen. | किसी एक से साफ़ कहें: मुझे बस सुन लो। | lonely parents
+> Habits | आदतें | Join one place where people meet weekly: sport, library, class. | हर हफ़्ते मिलने वाली किसी जगह से जुड़ें: खेल, library, class। | confidence focus
+= 1 I spend most of the day alone | दिन का ज़्यादा समय अकेले बीतता है
+= 1 I am not invited or included | मुझे बुलाया या शामिल नहीं किया जाता
+= 2 I am with people but still feel alone | लोगों के बीच भी अकेलापन लगता है
+= 2 I have no one for private talk | मन की बात कहने वाला कोई नहीं
+= 2 I feel nobody will understand | लगता है कोई नहीं समझेगा
+= 3 I refuse when someone calls me out | कोई बुलाए तो मना कर देते हैं
+= 3 I talk more online than in person | सामने से ज़्यादा online बात होती है
+! 2 I feel that nobody would miss me | लगता है मेरे न होने से किसी को फ़र्क़ नहीं पड़ेगा
+# goal life r 🎯 | Is my goal clear? | क्या मेरा लक्ष्य साफ़ है? | goal lakshya confuse decide career
+> Knowing myself | ख़ुद को जानना | Take the "natural strength" test and discuss it. | "मेरी असली ताक़त" वाला test दें और उस पर बात करें। | decide-career comparison
+> Knowing the options | विकल्पों की जानकारी | Speak to two people already doing that work. | वह काम करने वाले दो लोगों से बात करें। | decide-career new-courses
+> Plan & action | प्लान और काम | Write a goal with a date and this week's first step. | तारीख़ के साथ लक्ष्य और इस हफ़्ते का पहला क़दम लिखें। | time-table plan-b
+= 1 I cannot say what I am good at | अपनी ख़ूबी बताना मुश्किल लगता है
+= 1 I chose my course because of others | दूसरों के कहने पर कोर्स चुना
+= 2 I know only a few careers | कुछ ही करियर के बारे में पता है
+= 2 I do not know the fee, exam or salary of my goal | अपने लक्ष्य की फ़ीस, परीक्षा या वेतन नहीं पता
+= 2 Every new video changes my mind | हर नया video मन बदल देता है
+= 3 I have no written plan | कोई लिखा हुआ प्लान नहीं
+= 3 I have not started anything yet | अभी तक कुछ शुरू नहीं किया
+= 3 I do not have a second option | दूसरा विकल्प नहीं है
+# delay life r 🐢 | Do I put things off? | क्या मैं काम टालता/टालती हूँ? | procrastination kal aalas lazy
+> Starting | शुरू करना | Do only the first five minutes; stopping later is allowed. | सिर्फ़ पहले पाँच मिनट करें; बाद में रुक सकते हैं। | procrastination time-table
+> Fear & perfection | डर और perfection | Make a rough first version on purpose. | जान-बूझकर पहला काम कच्चा बनाएँ। | confidence failure-comeback
+> Distraction | भटकाव | Keep the phone out of reach until the first task is done. | पहला काम होने तक phone पहुँच से दूर रखें। | focus addiction-game
+= 1 I say I will do it tomorrow | कहते हैं कल करेंगे
+= 1 Big tasks make me freeze | बड़ा काम देखकर रुक जाते हैं
+= 1 I need a deadline to begin | शुरू करने के लिए आख़िरी तारीख़ चाहिए
+= 2 I delay because it may not be perfect | perfect न होने के डर से टालते हैं
+= 2 I avoid tasks where I may fail | जहाँ असफल हो सकते हैं, वह काम टालते हैं
+= 3 I clean or scroll instead of working | काम की जगह सफ़ाई या scroll करने लगते हैं
+= 3 I leave many things half done | कई काम अधूरे छोड़ते हैं
+= 3 I feel guilty at night about the day | रात को दिन पर पछतावा होता है
+# comeback life r 🌅 | Coming back after a failure | असफलता के बाद वापसी | fail failure himmat motivation
+> Feelings | भावनाएँ | Give yourself a few days to feel it, then talk to someone. | कुछ दिन ख़ुद को दें, फिर किसी से बात करें। | failure-comeback lonely
+> Learning from it | उससे सीखना | Write three reasons that were in your control. | वे तीन कारण लिखें जो आपके हाथ में थे। | failure-comeback govt-fail
+> Next step | अगला क़दम | Choose one next step and do it within 7 days. | एक अगला क़दम चुनें और 7 दिन में करें। | plan-b after-12-short
+= 1 I feel ashamed to meet people | लोगों से मिलने में शर्म आती है
+= 1 I think of the failure every day | रोज़ असफलता याद आती है
+= 2 I blame luck or others only | सिर्फ़ क़िस्मत या दूसरों को दोष देते हैं
+= 2 I do not know what went wrong | क्या गलत हुआ, पता नहीं
+= 3 I have stopped trying | कोशिश बंद कर दी है
+= 3 My family has lost faith in me | घर वालों का भरोसा कम हो गया है
+= 3 I do not know which option is left | कौन-सा विकल्प बचा है, पता नहीं
+! 1 I feel my life has no use now | लगता है अब जीवन का कोई मतलब नहीं
+# family rel r 👨‍👩‍👧 | Understanding at home | घर में तालमेल की जाँच | parents family ghar jhagda papa mummy
+> Talking | बातचीत | Choose a calm time and speak about one issue only. | शांत समय चुनें और एक ही बात पर बात करें। | parents parents-guide
+> Career conflict | करियर पर मतभेद | Show a written plan: course, cost, job and backup. | लिखा प्लान दिखाएँ: कोर्स, ख़र्च, नौकरी और backup। | parents decide-career
+> Peace at home | घर की शांति | Ask an elder or a teacher whom all trust to join the talk. | जिस बड़े या teacher पर सब भरोसा करें, उन्हें साथ बिठाएँ। | love-family money-problem
+= 1 I hide my feelings from my family | घर वालों से मन की बात छिपाते हैं
+= 1 Talk at home turns into a fight | घर में बात झगड़े में बदल जाती है
+= 2 They want one career, I want another | वे एक करियर चाहते हैं, मैं दूसरा
+= 2 I am compared with relatives | रिश्तेदारों से तुलना होती है
+= 2 They do not trust my decision | मेरे फ़ैसले पर भरोसा नहीं करते
+= 3 Money causes quarrels at home | पैसे को लेकर घर में झगड़ा होता है
+= 3 I want to leave home because of tension | तनाव से घर छोड़ने का मन होता है
+! 3 I am hit, threatened or feel unsafe at home | घर में मारपीट, धमकी या असुरक्षा है
+# love rel r 💞 | Relationship and studies: is the balance right? | रिश्ता और पढ़ाई: संतुलन ठीक है? | love relationship pyaar girlfriend boyfriend
+> Study & time | पढ़ाई और समय | Agree on fixed times to talk; study hours stay free. | बात का समय तय करें; पढ़ाई के घंटे अलग रखें। | love-family time-table
+> Respect & trust | सम्मान और भरोसा | A good relationship leaves room for friends, privacy and no. | अच्छे रिश्ते में दोस्त, निजता और "ना" की जगह होती है। | love-family breakup
+> Family & future | परिवार और भविष्य | Make your own career steady before big promises. | बड़े वादों से पहले अपना करियर मज़बूत करें। | love-family decide-career
+= 1 I leave study to talk or chat | बात या chat के लिए पढ़ाई छूटती है
+= 1 A small quarrel spoils my whole day | छोटे झगड़े से पूरा दिन ख़राब होता है
+= 2 My phone or friends are checked or controlled | मेरा phone या दोस्त जाँचे या रोके जाते हैं
+= 2 I am afraid to say no | ना कहने में डर लगता है
+= 2 I doubt them, or they doubt me | एक-दूसरे पर शक होता है
+= 3 I am hiding it and feel tense | बात छिपी है और तनाव रहता है
+= 3 We avoid talking about the future | भविष्य की बात टालते हैं
+! 2 I am threatened, blackmailed or hurt | मुझे धमकी, blackmail या चोट दी जाती है
+# breakup rel r 💔 | Moving on after a breakup | Breakup के बाद सँभलना | breakup heartbreak dil tuta
+> Pain | दुख | It is normal to hurt; keep eating, sleeping and talking to someone. | दुख होना सामान्य है; खाना, नींद और किसी से बात जारी रखें। | breakup lonely
+> Letting go | छोड़ पाना | Mute the profile for 30 days and put the photos away. | 30 दिन profile mute करें और photos अलग रख दें। | breakup focus
+> Back to life | जीवन में वापसी | Restart one goal that is only yours. | एक लक्ष्य दोबारा शुरू करें जो सिर्फ़ आपका हो। | failure-comeback decide-career
+= 1 I cry or feel heavy most days | ज़्यादातर दिन रोना या भारीपन आता है
+= 1 I cannot eat or sleep properly | ठीक से खाना या सोना नहीं होता
+= 2 I check their profile or old chats | उनका profile या पुरानी chat देखते हैं
+= 2 I keep blaming myself | ख़ुद को दोष देते रहते हैं
+= 2 I want revenge or keep calling them | बदला लेने या बार-बार call का मन होता है
+= 3 My study or work has stopped | पढ़ाई या काम रुक गया है
+= 3 I avoid friends and family | दोस्तों और घर वालों से बचते हैं
+! 1 I think of harming myself | ख़ुद को नुक़सान पहुँचाने का ख़याल आता है
+# marriage rel r 💍 | Marriage pressure and readiness | शादी का दबाव और तैयारी | shaadi marriage pressure rishta
+> My readiness | मेरी तैयारी | Write what you want settled before marriage: study, job, savings. | लिखें कि शादी से पहले क्या पूरा करना है: पढ़ाई, नौकरी, बचत। | after-marriage first-savings
+> Family pressure | घर का दबाव | Ask for a definite time and show your plan for it. | एक तय समय माँगें और उसका प्लान दिखाएँ। | parents girls-study
+> Choosing the person | सही व्यक्ति चुनना | Talk openly about work, money, home and children first. | काम, पैसा, घर और बच्चों पर पहले खुलकर बात करें। | love-family after-marriage
+= 1 My study or career is not complete | पढ़ाई या करियर पूरा नहीं है
+= 1 I am not ready for money responsibility | पैसे की ज़िम्मेदारी के लिए तैयार नहीं
+= 2 The topic of marriage comes up daily | रोज़ शादी की बात होती है
+= 2 I am told to leave study or my job | पढ़ाई या नौकरी छोड़ने को कहा जाता है
+= 2 I cannot say what I want at home | घर में अपनी इच्छा नहीं कह पाते
+= 3 I have not spoken freely with the person | उस व्यक्ति से खुलकर बात नहीं हुई
+= 3 Dowry or big spending worries me | दहेज या बड़े ख़र्च की चिंता है
+! 2 I am being forced to marry, or I am under age | ज़बरदस्ती शादी हो रही है, या अभी शादी की उम्र नहीं हुई
+# jobstress work r 🔥 | Job satisfaction and burnout check | नौकरी से संतोष और थकान की जाँच | job burnout boss office salary
+> Workload & health | काम का बोझ और सेहत | Fix one time after which you do not take work. | एक समय तय करें जिसके बाद काम नहीं लेंगे। | work-stress sleep-health
+> Boss & people | boss और लोग | Keep important talk in writing, and note dates. | ज़रूरी बातें लिखित में रखें और तारीख़ नोट करें। | boss harassment
+> Growth & salary | तरक़्क़ी और वेतन | List your results before asking for a raise. | वेतन बढ़ाने की बात से पहले अपने नतीजे लिखें। | salary promotion
+= 1 I am tired even before work starts | काम शुरू होने से पहले ही थकान होती है
+= 1 Work continues at night and on holidays | रात और छुट्टी में भी काम चलता है
+= 2 My boss insults or ignores me | boss अपमान या अनदेखा करते हैं
+= 2 Colleagues play politics or do not help | साथी राजनीति करते हैं या मदद नहीं करते
+= 3 My salary is late or too low | वेतन देर से या बहुत कम मिलता है
+= 3 I have learned nothing new in months | महीनों से कुछ नया नहीं सीखा
+= 3 I see no future here | यहाँ भविष्य नहीं दिखता
+! 2 I face harassment or threats at work | काम पर उत्पीड़न या धमकी होती है
+# interview work r 🎤 | Am I ready for the interview? | क्या मैं interview के लिए तैयार हूँ? | interview resume job fresher
+> Resume & proof | resume और सबूत | Keep one page, with results and one or two projects. | एक page रखें, नतीजे और एक-दो project के साथ। | resume linkedin
+> Answers | जवाब | Practise five common questions aloud and record them. | पाँच आम सवालों के जवाब ज़ोर से बोलकर record करें। | interview-tips group-discussion
+> Nerves & manner | घबराहट और व्यवहार | Do two mock interviews with a friend or an expert. | दोस्त या expert के साथ दो mock interview दें। | confidence english-fear
+= 1 My resume is old or copied | resume पुराना या copy किया हुआ है
+= 1 I have no project or experience to show | दिखाने को project या अनुभव नहीं
+= 1 I apply but get no calls | apply करते हैं पर call नहीं आती
+= 2 I cannot introduce myself well | अपना परिचय ठीक से नहीं दे पाते
+= 2 I do not read about the company or post | कंपनी या पद के बारे में नहीं पढ़ते
+= 2 I get stuck on salary or gap questions | वेतन या gap के सवाल पर अटकते हैं
+= 3 I speak too fast or go silent | बहुत तेज़ बोलते हैं या चुप हो जाते हैं
+= 3 One rejection stops me for weeks | एक rejection से हफ़्तों रुक जाते हैं
+# sideready work r 🚦 | Am I ready for side income or freelancing? | क्या मैं side income या freelancing के लिए तैयार हूँ? | side income part time freelancer ready extra kamai
+> Time & health | समय और सेहत | Give it a fixed 6 to 8 hours a week, not every free hour. | हफ़्ते में तय 6 से 8 घंटे दें, हर ख़ाली घंटा नहीं। | time-table work-stress
+> Skill & clients | skill और ग्राहक | Finish three samples and show them to ten people. | तीन sample पूरे करें और दस लोगों को दिखाएँ। | online-earn linkedin
+> Rules, money & safety | नियम, पैसा और सुरक्षा | Check your job's rules, take an advance and never pay for work. | नौकरी के नियम देखें, advance लें और काम के लिए पैसे कभी न दें। | job-scam first-savings
+= 1 My job leaves me no fixed free time | नौकरी के बाद तय ख़ाली समय नहीं मिलता
+= 1 I already sleep too little | पहले से नींद कम हो रही है
+= 2 I am not sure which skill I can sell | कौन-सी skill बेच सकते हैं, पक्का नहीं
+= 2 I have no samples to show | दिखाने को sample नहीं हैं
+= 2 I feel shy to ask for work or money | काम या पैसे माँगने में झिझक होती है
+= 3 I do not know if my job allows other work | नौकरी में दूसरे काम की अनुमति है या नहीं, पता नहीं
+= 3 I have been asked to pay money to get online work | online काम के लिए मुझसे पैसे माँगे गए हैं
+= 3 I do not keep an account of my money | पैसे का हिसाब नहीं रखते
