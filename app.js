@@ -228,7 +228,7 @@ function render(soft,force){
   if(r==='chat')drawCexp();
   if(r==='news'||r==='n'||['guides','guide','stories','story','books','lg','ns'].includes(r))loadNews();
   if(['','guides','stories','story'].includes(r))drawWp();
-  if(r==='story')drawWpIntro();
+  if(r==='story')drawStory();
   if(r==='xp')xpBody();
   if(r==='test')drawTest();
   if(r==='tests'||r==='t')loadTests().then(()=>{drawTests();drawTake()}).catch(()=>{const E=$('#tslist')||$('#tkbox');if(E)E.innerHTML=tsErr()});
@@ -654,23 +654,9 @@ function drawWp(){
     try{localStorage.setItem(WPK,JSON.stringify(c))}catch(e){}
   }).catch(()=>{}).finally(()=>{wpBusy=false;if(need.length>50)drawWp()});
 }
-/* कहानी के पेज पर Wikipedia से परिचय: हिंदी में हिंदी Wikipedia, English में English */
-async function drawWpIntro(){
-  const E=$('#wpin');if(!E)return;const w=E.dataset.w,lang=LANG,k='pWpx_'+lang+'_'+w;
-  let v=null;try{v=JSON.parse(localStorage.getItem(k)||'null')}catch(e){}
-  if(!v||Date.now()-v.at>30*864e5){
-    try{
-      let title=w,host='en';
-      if(lang==='hi'){const q=new URLSearchParams({action:'query',format:'json',origin:'*',prop:'langlinks',lllang:'hi',redirects:'1',titles:w.replace(/_/g,' ')});
-        const j=await (await fetch('https://en.wikipedia.org/w/api.php?'+q)).json();const pg=Object.values((j.query||{}).pages||{})[0]||{};const ll=(pg.langlinks||[])[0];title=ll?ll['*']:'';host='hi'}
-      if(title){const r=await fetch(`https://${host}.wikipedia.org/api/rest_v1/page/summary/${encodeURIComponent(title.replace(/ /g,'_'))}`);const j=r.ok?await r.json():{};v={x:j.extract||'',u:(j.content_urls&&j.content_urls.desktop&&j.content_urls.desktop.page)||'',at:Date.now()}}
-      else v={x:'',u:'',at:Date.now()};
-      try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}
-    }catch(e){return}
-  }
-  if(!v.x||!$('#wpin'))return;
-  E.innerHTML=`<h3 class="subh">📖 ${T('Introduction (from Wikipedia)','परिचय (Wikipedia से)')}</h3><p style="line-height:1.7;margin:0">${esc(v.x)}</p>${/^https:\/\//.test(v.u)?`<a class="m" href="${esc(v.u)}" target="_blank" rel="noopener noreferrer">${T('Read more on Wikipedia','Wikipedia पर पूरा पढ़ें')} ↗</a>`:''}`;
-}
+/* पूरी कहानी app के अंदर ही: stories-more.js से */
+let moreSt=null;
+const drawStory=()=>(moreSt||(moreSt=import('./stories-more.js').then(m=>m.MORE_STORY).catch(e=>{moreSt=null;throw e}))).then(M=>{const E=$('#smtx');if(E)E.innerHTML=(M[E.dataset.s]||[]).map(x=>`<p style="line-height:1.7">${esc(L(x))}</p>`).join('')}).catch(()=>{const E=$('#smtx');if(E)E.innerHTML=`<p class="m">${T('Could not load the full story. Check the internet.','पूरी कहानी नहीं खुली। Internet देखें।')}</p>`});
 const SOLD={kalam:['A._P._J._Abdul_Kalam',['Missile scientist and 11th President of India (1931–2015)','मिसाइल वैज्ञानिक और भारत के 11वें राष्ट्रपति (1931–2015)']],ansar:['',['Became an IAS officer at 21 in his first attempt','पहले ही प्रयास में 21 साल की उम्र में IAS बने']],marykom:['Mary_Kom',['Six-time world boxing champion and Olympic medallist','छह बार की विश्व मुक्केबाज़ी चैंपियन और ओलंपिक पदक विजेता']],kalpana:['Kalpana_Chawla',['First woman of Indian origin in space (1962–2003)','अंतरिक्ष में जाने वाली भारतीय मूल की पहली महिला (1962–2003)']],manjhi:['Dashrath_Manjhi',['"Mountain Man" who carved a road through a hill in Bihar','"माउंटेन मैन", जिन्होंने बिहार में पहाड़ काटकर रास्ता बनाया']],lijjat:['',['A women-run cooperative started in Mumbai in 1959','1959 में मुंबई में शुरू हुई महिलाओं की सहकारी संस्था']],kurien:['Verghese_Kurien',['Father of the White Revolution and of Amul','श्वेत क्रांति और Amul के जनक']]};
 const pPhoto=(g,big)=>{const w=g.w??(SOLD[g.id]||[])[0];return `<span class="ph${big?' big':''}" style="background:linear-gradient(135deg,${GIMG[g.id]?pastel(g.bg):g.bg})">${GIMG[g.id]?`<img class="ill" src="${UI(GIMG[g.id])}" alt="" loading="lazy">`:`<i>${g.ic}</i>`}${w?`<img class="wp" data-wp="${esc(w)}"${big?' data-big="1"':''} alt="${esc(L(g.s))}" hidden referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span>`};
 const pIntro=g=>g.i||(SOLD[g.id]||[])[1]||g.s;
@@ -726,7 +712,7 @@ function vStory(){
    <div class="shero">${pPhoto(g,1)}<div><small>✨ ${T('Inspiring story','प्रेरक कहानी')}</small><h2>${esc(L(g.s))}</h2><p>${esc(L(pIntro(g)))}</p></div></div>
    <h2 style="margin-top:18px">${esc(L(g.t))}</h2>
    ${g.b.map(x=>`<p style="line-height:1.7">${esc(L(x))}</p>`).join('')}
-   ${(g.w??(SOLD[g.id]||[])[0])?`<div id="wpin" class="wpin" data-w="${esc(g.w??SOLD[g.id][0])}"></div>`:''}
+   <div id="smtx" data-s="${esc(g.id)}"></div>
    <div class="note">💡 <b>${T('Lesson for you','आपके लिए सीख')}:</b> ${esc(L(g.l))}</div>
    <a class="panel scard" style="margin-top:14px" href="#story/${nx.id}">${pPhoto(nx)}<div><span class="m">${T('Next story','अगली कहानी')} →</span><b>${esc(L(nx.s))}</b></div></a>
    <div class="acts2" style="margin-top:14px"><a class="btn y" href="#experts">💬 ${T('Talk to an expert','Expert से बात करें')}</a><a class="btn o" href="#stories">✨ ${T('More stories','और कहानियाँ')}</a></div></div>`;
@@ -863,7 +849,16 @@ function ttOpenFor(cid,side){
   if(isOpen(c)||c.live)return true;
   toast(side==='e'?T('This student has no open session.','इस छात्र का कोई सेशन चालू नहीं है।'):T('Open the session first (🔓 button). Without it the student cannot send the result.','पहले सेशन खोलें (🔓 बटन)। उसके बिना छात्र नतीजा नहीं भेज सकता।'),5000);return false;
 }
-const vTests=()=>`<div class="wrap pg" style="max-width:860px"><a class="back" href="#">← ${T('Home','होम')}</a><h2>🧩 ${T('Free tests','मुफ़्त टेस्ट')}</h2><p class="lead">${T('Pick your question. You can send the result to your expert.','अपनी उलझन चुनें। नतीजा अपने expert को भेज सकते हैं।')}</p>${ttPanel()}</div>`;
+const vTests=()=>{
+  const h=`<div class="wrap pg" style="max-width:860px"><a class="back" href="#${canPpt()?'me':''}">← ${canPpt()?'Profile':T('Home','होम')}</a><h2>🧩 ${canPpt()?T('Tests for students','छात्रों के टेस्ट'):T('Tests','टेस्ट')}</h2>`;
+  if(canPpt())return h+`<p class="lead">${T('To send one, open the student\u2019s chat and tap "Send a test". Here you can try them yourself.','भेजने के लिए छात्र की chat खोलें और "Test भेजें" दबाएँ। यहाँ आप ख़ुद देकर देख सकते हैं।')}</p>${ttPanel()}</div>`;
+  return h+ttRow(ST_T)+ttAsk()+'</div>';
+};
+/* बाक़ी टेस्ट सिर्फ़ expert/टीम भेजते हैं; छात्र वही खोल सकता है जो उसे chat में मिला हो */
+const ttAsk=()=>`<div class="panel empty"><div style="font-size:36px">🔒</div><p>${T('Your expert sends the other tests in chat, after hearing your question.','बाक़ी टेस्ट आपका सवाल सुनकर expert आपको chat में भेजते हैं।')}</p><a class="btn y" href="#experts">💬 ${T('Talk to an expert','Expert से बात करें')}</a></div>`;
+const tkInvKey=()=>'pTestInv_'+(uid||'');
+const tkInvited=id=>(localStorage.getItem(tkInvKey())||'').split(',').includes(id);
+const tkAllow=id=>{if(!tkInvited(id))try{localStorage.setItem(tkInvKey(),(localStorage.getItem(tkInvKey())||'')+','+id)}catch(e){}};
 const ttPanel=()=>`<input class="in" id="ttq" type="search" autocomplete="off" value="${esc(ttUi.q)}" placeholder="${T('Search: after 12th, stress, part-time, NEET…','खोजें: 12वीं के बाद, तनाव, part-time, NEET…')}"><div class="chips hs" id="ttcats" style="margin:10px 0"></div><div id="tslist"><p class="m">${T('Loading…','लोड हो रहा है…')}</p></div>`;
 const ttMeta=t=>t.id==='stream'?T('10 questions','10 सवाल'):`${t.q.length} ${T('questions','सवाल')}`;
 const ST_T={id:'stream',c:'path',e:'📝',t:['Which stream after Class 10?','10वीं के बाद कौन-सी स्ट्रीम?']};
@@ -929,20 +924,21 @@ function ttReport(t,a,f,at){
 const rqOpen=new Set();document.addEventListener('toggle',e=>{const k=e.target.dataset?.rq;if(k)e.target.open?rqOpen.add(k):rqOpen.delete(k)},true);
 const ttBars=(t,R)=>`<div class="stbars">${t.a.map((x,i)=>`<div><span>${esc(L(x[0]))}</span><i><em style="width:${R.pct[i]}%;background:${t.k==='c'?(i===R.rank[0]?'#4338ca':'#a5b4fc'):['#16a34a','#f59e0b','#dc2626'][level(R.pct[i])]}"></em></i><b>${t.k==='c'?R.n[i]:R.pct[i]+'%'}</b></div>`).join('')}</div>${t.k==='r'?`<p class="m" style="margin:0 0 8px">${T('Higher % means more difficulty.','ज़्यादा % मतलब ज़्यादा दिक़्क़त।')}</p>`:''}`;
 /* छात्र का टेस्ट */
-const vTake=()=>`<div class="wrap pg st" style="max-width:640px"><a class="back" href="#tests">← ${T('All tests','सभी टेस्ट')}</a><div id="tkbox"><p class="m">${T('Loading…','लोड हो रहा है…')}</p></div></div>`;
+const vTake=()=>`<div class="wrap pg st" style="max-width:640px"><a class="back" href="#${canPpt()?'tests':'chat'}">← ${canPpt()?T('All tests','सभी टेस्ट'):T('Back to chat','चैट पर वापस')}</a><div id="tkbox"><p class="m">${T('Loading…','लोड हो रहा है…')}</p></div></div>`;
 const tkLang=()=>`<div class="tkl"><button type="button" class="chip ${LANG==='hi'?'on':''}" data-lang="hi">हिंदी</button><button type="button" class="chip ${LANG==='en'?'on':''}" data-lang="en">English</button></div>`;
 function drawTake(){
   const B=$('#tkbox');if(!B||!TS)return;if(!ready)return;
   const id=location.hash.split('/')[1]||'',t=tById(id);
-  if(!t){B.innerHTML=`<div class="panel empty">${T('This test was not found.','यह टेस्ट नहीं मिला।')} <a href="#tests">${T('See all tests','सभी टेस्ट देखें')}</a></div>`;return}
-  if(configured&&!uid){B.innerHTML=`<h2>${t.e} ${esc(L(t.t))}</h2>`+loginBox(T('Please login to take the free test.','मुफ़्त टेस्ट देने के लिए पहले Login करें।'));return}
+  if(!t){B.innerHTML=`<div class="panel empty">${T('This test was not found.','यह टेस्ट नहीं मिला।')} </div>`;return}
+  if(configured&&!uid){B.innerHTML=`<h2>${t.e} ${esc(L(t.t))}</h2>`+loginBox(T('Please login to take the test.','टेस्ट देने के लिए पहले Login करें।'));return}
+  if(!canPpt()&&!tkInvited(id)){B.innerHTML=`<h2>${t.e} ${esc(L(t.t))}</h2>`+ttAsk();return}
   if(tk.id!==id||tk.u!==uid)tk={id,u:uid,step:'intro',i:0,a:'',f:{},inv:false};
   const N=t.q.length,sv=tkSaved()[id];
   if(tk.step==='q'){
     const q=t.q[tk.i],cur=tk.a[tk.i],op=t.k==='c'?order(tk.i).map(o=>['abcd'[o],L(q[1][o])]):SCALE.map((s,o)=>[String(o),L(s)]);
     B.innerHTML=tkLang()+`<div class="stbar"><span>${tk.i+1} / ${N}</span><i style="width:${(tk.i+1)/N*100}%"></i></div>${t.k==='r'?`<p class="m">${T('How often is this true for you?','यह आपके साथ कितनी बार होता है?')}</p>`:''}<h2 class="stq">${esc(L(q[0]))}</h2>
      <div class="stopts">${op.map(([k,x],j)=>`<button type="button" class="stopt${cur===k?' on':''}" data-tt="o|${k}"><b>${LANG==='hi'?KH[j]:'ABCD'[j]}</b><span>${esc(x)}</span></button>`).join('')}</div>
-     <div class="acts2" style="margin-top:14px">${tk.i?`<button type="button" class="btn s o" data-tt="back">← ${T('Previous','पिछला')}</button>`:''}<a class="btn s o" href="#tests">✕ ${T('Stop','रोकें')}</a></div>`;return}
+     <div class="acts2" style="margin-top:14px">${tk.i?`<button type="button" class="btn s o" data-tt="back">← ${T('Previous','पिछला')}</button>`:''}<a class="btn s o" href="#${canPpt()?'tests':'chat'}">✕ ${T('Stop','रोकें')}</a></div>`;return}
   if(tk.step==='f'){
     const F=(k,l,ph,m)=>`<div><label class="f" for="tk-${k}">${l}</label><input class="in" id="tk-${k}" maxlength="${m}" placeholder="${ph}" value="${esc(tk.f[k]||'')}"></div>`;
     B.innerHTML=tkLang()+`<h2 class="stq">${T('A little about you','थोड़ा अपने बारे में')}</h2><p class="m">${T('Optional, but your expert can help better.','ज़रूरी नहीं, पर इससे expert बेहतर मदद कर पाएँगे।')}</p><div class="form">${F('c',T('Class or work now','अभी कक्षा या काम'),T('For example: 12th PCM, BA 2nd year, shop job','जैसे: 12वीं PCM, BA 2nd year, दुकान में नौकरी'),60)}${F('m',T('Last marks or result','पिछले अंक या नतीजा'),T('For example: 72%','जैसे: 72%'),40)}${F('p',T('City and state','शहर और राज्य'),'',50)}${F('g',T('Your goal','आपका लक्ष्य'),'',80)}
@@ -952,9 +948,9 @@ function drawTake(){
     B.innerHTML=tkLang()+`${R.alert.length?`<div class="ral">🤝 <b>${T('You are not alone.','आप अकेले नहीं हैं।')}</b> ${esc(L(HELP))}</div>`:''}<div class="stres" style="--c:${t.k==='c'?'#4338ca':['#15803d','#b45309','#b91c1c'][level(R.all)]}"><small>${esc(L(t.t))}</small><h2>${esc(t.k==='c'?L(t.a[R.rank[0]][0]):L(LV[level(R.all)]))}</h2></div>
      <p class="stread">${esc(R.gist[0])}</p>${ttBars(t,R)}<div class="panel sttip"><b>💡 ${T('Start with this','इससे शुरू करें')}</b>${bad.map(([x,y])=>`<div><b>${esc(x)}</b>: ${esc(y)}</div>`).join('')}</div>
      ${sv.sent?`<p class="stok">✅ ${T('Sent to your expert in chat','चैट में आपके expert को भेज दिया')}</p><a class="btn y" style="width:100%" href="#chat">💬 ${T('Back to chat','चैट पर वापस')}</a>`:stCanSend()?`<button type="button" class="btn y" style="width:100%;margin:6px 0" data-tt="sendres">📤 ${T('Send result to my expert','नतीजा मेरे expert को भेजें')}</button>`:`<p class="note">${T('Your result is saved on this phone. Start a chat with an expert and send it from here.','नतीजा इस phone में सेव है। Expert से chat शुरू करें और यहीं से भेजें।')}</p><a class="btn y" style="width:100%" href="#experts">💬 ${T('Talk to an expert','Expert से बात करें')}</a>`}
-     <div class="acts2" style="margin-top:10px"><button type="button" class="btn s o" data-tt="start">🔁 ${T('Take again','दोबारा दें')}</button><a class="btn s o" href="#tests">🧩 ${T('More tests','और टेस्ट')}</a></div>
+     <div class="acts2" style="margin-top:10px"><button type="button" class="btn s o" data-tt="start">🔁 ${T('Take again','दोबारा दें')}</button></div>
      <p class="note">${T('This is guidance, not a diagnosis or a final decision.','यह मार्गदर्शन है, बीमारी की जाँच या अंतिम फ़ैसला नहीं।')}</p>`;return}
-  B.innerHTML=tkLang()+`<h2>${t.e} ${esc(L(t.t))}</h2><ul class="gul"><li>${N} ${T('questions, result at once, free','सवाल, तुरंत नतीजा, मुफ़्त')}</li><li>${T('There is no right or wrong answer. Choose what is true for you.','कोई जवाब सही या गलत नहीं। जो आपके लिए सच है, वही चुनें।')}</li><li>${tk.inv?T('Your expert will see your answers and result.','आपके जवाब और नतीजा आपके expert देखेंगे।'):T('Nobody sees the result until you send it.','जब तक आप न भेजें, नतीजा कोई नहीं देखता।')}</li></ul>
+  B.innerHTML=tkLang()+`<h2>${t.e} ${esc(L(t.t))}</h2><ul class="gul"><li>${N} ${T('questions, result at once','सवाल, तुरंत नतीजा')}</li><li>${T('There is no right or wrong answer. Choose what is true for you.','कोई जवाब सही या गलत नहीं। जो आपके लिए सच है, वही चुनें।')}</li><li>${tk.inv?T('Your expert will see your answers and result.','आपके जवाब और नतीजा आपके expert देखेंगे।'):T('Nobody sees the result until you send it.','जब तक आप न भेजें, नतीजा कोई नहीं देखता।')}</li></ul>
    <button type="button" class="btn y" style="width:100%;font-size:18px" data-tt="start">▶️ ${T('Start the test','टेस्ट शुरू करें')}</button>${sv?`<button type="button" class="btn s o" style="width:100%;margin-top:10px" data-tt="last">📊 ${T('See my last result','मेरा पिछला नतीजा देखें')}</button>`:''}`;
 }
 const tkForm=()=>{['c','m','p','g','w'].forEach(k=>{const e=$('#tk-'+k);if(e)tk.f[k]=e.value.replace(/\s+/g,' ').trim()})};
@@ -969,7 +965,7 @@ function ttClick(v){
   const [a,x]=v.split('|'),t=tById(tk.id);
   if(a==='open')return ttOpen();if(a==='cat'){ttUi.c=x;return drawTests()}if(a==='send')return ttSend(x);
   if(a==='go'){const e=$('#rp'+x);if(e)e.scrollIntoView({block:'start',behavior:'smooth'});return}
-  if(a==='inv'||a==='res'){tk={id:x,u:uid,step:a==='res'?'res':'intro',i:0,a:'',f:{},inv:true};location.hash='t/'+x;return}
+  if(a==='inv'||a==='res'){tkAllow(x);tk={id:x,u:uid,step:a==='res'?'res':'intro',i:0,a:'',f:{},inv:true};location.hash='t/'+x;return}
   if(!t)return;
   if(a==='start')tk={...tk,step:'q',i:0,a:'',f:tkSaved()[tk.id]?.f||tk.f||{}};
   else if(a==='last')tk.step='res';
@@ -988,7 +984,6 @@ function vHome(){
   <button class="hero" data-tellus><span><small>${FREE()||!mine.chat?.freeUsed?T('FREE','मुफ़्त'):''}</small><b>${T('Tell us your problem','अपनी समस्या बताएँ')}</b><em>${T('We will find the right expert for you','हम आपके लिए सही expert ढूँढेंगे')} →</em></span><img src="${UI('questions')}" alt=""></button>
   <div id="hsess"></div>
   <a class="stban" href="#test"><img src="${UI('right-direction')}" alt=""><span><small>${T('FREE TEST','मुफ़्त TEST')}</small><b>${T('Which stream after Class 10?','10वीं के बाद कौन-सी स्ट्रीम?')}</b><em>${T('10 questions · result at once','10 सवाल · तुरंत नतीजा')} →</em></span></a>
-  <a class="stban tt2" href="#tests"><span><small>${T('54 FREE TESTS','54 मुफ़्त TEST')}</small><b>${T('Know yourself: career, exam, study, life, job','ख़ुद को जानें: करियर, परीक्षा, पढ़ाई, जीवन, नौकरी')}</b><em>${T('8 questions · Hindi & English','8 सवाल · हिंदी और English')} →</em></span></a>
   <div class="shead"><h2>${T('Our experts','हमारे Experts')}</h2><a href="#experts">${T('View all','सभी देखें')}</a></div>
   <div class="hscroll" id="hcons"></div>
   <div class="shead"><h2>${T('Categories','Categories')}</h2><a href="#experts">${T('All experts','सभी Experts')}</a></div>
@@ -1052,7 +1047,7 @@ function vMe(){
   <div class="sec">${T('EXPLORE','EXPLORE')}</div><div class="list2">
    ${row('#experts','💬',T('Chat with experts','Experts से Chat'))}${row('#call','📞',T('Call with experts','Experts से Call'))}${row('#','🏠',T('Home','होम'))}
    ${row('#services','🧭',T('Free services','मुफ़्त सेवाएँ'))}${row('#book','📅',T('Book a session','Session Booking'))}${row('#enquiry','📝',T('Free enquiry','मुफ़्त Enquiry'))}
-   ${row('#test','📝',T('Stream test (after 10th)','Stream Test (10वीं के बाद)'))}${row('#tests','🧩',T('All free tests','सभी मुफ़्त टेस्ट'))}${row('#guides','📚',T('Career guides','Career Guides'))}${row('#news','📰',T('Latest news','ताज़ा खबरें'))}${row('#stories','✨',T('Inspiring stories','प्रेरक कहानियाँ'))}${row('#books','📖',T('Books to read','पढ़ने लायक किताबें'))}
+   ${row('#test','📝',T('Stream test (after 10th)','Stream Test (10वीं के बाद)'))}${canPpt()?row('#tests','🧩',T('Tests for students','छात्रों के टेस्ट')):''}${row('#guides','📚',T('Career guides','Career Guides'))}${row('#news','📰',T('Latest news','ताज़ा खबरें'))}${row('#stories','✨',T('Inspiring stories','प्रेरक कहानियाँ'))}${row('#books','📖',T('Books to read','पढ़ने लायक किताबें'))}
    ${FREE()?'':row('#plans','💳',T('Prices & wallet','दाम और Wallet'))}</div>
   <div class="sec">${T('ACCOUNT','ACCOUNT')}</div><div class="list2">
    ${row('#help','🎧',T('Help & support','मदद और Support'))}
