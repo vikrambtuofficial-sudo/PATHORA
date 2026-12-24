@@ -1,6 +1,6 @@
 import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-app.js";
 import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
-import { getFirestore, doc as fdoc, collection as fcol, getDoc, getDocs, setDoc, deleteDoc, addDoc, onSnapshot, query, where, orderBy, limitToLast, writeBatch, increment } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
+import { getFirestore, doc as fdoc, collection as fcol, getDoc, getDocs, setDoc, deleteDoc, addDoc, onSnapshot, query, where, orderBy, limitToLast, writeBatch, increment, Bytes } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
 import { GCAT, GOLD, GUIDES_X, STORIES_X, BOOKCAT, BOOKS, EXAMS } from "./content.js?v=5";
 import { PCAT, GUIDE_PPT, prepare, pptFind, pptSuggest } from "./ppt.js";
@@ -392,9 +392,9 @@ async function wipeUser(id){
     if(!confirm(T(`Permanently delete ALL data of ${d.name} (${d.email})? This cannot be undone.`,`${d.name} (${d.email}) का सारा डेटा हमेशा के लिए मिटाएँ? यह वापस नहीं आएगा।`)+(bal>0?'\n\n⚠ '+T(`Wallet has ${rupee(bal)}. Refund it first.`,`Wallet में ${rupee(bal)} है। पहले refund करें।`):'')))return;
     toast(T('Deleting…','मिटा रहे हैं…'),20000);
     const paths=async(c,q)=>(await q).docs.map(x=>c+'/'+x.id);
-    const [ms,cs,rv,ss,bk]=await Promise.all([paths('chats/'+id+'/msgs',db.collection('chats/'+id+'/msgs').get()),paths('calls/'+id+'/c',db.collection('calls/'+id+'/c').get()),
+    const [fl,ms,cs,rv,ss,bk]=await Promise.all([paths('chats/'+id+'/files',db.collection('chats/'+id+'/files').get()).catch(e=>{if(e.code==='permission-denied')return [];throw e}),paths('chats/'+id+'/msgs',db.collection('chats/'+id+'/msgs').get()),paths('calls/'+id+'/c',db.collection('calls/'+id+'/c').get()),
       paths('reviews',db.collection('reviews').whereGet('uid',id)),paths('sess',db.collection('sess').whereGet('uid',id)),paths('book',db.collection('book').whereGet('uid',id))]);
-    const ops=[...ms,...cs,...rv,...ss,...['chats','calls','enquiries','reports','notes','wallet','subs','payreq','intake','apply','feedback'].map(c=>c+'/'+id)].map(p=>[p,null,'del']);
+    const ops=[...fl,...ms,...cs,...rv,...ss,...['chats','calls','enquiries','reports','notes','wallet','subs','payreq','intake','apply','feedback'].map(c=>c+'/'+id)].map(p=>[p,null,'del']);
     bk.forEach(p=>ops.push([p,{name:'Deleted user'},'set']));
     ops.push(['delreq/'+id,{status:'wiped'},'set']); // सबसे आख़िर में, ताकि बीच में रुके तो request दिखती रहे
     for(let i=0;i<ops.length;i+=400)await db.batch(ops.slice(i,i+400));
@@ -1756,6 +1756,7 @@ function fileIcon(f){const x=((f.n||'')+' '+(f.u||'')).toLowerCase();
 const okUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(String(u||''));
 function fileCard(f){if(!f||!okUrl(f.u))return '';
   const did=deckId(f.u);if(did)return deckCard(did,f);
+  if(upRef(f.u))return `<button type="button" class="fatt" data-up="open" data-upu="${esc(f.u)}" data-upn="${esc(f.n)}"><span class="fi">${fileIcon({n:f.n})}</span><span class="fn"><b>${esc(f.n)}</b><small>${T('Tap to open','खोलने के लिए tap करें')} · ${upSize(upRef(f.u).size)}</small></span><span class="fo">↗</span></button>`;
   return `<a class="fatt" href="${esc(f.u)}" target="_blank" rel="noopener noreferrer"><span class="fi">${fileIcon(f)}</span><span class="fn"><b>${esc(f.n)}</b><small>${T('Tap to open','खोलने के लिए tap करें')}</small></span><span class="fo">↗</span></a>`}
 function drawDocs(){
   const E=$('#cdocs');if(!E)return;
@@ -1832,8 +1833,10 @@ function pptOpen(){
   if($('#pptq')){E.innerHTML='';return}
   const ask=lastAsk(route()==='xp'?xp.cmsgs:team.cmsgs);
   loadPpt().then(()=>{pptUi={q:ask&&pptSuggest(ppts,ask).length?ask.slice(0,120):'',c:'all'};
-    E.innerHTML=`<div class="panel pptbox"><div class="ppth"><b>📊 ${T('Find a PPT and send it','PPT खोजें और भेजें')}</b><button type="button" class="btn s o" data-ppt="open">✖ ${T('Close','बंद करें')}</button></div>${pptPanel()}</div>`;
-    drawPptLib();E.scrollIntoView({block:'nearest',behavior:'smooth'})}).catch(()=>toast(T('Could not load the PPTs. Check the internet.','PPT नहीं खुलीं। Internet देखें।')));
+    E.innerHTML=`<div class="panel pptbox"><div class="ppth"><b>📊 ${T('Find a PPT and send it','PPT खोजें और भेजें')}</b><button type="button" class="btn s o" data-ppt="open">✖ ${T('Close','बंद करें')}</button></div>
+     <div class="uptab"><button type="button" class="on" data-up="tab|lib">📚 ${T('From the library','लाइब्रेरी से')}</button><button type="button" data-up="tab|own">📱 ${T('From my phone','मेरे फ़ोन से')}</button></div>
+     <div id="uplib">${pptPanel()}</div><div id="upown" hidden></div></div>`;
+    upF=null;drawPptLib();E.scrollIntoView({block:'nearest',behavior:'smooth'})}).catch(()=>toast(T('Could not load the PPTs. Check the internet.','PPT नहीं खुलीं। Internet देखें।')));
 }
 /* छात्र के आख़िरी सवाल से मिलती PPT: input के ठीक ऊपर, एक tap में भेजें */
 function drawPptSug(arr){
@@ -1842,6 +1845,83 @@ function drawPptSug(arr){
   if(!ppts){loadPpt().then(()=>drawPptSug(arr)).catch(()=>{});return}
   const sent=new Set((arr||[]).map(m=>m.file&&deckId(m.file.u)).filter(Boolean)),r=pptSuggest(ppts,ask).filter(g=>!sent.has(g.id));
   E.innerHTML=r.length?`<div class="pptsug"><small>📊 ${T('PPTs for this question (tap to send)','इस सवाल की PPT (दबाते ही जाएगी)')}</small><div class="chips hs">${r.map(g=>`<button type="button" class="chip" data-ppt="send|${g.id}">📤 ${esc(L(g.t))}</button>`).join('')}</div></div>`:'';
+}
+/* ---------- अपने फ़ोन की file सीधे भेजना ----------
+   Firebase Storage (paid plan) के बिना: file के टुकड़े chats/{छात्र}/files में, और message में link …/#f/<id>.<ext>/<टुकड़े>/<bytes> */
+const UP_MAX=5*1048576,UP_PART=700000;
+const UP_MIME={pdf:'application/pdf',ppt:'application/vnd.ms-powerpoint',pptx:'application/vnd.openxmlformats-officedocument.presentationml.presentation',doc:'application/msword',docx:'application/vnd.openxmlformats-officedocument.wordprocessingml.document',xls:'application/vnd.ms-excel',xlsx:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet',jpg:'image/jpeg',jpeg:'image/jpeg',png:'image/png',webp:'image/webp'};
+const upBase=()=>location.origin+location.pathname+'#f/';
+const upRef=u=>{const b=upBase();if(!String(u).startsWith(b))return null;const m=String(u).slice(b.length).match(/^([a-z0-9]{6,40})\.([a-z]{3,4})\/([1-9]\d?)\/(\d{1,8})$/);return m&&UP_MIME[m[2]]?{id:m[1],ext:m[2],n:+m[3],size:+m[4]}:null};
+const upSize=b=>b<1048576?Math.max(1,Math.round(b/1024))+' KB':(b/1048576).toFixed(1)+' MB';
+let upF=null,upBusy=false,upUrl='';
+function drawUp(msg){
+  const E=$('#upown');if(!E)return;
+  E.innerHTML=upF?`<div class="upsel"><span class="fi">${fileIcon({n:'x.'+upF.ext})}</span><div><b>.${upF.ext}</b> · ${upSize(upF.blob.size)}</div><button type="button" class="btn s o" data-up="pick" ${upBusy?'disabled':''}>${T('Change','बदलें')}</button></div>
+    <input class="in" id="up-n" maxlength="100" value="${esc(upF.name)}" aria-label="${T('File name','File का नाम')}" ${upBusy?'disabled':''}>
+    <input class="in" id="up-t" maxlength="300" placeholder="${T('Message (optional)','संदेश (ज़रूरी नहीं)')}" value="${esc(upF.note||'')}" ${upBusy?'disabled':''} style="margin-top:8px">
+    <button type="button" class="btn y" data-up="send" style="margin-top:10px" ${upBusy?'disabled':''}>${upBusy?esc(msg||T('Sending…','भेज रहे हैं…')):'📤 '+T('Send to student','छात्र को भेजें')}</button>`
+   :`<button type="button" class="btn y" data-up="pick">📱 ${T('Choose a file','File चुनें')}</button><p class="m" style="margin:10px 0 0">${T('PDF, PPT, Word, Excel or photo, up to 5 MB.','PDF, PPT, Word, Excel या फ़ोटो, 5 MB तक।')} <button type="button" class="lg xs" data-sfile>${T('Bigger file? Send a link','File बड़ी है? link भेजें')}</button></p>`;
+}
+function upPick(){ // input body में रहता है ताकि chat दोबारा draw होने पर चुनी हुई file खो न जाए
+  let i=$('#upin');if(!i){i=document.createElement('input');i.type='file';i.id='upin';i.hidden=true;i.accept=Object.keys(UP_MIME).map(x=>'.'+x).join(',')+',image/*';document.body.appendChild(i);i.addEventListener('change',()=>upChosen(i))}
+  i.value='';i.dataset.cid=pptConv()||'';i.click();
+}
+async function upShrink(f){
+  const b=await createImageBitmap(f),k=Math.min(1,2000/Math.max(b.width,b.height)),c=document.createElement('canvas');c.width=Math.round(b.width*k);c.height=Math.round(b.height*k);
+  const x=c.getContext('2d');x.fillStyle='#fff';x.fillRect(0,0,c.width,c.height);x.drawImage(b,0,0,c.width,c.height);
+  return new Promise((ok,no)=>c.toBlob(r=>r?ok(r):no(Error('img')),'image/jpeg',.85));
+}
+async function upChosen(i){
+  const f=i.files&&i.files[0],cid=i.dataset.cid;if(!f||cid!==pptConv())return;
+  let ext=(f.name.match(/\.([a-z0-9]+)$/i)||[])[1]?.toLowerCase()||'',blob=f;
+  try{if((/^image\//.test(f.type)||/^(heic|heif)$/.test(ext))&&(!UP_MIME[ext]||f.size>600000)){blob=await upShrink(f);ext='jpg'}}
+  catch(e){return toast(T('Could not read this photo. Try another.','यह फ़ोटो नहीं खुली। दूसरी चुनें।'))}
+  if(!UP_MIME[ext])return toast(T('This type of file cannot be sent. Choose a PDF, PPT, Word, Excel file or a photo.','यह file नहीं भेजी जा सकती। PDF, PPT, Word, Excel या फ़ोटो चुनें।'));
+  if(!blob.size)return toast(T('This file is empty.','यह file ख़ाली है।'));
+  if(blob.size>UP_MAX)return toast(T(`This file is ${upSize(blob.size)}. The limit is 5 MB; send bigger files as a link.`,`यह file ${upSize(blob.size)} की है। सीमा 5 MB है, बड़ी file link से भेजें।`),6000);
+  let name=f.name.replace(/\.[^.]*$/,'').replace(/[_\s]+/g,' ').trim().slice(0,100);
+  if(!name||hasContact(name))name=/^image/.test(UP_MIME[ext])?'Photo':'File'; // "IMG 2026…" या "WhatsApp Image" जैसे नाम chat के नियम में रुक जाते हैं
+  upF={cid,ext,blob,name};drawUp();
+}
+async function upSend(){
+  const F=upF,cid=pptConv(),side=route()==='xp'?'e':'t';if(!F||upBusy)return;
+  if(F.cid!==cid){upF=null;return drawUp()}
+  F.name=$('#up-n').value.trim();F.note=$('#up-t').value.trim();
+  if(!F.name)return toast(T('Write the file name','File का नाम लिखें'));
+  if(side==='e'&&hasContact(F.name+' '+F.note))return toast(noContactMsg());
+  if(side==='e'){const c=(xp.inbox||[]).find(x=>x.id===cid)||{};if(!isOpen(c)&&!c.live)return toast(T('This student has no open session. They need to start a paid session or live chat first.','इस छात्र का कोई सेशन चालू नहीं है। पहले उन्हें paid सेशन या Live Chat शुरू करना होगा।'))}
+  upBusy=true;drawUp();
+  try{
+    const a=new Uint8Array(await F.blob.arrayBuffer()),n=Math.ceil(a.length/UP_PART),id=[...crypto.getRandomValues(new Uint8Array(12))].map(x=>x.toString(16).padStart(2,'0')).join('');
+    for(let i=0;i<n;i++){drawUp(T('Sending…','भेज रहे हैं…')+' '+Math.round(i/n*100)+'%');
+      await withTimeout(db.doc('chats/'+cid+'/files/'+id+'_'+i).set({d:Bytes.fromUint8Array(a.slice(i*UP_PART,(i+1)*UP_PART)),at:Date.now(),from:uid}),90000)}
+    const nm=F.name+'.'+F.ext;
+    await withTimeout(pushMsg(cid,side,'📎 '+nm+(F.note?'\n'+F.note:''),{n:nm,u:upBase()+id+'.'+F.ext+'/'+n+'/'+a.length}),30000);
+    upF=null;if($('#upown')&&pptConv()===cid)$('#tsendf').innerHTML='';toast(T('File sent ✓','File भेज दी ✓'));
+  }catch(e){console.warn('up',e);toast(e.code==='permission-denied'?T('Not sent. Either the session has ended, or the new Firestore rules are not published yet.','File नहीं गई। या तो सेशन ख़त्म हो गया है, या नई Firestore rules अभी publish नहीं हुई हैं।'):T('Not sent. Check the internet and try again.','File नहीं गई। Internet देखें और फिर कोशिश करें।'),6000)}
+  finally{upBusy=false;drawUp()}
+}
+async function upOpen(u,name){
+  const r=upRef(u),cid=pptConv()||uid;if(!r||!cid)return;
+  closeDeck();const D=document.createElement('div');D.id='deckv';D.setAttribute('role','dialog');D.setAttribute('aria-modal','true');document.body.appendChild(D);document.body.style.overflow='hidden';
+  const show=(b,acts='')=>{D.innerHTML=`<div class="dkh"><b class="upt">${esc(name)}</b>${acts}<button type="button" class="btn s o" data-ppt="close" aria-label="${T('Close','बंद करें')}">✖</button></div><div class="dks upb">${b}</div>`};
+  show(`<p>${T('Opening…','खुल रही है…')}</p>`);
+  try{
+    const ps=await withTimeout(Promise.all(Array.from({length:r.n},(_,i)=>db.doc('chats/'+cid+'/files/'+r.id+'_'+i).get())),90000);
+    if(ps.some(p=>!p.exists))throw Error('missing');
+    const b=new Blob(ps.map(p=>p.data().d.toUint8Array()),{type:UP_MIME[r.ext]});if(b.size!==r.size)throw Error('size');
+    if(!D.isConnected)return;
+    if(upUrl)URL.revokeObjectURL(upUrl);upUrl=URL.createObjectURL(b);
+    const f=new File([b],name,{type:b.type}),img=/^image/.test(b.type),sh=navigator.canShare&&navigator.canShare({files:[f]});
+    show(img?`<img src="${upUrl}" alt="${esc(name)}">`:`<p style="font-size:54px;margin:20px 0 6px">${fileIcon({n:name})}</p><p>${upSize(b.size)}</p>${r.ext==='pdf'?`<a class="btn y" href="${upUrl}" target="_blank" rel="noopener">📄 ${T('Open PDF','PDF खोलें')}</a>`:''}`,
+      sh?`<button type="button" class="btn s y" id="upshare">⬇ ${T('Save','Save करें')}</button>`:`<a class="btn s y" href="${upUrl}" download="${esc(name)}">⬇ ${T('Save','Save करें')}</a>`);
+    if(sh)$('#upshare').onclick=()=>navigator.share({files:[f]}).catch(()=>{});
+  }catch(e){console.warn('up',e);if(D.isConnected)show(`<p>${T('This file did not open. Check the internet and try again.','File नहीं खुली। Internet देखें और फिर कोशिश करें।')}</p>`)}
+}
+function upClick(b){
+  const [a,x]=b.dataset.up.split('|');
+  if(a==='pick')return upPick();if(a==='send')return upSend();if(a==='open')return upOpen(b.dataset.upu,b.dataset.upn);
+  if(a==='tab'){$$('.uptab button').forEach(t=>t.classList.toggle('on',t===b));$('#uplib').hidden=x!=='lib';$('#upown').hidden=x!=='own';if(x==='own')drawUp()}
 }
 let pptBusy=false;
 async function pptSend(id,k){
@@ -2689,6 +2769,7 @@ document.addEventListener('click',ev=>{
   if(t.id==='ed'){closeEd();return}
   if(t.closest('[data-login]')){login();return}
   if(t.closest('[data-logout]')){logout();return}
+  {const up=t.closest('[data-up]');if(up){upClick(up);return}}
   {const pp=t.closest('[data-ppt]');if(pp){pptClick(pp.dataset.ppt);return}}
   {const st=t.closest('[data-st]');if(st){stClick(st.dataset.st);return}}
   if(t.closest('[data-sback]')){ev.preventDefault();location.hash=backHash||'';return}
