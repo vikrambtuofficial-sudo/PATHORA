@@ -1,0 +1,193 @@
+// G id | panel1 panel2 | चौथा आँकड़ा: बड़ा | छोटा ;  Y पीला नोट ; L डिब्बा शीर्षक | बिंदु... (2) ; C जाँचें | कहाँ | क्यों ; Q प्रश्न | उत्तर
+G start | ug emp hours | 3 विकल्प~3 options | लिखकर तुलना करें~write down and compare
+Y दोस्तों या रिश्तेदारों के कहने पर विषय न चुनें। एक महीना हर विकल्प की NCERT किताब पढ़कर देखें, फिर तय करें।~Do not choose a subject because friends or relatives say so. Read the NCERT book of each option for a month, then decide.
+L राजस्थान में~In Rajasthan | 12वीं के बाद: REAP (BTech), BSTC, राज्य विश्वविद्यालय~After class 12: REAP (BTech), BSTC, state universities | 10वीं के बाद: ITI और पॉलिटेक्निक दाख़िला~After class 10: ITI and polytechnic admission | पढ़ाई छूटी हो तो RSOS से 10वीं-12वीं~If you left school: class 10 and 12 through RSOS
+L पूरे देश में~Across India | CUET: DU, BHU, JNU जैसे केंद्रीय विश्वविद्यालय~CUET: central universities such as DU, BHU, JNU | JEE, NEET, CLAT, NDA: अपने लक्ष्य के हिसाब से~JEE, NEET, CLAT, NDA: as per your goal | NSP पर छात्रवृत्ति~Scholarships on NSP
+C अपनी रुचि~Your interest | Pathora टेस्ट, शिक्षक~Pathora test, teachers | मन का विषय लंबा चलता है~You last longer in a subject you like
+C आगे के कोर्स~Courses ahead | कॉलेज की वेबसाइट~College websites | कौन-से दरवाज़े खुलेंगे~Which doors it opens
+C कुल ख़र्च~Total cost | फ़ीस सूची, हॉस्टल~Fee list, hostel | पूरे कोर्स का जोड़ें~Add up the whole course
+C कॉलेज की मान्यता~College approval | UGC, AICTE, NIRF | डिग्री मान्य रहे~So the degree is valid
+C पुराने छात्र~Past students | कॉलेज, LinkedIn~College, LinkedIn | सच्ची जानकारी~The true picture
+Q बच्चा तय नहीं कर पा रहा, क्या करें?~My child cannot decide. What should we do? | तीन विकल्प काग़ज़ पर लिखें, हर एक के एक इंसान से मिलवाएँ और Pathora का टेस्ट दिलाएँ। दो हफ़्ते में तस्वीर साफ़ होगी।~Write three options on paper, meet one person from each and take the Pathora test. Two weeks will clear the picture.
+Q क्या साइंस ही सबसे अच्छी है?~Is science always the best? | नहीं। साइंस तभी अच्छी है जब गणित या जीव विज्ञान पसंद हो। CA, वकील, IAS और डिज़ाइनर दूसरी स्ट्रीम से भी बनते हैं।~No. It is good only if you like maths or biology. CAs, lawyers, IAS officers and designers come from other streams too.
+Q बाद में विषय बदलना हो तो?~What if we want to change later? | 11वीं के शुरू में बदलना सबसे आसान है। 12वीं के बाद भी साइंस से आर्ट्स या कॉमर्स में जाया जा सकता है।~Early class 11 is easiest. After class 12 too, you can move from science to arts or commerce.
+G col | emp ug emi | 3 साल~3 years | का मीडियन पैकेज देखें~of median package to check
+Y "हाईएस्ट पैकेज" का बोर्ड देखकर दाख़िला न लें। कॉलेज से मीडियन पैकेज और कितने छात्रों को नौकरी मिली, यह लिखित में पूछें।~Do not join after seeing a "highest package" board. Ask in writing for the median package and how many students were placed.
+L राजस्थान में~In Rajasthan | राज्य विश्वविद्यालय: राजस्थान, MDSU, JNVU, RRBMU~State universities: Rajasthan, MDSU, JNVU, RRBMU | PTET से B.Ed, REAP से BTech~B.Ed through PTET, BTech through REAP | राज्य छात्रवृत्ति: SJE पोर्टल~State scholarships: SJE portal
+L केंद्र और दूरस्थ पढ़ाई~Central and distance study | CUET UG / PG से केंद्रीय विश्वविद्यालय~Central universities through CUET UG / PG | IGNOU, VMOU: नौकरी के साथ डिग्री~IGNOU, VMOU: a degree with a job | SWAYAM पर मुफ़्त कोर्स~Free courses on SWAYAM
+C NIRF रैंक~NIRF rank | nirfindia.org | पढ़ाई और प्लेसमेंट की सरकारी रैंकिंग~Official ranking of teaching and placement
+C मीडियन पैकेज~Median package | कॉलेज की NIRF फ़ाइल~The college's NIRF file | "हाईएस्ट" से धोखा न हो~So "highest" does not mislead you
+C मान्यता~Approval | ugc.gov.in, aicte-india.org | बिना मान्यता डिग्री बेकार~A degree without it has no value
+C कुल फ़ीस~Total fees | फ़ीस सूची + हॉस्टल~Fee list + hostel | पूरे कोर्स का ख़र्च~Cost of the whole course
+C इंटर्नशिप~Internships | सीनियर छात्र~Senior students | पहली नौकरी यहीं से~Often leads to the first job
+Q निजी कॉलेज के लिए लोन लें?~Should we take a loan for a private college? | पहले मीडियन पैकेज देखें। कुल ख़र्च उससे तीन-चार गुना हो तो लोन चुकाना मुश्किल होगा; सरकारी कॉलेज या सस्ता कोर्स देखें।~Check the median package first. If the total cost is three to four times that, repayment is hard; look at a government college or a cheaper course.
+Q साधारण कॉलेज से भी अच्छा करियर बनता है?~Can a good career come from an ordinary college? | हाँ, अगर साथ में एक हुनर, इंटर्नशिप और दो-तीन असली प्रोजेक्ट हों। कंपनी आज काम देखती है, सिर्फ़ नाम नहीं।~Yes, with a skill, an internship and two or three real projects. Employers look at work, not only the name.
+Q डिग्री के साथ सरकारी नौकरी की तैयारी हो सकती है?~Can one prepare for government jobs during the degree? | हाँ। दूसरे साल से रोज़ दो घंटे गणित, अंग्रेज़ी और GK पर दें; आख़िरी साल में फ़ॉर्म भर सकते हैं।~Yes. Give two hours daily to maths, English and GK from year two; you can apply in the final year.
+G job | pay posts hours | 2-3 परीक्षाएँ~2-3 exams | एक ही तैयारी से~from one preparation
+Y पद, उम्र और पैटर्न हर भर्ती में बदल सकते हैं। फ़ॉर्म भरने से पहले आधिकारिक सूचना ज़रूर पढ़ें और किसी को पैसे देकर "सीट पक्की" न कराएँ।~Posts, age and pattern can change with each recruitment. Read the official notice before applying, and never pay anyone to "fix a seat".
+L राजस्थान की भर्तियाँ~Rajasthan recruitment | RSSB: CET, पटवारी, LDC, ग्राम विकास अधिकारी~RSSB: CET, patwari, LDC, village development officer | RPSC: RAS, SI, व्याख्याता~RPSC: RAS, SI, lecturer | फ़ॉर्म: SSO पोर्टल और OTR~Forms: SSO portal and OTR
+L केंद्र की भर्तियाँ~Central recruitment | SSC: MTS, CHSL, CGL, GD | रेलवे: Group D, NTPC, ALP~Railways: Group D, NTPC, ALP | IBPS / SBI: क्लर्क, PO~IBPS / SBI: clerk, PO
+C योग्यता और उम्र~Eligibility and age | आधिकारिक सूचना~Official notice | फ़ॉर्म रद्द न हो~So the form is not rejected
+C पुराने पेपर~Past papers | आयोग की वेबसाइट~Commission website | असली स्तर पता चलता है~Shows the real level
+C कट-ऑफ़~Cut-off | पिछले 3 साल~Last 3 years | लक्ष्य तय होता है~Sets your target
+C शारीरिक मानक~Physical standards | सूचना का भाग~In the notice | दौड़, क़द, आँखें~Run, height, eyesight
+C काग़ज़~Documents | DigiLocker, ई-मित्र~DigiLocker, e-Mitra | सत्यापन में काम आते हैं~Needed at verification
+Q कितने साल तैयारी करनी चाहिए?~How many years should one prepare? | पूरे समय की तैयारी की सीमा दो साल रखें। उसके बाद नौकरी या हुनर के साथ तैयारी जारी रखें।~Cap full-time preparation at two years. After that continue alongside a job or a skill.
+Q क्या बड़े शहर की कोचिंग ज़रूरी है?~Is big-city coaching necessary? | नहीं। एक किताब, पुराने पेपर और हर हफ़्ते मॉक से घर पर भी तैयारी होती है। कमज़ोर विषय के लिए ही कोचिंग लें।~No. One book, past papers and a weekly mock work at home too. Take coaching only for a weak subject.
+Q नौकरी न लगी तो?~What if there is no selection? | इसी पढ़ाई से शिक्षण, बैंकिंग, बीमा और दफ़्तर के काम मिलते हैं। साथ में कंप्यूटर और टाइपिंग ज़रूर सीखें।~The same study helps in teaching, banking, insurance and office work. Learn computers and typing alongside.
+G psc | intv posts hours | 2 उत्तर~2 answers | रोज़ लिखें~write daily
+Y तारीख़, पद और पैटर्न आयोग बदल सकता है। upsc.gov.in या राज्य आयोग की वेबसाइट से ही पक्का करें।~The commission can change dates, posts and pattern. Confirm only on upsc.gov.in or the state commission's website.
+L राजस्थान (RPSC)~Rajasthan (RPSC) | RAS: प्रीलिम्स 200, मेन्स 800, इंटरव्यू 100~RAS: prelims 200, mains 800, interview 100 | राजस्थान का इतिहास, भूगोल, कला सबसे पहले~Rajasthan history, geography and art first | मुफ़्त कोचिंग योजना की जानकारी SJE विभाग से लें~Ask the SJE department about its free coaching scheme
+L केंद्र (UPSC)~Centre (UPSC) | एक परीक्षा से IAS, IPS, IFS और दूसरी सेवाएँ~One exam for IAS, IPS, IFS and other services | सामान्य वर्ग: 32 साल तक 6 मौक़े~General category: 6 attempts up to age 32 | CAPF, CDS, EPFO भी साथ दे सकते हैं~CAPF, CDS and EPFO can be taken alongside
+C सिलेबस~Syllabus | आयोग की PDF~Commission's PDF | बाहर की चीज़ न पढ़ें~So you do not study outside it
+C पुराने पेपर~Past papers | 10 साल के~10 years of them | सवाल का तरीक़ा समझें~Learn how questions are asked
+C किताबों की सूची~Booklist | एक विषय, एक किताब~One subject, one book | बार-बार दोहरा सकें~So you can revise often
+C उत्तर लेखन~Answer writing | हर हफ़्ते जाँच~Checked weekly | मेरिट यहीं बनती है~This is where merit is made
+C दूसरा रास्ता~Second route | SSC, बैंक, शिक्षण~SSC, banking, teaching | दबाव कम रहता है~Keeps pressure low
+Q क्या ग़रीब या हिंदी माध्यम का बच्चा बन सकता है?~Can a poor or Hindi-medium student make it? | हाँ। परीक्षा हिंदी में दी जा सकती है और NCERT, अख़बार, पुराने पेपर लगभग मुफ़्त हैं। नियमित लेखन सबसे ज़रूरी है।~Yes. The exam can be taken in Hindi, and NCERTs, newspapers and past papers are nearly free. Regular writing matters most.
+Q कब से शुरू करें?~When should one begin? | स्कूल में सिर्फ़ NCERT और अख़बार। असली तैयारी ग्रेजुएशन के दूसरे साल से शुरू करें।~In school, only NCERT and a newspaper. Begin real preparation from the second year of graduation.
+Q चयन न हुआ तो साल बेकार?~Are the years wasted without selection? | नहीं, अगर साथ में दूसरी परीक्षाएँ दी हों। यही पढ़ाई राज्य सेवा, SSC, शिक्षण और मीडिया में काम आती है।~No, if other exams were taken alongside. The same study helps in state services, SSC, teaching and media.
+G def | agni pay hours | 1600 मी~1600 m | दौड़ आज से शुरू~start running today
+Y क़द, वज़न, आँख और उम्र के मानक हर भर्ती में अलग होते हैं। तैयारी शुरू करने से पहले अपनी जाँच करा लें।~Height, weight, eyesight and age standards differ by entry. Get yourself checked before you begin.
+L राजस्थान में~In Rajasthan | सेना भर्ती कार्यालय: जयपुर, अलवर, जोधपुर, कोटा, झुंझुनूँ~Army recruiting offices: Jaipur, Alwar, Jodhpur, Kota, Jhunjhunu | सैनिक स्कूल: चित्तौड़गढ़, झुंझुनूँ~Sainik Schools: Chittorgarh, Jhunjhunu | NCC: नज़दीकी कॉलेज में पूछें~NCC: ask at a nearby college
+L पूरे देश में~Across India | 12वीं के बाद: NDA, अग्निवीर, TES~After class 12: NDA, Agniveer, TES | ग्रेजुएशन के बाद: CDS, AFCAT~After graduation: CDS, AFCAT | वेबसाइट: joinindianarmy.nic.in, upsc.gov.in~Websites: joinindianarmy.nic.in, upsc.gov.in
+C उम्र~Age | 10वीं का सर्टिफ़िकेट~Class 10 certificate | एक दिन से भी चूक सकते हैं~You can miss it by a day
+C आँखें, दाँत, कान~Eyes, teeth, ears | सरकारी अस्पताल~Government hospital | कमी पहले पता चले~To know problems early
+C दौड़~Running | हर हफ़्ते समय लिखें~Note your time weekly | सुधार दिखता है~Shows progress
+C विषय~Subjects | 12वीं में भौतिकी, गणित~Physics, maths in class 12 | नौसेना, वायुसेना खुलती हैं~Opens Navy and Air Force
+C काग़ज़~Documents | NCC, खेल, निवास~NCC, sports, residence | अतिरिक्त फ़ायदा~Extra advantage
+Q बेटी भी सेना में जा सकती है?~Can our daughter join the forces? | हाँ। NDA, CDS (OTA), AFCAT, अग्निवीर और नर्सिंग सेवा, सब में लड़कियों के लिए रास्ता है।~Yes. NDA, CDS (OTA), AFCAT, Agniveer and nursing service are all open to girls.
+Q SSB में अंग्रेज़ी ज़रूरी है?~Is English a must in SSB? | साफ़ बात करना ज़रूरी है। हिंदी मिलाकर बोल सकते हैं, पर रोज़ 20 मिनट अंग्रेज़ी का अभ्यास करें।~Clear expression is. Some Hindi is fine, but practise English for 20 minutes daily.
+Q चयन न हुआ तो?~What if not selected? | पुलिस, CAPF, रेलवे सुरक्षा बल और वन विभाग में वही फ़िटनेस और पढ़ाई काम आती है।~The same fitness and study help in police, CAPF, RPF and forest services.
+G eng | seats emp ug | 4 साल~4 years | का पूरा ख़र्च जोड़ें~of total cost to add up
+Y कट-ऑफ़ हर साल और हर वर्ग में बदलती है। आख़िरी फ़ैसला उसी साल के JoSAA या REAP के ओपनिंग-क्लोज़िंग रैंक देखकर करें।~Cut-offs change by year and category. Decide finally from that year's JoSAA or REAP opening and closing ranks.
+L राजस्थान~Rajasthan | REAP: राज्य के सरकारी और निजी कॉलेज~REAP: government and private colleges of the state | सरकारी: MBM जोधपुर, RTU कोटा, अजमेर, बीकानेर~Government: MBM Jodhpur, RTU Kota, Ajmer, Bikaner | MNIT जयपुर: JoSAA से, आधी सीटें गृह राज्य की~MNIT Jaipur: through JoSAA, half the seats for home state
+L दिल्ली और देश~Delhi and beyond | JAC दिल्ली: DTU, NSUT, IGDTUW~JAC Delhi: DTU, NSUT, IGDTUW | निजी परीक्षाएँ: BITSAT, VITEEE~Private exams: BITSAT, VITEEE | डिप्लोमा वाले: सीधे दूसरे साल में~Diploma holders: direct entry to year two
+C NIRF और NBA~NIRF and NBA | nirfindia.org, nbaind.org | पढ़ाई की गुणवत्ता~Teaching quality
+C ब्रांच का प्लेसमेंट~Branch placement | कॉलेज की फ़ाइल, सीनियर~College file, seniors | हर ब्रांच अलग होती है~Each branch differs
+C कुल फ़ीस~Total fees | फ़ीस सूची + हॉस्टल~Fee list + hostel | 4 साल का ख़र्च~Cost of 4 years
+C AICTE मान्यता~AICTE approval | aicte-india.org | डिग्री मान्य रहे~So the degree is valid
+C छात्रवृत्ति~Scholarship | NSP, SJE पोर्टल~NSP, SJE portal | बोझ घटता है~Lowers the burden
+Q JEE नहीं निकला, ड्रॉप लें?~JEE did not work out. Take a drop? | तभी, जब पिछले 3 महीने के मॉक में साफ़ सुधार हो और बच्चा ख़ुद चाहे। साथ में BSc/BCA या राज्य कॉलेज की सीट रखें।~Only if the last 3 months of mocks show clear improvement and the child wants it. Hold a BSc/BCA or state college seat alongside.
+Q कॉलेज अच्छा लें या ब्रांच?~Better college or better branch? | IIT-NIT और साधारण कॉलेज में से कॉलेज चुनें। दो बराबर कॉलेजों में से पसंद की ब्रांच चुनें।~Between an IIT-NIT and an ordinary college, pick the college. Between two equal colleges, pick the branch you like.
+Q क्या लड़कियों के लिए कोर ब्रांच ठीक है?~Is a core branch fine for girls? | बिल्कुल। सरकारी JE-AE, PSU और डिज़ाइन दफ़्तरों में बराबर मौक़ा है, और IIT-NIT में लड़कियों की अतिरिक्त सीटें हैं।~Absolutely. Government JE-AE, PSU and design offices offer equal chances, and IITs-NITs have extra seats for girls.
+G med | neet mbbs emi | 85% सीटें~85% seats | राज्य कोटे की~are in the state quota
+Y मेडिकल और नर्सिंग के नियम तेज़ी से बदल रहे हैं। दाख़िले से पहले nmc.org.in और राज्य काउंसलिंग की ताज़ा सूचना पढ़ें।~Medical and nursing rules are changing fast. Read the latest on nmc.org.in and your state counselling before admission.
+L राजस्थान में~In Rajasthan | राज्य NEET काउंसलिंग: 85% सरकारी सीटें~State NEET counselling: 85% of government seats | SMS जयपुर, SNMC जोधपुर, RNT उदयपुर, JLN अजमेर~SMS Jaipur, SNMC Jodhpur, RNT Udaipur, JLN Ajmer | RUHS / MMU: नर्सिंग, पैरामेडिकल की जानकारी~RUHS / MMU: nursing and paramedical information
+L पूरे देश में~Across India | MCC: 15% सीटें, AIIMS, JIPMER~MCC: 15% seats, AIIMS, JIPMER | AACCC: BAMS, BHMS, BUMS | AIIMS NORCET: नर्सिंग अधिकारी~AIIMS NORCET: nursing officer
+C कॉलेज की मान्यता~College approval | NMC, INC, PCI | रजिस्ट्रेशन इसी से होगा~Registration depends on it
+C मरीज़ों की संख्या~Patient load | अस्पताल जाकर देखें~Visit the hospital | सीखने का असली मौक़ा~The real chance to learn
+C फ़ीस और बॉन्ड~Fees and bond | काउंसलिंग पुस्तिका~Counselling booklet | बाद में बोझ न बने~So it is no burden later
+C काग़ज़~Documents | मूल + 3 कॉपी~Originals + 3 copies | सीट न छूटे~So you do not lose the seat
+C दूसरा कोर्स~Second course | आयुष, नर्सिंग, फ़ार्मेसी~AYUSH, nursing, pharmacy | साल ख़राब न हो~So the year is not lost
+Q NEET में एक और साल दें?~One more year for NEET? | पिछले अंक और लक्ष्य में 100 से कम का फ़ासला हो और कमी पता हो, तभी। साथ में नर्सिंग या BSc की सीट रखें।~Only if the gap to your target is under 100 marks and you know what went wrong. Hold a nursing or BSc seat alongside.
+Q विदेश से MBBS ठीक है?~Is MBBS abroad fine? | पहले NMC के नियम, 54 महीने की पढ़ाई और लौटकर पास करने वाली परीक्षा समझें। एजेंट की बात पर पैसे न दें।~First understand NMC rules, the 54-month course and the exam on return. Do not pay on an agent's word.
+Q MBBS के बिना इज़्ज़त और कमाई है?~Is there respect and income without MBBS? | हाँ। नर्सिंग अधिकारी, फ़ार्मासिस्ट, फ़िज़ियो और लैब विशेषज्ञ की ज़रूरत हर अस्पताल में है, देश में भी और विदेश में भी।~Yes. Every hospital needs nursing officers, pharmacists, physiotherapists and lab experts, in India and abroad.
+G tech | emp ug hours | 3 प्रोजेक्ट~3 projects | ख़ुद के बनाए हुए~built by yourself
+Y "100% नौकरी" का वादा करने वाले महँगे कोर्स से बचें। पहले मुफ़्त कोर्स से एक महीना सीखें, फिर पैसे लगाएँ।~Avoid costly courses that promise "100% jobs". Learn free for a month first, then spend money.
+L राजस्थान में~In Rajasthan | जयपुर में IT पार्क और स्टार्टअप~IT parks and start-ups in Jaipur | iStart राजस्थान: स्टार्टअप को सहायता~iStart Rajasthan: support for start-ups | सरकारी पद: सूचना सहायक, प्रोग्रामर~Government posts: informatics assistant, programmer
+L घर बैठे सीखें~Learn from home | SWAYAM, NPTEL: मुफ़्त, सर्टिफ़िकेट की फ़ीस~SWAYAM, NPTEL: free, fee only for certificates | GitHub पर अपना काम रखें~Keep your work on GitHub | LinkedIn, Internshala से शुरुआत~Begin with LinkedIn and Internshala
+C कोर्स का सिलेबस~Course syllabus | वेबसाइट, डेमो क्लास~Website, demo class | पुराना तो नहीं~To see if it is outdated
+C असली काम~Real work | छात्रों के प्रोजेक्ट~Students' projects | सिर्फ़ वीडियो तो नहीं~To see it is not only videos
+C नौकरी का दावा~Job claims | 3 पुराने छात्र~3 past students | विज्ञापन सच है या नहीं~Whether the advert is true
+C लैपटॉप~Laptop | 8GB+ RAM | अभ्यास रुके नहीं~So practice does not stop
+C माँग~Demand | नौकरी के 20 विज्ञापन~20 job adverts | कौन-सा हुनर बार-बार आता है~Which skill keeps appearing
+Q कंप्यूटर वाला बच्चा दिन भर फ़ोन पर रहता है, चिंता करें?~My child is always on a device. Should we worry? | देखें कि वह बना रहा है या सिर्फ़ देख रहा है। बनाना हो तो एक छोटा प्रोजेक्ट और समय तय करें।~See whether they are creating or only watching. If creating, agree on a small project and fixed hours.
+Q बिना BTech के IT में जा सकते हैं?~Can one enter IT without BTech? | हाँ। BCA, BSc या कोई भी डिग्री चलेगी, अगर काम का नमूना मज़बूत हो।~Yes. BCA, BSc or any degree works if your samples are strong.
+Q AI से ये नौकरियाँ ख़त्म होंगी?~Will AI end these jobs? | आसान, दोहराने वाला काम घटेगा। जो समस्या समझकर AI से काम लेना जानता है, उसकी माँग बढ़ेगी।~Simple, repetitive work will shrink. Demand will grow for those who understand problems and can use AI.
+G cre | emp unemp ug | 10 नमूने~10 samples | पोर्टफ़ोलियो में~in your portfolio
+Y इस क्षेत्र में शुरुआती कमाई अनियमित होती है। पहले दो साल डिग्री या किसी छोटी नौकरी का सहारा साथ रखें।~Early income in this field is irregular. Keep a degree or a small job as support for the first two years.
+L राजस्थान में~In Rajasthan | पर्यटन, शादी और हस्तशिल्प से साल भर काम~Year-round work from tourism, weddings and crafts | जवाहर कला केंद्र, जयपुर~Jawahar Kala Kendra, Jaipur | NIFT जोधपुर, IICD जयपुर~NIFT Jodhpur, IICD Jaipur
+L देश के बड़े संस्थान~National institutes | NID, NIFT: डिज़ाइन और फ़ैशन~NID, NIFT: design and fashion | FTII, NSD: फ़िल्म और थिएटर~FTII, NSD: film and theatre | IIMC: पत्रकारिता~IIMC: journalism
+C पोर्टफ़ोलियो~Portfolio | Behance, Instagram | पहला सवाल यही होगा~It is the first thing asked for
+C संस्थान~Institute | सरकारी पहले देखें~See government ones first | फ़ीस कम, नाम बड़ा~Lower fees, bigger name
+C पहला काम~First work | दुकान, शादी, स्कूल~Shops, weddings, schools | अनुभव और भरोसा~Experience and trust
+C भाव~Pricing | 3 लोगों से पूछें~Ask 3 people | मुफ़्त काम की आदत न पड़े~So you do not keep working free
+C लिखित बात~Written terms | WhatsApp या मेल~WhatsApp or email | पैसे अटकें नहीं~So payment does not get stuck
+Q क्या इससे घर चल सकता है?~Can this run a home? | हाँ, पर दो-तीन साल लगते हैं। कमाई के दो रास्ते रखें, जैसे अपना काम और सिखाना।~Yes, but it takes two to three years. Keep two sources, such as your own work and teaching.
+Q पढ़ाई छोड़कर इसमें लग जाए?~Should they leave studies for it? | नहीं। 12वीं और एक डिग्री ज़रूर पूरी करें; शौक़ को रोज़ दो घंटे दें और नतीजे देखें।~No. Finish class 12 and a degree; give the passion two hours daily and watch the results.
+Q महँगा कोर्स ज़रूरी है?~Is an expensive course needed? | नहीं। पहले मुफ़्त वीडियो से 10 नमूने बनाएँ। मन पक्का हो तब सरकारी संस्थान की परीक्षा दें।~No. Make 10 samples using free videos first. When sure, take a government institute's entrance.
+G trade | emp mudra unemp | 1 साल~1 year | अप्रेंटिसशिप, कमाते हुए~apprenticeship while earning
+Y नक़ली सर्टिफ़िकेट बेचने वालों से बचें। ITI या कोर्स की मान्यता NCVT / SCVT पर जाँचें।~Beware of people selling fake certificates. Check the ITI or course on NCVT / SCVT.
+L राजस्थान में~In Rajasthan | सरकारी ITI: ज़िले में कम फ़ीस पर~Government ITIs: low fees in your district | RSLDC: मुफ़्त या सस्ती ट्रेनिंग~RSLDC: free or low-cost training | नीमराना, बहरोड़, भिवाड़ी के कारख़ाने~Factories in Neemrana, Behror and Bhiwadi
+L केंद्र की मदद~Central support | NAPS: अप्रेंटिसशिप में वज़ीफ़ा~NAPS: stipend during apprenticeship | PM विश्वकर्मा: कारीगरों को सहायता~PM Vishwakarma: support for artisans | मुद्रा: अपना काम शुरू करने को लोन~Mudra: loan to start your own work
+C ट्रेनिंग सेंटर~Training centre | मशीन चलती है या नहीं~Do the machines run | हाथ से सीखना ज़रूरी~You must learn by doing
+C सर्टिफ़िकेट~Certificate | ncvtmis.gov.in | सरकारी नौकरी में काम~Counts in government jobs
+C उस्ताद~Mentor | पुरानी दुकान~An established shop | असली काम वहीं सीखते हैं~That is where you learn the real job
+C औज़ार~Tools | पहले ज़रूरी 10~The basic 10 first | पूँजी न फँसे~So money is not stuck
+C सुरक्षा~Safety | दस्ताने, जूते, बीमा~Gloves, shoes, insurance | एक चोट महँगी पड़ती है~One injury costs a lot
+Q लोग क्या कहेंगे, हाथ का काम है?~What will people say about manual work? | हुनर वाला आदमी अपना मालिक ख़ुद होता है। अच्छा इलेक्ट्रीशियन या मैकेनिक पक्के ग्राहक और इज़्ज़त, दोनों कमाता है।~A skilled person is their own boss. A good electrician or mechanic earns both steady customers and respect.
+Q आगे पढ़ाई का रास्ता बंद हो जाएगा?~Does it close the door to further study? | नहीं। ITI के बाद डिप्लोमा और फिर BTech के दूसरे साल तक जा सकते हैं।~No. After ITI you can do a diploma and then enter the second year of BTech.
+Q दुकान खोलने के पैसे कहाँ से आएँ?~Where does the money for a shop come from? | पहले एक-दो साल काम करके बचाएँ, फिर मुद्रा या विश्वकर्मा योजना से छोटा लोन लें।~Work and save for a year or two, then take a small loan under Mudra or Vishwakarma.
+G prof | emp unemp ug | 2 इंटर्नशिप~2 internships | डिग्री पूरी होने से पहले~before you finish the degree
+Y वेतन शहर, कंपनी और हुनर से बहुत बदलता है। इंटरनेट के बड़े आँकड़ों की जगह इसी क्षेत्र के तीन लोगों से पूछें।~Pay varies widely by city, company and skill. Instead of big numbers online, ask three people in this field.
+L राजस्थान में~In Rajasthan | जयपुर: दफ़्तर, अस्पताल, होटल, कॉलेज~Jaipur: offices, hospitals, hotels, colleges | राज्य विश्वविद्यालय और सरकारी कॉलेज~State universities and government colleges | ज़िला न्यायालय, बैंक, संस्थाएँ~District courts, banks, NGOs
+L बाहर के मौक़े~Beyond the state | दिल्ली-NCR: सबसे पास का बड़ा बाज़ार~Delhi-NCR: the nearest big market | CUET से केंद्रीय विश्वविद्यालय~Central universities through CUET | NCS पोर्टल: मुफ़्त सरकारी नौकरी सेवा~NCS portal: free government job service
+C कोर्स की मान्यता~Course recognition | नियामक की वेबसाइट~The regulator's website | लाइसेंस इसी से मिलेगा~The licence depends on it
+C रोज़ का काम~Daily work | एक दिन साथ रहकर~Shadow someone for a day | पसंद पक्की होती है~Confirms your interest
+C पूरा समय~Total time | पढ़ाई + ट्रेनिंग~Study + training | पहली कमाई कब होगी~When first income comes
+C कुल ख़र्च~Total cost | फ़ीस + रहना~Fees + living | लोन की ज़रूरत~Whether you need a loan
+C आगे का पद~Next position | LinkedIn पर 5 लोग~5 people on LinkedIn | 10 साल बाद की तस्वीर~A picture 10 years ahead
+Q क्या इसमें नौकरी पक्की है?~Is a job certain in this field? | कोई भी डिग्री नौकरी की गारंटी नहीं देती। इंटर्नशिप, अच्छी अंग्रेज़ी और कंप्यूटर साथ हों तो मौक़ा काफ़ी बढ़ता है।~No degree guarantees a job. Internships, good English and computers raise the chances a lot.
+Q छोटे शहर से शुरुआत हो सकती है?~Can one start from a small town? | हाँ। पहला अनुभव अपने शहर में लें, फिर दो साल बाद बड़े शहर या बड़ी संस्था में जाएँ।~Yes. Take your first experience in your own town, then move to a bigger city or firm after two years.
+Q बीच में मन बदल जाए तो?~What if they change their mind midway? | पहले साल में बदलना आसान है। बोलना, लिखना और कंप्यूटर हर क्षेत्र में साथ जाते हैं।~Changing in year one is easy. Speaking, writing and computer skills travel to every field.
+G work | unemp emp habit | 3-6 महीने~3-6 months | का ख़र्च बचाकर रखें~of expenses kept aside
+Y बड़ा फ़ैसला थकान या ग़ुस्से में न लें। बात और तारीख़ लिखें, दो दिन रुकें, फिर क़दम उठाएँ।~Do not take a big decision when tired or angry. Write down facts and dates, wait two days, then act.
+L मदद कहाँ मिलेगी~Where to get help | श्रम विभाग: वेतन और छुट्टी की शिकायत~Labour department: pay and leave complaints | EPFO, UMANG: PF की जानकारी~EPFO, UMANG: PF details | 14416: मन की बात, मुफ़्त~14416: to talk, free of cost
+L नई नौकरी कहाँ खोजें~Where to look for work | NCS पोर्टल (ncs.gov.in)~NCS portal (ncs.gov.in) | LinkedIn, Naukri: रोज़ 5 आवेदन~LinkedIn, Naukri: 5 applications daily | पुराने साथी और शिक्षक~Former colleagues and teachers
+C नियुक्ति पत्र~Offer letter | पद, वेतन, नोटिस~Post, pay, notice | बाद में यही सबूत है~It is your proof later
+C कंपनी~The company | MCA, LinkedIn | असली है या नहीं~Whether it is genuine
+C हाथ का वेतन~Take-home pay | PF, टैक्स घटाकर~After PF and tax | CTC से कम होता है~It is less than CTC
+C सीखने का मौक़ा~Learning | टीम से पूछें~Ask the team | दो साल बाद यही बढ़ाएगा~It lifts you two years later
+C घर से दूरी~Distance from home | किराया + सफ़र~Rent + travel | असली बचत~Your real saving
+Q बच्चा नौकरी छोड़ना चाहता है, क्या करें?~Our child wants to quit. What should we do? | पहले पूरी बात सुनें। दूसरी नौकरी हाथ में हो या तीन महीने की बचत हो, तभी छोड़ना ठीक है। ख़तरा या उत्पीड़न हो तो तुरंत।~Listen fully first. Quitting is fine with another offer or three months' savings; at once if there is danger or harassment.
+Q कम वेतन में शुरू करना ठीक है?~Is it fine to start on low pay? | पहले साल सीखने को मिले तो ठीक है। एक साल बाद हुनर और नतीजे दिखाकर वेतन की बात करें।~Yes, if the first year teaches you. After a year, show skills and results and discuss pay.
+Q प्राइवेट नौकरी सुरक्षित नहीं, तो?~Private jobs are not secure. Then? | सुरक्षा हुनर और बचत से आती है। छह महीने का ख़र्च रखें और हर साल एक नई चीज़ सीखें।~Security comes from skill and savings. Keep six months of expenses and learn one new thing each year.
+G biz | mudra unemp emi | 6 महीने~6 months | का घर ख़र्च अलग रखें~of home expenses kept apart
+Y लोन दिलाने के नाम पर पहले पैसे माँगने वाले से बचें। Udyam रजिस्ट्रेशन मुफ़्त है और सरकारी साइट पर ही होता है।~Avoid anyone who asks for money first to arrange a loan. Udyam registration is free and only on the government site.
+L राजस्थान में~In Rajasthan | ज़िला उद्योग केंद्र (DIC): योजना और सब्सिडी~District Industries Centre (DIC): schemes and subsidy | iStart: नए विचार को सहायता~iStart: support for new ideas | ई-मित्र: ज़्यादातर रजिस्ट्रेशन~e-Mitra: most registrations
+L केंद्र की योजनाएँ~Central schemes | मुद्रा: बिना गारंटी लोन~Mudra: loan without collateral | PMEGP: नई इकाई पर सब्सिडी~PMEGP: subsidy on a new unit | JanSamarth: एक जगह आवेदन~JanSamarth: apply in one place
+C माँग~Demand | 20 ग्राहकों से पूछें~Ask 20 customers | सामान बिकेगा या नहीं~Whether it will sell
+C जगह~Location | 3 दिन बैठकर गिनें~Sit and count for 3 days | कितने लोग गुज़रते हैं~How many people pass by
+C लाइसेंस~Licences | Udyam, FSSAI, GST | बाद में जुर्माना न लगे~To avoid fines later
+C असली मुनाफ़ा~Real profit | बिक्री में से सब ख़र्च घटाएँ~Sales minus all costs | अपना वेतन भी जोड़ें~Include your own salary
+C चल रही दुकान~A running shop | एक महीना काम करें~Work there a month | ग़लतियाँ पहले दिखती हैं~You see mistakes early
+Q पढ़-लिखकर धंधा क्यों करे?~Why do business after studying? | पढ़ाई से हिसाब, ऑनलाइन बिक्री और ग्राहक की समझ बेहतर होती है। छोटा शुरू करें, छह महीने का नतीजा देखकर बढ़ाएँ।~Education helps with accounts, online selling and understanding customers. Start small and grow after six months of results.
+Q घाटा हो गया तो?~What if we lose money? | उतना ही लगाएँ जितना खोकर भी घर चले। हर महीने हिसाब देखें और तीन महीने लगातार घाटे पर तरीक़ा बदलें।~Invest only what you can afford to lose. Check accounts monthly and change course after three straight months of loss.
+Q नौकरी के साथ शुरू हो सकता है?~Can it start alongside a job? | हाँ, यही सबसे सुरक्षित है। शाम या रविवार को आज़माएँ; कमाई वेतन के आधे तक पहुँचे तब पूरा समय सोचें।~Yes, that is safest. Try evenings or Sundays; think full time when income reaches half your salary.
+G farm | crop mudra emi | KVK | हर ज़िले में सलाह~advice in every district
+Y नई फ़सल या पशु एक साथ बड़े पैमाने पर न लें। पहले छोटे हिस्से में एक मौसम आज़माएँ और बाज़ार पक्का करें।~Do not take up a new crop or animal on a large scale at once. Try a small part for one season and fix the market first.
+L राजस्थान में~In Rajasthan | कृषि विज्ञान केंद्र और कृषि पर्यवेक्षक~Krishi Vigyan Kendra and agriculture supervisor | राज किसान साथी: योजनाओं का आवेदन~Raj Kisan Saathi: apply for schemes | सरसों, बाजरा, सब्ज़ी: दिल्ली बाज़ार पास~Mustard, bajra, vegetables: Delhi market is near
+L केंद्र की योजनाएँ~Central schemes | PM-KISAN: ₹6,000 साल के~PM-KISAN: ₹6,000 a year | KCC: कम ब्याज पर लोन, पशुपालन में भी~KCC: low-interest loan, for animals too | 1800-180-1551: किसान कॉल सेंटर~1800-180-1551: Kisan Call Centre
+C मिट्टी और पानी~Soil and water | KVK की जाँच~KVK test | सही फ़सल, कम खाद~Right crop, less fertiliser
+C ख़रीदार~Buyer | मंडी, डेयरी, होटल~Mandi, dairy, hotels | माल जल्दी ख़राब होता है~Produce spoils fast
+C बीमा~Insurance | बैंक, CSC~Bank, CSC | मौसम का जोखिम~Weather risk
+C लागत का हिसाब~Cost record | एक कॉपी~One notebook | मुनाफ़ा सच में दिखे~To see true profit
+C ट्रेनिंग~Training | KVK: मुफ़्त या सस्ती~KVK: free or cheap | पहली ग़लती महँगी~The first mistake is costly
+Q पढ़ा-लिखा बच्चा खेती करे?~Should an educated child farm? | हाँ, अगर नई तकनीक, सीधी बिक्री और हिसाब के साथ करे। खेती के साथ पशुपालन या प्रोसेसिंग जोड़ने से जोखिम घटता है।~Yes, with new methods, direct sales and accounts. Adding animals or processing lowers the risk.
+Q पहले कितना पैसा लगाएँ?~How much should we invest first? | छोटी इकाई से शुरू करें और एक चक्र का पूरा हिसाब लिखें। उसी मुनाफ़े से बढ़ाएँ, बड़े क़र्ज़ से नहीं।~Start with a small unit and record one full cycle. Grow from that profit, not from a big loan.
+Q सब्सिडी कैसे मिलेगी?~How do we get a subsidy? | ज़मीन, आधार और बैंक के काग़ज़ में नाम एक जैसा करें, फिर राज किसान साथी या कृषि विभाग में आवेदन करें।~Match the name on land, Aadhaar and bank papers, then apply on Raj Kisan Saathi or at the agriculture office.
+G mind | day habit | 1 इंसान~1 person | जिससे खुलकर बात हो~you can talk to openly
+Y दो हफ़्ते से ज़्यादा उदासी, नींद न आना या जीने का मन न होना, इनमें अकेले न रहें। अभी 14416 या 112 पर बात करें।~If you feel low for over two weeks, cannot sleep or do not feel like living, do not stay alone with it. Call 14416 or 112 now.
+L मुफ़्त मदद~Free help | 14416: Tele-MANAS, हिंदी में भी~14416: Tele-MANAS, in Hindi too | 1098: 18 साल से कम उम्र के लिए~1098: for those under 18 | 181: महिला हेल्पलाइन~181: women's helpline
+L अपने आस-पास~Around you | ज़िला अस्पताल का मन कक्ष~The mental health room at the district hospital | स्कूल-कॉलेज के शिक्षक~School or college teachers | Pathora में काउंसलर से बात~Talk to a counsellor on Pathora
+C नींद~Sleep | 7-8 घंटे~7-8 hours | मन और याददाश्त दोनों~For mood and memory
+C फ़ोन का समय~Screen time | सेटिंग में देखें~Check in settings | सबसे पहले यहीं से घटाएँ~Cut down here first
+C एक भरोसेमंद इंसान~One trusted person | घर, दोस्त, शिक्षक~Home, friend, teacher | बोझ आधा होता है~It halves the load
+C रोज़ का छोटा काम~One small daily task | डायरी~A diary | भरोसा लौटता है~Confidence returns
+C हँसी-खेल~Play | 30 मिनट बाहर~30 minutes outside | तनाव घटता है~Lowers stress
+Q बच्चा चुप रहने लगा है, क्या करें?~Our child has gone quiet. What should we do? | डाँटें नहीं, साथ बैठें और पूछें, "क्या चल रहा है?" जवाब न मिले तो भी पास रहें। दो हफ़्ते में न बदले तो 14416 पर बात करें।~Do not scold; sit together and ask, "What is going on?" Stay close even without an answer. If it lasts two weeks, call 14416.
+Q काउंसलर के पास जाना बीमारी है?~Does seeing a counsellor mean illness? | नहीं। जैसे बुख़ार में डॉक्टर, वैसे ही उलझन में काउंसलर। जल्दी बात करने से जल्दी हल मिलता है।~No. A doctor for fever, a counsellor for confusion. Talking early brings a solution early.
+Q पढ़ाई का दबाव कितना ठीक है?~How much pressure is right? | लक्ष्य साथ बनाएँ, तुलना न करें। अंक से पहले मेहनत की तारीफ़ करें, इससे बच्चा सच बताता है।~Set goals together and do not compare. Praise effort before marks; then the child tells you the truth.
+G prep | hours day habit | 1 मॉक~1 mock | हर हफ़्ते~every week
+Y एक साथ सब कुछ बदलने की कोशिश न करें। इस हफ़्ते सिर्फ़ एक आदत चुनें और 21 दिन निभाएँ।~Do not try to change everything at once. Pick one habit this week and keep it for 21 days.
+L मुफ़्त पढ़ाई~Free study material | NCERT की किताबें: Pathora ऐप में~NCERT books: in the Pathora app | DIKSHA, SWAYAM: वीडियो और कोर्स~DIKSHA, SWAYAM: videos and courses | पुराने पेपर: बोर्ड और आयोग की साइट~Past papers: board and commission sites
+L पास की मदद~Help nearby | सरकारी पुस्तकालय, सुबह का समय~Public library, morning hours | दो दोस्तों का पढ़ाई समूह~A study group of two friends | स्कूल के शिक्षक से हफ़्ते में एक सवाल घंटा~A weekly doubt hour with a teacher
+C समय~Time | 7 दिन लिखें~Note it for 7 days | कहाँ जा रहा है~Where it goes
+C किताबें~Books | एक विषय, एक किताब~One subject, one book | दोहराना आसान~Easy to revise
+C दोहराई~Revision | 1-3-7-21 दिन~Days 1-3-7-21 | भूलना रुकता है~Stops forgetting
+C ग़लतियाँ~Mistakes | एक अलग कॉपी~A separate notebook | वही सवाल दोबारा न छूटे~So you do not repeat them
+C नींद~Sleep | 7-8 घंटे~7-8 hours | याद पक्की होती है~Fixes memory
+Q बच्चा पढ़ता है पर अंक नहीं आते?~Our child studies but marks do not come. Why? | अक्सर कारण दोहराई और लिखने की कमी है। पढ़ने का आधा समय बिना देखे लिखने और सवाल करने में लगवाएँ।~Usually too little revision and writing. Spend half the study time writing from memory and solving questions.
+Q दिन में कितने घंटे पढ़ना चाहिए?~How many hours a day are enough? | स्कूल के साथ 3-4 घंटे ध्यान से काफ़ी हैं। घंटे नहीं, पूरे हुए काम गिनें।~With school, 3-4 focused hours are enough. Count finished tasks, not hours.
+Q फ़ोन बिल्कुल बंद करा दें?~Should we ban the phone? | पूरी रोक से झगड़ा बढ़ता है। पढ़ाई और सोने के समय फ़ोन दूसरे कमरे में रखें, और यह नियम घर में सब मानें।~A full ban brings fights. Keep phones in another room during study and sleep, and let everyone at home follow it.
