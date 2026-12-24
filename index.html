@@ -461,6 +461,17 @@ body:has(#chatwrap) .inst{display:none}
 .bub .dots{display:inline-flex;gap:5px;padding:7px 2px}.bub .dots i{width:8px;height:8px;border-radius:50%;background:#7c5cf0;animation:dotb 1.1s infinite}.bub .dots i:nth-child(2){animation-delay:.16s}.bub .dots i:nth-child(3){animation-delay:.32s}@keyframes dotb{0%,60%,100%{transform:none;opacity:.45}30%{transform:translateY(-5px);opacity:1}}
 .pptr{content-visibility:auto;contain-intrinsic-size:auto 120px}
 .vring .btn.ok,.vbig.btn.ok,.chd .btn.ok[data-vcall]{background:#0f7a43;color:#fff;border-color:#0f7a43}
+.hc{flex:none;border:0;background:none;color:#0f7a43;font:inherit;font-size:10.5px;font-weight:700;line-height:1.1;padding:4px 5px;min-width:44px;min-height:44px;display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;cursor:pointer;white-space:nowrap;border-radius:12px}.hc:active{background:var(--soft)}.hc[data-smini]{color:var(--tx)}
+.sbtns button{display:inline-flex;align-items:center;justify-content:center;gap:4px}.sbtns:not(.st){grid-template-columns:1.35fr 1fr 1fr 1.1fr}
+.vring{position:fixed!important;inset:0!important;width:auto!important;max-width:none!important;margin:0!important;transform:none!important;border-radius:0!important;background:linear-gradient(#0c3b2b,#0a1f18)!important;color:#fff;padding:0!important;display:block!important}
+.vwho{position:absolute;left:0;right:0;top:calc(env(safe-area-inset-top) + 70px);display:flex;flex-direction:column;align-items:center;gap:8px;color:#fff;text-align:center;font-size:16px;z-index:2;text-shadow:0 1px 4px #0008}.vwho b{font-size:27px}.vav{width:112px;height:112px;border-radius:50%;background:#ffcf3f;color:#26241f;font-size:42px;font-weight:800;display:flex;align-items:center;justify-content:center;margin-bottom:8px;text-shadow:none}
+#vcall{background:linear-gradient(#0c3b2b,#0a1f18)}#vcall #vremote{background:none}#vcall.aud::before{display:none!important;content:none!important}#vcall.talk:not(.aud) .vwho{top:calc(env(safe-area-inset-top) + 12px)}#vcall.talk:not(.aud) .vav{display:none}#vcall.talk:not(.aud) .vwho b{font-size:18px}
+.vring .vbar{position:absolute;left:0;right:0;bottom:calc(env(safe-area-inset-bottom) + 60px);display:flex;justify-content:space-around}.vring .vbar>div{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:15px}.vring .vbtn{width:70px;height:70px}.vbtn.vend{background:#e5383b;transform:none}.vbtn.vend svg{transform:rotate(135deg)}.vbtn.vyes{background:#1fae5b;color:#fff;animation:vyes 1.2s infinite}@keyframes vyes{50%{box-shadow:0 0 0 14px #1fae5b33}}.vbtn.off{background:#fff;color:#111}
+/* नीचे की पट्टी: WhatsApp जैसी */
+.cin.wa{gap:6px;align-items:flex-end;border-top:0;background:transparent}.wb{flex:none;width:42px;height:46px;border:0;border-radius:50%;background:none;color:var(--tx);padding:0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}.wb:active{background:var(--soft)}.wb[data-plus]{transition:transform .15s}.wb[data-plus].on{transform:rotate(45deg)}
+.wpill{flex:1;min-width:0;display:flex;align-items:flex-end;background:var(--card,#fff);border:1px solid var(--ln);border-radius:24px}.cin.wa textarea{flex:1;min-width:0;width:100%;border:0;background:none;box-shadow:none;outline:0;min-height:44px;padding:11px 6px 11px 15px}.wpill:focus-within{border-color:#1fae5b}.wdoc{flex:none;width:40px;height:44px;border:0;background:none;color:var(--mut);padding:0;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.cin.wa .mic,.cin.wa .wsend{background:#1fa855;color:#fff;border:0}.cin.wa .mic.on{background:#e5484d}.cin.wa .wsend{display:none}.cin.wa.nosr .wsend,.cin.wa.txt .wsend{display:inline-flex}.cin.wa.txt .wq,.cin.wa.txt .wdoc,.cin.wa.txt .mic:not(.on){display:none}
+.sbtns.plus{display:grid;grid-template-columns:repeat(3,1fr);gap:14px 8px;padding:16px 12px 10px;border-top:1px solid var(--ln)}.sbtns.plus[hidden]{display:none}.sbtns.plus button{flex-direction:column;gap:7px;background:none;border:0;box-shadow:none;color:var(--tx);font-size:13px;font-weight:600}.sbtns.plus i{width:56px;height:56px;border-radius:18px;display:flex;align-items:center;justify-content:center;color:#fff}.plus .k1 i{background:#ffcf3f;color:#26241f}.plus .k2 i{background:#5b3fd6}.plus .k3 i{background:#1769d1}.plus .k4 i{background:#0f7a43}.plus .k5 i{background:#d6336c}.plus .k6 i{background:#0b7285}
 </style>
 </head>
 <body>
@@ -480,6 +491,6 @@ body:has(#chatwrap) .inst{display:none}
 <div class="ed" id="ed"><div class="panel" id="edp"></div></div>
 <div class="toast" id="toast"></div>
 <button class="btn y inst" id="inst" hidden>📲 Install app</button>
-<script type="module" src="app.js?v=57"></script>
+<script type="module" src="app.js?v=58"></script>
 </body>
 </html>

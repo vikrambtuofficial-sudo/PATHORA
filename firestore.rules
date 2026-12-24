@@ -123,6 +123,16 @@ service cloud.firestore {
       return o.get('open', false) == true && o.get('sessKind', '') == 'sess' && !sessDone(o, 120000);
     }
     function consPath(id) { return /databases/$(database)/documents/consultants/$(id); }
+    // Call (video / आवाज़) सिर्फ़ paid: booked सेशन या Live Video। Chat मुफ़्त रह सकती है
+    function callPaid(uid) {
+      let m = get(/databases/$(database)/documents/chats/$(uid)).data;
+      return chatOpen(uid) && (m.get('sessKind', '') == 'sess' || (m.get('live', false) == true && m.get('liveKind', '') == 'video'
+        && request.time.toMillis() < m.get('liveAt', 0) + m.get('paidMin', 0) * 60000 + 90000));
+    }
+    // समय ख़त्म होने पर भी call बंद करना लिख सकें
+    function callEnd() {
+      return resource != null && request.resource.data.diff(resource.data).affectedKeys().hasOnly(['end']);
+    }
     function chatOpen(uid) {
       let m = get(/databases/$(database)/documents/chats/$(uid)).data;
       return (m.get('open', false) == true
@@ -418,12 +428,12 @@ service cloud.firestore {
     match /calls/{uid} {
       allow delete: if isAdmin();
       allow read: if signedIn() && (request.auth.uid == uid || isAdmin() || isExpertOf(chatCons(uid)));
-      allow write: if signedIn() && (isAdmin() || ((request.auth.uid == uid || isExpertOf(chatCons(uid))) && chatOpen(uid)))
+      allow write: if signedIn() && (isAdmin() || ((request.auth.uid == uid || isExpertOf(chatCons(uid))) && (callPaid(uid) || callEnd())))
         && request.resource.data.keys().hasOnly(['offer', 'answer', 'from', 'at', 'end', 'by'])
         && request.resource.data.get('offer', '').size() <= 20000 && request.resource.data.get('answer', '').size() <= 20000;
       match /c/{cid} {
         allow read: if signedIn() && (request.auth.uid == uid || isAdmin() || isExpertOf(chatCons(uid)));
-        allow create: if signedIn() && (isAdmin() || ((request.auth.uid == uid || isExpertOf(chatCons(uid))) && chatOpen(uid)))
+        allow create: if signedIn() && (isAdmin() || ((request.auth.uid == uid || isExpertOf(chatCons(uid))) && callPaid(uid)))
           && request.resource.data.keys().hasOnly(['r', 'k', 'c']) && request.resource.data.c is string && request.resource.data.c.size() <= 2000;
         allow delete: if isAdmin();
       }
