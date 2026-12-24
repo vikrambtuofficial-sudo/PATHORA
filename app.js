@@ -220,7 +220,7 @@ function render(soft,force){
   if(r==='experts'||r==='call')drawCons();
   if(r==='')drawHomeCons();
   if(r==='')loadNews();
-  document.body.classList.toggle('onHome',r==='');
+  document.body.classList.toggle('onHome',r==='');document.body.classList.toggle('work',r==='team'||r==='xp');
   document.body.classList.toggle('sheet',r==='me'||r==='help');document.body.classList.toggle('sheetR',r==='help');
   if(r==='chat')startChat();
   if(r==='book')drawFile();
@@ -2427,6 +2427,7 @@ function drawTFile(){
    <dl class="fdl">${fileRows(f).map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
    <button class="btn s o" data-fdl>⬇ ${T('Download file','File download करें')}</button>
    <form id="slotf" class="slotf"><b>📅 ${f.slotAt?T('Change slot','Slot बदलें'):T('Give a slot','Slot दें')}</b>
+    <label class="f" for="sl-at">🕒 ${T('Session date & time','सेशन की तारीख़ और समय')}</label>
     <input class="in" id="sl-at" type="datetime-local" min="${now}" value="${esc(f.slotAt||'')}">
     <select class="in" id="sl-md">${Object.keys(FMODE).map(k=>`<option value="${k}" ${(f.slotMode||f.mode||'chat')===k?'selected':''}>${L(FMODE[k])}</option>`).join('')}</select>
     <input class="in" id="sl-note" maxlength="200" placeholder="${T('Note for student (optional)','छात्र के लिए नोट (ज़रूरी नहीं)')}" value="${esc(f.slotNote||'')}">
