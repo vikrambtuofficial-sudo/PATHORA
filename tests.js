@@ -73,8 +73,8 @@ export function full(t,a,f,L,A,old){
   let was=null;if(old&&old!==a&&old.length===a.length&&okAns(t,old)){const o=score(t,old);was=c?(o.rank[0]===x?T(`Last time also "${X}". The lean is steady.`,`पिछली बार भी "${X}" आया था। झुकाव टिका हुआ है।`):T(`Last time it was "${nm(o.rank[0])}". Talk about what changed.`,`पिछली बार "${nm(o.rank[0])}" आया था। क्या बदला, इस पर बात करें।`)):T(`Difficulty last time ${o.all}%, now ${s.all}%.`,`पिछली बार दिक़्क़त ${o.all}%, अब ${s.all}%।`)+' '+(s.all<o.all?T('You have improved.','सुधार हुआ है।'):s.all>o.all?T('It has grown, so talk to an expert.','बढ़ी है, इसलिए expert से बात करें।'):'')}
   return {sure,conf,why:safe&&!c?why.filter(([q])=>!s.alert.some(i=>L(t.q[i][0])===q)):why,areas,plan,home,was,safe};
 }
-// chat में भेजे message के अंत की पहचान: [test:id] या [result:id:जवाब]
-export const TAG=/\n?\[(test|result):([a-z0-9]{2,20})(?::([a-d0-3w-z]{4,20}))?\]\s*$/;
+// chat में भेजे message के अंत की पहचान: [test:id], [result:id:जवाब] या [full:id] (expert ने पूरी रिपोर्ट खोली)
+export const TAG=/\n?\[(test|result|full):([a-z0-9]{2,20})(?::([a-d0-3w-z]{4,20}))?\]\s*$/;
 // 12 अंक फ़ोन नंबर जैसे लगते और रोक दिए जाते, इसलिए message में 0-3 = w-z
 export const enc=a=>a.replace(/[0-3]/g,d=>'wxyz'[d]);
 export const parseTag=m=>{const r=String(m||'').match(TAG);return r&&(r[1]==='result')===!!r[3]?{k:r[1],id:r[2],a:(r[3]||'').replace(/[w-z]/g,c=>'wxyz'.indexOf(c)),t:String(m).slice(0,r.index)}:null};

@@ -4,7 +4,7 @@ import { getFirestore, doc as fdoc, collection as fcol, getDoc, getDocs, setDoc,
 import { firebaseConfig } from "./firebase-config.js";
 import { GCAT, GOLD, GUIDES_X, STORIES_X, BOOKCAT, BOOKS, FBOOKS, EXAMS } from "./content.js?v=6";
 import { PCAT, GUIDE_PPT, prepare, pptFind, pptSuggest } from "./ppt.js";
-import { TCAT, SCALE, HELP, LV, okAns, enc, cut, order, score, level, report, full, parseTag, packForm, readForm } from "./tests.js?v=2";
+import { TCAT, SCALE, HELP, LV, okAns, enc, cut, order, score, level, report, full, TAG, parseTag, packForm, readForm } from "./tests.js?v=3";
 
 const $=s=>document.querySelector(s), $$=s=>[...document.querySelectorAll(s)];
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -948,9 +948,16 @@ function drawReg(arr){
   const op=E.querySelector('details')?.open;
   E.innerHTML=`<details class="treg"${op?' open':''}><summary>📋 ${T('Test reports','टेस्ट रिपोर्ट')} (${r.length})</summary>${r.map(([m,g])=>{const t=tById(g.id);if(!t||!okAns(t,g.a))return '';const R=report(t,g.a,readForm(g.t),L);return `<div><button type="button" data-tt="go|${m.at}"><b>${R.alert.length?'🚨 ':''}${t.e} ${esc(L(t.t))}</b><span>${esc(R.gist[0])}</span><small>${fmtDT(m.at)}</small></button></div>`}).join('')}</details>`;
 }
+async function ttFull(id){
+  if(ttBusy)return;const side=route()==='xp'?'e':'t',cid=pptConv(),t=tById(id);if(!cid||!t||!ttOpenFor(cid,side))return;ttBusy=true;
+  try{await withTimeout(pushMsg(cid,side,`🔓 आपकी पूरी रिपोर्ट खुल गई: ${t.t[1]}\nYour full report is open: ${t.t[0]}\n[full:${id}]`));toast(T('Full report opened for the student ✓','छात्र के लिए पूरी रिपोर्ट खुल गई ✓'),3500)}
+  catch(e){toast(T('Not sent, try again','नहीं गया, फिर कोशिश करें'))}finally{ttBusy=false}
+}
 function ttBub(g,m,side){
-  if(g.k==='test'){const s=side==='s'&&m.by!=='s',v=s&&tkSaved()[g.id];return linkify(g.t)+(s?`<button class="btn y stinv" data-tt="${v&&!v.sent?'res':'inv'}|${g.id}">${v&&!v.sent?'📤 '+T('Send my result','मेरा नतीजा भेजें'):'📝 '+T('Start the test','टेस्ट शुरू करें')}</button>`:'')}
-  const t=tById(g.id);if(side==='s'||m.by!=='s'||!t||!okAns(t,g.a))return linkify(g.t);
+  if(g.k==='full')return linkify(g.t)+(side==='s'&&m.by!=='s'?`<button class="btn y stinv" data-tt="res|${g.id}">📋 ${T('See my full report','मेरी पूरी रिपोर्ट देखें')}</button>`:'');
+  if(g.k==='test'){const s=side==='s'&&m.by!=='s',v=s&&tkSaved()[g.id];return linkify(g.t)+(s?`<button class="btn y stinv" data-tt="${v?'res':'inv'}|${g.id}">${v&&!v.sent?'📤 '+T('Send my result','मेरा नतीजा भेजें'):v?'📋 '+T('See my report','मेरी रिपोर्ट देखें'):'📝 '+T('Start the test','टेस्ट शुरू करें')}</button>`:'')}
+  const t=tById(g.id);if(side==='s'&&m.by==='s')return linkify(g.t)+`<button class="btn y stinv" data-tt="res|${g.id}">📋 ${T('See my report','मेरी रिपोर्ट देखें')}</button>`;
+  if(side==='s'||m.by!=='s'||!t||!okAns(t,g.a))return linkify(g.t);
   return ttReport(t,g.a,readForm(g.t),m.at);
 }
 const li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`;
@@ -967,7 +974,8 @@ function ttReport(t,a,f,at){
    <div class="rsg"><h5>✅ ${T('Suggest this','आप यह suggest करें')}</h5>${li(R.sug.map(([x,y])=>`<b>${e(x)}</b>: ${e(y)}`))}</div>
    <h5>❓ ${T('Ask next','आगे यह पूछें')}</h5>${li(R.ask.map(e))}
    ${pl.length?`<h5>📤 ${T('Send these PPTs (tap)','ये PPT भेजें (दबाएँ)')}</h5><div class="chips">${pl.map(p=>`<button type="button" class="chip" data-ppt="send|${p.id}">📊 ${e(L(p.t))}</button>`).join('')}</div>`:''}
-   <details><summary>📄 ${T('Full report the student sees','छात्र को दिखने वाली पूरी रिपोर्ट')}</summary>${repFull(t,a,f,at)}</details>
+   ${fullGiven(route()==='xp'?xp.cmsgs:team.cmsgs,t.id)?`<p class="stok">✅ ${T('Full report opened for the student','छात्र के लिए पूरी रिपोर्ट खुल चुकी है')}</p>`:`<button type="button" class="btn y" style="width:100%;margin:10px 0 4px" data-tt="full|${t.id}">🔓 ${T('Open the full report for the student','छात्र के लिए पूरी रिपोर्ट खोलें')}</button><p class="m" style="margin:0 0 8px">${T('The student sees half now. Explain it first, then open the rest.','छात्र को अभी आधी दिखती है। पहले बात करके समझाएँ, फिर बाक़ी खोलें।')}</p>`}
+   <details><summary>📄 ${T('Full report','पूरी रिपोर्ट')}</summary>${repFull(t,a,f,at)}</details>
    <details data-rq="${at}"${rqOpen.has(String(at))?' open':''}><summary>${T('All questions and answers','सारे सवाल और जवाब')} (${t.q.length})</summary><ol>${t.q.map((q,i)=>`<li>${e(L(q[0]))}<br><b>→ ${e(L(t.k==='c'?q[1][a.charCodeAt(i)-97]:SCALE[+a[i]]))}</b></li>`).join('')}</ol></details>
    <small>${T('A guide for the talk, not a diagnosis or a final decision.','यह बातचीत के लिए मदद है, बीमारी की जाँच या अंतिम फ़ैसला नहीं।')}</small></div>`;
 }
@@ -988,6 +996,18 @@ function repFull(t,a,f,at,old){
    <div class="rsg"><h5>👨‍👩‍👧 ${T('For parents','माता-पिता के लिए')}</h5><p>${e(F.home)}</p></div>
    <p class="m rnt">${T('Amounts are rough estimates and vary by city, college and skill. Check the official notice before applying.','रक़म मोटा अनुमान है; शहर, कॉलेज और हुनर से बदलती है। फ़ॉर्म भरने से पहले आधिकारिक सूचना देखें।')}</p>`;
 }
+/* नया नतीजा (h:1): छात्र को पहले आधी रिपोर्ट; बाक़ी expert chat से खोलता है। ख़तरे या गंभीर तनाव में कुछ नहीं छिपता */
+const fullGiven=(arr,id)=>(arr||[]).some(m=>{if(m.by!=='t'&&m.by!=='e')return false;const g=parseTag(m.t);return !!g&&g.k==='full'&&g.id===id});
+const tkOpenFull=()=>{const o=tkSaved();Object.keys(o).forEach(id=>{if(o[id].h&&!o[id].full&&fullGiven(chat.msgs,id))tkSave(id,{...o[id],full:1})})};
+const halfOnly=(t,v,R)=>!!v.h&&!v.full&&!canPpt()&&!R.alert.length&&!(t.k==='r'&&(t.c==='life'||t.c==='rel')&&level(R.all)===2)&&!fullGiven(chat.msgs,t.id);
+const tkFromChat=id=>{for(const m of [...(chat.msgs||[])].reverse()){const g=m.by==='s'&&parseTag(m.t),t=g&&g.k==='result'&&g.id===id&&tById(id);if(t&&okAns(t,g.a)){tkSave(id,{a:g.a,f:readForm(g.t),at:m.at,sent:1,h:1});return true}}return false};
+function repHalf(t,a,f){
+  const F=full(t,a,f,L,TADV),e=esc,c=t.k==='c',x=F.areas[0];
+  const lock=[c&&F.areas[1]&&['🥈',T('Your second option','आपका दूसरा विकल्प')],x?.info.length&&['📊',c?T('Pay, exams and money in this path','इस रास्ते की कमाई, परीक्षा और ख़र्च'):T('What works for this problem','इस दिक़्क़त में क्या काम आता है')],['🗓️',T('Your 30-day plan','आपका 30 दिन का प्लान')],['👨‍👩‍👧',T('A page for your parents','माता-पिता के लिए पन्ना')]].filter(Boolean);
+  return `${F.sure?`<p class="rsure s${F.conf}">${e(F.sure)}</p>`:''}${F.why.length?`<h5>🔎 ${T('Why this result: your own answers','यह नतीजा क्यों: आपके अपने जवाब')}</h5><ul>${F.why.slice(0,3).map(([q,z])=>`<li>${e(q)} <b>→ ${e(z)}</b></li>`).join('')}</ul>`:''}
+   ${x?`<div class="rar"><h5>${c?'🥇 '+T('First option','पहला विकल्प'):LV[x.lv][2]+' '+T('Work on this','इस पर काम करें')}: ${e(x.name)} <small>${x.pct}%</small></h5><p>${e(x.tip)}</p></div>`:''}
+   <div class="rlock"><b>🔒 ${T('The other half is with your expert','बाक़ी आधी रिपोर्ट आपके expert के पास है')}</b><ul>${lock.map(([i,z])=>`<li>${i} ${e(z)}</li>`).join('')}</ul><p>${T('Talk to the expert in chat. They will explain it and open the full report for you here.','Expert से chat में बात करें। वे समझाकर पूरी रिपोर्ट यहीं आपके लिए खोल देंगे।')}</p></div>`;
+}
 const tkLang=()=>`<div class="tkl"><button type="button" class="chip ${LANG==='hi'?'on':''}" data-lang="hi">हिंदी</button><button type="button" class="chip ${LANG==='en'?'on':''}" data-lang="en">English</button></div>`;
 function drawTake(){
   const B=$('#tkbox');if(!B||!TS)return;if(!ready)return;
@@ -1007,14 +1027,14 @@ function drawTake(){
     B.innerHTML=tkLang()+`<h2 class="stq">${T('A little about you','थोड़ा अपने बारे में')}</h2><p class="m">${T('Optional, but your expert can help better.','ज़रूरी नहीं, पर इससे expert बेहतर मदद कर पाएँगे।')}</p><div class="form">${F('c',T('Class or work now','अभी कक्षा या काम'),T('For example: 12th PCM, BA 2nd year, shop job','जैसे: 12वीं PCM, BA 2nd year, दुकान में नौकरी'),60)}${F('m',T('Last marks or result','पिछले अंक या नतीजा'),T('For example: 72%','जैसे: 72%'),40)}${F('p',T('City and state','शहर और राज्य'),'',50)}${F('g',T('Your goal','आपका लक्ष्य'),'',80)}
      <div style="grid-column:1/-1"><label class="f" for="tk-w">${T('Your problem in your own words','अपनी समस्या अपने शब्दों में')}</label><textarea class="in" id="tk-w" maxlength="300">${esc(tk.f.w||'')}</textarea></div></div><button type="button" class="btn y" style="width:100%;margin-top:14px" data-tt="done">✅ ${T('See result','नतीजा देखें')}${tk.inv?' · '+T('send to expert','expert को भेजें'):''}</button>`;return}
   if(tk.step==='res'&&sv&&okAns(t,sv.a)){
-    const R=report(t,sv.a,sv.f||{},L),vf=sv.f||{},vb=[[T('Class / work','कक्षा / काम'),vf.c],[T('Marks','अंक'),vf.m],[T('Place','जगह'),vf.p],[T('Goal','लक्ष्य'),vf.g],[T('Date','तारीख़'),fmtD(sv.at)]].filter(x=>x[1]);
+    const R=report(t,sv.a,sv.f||{},L),half=halfOnly(t,sv,R),vf=sv.f||{},vb=[[T('Class / work','कक्षा / काम'),vf.c],[T('Marks','अंक'),vf.m],[T('Place','जगह'),vf.p],[T('Goal','लक्ष्य'),vf.g],[T('Date','तारीख़'),fmtD(sv.at)]].filter(x=>x[1]);
     B.innerHTML=`<div class="noprint">${tkLang()}</div>${R.alert.length?`<div class="ral">🤝 <b>${T('You are not alone.','आप अकेले नहीं हैं।')}</b> ${esc(L(HELP))}</div>`:''}<div class="stres" style="--c:${t.k==='c'?'#4338ca':['#15803d','#b45309','#b91c1c'][level(R.all)]}"><small>${esc(L(t.t))}</small><h2>${esc(t.k==='c'?L(t.a[R.rank[0]][0]):L(LV[level(R.all)]))}</h2></div>
-     <p class="stread">${esc(R.gist[0])}</p>${ttBars(t,R)}<div class="panel rpt rpfull"><div class="rph"><b>${T('Pathora personal report','Pathora व्यक्तिगत रिपोर्ट')}</b><span>${vb.map(([k,v])=>`${k}: <b>${esc(v)}</b>`).join(' · ')}</span></div>${repFull(t,sv.a,vf,sv.at,sv.old)}<details><summary>${T('All my answers','मेरे सारे जवाब')} (${R.t.q.length})</summary><ol>${R.t.q.map((q,i)=>`<li>${esc(L(q[0]))}<br><b>→ ${esc(L(t.k==='c'?q[1][sv.a.charCodeAt(i)-97]:SCALE[+sv.a[i]]))}</b></li>`).join('')}</ol></details></div>
-     <button type="button" class="btn s o noprint" style="width:100%;margin:6px 0" data-print>🖨️ ${T('Save report as PDF / print','रिपोर्ट PDF में सेव / प्रिंट करें')}</button><div class="noprint">
-     ${sv.sent?`<p class="stok">✅ ${T('Sent to your expert in chat','चैट में आपके expert को भेज दिया')}</p><a class="btn y" style="width:100%" href="#chat">💬 ${T('Back to chat','चैट पर वापस')}</a>`:stCanSend()?`<button type="button" class="btn y" style="width:100%;margin:6px 0" data-tt="sendres">📤 ${T('Send result to my expert','नतीजा मेरे expert को भेजें')}</button>`:`<p class="note">${T('Your result is saved on this phone. Start a chat with an expert and send it from here.','नतीजा इस phone में सेव है। Expert से chat शुरू करें और यहीं से भेजें।')}</p><a class="btn y" style="width:100%" href="#experts">💬 ${T('Talk to an expert','Expert से बात करें')}</a>`}
+     <p class="stread">${esc(R.gist[0])}</p>${ttBars(t,R)}<div class="panel rpt rpfull"><div class="rph"><b>${half?T('Pathora report: first half','Pathora रिपोर्ट: पहला आधा हिस्सा'):T('Pathora personal report','Pathora व्यक्तिगत रिपोर्ट')}</b><span>${vb.map(([k,v])=>`${k}: <b>${esc(v)}</b>`).join(' · ')}</span></div>${half?repHalf(t,sv.a,vf):repFull(t,sv.a,vf,sv.at,sv.old)}<details><summary>${T('All my answers','मेरे सारे जवाब')} (${R.t.q.length})</summary><ol>${R.t.q.map((q,i)=>`<li>${esc(L(q[0]))}<br><b>→ ${esc(L(t.k==='c'?q[1][sv.a.charCodeAt(i)-97]:SCALE[+sv.a[i]]))}</b></li>`).join('')}</ol></details></div>
+     ${half?'':`<button type="button" class="btn s o noprint" style="width:100%;margin:6px 0" data-print>🖨️ ${T('Save report as PDF / print','रिपोर्ट PDF में सेव / प्रिंट करें')}</button>`}<div class="noprint">
+     ${sv.sent?`<p class="stok">✅ ${T('Sent to your expert in chat','चैट में आपके expert को भेज दिया')}</p><a class="btn y" style="width:100%" href="#chat">💬 ${half?T('Ask for the full report in chat','पूरी रिपोर्ट के लिए chat करें'):T('Back to chat','चैट पर वापस')}</a>`:stCanSend()?`<button type="button" class="btn y" style="width:100%;margin:6px 0" data-tt="sendres">📤 ${T('Send result to my expert','नतीजा मेरे expert को भेजें')}</button>`:`<p class="note">${T('Your result is saved on this phone. Start a chat with an expert and send it from here.','नतीजा इस phone में सेव है। Expert से chat शुरू करें और यहीं से भेजें।')}</p><a class="btn y" style="width:100%" href="#experts">💬 ${T('Talk to an expert','Expert से बात करें')}</a>`}
      <div class="acts2" style="margin-top:10px"><button type="button" class="btn s o" data-tt="start">🔁 ${T('Take again','दोबारा दें')}</button></div></div>
      <p class="note">${T('This is guidance, not a diagnosis or a final decision.','यह मार्गदर्शन है, बीमारी की जाँच या अंतिम फ़ैसला नहीं।')}</p>`;return}
-  B.innerHTML=tkLang()+`<h2>${t.e} ${esc(L(t.t))}</h2><ul class="gul"><li>${N} ${T('questions, result at once','सवाल, तुरंत नतीजा')}</li><li>${T('There is no right or wrong answer. Choose what is true for you.','कोई जवाब सही या गलत नहीं। जो आपके लिए सच है, वही चुनें।')}</li><li>${tk.inv?T('Your expert will see your answers and result.','आपके जवाब और नतीजा आपके expert देखेंगे।'):T('Nobody sees the result until you send it.','जब तक आप न भेजें, नतीजा कोई नहीं देखता।')}</li></ul>
+  B.innerHTML=tkLang()+`<h2>${t.e} ${esc(L(t.t))}</h2><ul class="gul"><li>${N} ${T('questions, result at once','सवाल, तुरंत नतीजा')}</li>${canPpt()?'':`<li>${T('Half of the report opens at once. Your expert explains and opens the other half in chat.','आधी रिपोर्ट तुरंत खुलेगी। बाक़ी आधी expert chat में समझाकर खोलेंगे।')}</li>`}<li>${T('There is no right or wrong answer. Choose what is true for you.','कोई जवाब सही या गलत नहीं। जो आपके लिए सच है, वही चुनें।')}</li><li>${tk.inv?T('Your expert will see your answers and result.','आपके जवाब और नतीजा आपके expert देखेंगे।'):T('Nobody sees the result until you send it.','जब तक आप न भेजें, नतीजा कोई नहीं देखता।')}</li></ul>
    <button type="button" class="btn y" style="width:100%;font-size:18px" data-tt="start">▶️ ${T('Start the test','टेस्ट शुरू करें')}</button>${sv?`<button type="button" class="btn s o" style="width:100%;margin-top:10px" data-tt="last">📊 ${T('See my last result','मेरा पिछला नतीजा देखें')}</button>`:''}`;
 }
 const tkForm=()=>{['c','m','p','g','w'].forEach(k=>{const e=$('#tk-'+k);if(e)tk.f[k]=e.value.replace(/\s+/g,' ').trim()})};
@@ -1029,13 +1049,14 @@ function ttClick(v){
   const [a,x]=v.split('|'),t=tById(tk.id);
   if(a==='open')return ttOpen();if(a==='cat'){ttUi.c=x;return drawTests()}if(a==='send')return ttSend(x);
   if(a==='go'){const e=$('#rp'+x);if(e)e.scrollIntoView({block:'start',behavior:'smooth'});return}
-  if(a==='inv'||a==='res'){tkAllow(x);tk={id:x,u:uid,step:a==='res'?'res':'intro',i:0,a:'',f:{},inv:true};location.hash='t/'+x;return}
+  if(a==='full')return ttFull(x);
+  if(a==='inv'||a==='res'){if(x==='stream')return stClick('inv');if(a==='res'&&!tkSaved()[x]){tkFromChat(x);tkOpenFull()}tkAllow(x);tk={id:x,u:uid,step:a==='res'?'res':'intro',i:0,a:'',f:{},inv:true};location.hash='t/'+x;return}
   if(!t)return;
   if(a==='start')tk={...tk,step:'q',i:0,a:'',f:tkSaved()[tk.id]?.f||tk.f||{}};
   else if(a==='last')tk.step='res';
   else if(a==='back'){if(tk.i)tk.i--}
   else if(a==='o'){if(tk.wait)return;tk.a=tk.a.slice(0,tk.i)+x+tk.a.slice(tk.i+1);tk.wait=1;drawTake();const me=tk;setTimeout(()=>{me.wait=0;if(me!==tk)return;if(tk.i<t.q.length-1)tk.i++;else tk.step='f';drawTake();scrollTo(0,0)},180);return}
-  else if(a==='done'){tkForm();if(hasContact(packForm(tk.f)))return toast(noContactMsg());{const p=tkSaved()[tk.id];tkSave(tk.id,{a:tk.a,f:tk.f,at:Date.now(),sent:0,...(p?.a&&p.a!==tk.a?{old:p.a}:p?.old?{old:p.old}:{})})};tk.step='res';drawTake();scrollTo(0,0);if(tk.inv&&stCanSend())tkSend(tk.id);return}
+  else if(a==='done'){tkForm();if(hasContact(packForm(tk.f)))return toast(noContactMsg());{const p=tkSaved()[tk.id];tkSave(tk.id,{a:tk.a,f:tk.f,at:Date.now(),sent:0,h:1,...(p?.full||p&&!p.h?{full:1}:{}),...(p?.a&&p.a!==tk.a?{old:p.a}:p?.old?{old:p.old}:{})})};tk.step='res';drawTake();scrollTo(0,0);if(tk.inv&&stCanSend())tkSend(tk.id);return}
   else if(a==='sendres')return tkSend(tk.id);
   drawTake();scrollTo(0,0);
 }
@@ -1891,7 +1912,7 @@ async function startSess(kind){
 function startChat(){
   drawChatHead();drawFile();
   if(!db||!uid||!$('#msgs'))return;
-  if(!chat.unsub)chat.unsub=db.collection('chats/'+uid+'/msgs').last('at',300,q=>{chat.msgs=q.docs.map(d=>d.data());drawMsgs('s');drawDocs();drawRate();{const n=aiUsed()>=AI_SESS_MAX;if(n!==chat.aiDone){chat.aiDone=n;drawChatHead()}}drawGate();if(!document.hidden)markSeen()},()=>{chat.msgs=[];drawMsgs('s')});
+  if(!chat.unsub)chat.unsub=db.collection('chats/'+uid+'/msgs').last('at',300,q=>{chat.msgs=q.docs.map(d=>d.data());tkOpenFull();drawMsgs('s');drawDocs();drawRate();{const n=aiUsed()>=AI_SESS_MAX;if(n!==chat.aiDone){chat.aiDone=n;drawChatHead()}}drawGate();if(!document.hidden)markSeen()},()=>{chat.msgs=[];drawMsgs('s')});
   else drawMsgs('s');
   markSeen();
   if(chat.sel.want){const g=$('#cgate');g&&setTimeout(()=>g.scrollIntoView({behavior:'smooth',block:'start'}),300)}
@@ -2302,11 +2323,27 @@ Write plain text only: no markdown, no ** or # symbols; use simple lines or • 
 Never promise results, ranks or jobs. Do not invent facts, dates, fees or cut-offs; if unsure say so and say a Pathora expert will confirm.
 Never ask for phone numbers, addresses, passwords, OTPs or payment details. For prices, plans or payments, say they are on the Wallet page and the team will help.
 You are an AI, not a human; say so if asked. For health, legal or money matters give general information and suggest a doctor or professional for diagnosis, medicines or legal steps. In relationship matters stay respectful and non-judgmental, never encourage anything unsafe or illegal, and for anyone under 18 keep it age-appropriate and encourage involving parents or a trusted adult.
+If a test result (📊) is in the chat: say in one or two lines what it means for them, and that the Pathora expert will explain and open the other half of the report. Never say that they must pay for it.
 If the student mentions self-harm, abuse or danger, reply with care and share: Tele-MANAS 14416 (free, 24x7) and emergency 112, and tell them a team member will contact them.`;
 }
+/* AI बातचीत के हिसाब से एक सेशन में एक टेस्ट ख़ुद भेजता है: दूसरे जवाब से AI चुनता है, तीसरे से शब्दों के मिलान से भी */
+const aiSessMsgs=()=>(chat.msgs||[]).filter(m=>(m.at||0)>=(mine.chat?.sessAt||0));
+const RISK=/suicid|self.?harm|kill myself|hurt myself|marna chah|mar ja(?:u|na)|jaan de|आत्महत्या|ख़ुदकुशी|खुदकुशी|मरना चाह|मर जा|जान दे|जीना नहीं|abuse|मारपीट|छेड़/i;
+const aiTestList=()=>{
+  const S=aiSessMsgs(),n=aiUsed()+1;
+  if(!TS||n<2||n>=AI_SESS_MAX||S.some(m=>['test','result'].includes(parseTag(m.t)?.k))||S.some(m=>m.by==='s'&&RISK.test(m.t)))return [];
+  const sv=tkSaved(),sch=mine.chat?.cat==='school';return [...(stLast()?[]:[ST_T]),...TS].filter(t=>!sv[t.id]&&!(sch&&['marriage','breakup','love'].includes(t.id)));
+};
+const aiTestPrompt=l=>l.length?`\nPathora has short tests. When you clearly understand the student's main question and ONE test below fits it well, add one last line with only its tag, for example [test:${l[0].id}]. Do not describe the test yourself; the app shows it. If you are not sure yet, or the student is in danger or very upset, add no tag.\nTests: ${l.map(t=>t.id+' = '+t.t[0]).join('; ')}`:'';
+function aiPickTest(l,raw){
+  const id=(raw.match(/\[test:([a-z0-9]{2,20})\]/)||[])[1],hit=l.find(t=>t.id===id);if(hit||!l.length||aiUsed()+1<3)return hit;
+  const ask=aiSessMsgs().filter(m=>m.by==='s').map(m=>String(m.t)).slice(-4).reverse();
+  for(const q of ask){if(/stream|स्ट्रीम/i.test(q)&&l[0].id==='stream')return l[0];const g=pptSuggest(TS.map(t=>t.g),q).find(g=>l.some(t=>t.id===g.id));if(g)return tById(g.id)}
+}
+const aiTestMsg=t=>`\n\n📝 ${T('A short test for you','आपके लिए एक छोटा टेस्ट')}: ${L(t.t)}\n${T('Half of the report opens at once; the expert explains the rest.','आधी रिपोर्ट तुरंत मिलेगी, बाक़ी expert समझाएँगे।')}\n[test:${t.id}]`;
 function aiHistory(){
   const arr=(chat.msgs||[]).slice(-16),out=[];
-  for(const m of arr){const role=m.by==='s'?'user':'model',t=String(m.t||'');if(!t)continue;
+  for(const m of arr){const role=m.by==='s'?'user':'model',t=String(m.t||'').replace(TAG,'');if(!t)continue;
     if(out.length&&out[out.length-1].role===role)out[out.length-1].parts[0].text+='\n'+t;else out.push({role,parts:[{text:t}]})}
   while(out.length&&out[0].role!=='user')out.shift();
   return out;
@@ -2322,11 +2359,12 @@ async function maybeAI(){
   try{
     await new Promise(r=>setTimeout(r,700)); // नया संदेश chat.msgs में आ जाए
     const h=aiHistory();if(!h.length||h[h.length-1].role!=='user')return;
-    const res=await aiGen({systemInstruction:aiSystem(),generationConfig:{maxOutputTokens:700,temperature:0.6}},{contents:h});
-    let t=String(res.response.text()||'').replace(/\*\*|__/g,'').replace(/^#{1,6}\s*/gm,'').replace(/^\s*\*\s+/gm,'• ').trim();if(!t)throw new Error('empty');
+    await withTimeout(loadTests(),8000).catch(()=>{});const tl=aiTestList();
+    const res=await aiGen({systemInstruction:aiSystem()+aiTestPrompt(tl),generationConfig:{maxOutputTokens:700,temperature:0.6}},{contents:h});
+    let t=String(res.response.text()||'').replace(/\*\*|__/g,'').replace(/^#{1,6}\s*/gm,'').replace(/^\s*\*\s+/gm,'• ').trim();const pick=aiPickTest(tl,t);t=t.replace(/\[(?:test|result|full):[^\]]*\]/g,'').trim();if(!t&&!pick)throw new Error('empty');
     if(aiUsed()+1>=AI_SESS_MAX){const {list,matched}=matchCons(mine.intake||{});t=t.slice(0,520)+'\n\n'+doneMsg()+(matched&&list.length?'\n\n👩‍🏫 '+T('Experts suggested for you','आपके लिए सुझाए गए experts')+': '+list.slice(0,3).map(c=>c.name).join(', ')+'. '+T('Choose one in "Experts for you" above the chat.','Chat के ऊपर "आपके लिए Experts" में से चुनें।'):'')}
     aiCount(1);
-    await db.collection('chats/'+uid+'/msgs').add({t:aiClean(t).slice(0,1000),by:'ai',at:Date.now(),from:uid});
+    await db.collection('chats/'+uid+'/msgs').add({t:pick?aiClean(t).slice(0,720)+aiTestMsg(pick):aiClean(t).slice(0,1000),by:'ai',at:Date.now(),from:uid});
     aiBusy=false;drawMsgs('s');
     setTimeout(()=>{const n=aiUsed();if(n>=2&&(n%2===0||n>=AI_SESS_MAX))aiFile().catch(e=>console.warn('AI file',e))},900);
   }catch(e){console.warn('AI',e);toast(T('AI could not answer right now. The team will reply soon.','AI अभी जवाब नहीं दे सका। टीम जल्द जवाब देगी।')+' ['+aiWhy(e)+']',8000)}
