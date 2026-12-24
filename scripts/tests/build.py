@@ -2,7 +2,7 @@
 import json,re,sys
 ids={x['id'] for x in json.load(open('ppt/index.json'))};T=[];t=None;q=None;bad=[];BY={}
 sp=lambda s:[x.strip() for x in s.split('|')]
-for f in('scripts/tests/1-paths.txt','scripts/tests/2-checks.txt','scripts/tests/3-more.txt'):
+for f in('scripts/tests/1-paths.txt','scripts/tests/2-checks.txt','scripts/tests/3-more.txt','scripts/tests/4-new.txt'):
   for n,l in enumerate(open(f),1):
     l=l.strip()
     if not l:continue
@@ -21,9 +21,9 @@ for f in('scripts/tests/1-paths.txt','scripts/tests/2-checks.txt','scripts/tests
 for t in T:
   if t['k']=='c':assert len(t['a'])==4 and all(len(q[1])==4 for q in t['q']) and len(t['q'])==10,t['id']
   else:assert len(t['a'])==3 and len(t['q'])==12 and {q[1] for q in t['q']}=={0,1,2},t['id']
-assert len({t['id'] for t in T})==len(T)==53,len(T)
+assert len({t['id'] for t in T})==len(T)==57,len(T)
 print('ppt ids not found:',bad)
-open('tests-data.js','w').write('// 53 टेस्ट (scripts/tests/*.txt से, python3 scripts/tests/build.py)\nexport const TESTS=[\n'+',\n'.join(json.dumps(t,ensure_ascii=False,separators=(',',':')) for t in T)+'\n];\n')
+open('tests-data.js','w').write('// 57 टेस्ट (scripts/tests/*.txt से, python3 scripts/tests/build.py)\nexport const TESTS=[\n'+',\n'.join(json.dumps(t,ensure_ascii=False,separators=(',',':')) for t in T)+'\n];\n')
 # रिपोर्ट के लिए विषय की ठोस जानकारी (PDF वाली adv फ़ाइलों से): पद-वेतन / प्लान / आँकड़े, बड़ी ग़लती, पेरेंट्स का सवाल
 import glob
 use={x for t in T for a in t['a'] for x in a[2]};A={};c=None
