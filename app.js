@@ -95,12 +95,13 @@ let auth=null;
 function wrap(s){return {id:s.id,exists:s.exists(),data:()=>s.data()}}
 function makeDb(fs){return {
   doc:p=>{const r=fdoc(fs,p);return {get:async()=>wrap(await getDoc(r)),set:(v,m)=>m?setDoc(r,v,{merge:true}):setDoc(r,v),del:()=>deleteDoc(r),onSnapshot:(f,e)=>onSnapshot(r,s=>f(wrap(s)),e)}},
-  batch:async ops=>{const b=writeBatch(fs);ops.forEach(([p,v,how])=>how==='set'?b.set(fdoc(fs,p),v,{merge:true}):b.update(fdoc(fs,p),v));await b.commit()},
+  batch:async ops=>{const b=writeBatch(fs);ops.forEach(([p,v,how])=>how==='set'?b.set(fdoc(fs,p),v,{merge:true}):how==='new'?b.set(fdoc(fs,p),v):how==='del'?b.delete(fdoc(fs,p)):b.update(fdoc(fs,p),v));await b.commit()},
   inc:n=>increment(n),
   collection:p=>{const c=fcol(fs,p),W=f=>q=>f({docs:q.docs.map(wrap)});return {
     get:async()=>{const q=await getDocs(c);return {docs:q.docs.map(wrap)}},
     add:v=>addDoc(c,v),
     onSnapshot:(f,e)=>onSnapshot(c,W(f),e),
+    whereGet:async(field,val)=>{const q=await getDocs(query(c,where(field,'==',val)));return {docs:q.docs.map(wrap)}},
     last:(field,n,f,e)=>onSnapshot(query(c,orderBy(field),limitToLast(n)),W(f),e),
     whereSnap:(field,val,f,e)=>onSnapshot(query(c,where(field,'==',val)),W(f),e),
     getLast:async(field,n)=>{const q=await getDocs(query(c,orderBy(field),limitToLast(n)));return {docs:q.docs.map(wrap)}}}}
@@ -158,8 +159,10 @@ function subMine(){
     first=false;nav();
     if(c&&c.live&&(!old||!old.live)){toast(T('🔴 The team has joined! Live started','🔴 टीम जुड़ गई! Live शुरू'));notify(T('Pathora: Live started','Pathora: Live शुरू'),L(LIVEN[c.liveKind])||'');liveTick()}
     if(route()==='chat'&&(!old||['open','freeUsed','live','liveReq','paidMin','consId','sessKind','sessAt','sessGo'].some(k=>old[k]!==c?.[k])))drawChatHead();
+    if(route()==='chat'&&old?.eRep!==c?.eRep)drawRate();
     if(route()==='')drawSessions();
   },()=>{}));
+  subbed.push(db.doc('delreq/'+uid).onSnapshot(s=>{mine.del=s.exists?s.data():null;if(route()==='delete')render(true)},()=>{mine.del=null}));
 }
 /* सिर्फ़ ज़रूरी हिस्सा दोबारा बनाएँ, ताकि लिखते समय input न मिटे */
 function softRender(){
@@ -203,12 +206,13 @@ function nav(){
 let backHash='';
 function render(soft,force){
   const r=route();nav();
+  try{localStorage.setItem('pLast',location.hash)}catch(e){}
   if(r!=='me'&&r!=='help')backHash=location.hash;
   if(!soft)closeEd();
   if(r!=='chat')stopChat();
   if(r!=='team')stopTeamChat();
   if(r!=='xp')stopXp();
-  const v={enquiry:vEnquiry,my:vMy,team:vTeam,experts:vCons,call:vCons,expert:vExpert,chat:vChat,book:vBook,news:vNews,help:vHelp,guides:vGuides,guide:vGuide,n:vNewsItem,stories:vStories,story:vStory,books:vBooks,lg:vLive,ns:vNs,plans:vPlans,services:vServices,me:vMe,xp:vXp,join:vJoin,test:vTest}[r]||vHome;
+  const v={enquiry:vEnquiry,my:vMy,team:vTeam,experts:vCons,call:vCons,expert:vExpert,chat:vChat,book:vBook,news:vNews,help:vHelp,guides:vGuides,guide:vGuide,n:vNewsItem,stories:vStories,story:vStory,books:vBooks,lg:vLive,ns:vNs,plans:vPlans,services:vServices,me:vMe,xp:vXp,join:vJoin,test:vTest,delete:vDel}[r]||vHome;
   if(soft&&r==='team'&&!force)return;
   $('#app').innerHTML=(GATED.includes(r)&&configured&&!uid)?vGate(r):v();if(!soft)window.scrollTo(0,0);
   if(r==='team'&&teamOpen())teamBody();
@@ -348,6 +352,59 @@ const FAQ=[[['Is my chat private?','क्या मेरी Chat निजी 
  [['How do I book a session?','Session कैसे book करें?'],['Tap Book Session on Home, choose your day, time and chat / call / video. The team confirms your slot in chat.','Home पर Session Booking दबाएँ, दिन, समय और Chat / Call / Video चुनें। टीम chat में आपका slot पक्का करेगी।']],
  [['Who are the experts?','Experts कौन हैं?'],['Teachers, counsellors and mentors checked by the Pathora team before they join.','शिक्षक, counsellor और mentor, जिन्हें जोड़ने से पहले Pathora टीम जाँचती है।']],
  [['Payment issue or refund?','Payment में दिक्कत या refund?'],['Write to us in Support chat with the date and amount. The team will check and reply.','Support chat में तारीख़ और रक़म लिखकर बताएँ। टीम जाँचकर जवाब देगी।']]];
+/* Account delete: user request भेजता है, टीम सारा डेटा मिटाती है (Play Store की शर्त) */
+function vDel(){
+  const d=mine.del,bal=mine.wallet?.bal||0;
+  const head=`<div class="wrap pg" style="max-width:720px"><a class="back" href="#me">← ${T('Settings','Settings')}</a><h2>🗑️ ${T('Delete my account','मेरा Account Delete करें')}</h2>`;
+  if(!uid)return head+loginBox(T('Login with the account you want to delete.','जिस account को delete करना है, उसी से Login करें।'))+`<p class="note" style="margin-top:14px"><a href="delete-account.html">${T('Cannot login? See other ways','Login नहीं हो रहा? दूसरे तरीके देखें')}</a></p></div>`;
+  if(d?.status==='wiped')return head+`<div class="panel empty">✅ ${T('Your Pathora data has been deleted. Your login will be removed soon.','आपका Pathora डेटा मिटा दिया गया है। आपका login भी जल्द हटा दिया जाएगा।')}</div></div>`;
+  if(d)return head+`<div class="panel"><h3>⏳ ${T('Request received','Request मिल गई')}</h3><p>${T('Sent on','भेजी गई')}: <b>${fmtDT(d.at)}</b>. ${T('The team will delete your account and data within 30 days.','टीम 30 दिनों के अंदर आपका account और डेटा मिटा देगी।')}</p><button class="btn o" data-delcancel>${T('Keep my account (cancel request)','Account रहने दें (request रद्द करें)')}</button></div></div>`;
+  return head+`<div class="panel"><p><b>${T('What will be deleted','क्या मिटेगा')}</b><br>${T('Your login, enquiry, report, chats, student file, plan, wallet, ratings, feedback and expert application.','आपका login, enquiry, रिपोर्ट, chats, Student File, Plan, Wallet, ratings, feedback और expert application।')}</p>
+   <p><b>${T('What we keep','क्या रखा जाएगा')}</b><br>${T('Payment and booking records needed for accounts. Your name is removed from booking records.','हिसाब के लिए ज़रूरी payment और booking के records। Booking records से आपका नाम हटा दिया जाता है।')}</p>
+   ${bal>0?`<p class="note" style="border-left:4px solid var(--red)">⚠ ${T(`Your wallet has ${rupee(bal)}. The team will contact you about it before deleting.`,`आपके Wallet में ${rupee(bal)} है। Delete करने से पहले टीम इसके बारे में आपसे संपर्क करेगी।`)}</p>`:''}
+   <button class="btn y" data-delreq>${T('Request account deletion','Account delete की request भेजें')}</button></div></div>`;
+}
+async function sendDel(){
+  if(!uid||!confirm(T('Delete your Pathora account and data? This cannot be undone after the team deletes it.','अपना Pathora account और डेटा मिटाएँ? टीम के मिटाने के बाद यह वापस नहीं आएगा।')))return;
+  try{await withTimeout(db.doc('delreq/'+uid).set({at:Date.now(),email:String(me?.email||'').toLowerCase(),name:String(meName()),status:'new'}));toast(T('Request sent ✓','Request भेज दी ✓'))}
+  catch(e){toast(T('Could not send. Please email us instead.','भेजी नहीं जा सकी। कृपया हमें email करें।'))}
+}
+async function cancelDel(){
+  try{await withTimeout(db.doc('delreq/'+uid).del());toast(T('Cancelled. Your account stays ✓','रद्द हो गई। आपका account रहेगा ✓'))}catch(e){toast(T('Failed, try again','नहीं हो सका, फिर कोशिश करें'))}
+}
+/* टीम: account delete की requests */
+function drawDels(){
+  const B=$('#tbody');if(!B)return;B.innerHTML=`<p>${T('Loading…','लोड हो रहा है…')}</p>`;
+  db.collection('delreq').get().then(q=>{team.dels=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(a.at||0)-(b.at||0));
+    if(route()!=='team'||team.tab!=='del')return;
+    B.innerHTML=`<p class="note" style="margin-top:12px">${T('Finish each request within 30 days. If the wallet has money, talk to the person about a refund first.','हर request 30 दिनों के अंदर पूरी करें। Wallet में पैसा हो तो पहले refund की बात करें।')}</p>`+(team.dels.length?`<div class="list" style="margin-top:12px">${team.dels.map(d=>`<div class="panel"><b>${esc(d.name||'')}</b> · ${esc(d.email||'')}<br><span class="m">${fmtDT(d.at)} · ID ${esc(d.id)}</span>${d.status==='wiped'
+      ?`<p>✅ ${T('Data deleted. Last step: in Firebase Console → Authentication → Users, search this email, delete the user, then press Done.','डेटा मिट गया। आख़िरी काम: Firebase Console → Authentication → Users में यह email खोजें, user को delete करें, फिर "हो गया" दबाएँ।')}</p><a class="btn s o" target="_blank" rel="noopener" href="https://console.firebase.google.com/project/${esc(firebaseConfig.projectId)}/authentication/users">Firebase Console</a> <button class="btn s y" data-deldone="${esc(d.id)}">${T('Done','हो गया')}</button>`
+      :`<div style="margin-top:10px"><button class="btn s y" data-delwipe="${esc(d.id)}">🗑️ ${T('Delete all data','सारा डेटा मिटाएँ')}</button></div>`}</div>`).join('')}</div>`:`<div class="panel empty" style="margin-top:12px">${T('No delete requests.','Delete की कोई request नहीं।')}</div>`)})
+  .catch(()=>{B.innerHTML=`<div class="panel empty" style="margin-top:12px">${T('Could not load. Publish the new firestore.rules.','लोड नहीं हुआ। नए firestore.rules Publish करें।')}</div>`});
+}
+async function wipeUser(id){
+  const d=(team.dels||[]).find(x=>x.id===id);if(!d)return;
+  try{
+    const w=await withTimeout(db.doc('wallet/'+id).get()),bal=w.exists?+w.data().bal||0:0;
+    if(!confirm(T(`Permanently delete ALL data of ${d.name} (${d.email})? This cannot be undone.`,`${d.name} (${d.email}) का सारा डेटा हमेशा के लिए मिटाएँ? यह वापस नहीं आएगा।`)+(bal>0?'\n\n⚠ '+T(`Wallet has ${rupee(bal)}. Refund it first.`,`Wallet में ${rupee(bal)} है। पहले refund करें।`):'')))return;
+    toast(T('Deleting…','मिटा रहे हैं…'),20000);
+    const paths=async(c,q)=>(await q).docs.map(x=>c+'/'+x.id);
+    const [ms,cs,rv,ss,bk]=await Promise.all([paths('chats/'+id+'/msgs',db.collection('chats/'+id+'/msgs').get()),paths('calls/'+id+'/c',db.collection('calls/'+id+'/c').get()),
+      paths('reviews',db.collection('reviews').whereGet('uid',id)),paths('sess',db.collection('sess').whereGet('uid',id)),paths('book',db.collection('book').whereGet('uid',id))]);
+    const ops=[...ms,...cs,...rv,...ss,...['chats','calls','enquiries','reports','notes','wallet','subs','payreq','intake','apply','feedback'].map(c=>c+'/'+id)].map(p=>[p,null,'del']);
+    bk.forEach(p=>ops.push([p,{name:'Deleted user'},'set']));
+    ops.push(['delreq/'+id,{status:'wiped'},'set']); // सबसे आख़िर में, ताकि बीच में रुके तो request दिखती रहे
+    for(let i=0;i<ops.length;i+=400)await db.batch(ops.slice(i,i+400));
+    team.rows=null;team.pays=null;team.subs=null;sessSynced=false;syncSess();
+    toast(T('All data deleted ✓','सारा डेटा मिट गया ✓'));
+  }catch(e){console.warn('wipe',e);toast(T('Not finished. Press the button again.','पूरा नहीं हुआ। बटन फिर से दबाएँ।'),6000)}
+  drawDels();
+}
+async function delDone(id){
+  if(!confirm(T('Have you deleted this user in Firebase Console → Authentication?','क्या आपने Firebase Console → Authentication में इस user को delete कर दिया?')))return;
+  try{await withTimeout(db.doc('delreq/'+id).del());toast(T('Finished ✓','पूरा हुआ ✓'))}catch(e){toast(T('Failed, try again','नहीं हो सका, फिर कोशिश करें'))}
+  drawDels();
+}
 function vHelp(){
   const row=(h,i,t)=>`<a class="li" href="${h}"><i>${i}</i><span>${t}</span><b>›</b></a>`;
   return `<div class="sbar"><a class="sback" href="#" data-sback aria-label="${T('Back','वापस')}">‹</a><h1>${T('Help & support','मदद और Support')}</h1></div><div class="wrap pg sheetpg" style="max-width:720px">
@@ -869,7 +926,8 @@ function vMe(){
    ${isTeam?row('#team','🛠️',T('Team dashboard','टीम डैशबोर्ड')):''}
    ${myX?'':row('#join','🧑‍🏫',T('Join Pathora as an expert','Pathora से Expert के रूप में जुड़ें'))}
    ${row('privacy.html','🔒','Privacy Policy')}
-   ${me?btn('data-logout','🚪',T('Logout','Logout')):''}</div>
+   ${me?btn('data-logout','🚪',T('Logout','Logout')):''}
+   ${row('#delete','🗑️',T('Delete my account','मेरा Account Delete करें'))}</div>
   <p class="m" style="text-align:center;margin-top:24px"><b class="en">PATHORA</b> · CAREER • CLARITY • DIRECTION</p></div>`;
 }
 /* Profile card: नाम, फ़ोटो; wallet=true हो तो Wallet & Recharge भी (Help पेज) */
@@ -1055,6 +1113,7 @@ function vTeam(){
 let sessSynced=false;
 async function syncSess(){
   if(sessSynced||!cons)return;sessSynced=true;
+  db.collection('delreq').get().then(q=>{const n=q.docs.length;if(n)toast(T(`🗑️ ${n} account delete request(s) waiting`,`🗑️ Account delete की ${n} request बाकी`),6000)}).catch(()=>{});
   try{
     const N={};(await db.collection('sess').get()).docs.forEach(d=>{const k=d.data().consId;N[k]=(N[k]||0)+1});
     for(const c of cons)if((+c.sessN||0)!==(N[c.id]||0))await db.doc('consultants/'+c.id).set({sessN:N[c.id]||0},true);
@@ -1240,7 +1299,7 @@ const starTxt=id=>{const r=rStat(id);return r?`<span class="stars">★ ${r.avg.t
 function drawRate(){
   const E=$('#crate');if(!E)return;
   const c=mine.chat||{},cid=c.consId,cc=consById(cid);
-  if(!uid||!cid||!cc||!(chat.msgs||[]).some(m=>m.by==='e')){E.innerHTML='';return}
+  if(!uid||!cid||!cc||c.eRep!==cid){E.innerHTML='';return}
   if(!sessMine.has(uid+'_'+cid)){sessMine.add(uid+'_'+cid);db.batch([['sess/'+uid+'_'+cid,{consId:cid,uid,at:Date.now()},'set'],['consultants/'+cid,{sessN:db.inc(1)}]]).catch(()=>{})}
   if(E.querySelector('#ratef:focus-within'))return;
   const old=(reviews[cid]||[]).find(x=>x.uid===uid),st=chat.rs||old?.stars||0;
@@ -1354,7 +1413,7 @@ async function liveTick(){
   }catch(e){}finally{buying=false}
 }
 setInterval(liveTick,4000);
-const meName=()=>String(mine.enq?.name||me?.displayName||T('Student','छात्र')).slice(0,80);
+const meName=()=>{const n=String(mine.enq?.name||me?.displayName||T('Student','छात्र')).slice(0,80);return hasContact(n)?T('Student','छात्र'):n};
 const meEmail=()=>String(me?.email||'').slice(0,120);
 const bookedNow=()=>{const c=mine.chat;return !!(c&&c.open&&c.sessKind==='sess'&&!freeOver(c))};
 const consFields=()=>{const c=chat.sel.cons;return c&&!bookedNow()?{cons:String(c.name).slice(0,80),consId:String(c.id).slice(0,40)}:{}};
@@ -1728,7 +1787,7 @@ async function pushMsg(cid,side,t,file){
   const now=Date.now();t=String(t).slice(0,1000);
   const meta={last:t.slice(0,120),lastAt:now,lastBy:side};
   if(side==='s'){meta.seenS=now;meta.name=meName()}
-  else if(side==='e'){meta.seenE=now;const c=myCons();if(c&&(+c.busyUntil||0)<now+8*60000)db.doc('consultants/'+c.id).set({busyUntil:now+10*60000},true).catch(()=>{})}
+  else if(side==='e'){meta.seenE=now;const c=myCons();if(myX?.consId)meta.eRep=myX.consId;if(c&&(+c.busyUntil||0)<now+8*60000)db.doc('consultants/'+c.id).set({busyUntil:now+10*60000},true).catch(()=>{})}
   else{meta.seenT=now;const c=(team.inbox||[]).find(x=>x.id===cid),r=(team.rows||[]).find(x=>x.id===cid);if(!c?.name&&r)meta.name=String(r.e.name).slice(0,80)}
   const m={t,by:side,at:now,from:uid};if(file)m.file=file;
   await db.collection('chats/'+cid+'/msgs').add(m);
@@ -1881,6 +1940,8 @@ function aiHistory(){
   while(out.length&&out[0].role!=='user')out.shift();
   return out;
 }
+// AI के जवाब में भी लंबे फ़ोन नंबर / email / WhatsApp link नहीं (rules यही माँगते हैं)। 14416, 112 जैसे छोटे helpline नंबर बने रहते हैं
+const aiClean=t=>String(t).replace(/[0-9](?:[^0-9a-zA-Z]{0,3}[0-9]){9,}/g,'…').replace(/[a-z0-9._%+-]+@[a-z0-9-]+\.[a-z.]{2,}/gi,'…').replace(/(?:https?:\/\/)?(?:wa\.me|t\.me\/|(?:www\.)?instagram\.com)\S*/gi,'…').replace(/whatsapp|telegram/gi,'chat');
 async function maybeAI(){
   const c=mine.chat;
   if(!site.aiOn||aiBusy||!uid||!c||!isOpen(c)||c.live||aiQuiet(c)||!aiFor(c))return;
@@ -1894,7 +1955,7 @@ async function maybeAI(){
     let t=String(res.response.text()||'').replace(/\*\*|__/g,'').replace(/^#{1,6}\s*/gm,'').replace(/^\s*\*\s+/gm,'• ').trim();if(!t)throw new Error('empty');
     if(aiUsed()+1>=AI_SESS_MAX){const {list,matched}=matchCons(mine.intake||{});t=t.slice(0,520)+'\n\n'+doneMsg()+(matched&&list.length?'\n\n👩‍🏫 '+T('Experts suggested for you','आपके लिए सुझाए गए experts')+': '+list.slice(0,3).map(c=>c.name).join(', ')+'. '+T('Choose one in "Experts for you" above the chat.','Chat के ऊपर "आपके लिए Experts" में से चुनें।'):'')}
     aiCount(1);
-    await db.collection('chats/'+uid+'/msgs').add({t:t.slice(0,1000),by:'ai',at:Date.now(),from:uid});
+    await db.collection('chats/'+uid+'/msgs').add({t:aiClean(t).slice(0,1000),by:'ai',at:Date.now(),from:uid});
     aiBusy=false;drawMsgs('s');
     setTimeout(()=>{const n=aiUsed();if(n>=2&&(n%2===0||n>=AI_SESS_MAX))aiFile().catch(e=>console.warn('AI file',e))},900);
   }catch(e){console.warn('AI',e);toast(T('AI could not answer right now. The team will reply soon.','AI अभी जवाब नहीं दे सका। टीम जल्द जवाब देगी।')+' ['+aiWhy(e)+']',8000)}
@@ -2375,23 +2436,35 @@ async function submitPay(){
   try{await withTimeout(db.doc('payreq/'+uid).set(d));mine.pay=d;planSel=-1;chat.sel.kind='';chat.sel.amt=0;toast(T('Sent ✓ The team will check it','भेज दिया ✓ टीम जाँच करेगी'));render(true)}catch(e){err(T('Could not send, try again.','भेजा नहीं जा सका, फिर कोशिश करें।'))}
 }
 /* टीम: payments जाँचें */
+const utrKey=p=>String(p.utr||'').toUpperCase();
+const utrUsed=p=>!!(team.utrs||{})[utrKey(p)]||Object.values(team.subs||{}).some(s=>s.utr&&utrKey(s)===utrKey(p));
+function payWarn(p){
+  const w=[],k=p.kind||'plan';
+  if(utrUsed(p))w.push(T('This UTR was already used','यह UTR पहले इस्तेमाल हो चुका है'));
+  if((team.pays||[]).some(x=>x.id!==p.id&&x.status!=='rejected'&&utrKey(x)===utrKey(p)))w.push(T('Another student sent the same UTR','यही UTR किसी और छात्र ने भी भेजा है'));
+  let e=null;
+  if(k==='plan'){const P=plans().find(x=>x.n===p.plan);if(P)e=Math.round(+P.price||0);else w.push(T('This plan is not in your Settings','यह Plan आपकी Settings में नहीं है'))}
+  else if(k!=='topup'&&p.cat)e=price(p.cat,k);
+  if(e!=null&&e!==+p.amt)w.push(T('Price should be','दाम होना चाहिए')+' '+rupee(e));
+  return w;
+}
 async function drawSubs(force){
   const B=$('#tbody');if(!B)return;
   if(!team.pays||force){
     B.innerHTML=`<p>${T('Loading…','लोड हो रहा है…')}</p>`;
     team.rzp=[];db.collection('rzp').getLast('paidAt',30).then(q=>{team.rzp=q.docs.map(d=>({id:d.id,...d.data()})).reverse();if(route()==='team'&&team.tab==='subs'&&$('#rzpl'))$('#rzpl').innerHTML=rzpList()}).catch(()=>{});
     try{const [ps,ss]=await withTimeout(Promise.all([db.collection('payreq').get(),db.collection('subs').get()]));
-      team.pays=ps.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0));team.subs=Object.fromEntries(ss.docs.map(d=>[d.id,d.data()]))}
+      team.pays=ps.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>(b.at||0)-(a.at||0));team.subs=Object.fromEntries(ss.docs.map(d=>[d.id,d.data()]));
+      team.utrs={};await withTimeout(Promise.all(team.pays.map(p=>db.doc('utrs/'+utrKey(p)).get().then(u=>{if(u.exists)team.utrs[u.id]=u.data()})))).catch(()=>{})}
     catch(e){if($('#tbody'))$('#tbody').innerHTML=`<div class="panel empty">${T('Could not load.','लोड नहीं हो सका।')} <button class="btn s d" data-subsre>${T('Try again','फिर कोशिश करें')}</button></div>`;return}
   }
   if(route()!=='team'||team.tab!=='subs'||!$('#tbody'))return;
   const pend=team.pays.filter(p=>p.status!=='rejected');
   const act=Object.entries(team.subs||{}).filter(([,s])=>subActive(s)).sort((a,b)=>a[1].until-b[1].until);
-  const exp=p=>p.kind&&p.kind!=='plan'&&p.kind!=='topup'&&p.cat?price(p.cat,p.kind):null;
   $('#tbody').innerHTML=`<div class="acts2" style="margin:12px 0"><button class="btn s d" data-subsre>↻ ${T('Refresh','ताज़ा करें')}</button><button class="btn s o" data-tab="set">${T('Change prices / UPI','दाम / UPI बदलें')}</button></div>
   <h3>⏳ ${T('Payments to check','जाँच के लिए payments')} (${pend.length})</h3><p class="note">${T('Match the UTR and amount in your bank / UPI app, then press Activate. Top-ups go to the wallet; chat / video sessions open automatically (video also gets a link in chat).','अपने bank / UPI app में UTR और रक़म मिलाएँ, फिर Activate दबाएँ। Top-up Wallet में जुड़ता है; Chat / Video का सेशन अपने-आप खुलता है (Video के लिए link भी Chat में जाता है)।')}</p>
   <div class="list" style="margin:10px 0 24px">${pend.length?pend.map(p=>`<div class="row" style="cursor:default"><span class="id">${rupee(p.amt)}</span><span><b>${esc(p.name||T('Student','छात्र'))}</b> · ${L(KINDN[p.kind||'plan']).split(' ')[0]} ${esc(p.plan)}<br>
-   <span class="m">UTR: <b>${esc(p.utr)}</b> · ${fmtDT(p.at)}${p.topic?' · '+esc(topicN(p.topic)):''}</span>${exp(p)!=null&&exp(p)!==p.amt?`<br><b style="color:var(--red)">⚠ ${T('Price should be','दाम होना चाहिए')} ${rupee(exp(p))}</b>`:''}</span>
+   <span class="m">UTR: <b>${esc(p.utr)}</b> · ${fmtDT(p.at)}${p.topic?' · '+esc(topicN(p.topic)):''}</span>${payWarn(p).map(x=>`<br><b style="color:var(--red)">⚠ ${x}</b>`).join('')}</span>
    <span class="acts2"><button class="btn s y" data-pact="${esc(p.id)}">✅ Activate</button><button class="btn s o" data-prej="${esc(p.id)}" aria-label="Reject">❌</button></span></div>`).join(''):`<div class="panel empty">${T('No pending payments.','कोई pending payment नहीं।')}</div>`}</div>
   <h3>💳 ${T('Online payments (Razorpay), latest','Online payments (Razorpay), हाल के')}</h3><p class="note">${T('These activate automatically. Nothing to do here.','ये अपने-आप चालू हो जाते हैं, यहाँ कुछ नहीं करना।')}</p>
   <div class="list" id="rzpl" style="margin:10px 0 24px">${rzpList()}</div>
@@ -2405,29 +2478,40 @@ function rzpList(){
 }
 async function payAct(id){
   const p=(team.pays||[]).find(x=>x.id===id);if(!p)return;
-  const kind=p.kind||'plan',nm=p.name||T('Student','छात्र'),done=async m=>{await withTimeout(db.doc('payreq/'+id).del());team.pays=team.pays.filter(x=>x.id!==id);toast(m);drawSubs()};
+  const kind=p.kind||'plan',nm=p.name||T('Student','छात्र'),U=utrKey(p),now=Date.now();
+  const w=payWarn(p),warn=w.length?'\n\n⚠ '+w.join('\n⚠ '):'';
   try{
+    if(!team.utrs)team.utrs={};
+    const u=await withTimeout(db.doc('utrs/'+U).get());if(u.exists)team.utrs[U]=u.data();
+    if(utrUsed(p)){alert(T(`UTR ${p.utr} was already used for an earlier payment. It cannot be activated again. Reject it if it is a repeat.`,`UTR ${p.utr} पहले के एक payment में इस्तेमाल हो चुका है। इसे दोबारा Activate नहीं कर सकते। दोहराया हुआ हो तो Reject करें।`));return drawSubs()}
+    let ops,msg='',ok;
     if(kind==='topup'){
-      if(!confirm(T(`Add ${rupee(p.amt)} to ${nm}'s wallet?\nUTR ${p.utr}`,`${nm} के Wallet में ${rupee(p.amt)} जोड़ें?\nUTR ${p.utr}`)))return;
-      await withTimeout(db.doc('wallet/'+id).set({bal:db.inc(+p.amt||0),updated:Date.now()},true));
-      await pushMsg(id,'t',T(`💰 ${rupee(p.amt)} has been added to your wallet, thank you! You can start a live chat / video call now.`,`💰 ${rupee(p.amt)} आपके Wallet में जुड़ गए, धन्यवाद! अब आप Live Chat / Video Call शुरू कर सकते हैं।`));
-      return done(T('Added to wallet ✓','Wallet में जुड़ गया ✓'));
-    }
-    if(kind==='plan'){
+      if(!confirm(T(`Add ${rupee(p.amt)} to ${nm}'s wallet?\nUTR ${p.utr}`,`${nm} के Wallet में ${rupee(p.amt)} जोड़ें?\nUTR ${p.utr}`)+warn))return;
+      ops=[['wallet/'+id,{bal:db.inc(+p.amt||0),updated:now},'set']];
+      msg=T(`💰 ${rupee(p.amt)} has been added to your wallet, thank you! You can start a live chat / video call now.`,`💰 ${rupee(p.amt)} आपके Wallet में जुड़ गए, धन्यवाद! अब आप Live Chat / Video Call शुरू कर सकते हैं।`);
+      ok=T('Added to wallet ✓','Wallet में जुड़ गया ✓');
+    }else if(kind==='plan'){
       const P=plans().find(x=>x.n===p.plan),days=+(P?.days||p.days||30);
-      if(!confirm(T(`Activate "${p.plan}" (${days} days) for ${nm}?\nUTR ${p.utr} · ${rupee(p.amt)}`,`${nm} का "${p.plan}" (${days} दिन) चालू करें?\nUTR ${p.utr} · ${rupee(p.amt)}`)))return;
-      const cur=(team.subs||{})[id],from=subActive(cur)?cur.until:Date.now();
-      const s={plan:p.plan,amt:p.amt,utr:p.utr,name:p.name||'',until:from+days*86400000,updated:Date.now(),by:uid};
-      await withTimeout(db.doc('subs/'+id).set(s));team.subs[id]=s;
-      return done(T('Plan active ✓','Plan चालू ✓'));
+      if(!confirm(T(`Activate "${p.plan}" (${days} days) for ${nm}?\nUTR ${p.utr} · ${rupee(p.amt)}`,`${nm} का "${p.plan}" (${days} दिन) चालू करें?\nUTR ${p.utr} · ${rupee(p.amt)}`)+warn))return;
+      const cur=(team.subs||{})[id],from=subActive(cur)?cur.until:now;
+      const s={plan:p.plan,amt:p.amt,utr:p.utr,name:p.name||'',until:from+days*86400000,updated:now,by:uid};
+      ops=[['subs/'+id,s,'new']];ok=T('Plan active ✓','Plan चालू ✓');
+    }else{
+      if(!confirm(T(`Open ${L(KINDN[kind])} for ${nm}?\nUTR ${p.utr} · ${rupee(p.amt)}`,`${nm} का ${L(KINDN[kind])} चालू करें?\nUTR ${p.utr} · ${rupee(p.amt)}`)+warn))return;
+      ops=[['chats/'+id,{open:true,sessKind:'paid',sessAt:now,cat:p.cat||'',topic:p.topic||'',...(p.name?{name:p.name}:{})},'set']];
+      msg=T(`✅ Payment of ${rupee(p.amt)} received, thank you! Your ${kind==='video'?'video call':'chat'} session is open.`,`✅ ${rupee(p.amt)} का payment मिल गया, धन्यवाद! आपका ${kind==='video'?'Video Call':'Chat'} सेशन चालू है।`);
+      ok=T('Session open ✓ message sent to student','सेशन चालू ✓ छात्र को संदेश चला गया');
     }
-    if(!confirm(T(`Open ${L(KINDN[kind])} for ${nm}?\nUTR ${p.utr} · ${rupee(p.amt)}`,`${nm} का ${L(KINDN[kind])} चालू करें?\nUTR ${p.utr} · ${rupee(p.amt)}`)))return;
-    await withTimeout(db.doc('chats/'+id).set({open:true,sessKind:'paid',sessAt:Date.now(),cat:p.cat||'',topic:p.topic||'',...(p.name?{name:p.name}:{})},true));
-    let msg=T(`✅ Payment of ${rupee(p.amt)} received, thank you! Your ${kind==='video'?'video call':'chat'} session is open.`,`✅ ${rupee(p.amt)} का payment मिल गया, धन्यवाद! आपका ${kind==='video'?'Video Call':'Chat'} सेशन चालू है।`);
-    if(kind==='video'){const link=await sendVcLink(id);msg+=`\n📹 Video Call link: ${link}\n`+T('The team will tell you the time; join on this link then.','टीम आपको समय बताएगी, उसी समय इस link पर जुड़ें।')}
-    await pushMsg(id,'t',msg);
-    return done(T('Session open ✓ message sent to student','सेशन चालू ✓ छात्र को संदेश चला गया'));
-  }catch(e){toast(T('Failed, try again','नहीं हो सका, फिर कोशिश करें'))}
+    // पैसा, UTR का record और request हटाना एक साथ: या तो सब होगा या कुछ नहीं। UTR दोबारा नहीं बन सकता, इसलिए दो बार दबाने पर भी पैसा एक ही बार जुड़ता है
+    const used={uid:id,amt:+p.amt||0,kind,at:now};
+    await withTimeout(db.batch([...ops,['utrs/'+U,used,'new'],['payreq/'+id,null,'del']]));
+    team.utrs[U]=used;if(kind==='plan')(team.subs=team.subs||{})[id]=ops[0][1];
+    team.pays=team.pays.filter(x=>x.id!==id);toast(ok);drawSubs();
+    try{
+      if(kind==='video'){const link=await sendVcLink(id);msg+=`\n📹 Video Call link: ${link}\n`+T('The team will tell you the time; join on this link then.','टीम आपको समय बताएगी, उसी समय इस link पर जुड़ें।')}
+      if(msg)await pushMsg(id,'t',msg);
+    }catch(e){toast(T('Payment done, but the message to the student was not sent. Write to them in Chat.','Payment हो गया, पर छात्र को संदेश नहीं गया। Chat में ख़ुद लिख दें।'),7000)}
+  }catch(e){toast(T('Not confirmed. Press Refresh and check. Pressing Activate again is safe: the money is added only once.','पक्का नहीं हुआ। "ताज़ा करें" दबाकर देखें। दोबारा Activate दबाना सुरक्षित है: पैसा एक ही बार जुड़ेगा।'),8000)}
 }
 async function payRej(id){
   if(!confirm(T('Reject this payment? The student will see "not verified".','यह payment reject करें? छात्र को "verify नहीं हुआ" दिखेगा।')))return;
@@ -2479,7 +2563,7 @@ async function saveSettings(btn){
 }
 
 /* ---------- टीम डैशबोर्ड के tabs ---------- */
-const TT=[['enq',['📋 Enquiries','📋 Enquiry']],['chat',['💬 Chat','💬 Chat']],['cons',['👩‍🏫 Experts','👩‍🏫 Consultants']],['subs',['💳 Payments','💳 Payments']],['fb',['📣 Feedback','📣 Feedback']],['set',['⚙️ Settings','⚙️ सेटिंग्स']]];
+const TT=[['enq',['📋 Enquiries','📋 Enquiry']],['chat',['💬 Chat','💬 Chat']],['cons',['👩‍🏫 Experts','👩‍🏫 Consultants']],['subs',['💳 Payments','💳 Payments']],['fb',['📣 Feedback','📣 Feedback']],['del',['🗑️ Delete requests','🗑️ Delete requests']],['set',['⚙️ Settings','⚙️ सेटिंग्स']]];
 function teamBody(){
   const B=$('#tbody');if(!B||!teamOpen())return;
   $$('[data-tab]').forEach(b=>b.classList.toggle('on',b.dataset.tab===team.tab));
@@ -2495,6 +2579,7 @@ function teamBody(){
     else if(team.tab==='cons')drawConsAdmin();
     else if(team.tab==='subs')drawSubs();
     else if(team.tab==='fb')drawFb();
+    else if(team.tab==='del')drawDels();
     else drawSettings();
   }
 }
@@ -2507,7 +2592,7 @@ document.addEventListener('click',ev=>{
   if(t.closest('[data-logout]')){logout();return}
   {const st=t.closest('[data-st]');if(st){stClick(st.dataset.st);return}}
   if(t.closest('[data-sback]')){ev.preventDefault();location.hash=backHash||'';return}
-  const b=t.closest('button[data-lang],[data-spk],[data-nlg],[data-install],[data-oldchat],[data-delchat],[data-aigo],[data-vcall],[data-vend],[data-vmic],[data-vcam],[data-vjoin],[data-xgo],[data-xslot],[data-gcont],[data-book],[data-xfee],[data-tellus],[data-dept],[data-rs],[data-jf],[data-jedit],[data-ast],[data-aok],[data-sfile],[data-xconv],[data-xback],[data-xstart],[data-xend],[data-xlive],[data-assign],[data-hf],[data-callgo],[data-ccall],[data-uncons],[data-lreq],[data-lcancel],[data-lend],[data-tlend],[data-tlive],[data-topup],[data-gcat],[data-gtopic],[data-gkind],[data-gfree],[data-gplan],[data-pcat],[data-sclose],[data-sopen],[data-svc2],[data-unpref],[data-jitsi],[data-tchat],[data-tab],[data-conv],[data-convback],[data-cf],[data-cchat],[data-cedit],[data-cfield],[data-csave],[data-cdel],[data-cpdel],[data-gfil],[data-bcat],[data-bmed],[data-smore],[data-bopen],[data-plan],[data-copy],[data-rzp],[data-fpick],[data-clive],[data-fileed],[data-filecancel],[data-fdl],[data-pact],[data-prej],[data-subsre],[data-sset],[data-notify],[data-quick],[data-svc],[data-pick],[data-int],[data-print],[data-reload],[data-f],[data-open],[data-close],[data-save]');if(!b)return;
+  const b=t.closest('button[data-lang],[data-spk],[data-nlg],[data-install],[data-oldchat],[data-delchat],[data-aigo],[data-vcall],[data-vend],[data-vmic],[data-vcam],[data-vjoin],[data-xgo],[data-xslot],[data-gcont],[data-book],[data-xfee],[data-tellus],[data-dept],[data-rs],[data-jf],[data-jedit],[data-ast],[data-aok],[data-sfile],[data-xconv],[data-xback],[data-xstart],[data-xend],[data-xlive],[data-assign],[data-hf],[data-callgo],[data-ccall],[data-uncons],[data-lreq],[data-lcancel],[data-lend],[data-tlend],[data-tlive],[data-topup],[data-gcat],[data-gtopic],[data-gkind],[data-gfree],[data-gplan],[data-pcat],[data-sclose],[data-sopen],[data-svc2],[data-unpref],[data-jitsi],[data-tchat],[data-tab],[data-conv],[data-convback],[data-cf],[data-cchat],[data-cedit],[data-cfield],[data-csave],[data-cdel],[data-cpdel],[data-gfil],[data-bcat],[data-bmed],[data-smore],[data-bopen],[data-plan],[data-copy],[data-rzp],[data-fpick],[data-clive],[data-fileed],[data-filecancel],[data-fdl],[data-pact],[data-prej],[data-delreq],[data-delcancel],[data-delwipe],[data-deldone],[data-subsre],[data-sset],[data-notify],[data-quick],[data-svc],[data-pick],[data-int],[data-print],[data-reload],[data-f],[data-open],[data-close],[data-save]');if(!b)return;
   const d=b.dataset,has=k=>k in d;
   if(has('lang')){setLang(d.lang);return}
   if(has('nlg')){newsLg=d.nlg;render(true);return}
@@ -2591,6 +2676,10 @@ document.addEventListener('click',ev=>{
   if(has('copy')){navigator.clipboard?.writeText(d.copy).then(()=>toast(T('Copied ✓','Copy हो गया ✓')),()=>toast(d.copy));return}
   if(has('pact')){payAct(d.pact);return}
   if(has('prej')){payRej(d.prej);return}
+  if(has('delreq')){sendDel();return}
+  if(has('delcancel')){cancelDel();return}
+  if(has('delwipe')){wipeUser(d.delwipe);return}
+  if(has('deldone')){delDone(d.deldone);return}
   if(has('subsre')){drawSubs(true);return}
   if(has('sset')){saveSettings(b);return}
   if(has('notify')){askNotify();return}
@@ -2630,8 +2719,17 @@ document.addEventListener('submit',ev=>{const id=ev.target.id;
   if(id==='hsf'){const q=$('#hq').value.trim(),f=fieldFromQ(q);conQ.f=f||'all';conQ.q=f?'':q;location.hash='experts'}});
 document.addEventListener('keydown',ev=>{if(ev.key==='Escape'&&$('#ed').classList.contains('on'))closeEd();if(ev.target.id==='cin'&&ev.key==='Enter'&&!ev.shiftKey&&!ev.isComposing&&!matchMedia('(pointer:coarse)').matches){ev.preventDefault();sendChat()}});
 document.documentElement.lang=LANG;
+// किसी ने link भेजा है (नया link, या ?s वाला) तो वही page खुले; browser का अपने-आप खोला हुआ पुराना page नहीं
+function openLink(){
+  const q=new URLSearchParams(location.search),nav=(performance.getEntriesByType('navigation')[0]||{}).type;let last=null,keep=false;
+  try{last=localStorage.getItem('pLast');keep=sessionStorage.getItem('pKeep')===location.hash;sessionStorage.removeItem('pKeep')}catch(e){}
+  if(q.has('s')){q.delete('s');const r=q.toString();history.replaceState(null,'',location.pathname+(r?'?'+r:'')+location.hash);return true}
+  return keep||(nav==='navigate'&&location.hash!==last);
+}
 // पहली बार खुलने पर Home (browser पिछला page, जैसे किसी expert की profile, फिर से खोल देता है)
-if(['expert','experts','call','services','me','news','book','help','guides','guide','stories','story','books','lg','ns','n'].includes(route()))history.replaceState(null,'',location.pathname+location.search);
+if(['expert','experts','call','services','me','news','book','help','guides','guide','stories','story','books','lg','ns','n'].includes(route())){
+  if(!openLink())history.replaceState(null,'',location.pathname+location.search);
+}
 staticText();
 render();
 
@@ -2639,7 +2737,7 @@ render();
 if('serviceWorker' in navigator&&location.protocol==='https:'){
   // नया version आते ही एक बार अपने-आप reload, ताकि पुराना cache न दिखे
   const hadSW=!!navigator.serviceWorker.controller;let reloaded=false;
-  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadSW&&!reloaded){reloaded=true;location.reload()}});
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{if(hadSW&&!reloaded){reloaded=true;try{sessionStorage.setItem('pKeep',location.hash)}catch(e){}location.reload()}});
   navigator.serviceWorker.register('sw.js',{updateViaCache:'none'}).then(r=>r.update()).catch(()=>{});
 }
 let deferred=null;

@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Delete your account – Pathora</title><link rel="icon" href="icon-192.png">
+<style>body{font-family:Mukta,system-ui,sans-serif;max-width:760px;margin:0 auto;padding:28px 20px;line-height:1.65;color:#262421;background:#fbf8f1}h1{font-family:Poppins,sans-serif}h2{font-size:20px;margin-top:28px}a{color:#262421}
+.top{display:flex;justify-content:space-between;align-items:center;gap:10px}
+.lang{display:inline-flex;background:#262421;border-radius:999px;padding:3px}.lang button{border:0;background:none;color:#fff;font:700 14px system-ui,sans-serif;padding:6px 12px;border-radius:999px;cursor:pointer}.lang button.on{background:#ffcf3f;color:#262421}
+body.hi .en,body:not(.hi) .hi{display:none}</style></head>
+<body>
+<div class="top"><a href="./">← Pathora</a><div class="lang"><button data-l="en">EN</button><button data-l="hi">हिं</button></div></div>
+
+<div class="en">
+<h1>Delete your Pathora account</h1>
+<h2>From the app or website</h2>
+<ol><li>Open <a href="./#delete">Delete my account</a> (in the app: Settings → Delete my account).</li><li>Login with the Google account you used for Pathora.</li><li>Press "Request account deletion".</li></ol>
+<h2>By email</h2>
+<p>If you cannot login, write to <a href="mailto:indiavikram2000@gmail.com?subject=Delete%20my%20Pathora%20account">indiavikram2000@gmail.com</a> from the same email address you used for Pathora.</p>
+<h2>What is deleted</h2>
+<p>Your login, enquiry, report, chats, student file, plan, wallet, ratings, feedback and expert application, within 30 days. If your wallet has money, we contact you first.</p>
+<h2>What we keep</h2>
+<p>Payment and booking records needed for our accounts. Your name is removed from booking records.</p>
+</div>
+
+<div class="hi">
+<h1>अपना Pathora account delete करें</h1>
+<h2>App या website से</h2>
+<ol><li><a href="./#delete">मेरा Account Delete करें</a> खोलें (app में: Settings → मेरा Account Delete करें)।</li><li>उसी Google account से Login करें जिससे Pathora चलाते हैं।</li><li>"Account delete की request भेजें" दबाएँ।</li></ol>
+<h2>Email से</h2>
+<p>Login न हो पाए तो उसी email से <a href="mailto:indiavikram2000@gmail.com?subject=Delete%20my%20Pathora%20account">indiavikram2000@gmail.com</a> पर लिखें जिससे Pathora चलाते हैं।</p>
+<h2>क्या मिटेगा</h2>
+<p>आपका login, enquiry, रिपोर्ट, chats, Student File, Plan, Wallet, ratings, feedback और expert application, 30 दिनों के अंदर। Wallet में पैसा हो तो पहले हम आपसे संपर्क करेंगे।</p>
+<h2>क्या रखा जाएगा</h2>
+<p>हिसाब के लिए ज़रूरी payment और booking records। Booking records से आपका नाम हटा दिया जाता है।</p>
+</div>
+
+<script>
+function setL(l){document.body.classList.toggle('hi',l==='hi');document.documentElement.lang=l;document.querySelectorAll('[data-l]').forEach(b=>b.classList.toggle('on',b.dataset.l===l));try{localStorage.setItem('pathora_lang',l)}catch(e){}}
+var l0='en';try{l0=localStorage.getItem('pathora_lang')==='hi'?'hi':'en'}catch(e){}
+setL(l0);document.querySelectorAll('[data-l]').forEach(b=>b.onclick=()=>setL(b.dataset.l));
+</script>
+</body></html>

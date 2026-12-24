@@ -18,6 +18,10 @@ service cloud.firestore {
       let p = /databases/$(database)/documents/chats/$(uid);
       return exists(p) ? get(p).data.get('consId', '') : '';
     }
+    // इस expert ने छात्र को सच में जवाब दिया है (eRep सिर्फ़ expert या टीम लिख सकती है)
+    function expertReplied(uid, cid) {
+      return get(/databases/$(database)/documents/chats/$(uid)).data.get('eRep', '') == cid;
+    }
     // Chat में phone नंबर / email / WhatsApp link नहीं (छात्र और expert के लिए)
     function noContact(t) {
       return !t.matches('(?s).*[0-9]([^0-9a-zA-Z]{0,3}[0-9]){9,}.*')
@@ -45,7 +49,7 @@ service cloud.firestore {
       return d.keys().hasOnly(['consId','stars','text','name','at','uid'])
         && d.uid == request.auth.uid && id == request.auth.uid + '_' + d.consId
         && d.consId is string && d.consId.size() > 0 && d.consId.size() <= 40
-        && chatCons(request.auth.uid) == d.consId
+        && chatCons(request.auth.uid) == d.consId && expertReplied(request.auth.uid, d.consId)
         && d.stars is int && d.stars >= 1 && d.stars <= 5
         && d.text is string && d.text.size() <= 300 && noContact(d.text)
         && d.name is string && d.name.size() <= 40 && d.at is int;
@@ -77,7 +81,7 @@ service cloud.firestore {
       let d = request.resource.data;
       return d.keys().hasOnly(['t','by','at','from','file'])
         && (!('file' in d) || ((d.by == 't' || d.by == 'e') && validFile(d.file)))
-        && ((d.by != 's' && d.by != 'e') || noContact(d.t))
+        && (d.by == 't' || noContact(d.t))
         && d.t is string && d.t.size() > 0 && d.t.size() <= 1000
         && d.at is int && d.from == request.auth.uid
         && (((d.by == 's' || d.by == 'ai') && request.auth.uid == uid && chatOpen(uid)) || (d.by == 't' && isAdmin())
@@ -190,8 +194,11 @@ service cloud.firestore {
       let selfLive = selfLiveOk(uid, d, o);
       return (same || freeStart || planStart || sessStart) && (liveSame || endLive || buyMin || selfLive)
         && (!consLocked(o) || (d.get('consId', '') == o.get('consId', '') && d.get('cons', '') == o.get('cons', '')))
+        && d.get('eRep', '') == o.get('eRep', '')
+        && (d.get('last', '') == o.get('last', '') || noContact(d.get('last', '')))
+        && (d.get('name', '') == o.get('name', '') || noContact(d.get('name', '')))
         && d.keys().hasOnly(['name','last','lastAt','lastBy','seenS','seenT','open','freeUsed','sessKind','sessAt','cat','topic',
-                             'live','liveAt','liveRate','liveKind','paidMin','liveReq','liveReqKind','cons','consId','seenE','sessFee','sessMin','sessGo'])
+                             'live','liveAt','liveRate','liveKind','paidMin','liveReq','liveReqKind','cons','consId','seenE','sessFee','sessMin','sessGo','eRep'])
         && d.get('cons', '') is string && d.get('cons', '').size() <= 80
         && d.get('consId', '') is string && d.get('consId', '').size() <= 40
         && d.get('liveReq', 0) is int && d.get('liveReqKind', 'chat') in ['chat', 'video']
@@ -208,7 +215,8 @@ service cloud.firestore {
       let d = request.resource.data;
       let o = resource.data;
       let k = d.diff(o).affectedKeys();
-      let meta = k.hasOnly(['last', 'lastAt', 'lastBy', 'seenE'])
+      let meta = k.hasOnly(['last', 'lastAt', 'lastBy', 'seenE', 'eRep'])
+        && (!('eRep' in k) || d.eRep == o.consId)
         && d.get('last', '') is string && d.get('last', '').size() <= 120
         && d.get('lastBy', 'e') in ['s', 't', 'e'] && d.get('lastAt', 0) is int && d.get('seenE', 0) is int;
       let start = k.hasOnly(['live', 'liveKind', 'liveAt', 'liveRate', 'paidMin', 'liveReq', 'last', 'lastAt', 'lastBy'])
@@ -298,7 +306,7 @@ service cloud.firestore {
       allow create: if signedIn() && request.resource.data.keys().hasOnly(['consId', 'uid', 'at'])
         && request.resource.data.uid == request.auth.uid && id == request.auth.uid + '_' + request.resource.data.consId
         && request.resource.data.consId is string && chatCons(request.auth.uid) == request.resource.data.consId
-        && 'seenE' in get(/databases/$(database)/documents/chats/$(request.auth.uid)).data
+        && expertReplied(request.auth.uid, request.resource.data.consId)
         && request.resource.data.at is int;
     }
     // Feedback: हर user का एक doc (नया भेजने पर बदल जाता है), सिर्फ़ टीम पढ़ सकती है
@@ -336,6 +344,22 @@ service cloud.firestore {
       allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
       allow create, update: if signedIn() && (isAdmin() || (request.auth.uid == uid && validPay()));
       allow delete: if isAdmin();
+    }
+    // इस्तेमाल हो चुके UTR: Activate के साथ एक ही बार बनता है, इसलिए एक payment दो बार नहीं जुड़ सकता
+    match /utrs/{utr} {
+      allow read, create: if isAdmin();
+      allow update, delete: if false;
+    }
+    // Account delete की request: user भेजे (और पूरी होने से पहले वापस ले), टीम डेटा मिटाए
+    match /delreq/{uid} {
+      allow read: if signedIn() && (request.auth.uid == uid || isAdmin());
+      allow create: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['at', 'email', 'name', 'status'])
+        && request.resource.data.status == 'new' && request.resource.data.at is int
+        && request.resource.data.email == myEmail()
+        && request.resource.data.name is string && request.resource.data.name.size() <= 80;
+      allow update: if isAdmin();
+      allow delete: if isAdmin() || (signedIn() && request.auth.uid == uid && resource.data.status == 'new');
     }
     // Wallet: पैसा सिर्फ़ टीम जोड़े (Top-up verify करके)। छात्र का balance सिर्फ़ Live के 1 मिनट ख़रीदने पर
     // ठीक liveRate घटे, और उसी batch में chat का paidMin 1 बढ़े
@@ -382,6 +406,7 @@ service cloud.firestore {
     }
     // App के अंदर Video call (WebRTC): सिर्फ़ छात्र, उसका expert और टीम; सेशन चालू हो तभी
     match /calls/{uid} {
+      allow delete: if isAdmin();
       allow read: if signedIn() && (request.auth.uid == uid || isAdmin() || isExpertOf(chatCons(uid)));
       allow write: if signedIn() && (isAdmin() || ((request.auth.uid == uid || isExpertOf(chatCons(uid))) && chatOpen(uid)))
         && request.resource.data.keys().hasOnly(['offer', 'answer', 'from', 'at', 'end', 'by'])
