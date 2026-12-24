@@ -1,0 +1,116 @@
+// P id शीर्षक | इकाई ; "- नाम | मान | दिखे" ; "! सीख" ; "R स्रोत"        ("~" = हिंदी~English)
+P emp नौकरी-योग्यता 2026: किस पढ़ाई के कितने % छात्र तैयार~Job-readiness 2026: % of students, by course | %
+- कंप्यूटर साइंस~Computer science | 80 | 80%
+- MBA | 72.76 | 72.8%
+- BE / BTech | 70.15 | 70.2%
+- BCom | 62.81 | 62.8%
+- साइंस (BSc)~Science (BSc) | 61 | 61%
+- आर्ट्स (BA)~Arts (BA) | 55.55 | 55.6%
+- ITI | 45.95 | 46%
+- पॉलिटेक्निक~Polytechnic | 32.92 | 32.9%
+! यह डिग्री नहीं, हुनर की परीक्षा का नतीजा है। हर पढ़ाई में एक काम का हुनर जोड़ने से मौक़ा बढ़ता है।~This measures skills, not degrees. Adding one practical skill improves the odds in any course.
+R India Skills Report 2026 (मीडिया रिपोर्ट से)~India Skills Report 2026 (as reported in the media)
+P ug देश में किस पढ़ाई में कितने छात्र (लाख)~Undergraduates in India, by stream (lakh) | लाख~lakh
+- आर्ट्स~Arts | 110 | 110
+- साइंस~Science | 45.7 | 45.7
+- इंजीनियरिंग~Engineering | 43.9 | 43.9
+- कॉमर्स~Commerce | 40.8 | 40.8
+! भीड़ देखकर नहीं, अपनी रुचि देखकर चुनें। जिस रास्ते में लोग कम हैं, वहाँ अच्छा काम जल्दी दिखता है।~Choose by interest, not by the crowd. Good work stands out sooner where fewer people go.
+R AISHE 2023-24 (मीडिया रिपोर्ट से)~AISHE 2023-24 (as reported in the media)
+P unemp युवा बेरोज़गारी दर 2025 (15-29 साल)~Youth unemployment rate 2025 (age 15-29) | %
+- शहर~Urban | 13.6 | 13.6%
+- पूरा देश~All India | 9.9 | 9.9%
+- गाँव~Rural | 8.3 | 8.3%
+! नौकरी खोजने में समय लगना आम बात है। खोज के साथ हर दिन एक घंटा हुनर पर लगाएँ।~It is normal for a job search to take time. Give one hour a day to a skill while you search.
+R PLFS वार्षिक रिपोर्ट 2025, MoSPI~PLFS Annual Report 2025, MoSPI
+P pay केंद्र सरकार: शुरुआती मूल वेतन (₹ हर महीने)~Central government: starting basic pay (₹ a month) | ₹
+- लेवल 1: MTS, ग्रुप D~Level 1: MTS, Group D | 18000 | 18,000
+- लेवल 2: क्लर्क~Level 2: clerk | 19900 | 19,900
+- लेवल 3: कांस्टेबल~Level 3: constable | 21700 | 21,700
+- लेवल 6: JE, SI~Level 6: JE, SI | 35400 | 35,400
+- लेवल 7: इंस्पेक्टर~Level 7: inspector | 44900 | 44,900
+- लेवल 10: IAS, अधिकारी~Level 10: IAS, officers | 56100 | 56,100
+! महँगाई भत्ता और HRA अलग से मिलते हैं। यह 7वाँ वेतन आयोग है; 8वें की दरें अभी तय नहीं हैं।~DA and HRA are added to this. These are 7th Pay Commission figures; the 8th is not yet decided.
+R 7वाँ वेतन आयोग, पे मैट्रिक्स~7th Pay Commission pay matrix
+P posts 2026 की भर्तियाँ: किसमें कितने पद~2026 recruitments: number of posts | पद~posts
+- SSC CGL | 12256 | 12,256
+- IBPS PO | 7365 | 7,365
+- SSC CHSL | 2536 | 2,536
+- UPSC CSE | 933 | 933
+- RAS | 607 | 607
+! बड़े लक्ष्य के साथ ज़्यादा पद वाली एक परीक्षा भी रखें; पढ़ाई का बड़ा हिस्सा एक जैसा है।~Keep one exam with more posts alongside your big goal; much of the syllabus overlaps.
+R SSC, IBPS, UPSC, RPSC की 2026 की सूचनाएँ~2026 notices of SSC, IBPS, UPSC and RPSC
+P intv सिविल सेवा: कुल मेरिट में इंटरव्यू का हिस्सा~Civil services: share of interview in final merit | %
+- UPSC (275 / 2025) | 13.6 | 13.6%
+- BPSC (120 / 1020) | 11.8 | 11.8%
+- RAS (100 / 900) | 11.1 | 11.1%
+- UPPCS (100 / 1600) | 6.3 | 6.3%
+! लगभग 86-94% मेरिट लिखित से बनती है, इसलिए उत्तर लेखन पहले महीने से शुरू करें।~About 86-94% of merit comes from writing, so begin answer writing in the first month.
+R UPSC, RPSC, BPSC, UPPSC की परीक्षा योजना~UPSC, RPSC, BPSC and UPPSC schemes of examination
+P seats JoSAA 2026: कहाँ कितनी सीटें~JoSAA 2026: where the seats are | सीटें~seats
+- NIT | 25162 | 25,162
+- IIT | 18951 | 18,951
+- GFTI | 11692 | 11,692
+- IIIT | 11518 | 11,518
+! 15.38 लाख छात्रों पर 67,323 सीटें। राज्य की काउंसलिंग (राजस्थान में REAP) को बराबर महत्व दें।~67,323 seats for 15.38 lakh students. Treat state counselling (REAP in Rajasthan) as equally important.
+R JoSAA 2026 सीट मैट्रिक्स, NTA~JoSAA 2026 seat matrix, NTA
+P neet NEET 2026: फ़ॉर्म से सीट तक (लाख)~NEET 2026: from form to seat (lakh) | लाख~lakh
+- फ़ॉर्म भरा~Registered | 22.8 | 22.8
+- परीक्षा दी~Appeared | 20 | 20.0
+- पास हुए~Qualified | 11.2 | 11.2
+- MBBS सीटें~MBBS seats | 1.37 | 1.37
+! पास होने वाले हर 8 छात्रों पर 1 MBBS सीट है। इसलिए दूसरा मेडिकल कोर्स पहले से सोचकर रखें।~There is 1 MBBS seat for every 8 who qualify, so decide on a second medical course in advance.
+R NTA, NMC 2026
+P mbbs MBBS सीटें 2026-27~MBBS seats 2026-27 | सीटें~seats
+- निजी~Private | 73643 | 73,643
+- सरकारी~Government | 63296 | 63,296
+! आधे से ज़्यादा सीटें निजी कॉलेजों में हैं। काउंसलिंग से पहले पूरे कोर्स की फ़ीस जोड़ लें।~More than half the seats are private. Add up the fee for the whole course before counselling.
+R NMC सीट मैट्रिक्स 2026-27~NMC seat matrix 2026-27
+P agni अग्निवीर: हर महीने का पैकेज (₹)~Agniveer: monthly package (₹) | ₹
+- पहला साल~Year 1 | 30000 | 30,000
+- दूसरा साल~Year 2 | 33000 | 33,000
+- तीसरा साल~Year 3 | 36500 | 36,500
+- चौथा साल~Year 4 | 40000 | 40,000
+! 30% हिस्सा सेवा निधि में जाता है। साथ में ग्रेजुएशन जारी रखें, ताकि चार साल बाद भी रास्ते खुले रहें।~30% goes into the Seva Nidhi. Keep a degree going so that doors stay open after four years.
+R अग्निपथ योजना, रक्षा मंत्रालय~Agnipath scheme, Ministry of Defence
+P mudra मुद्रा लोन की सीमा (₹ लाख)~Mudra loan limits (₹ lakh) | लाख~lakh
+- शिशु~Shishu | 0.5 | 0.5
+- किशोर~Kishor | 5 | 5
+- तरुण~Tarun | 10 | 10
+- तरुण प्लस~Tarun Plus | 20 | 20
+! तरुण प्लस उन्हीं को मिलता है जो पिछला तरुण लोन चुका चुके हैं। छोटा शुरू करें और समय पर चुकाएँ।~Tarun Plus is for those who have repaid an earlier Tarun loan. Start small and repay on time.
+R प्रधानमंत्री मुद्रा योजना~Pradhan Mantri Mudra Yojana
+P crop फ़सल बीमा: किसान कितना प्रीमियम देता है~Crop insurance: the farmer's share of premium | %
+- ख़रीफ़~Kharif | 2 | 2%
+- रबी~Rabi | 1.5 | 1.5%
+- बाग़वानी, व्यावसायिक~Horticulture, commercial | 5 | 5%
+! बाक़ी प्रीमियम सरकार देती है। बुवाई के बाद आख़िरी तारीख़ से पहले बैंक या CSC से बीमा कराएँ।~Government pays the rest. Insure through a bank or CSC before the last date after sowing.
+R प्रधानमंत्री फ़सल बीमा योजना~PM Fasal Bima Yojana
+P hours रोज़ पढ़ें तो 6 महीने में कितने घंटे~Study daily: hours you collect in 6 months | घंटे~hours
+- रोज़ 1 घंटा~1 hour a day | 180 | 180
+- रोज़ 2 घंटे~2 hours a day | 360 | 360
+- रोज़ 3 घंटे~3 hours a day | 540 | 540
+- रोज़ 4 घंटे~4 hours a day | 720 | 720
+! एक दिन के 10 घंटे से रोज़ के 2 घंटे बड़े हैं। समय छोटा रखें, पर रोज़ रखें।~Two hours every day beat ten hours once. Keep it short, but keep it daily.
+R सीधी गणना: 180 दिन~Simple calculation: 180 days
+P day 24 घंटे ऐसे बाँट सकते हैं (सुझाव)~One way to divide 24 hours (a suggestion) | घंटे~hours
+- नींद~Sleep | 7.5 | 7.5
+- स्कूल / कॉलेज / काम~School / college / work | 7 | 7
+- अपनी पढ़ाई~Self-study | 4 | 4
+- खाना, सफ़र, घर~Meals, travel, home | 3.5 | 3.5
+- खेल, दोस्त, परिवार~Play, friends, family | 2 | 2
+! नींद और खेल समय की बर्बादी नहीं हैं; इन्हीं से पढ़ा हुआ याद रहता है।~Sleep and play are not wasted time; they help you remember what you study.
+R Pathora काउंसलर की सलाह~Pathora counsellor advice
+P emi ₹5 लाख के लोन की किस्त (10% ब्याज पर)~Monthly EMI on a ₹5 lakh loan (at 10%) | ₹
+- 5 साल~5 years | 10600 | 10,600
+- 7 साल~7 years | 8300 | 8,300
+- 10 साल~10 years | 6600 | 6,600
+! किस्त छोटी करने से कुल ब्याज बढ़ता है। पहली नौकरी के वेतन का चौथाई से ज़्यादा किस्त न रखें।~A smaller EMI means more total interest. Keep it under a quarter of your likely first salary.
+R सीधी गणना, लगभग~Simple calculation, approximate
+P habit रोज़ की छोटी आदत, एक महीने में कितने घंटे~A small daily habit: hours gained in a month | घंटे~hours
+- फ़ोन 1 घंटा कम~1 hour less phone | 30 | 30
+- 30 मिनट टहलना~30 minutes of walking | 15 | 15
+- 20 मिनट पढ़ना~20 minutes of reading | 10 | 10
+- 10 मिनट अपनों से बात~10 minutes with family | 5 | 5
+! सब कुछ एक साथ न बदलें। इनमें से एक आदत चुनें और एक महीना निभाकर देखें।~Do not change everything at once. Pick one of these and keep it for a month.
+R सीधी गणना: 30 दिन~Simple calculation: 30 days
