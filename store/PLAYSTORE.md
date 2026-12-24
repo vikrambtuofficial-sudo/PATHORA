@@ -56,7 +56,7 @@
 - Messages: chat messages (App functionality)
 - Financial info: Purchase history (wallet / payments)
 - App activity: नहीं / सिर्फ़ ज़रूरी
-- Data deletion: users email करके account / data delete करवा सकते हैं (support email लिखें)
+- Data deletion: **Yes**। App के अंदर: Settings → Delete my account। Web link: `https://<domain>/delete-account.html`
 - Shared with third parties: No (Google Firebase / Gemini, Razorpay "service providers" हैं)
 
 ## ध्यान दें

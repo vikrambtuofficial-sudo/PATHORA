@@ -82,7 +82,7 @@
     {
       "name": "Latest career & lifestyle news",
       "short_name": "News",
-      "url": "./#news"
+      "url": "./?s=1#news"
     },
     {
       "name": "Free enquiry",
