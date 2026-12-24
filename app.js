@@ -167,10 +167,12 @@ function subMine(){
   subbed.push(db.doc('delreq/'+uid).onSnapshot(s=>{mine.del=s.exists?s.data():null;if(route()==='delete')render(true)},()=>{mine.del=null}));
 }
 /* सिर्फ़ ज़रूरी हिस्सा दोबारा बनाएँ, ताकि लिखते समय input न मिटे */
+let enqHold=false;
 function softRender(){
   const a=document.activeElement;
   if(a&&a.matches&&a.matches('input,textarea,select')&&a.id&&a.id!=='cin')return nav();
   const r=route();
+  if(r==='enquiry'&&(enqHold||['f-name','f-need','f-ph','f-city'].some(i=>{const e=$('#'+i);return e&&e.value!==e.defaultValue})))return nav(); // भेजते समय और "मिल गई ✅" वाली screen न मिटे
   if(r==='chat'){if($('#chatwrap'))return drawChatHead();}
   render(true);
 }
@@ -210,7 +212,7 @@ function render(soft,force){
   const r=route();nav();
   try{localStorage.setItem('pLast',location.hash)}catch(e){}
   if(r!=='me'&&r!=='help')backHash=location.hash;
-  if(!soft)closeEd();
+  if(!soft){closeEd();enqHold=false}
   if(r!=='chat'){stopChat();chat.mini=false}
   if(r!=='team')stopTeamChat();
   if(r!=='xp')stopXp();
@@ -1209,7 +1211,7 @@ async function submitForm(){
   if(d.u18&&(!d.parent||!g('f-pok').checked))return err(T('Under 18: parent\'s name and their consent are required.','18 साल से कम होने पर अभिभावक का नाम और उनकी सहमति ज़रूरी है।'));
   if(!g('f-ok').checked)return err(T('Please tick the consent box to continue.','आगे बढ़ने के लिए सहमति वाले बॉक्स पर टिक करें।'));
   if(mine.enq&&!confirm(T('Your old request ('+mine.enq.rid+') will be replaced by this one. Continue?','आपकी पुरानी Request ('+mine.enq.rid+') इस नई Enquiry से बदल जाएगी। आगे बढ़ें?')))return;
-  err('');const b=g('f-go');b.disabled=true;b.textContent=T('Sending…','भेज रहे हैं…');
+  err('');enqHold=true;const b=g('f-go');b.disabled=true;b.textContent=T('Sending…','भेज रहे हैं…');
   try{
     const t0=Date.now();while(!ready&&Date.now()-t0<10000)await new Promise(r=>setTimeout(r,200));
     if(!db||!uid)throw new Error('nodb');

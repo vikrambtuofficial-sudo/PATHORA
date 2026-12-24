@@ -492,12 +492,14 @@ body.noInst #inst{display:none!important}.cbar .lg.xs{min-height:34px;padding:5p
   </div>
 </div></header>
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="mk" viewBox="0 0 120 120"><rect width="120" height="120" rx="28" fill="#262421"/><path d="M40 98 V46 Q40 24 62 24 Q86 24 86 46 Q86 68 62 68" fill="none" stroke="#ffcf3f" stroke-width="18" stroke-linecap="round" stroke-linejoin="round"/><path d="M40 94 V46 Q40 24 62 24 Q86 24 86 46 Q86 68 62 68" fill="none" stroke="#262421" stroke-width="2.6" stroke-dasharray="6 6" stroke-linecap="round"/><circle cx="58" cy="68" r="10" fill="#d9402a"/><circle cx="58" cy="68" r="3.6" fill="#fff"/></symbol></defs></svg>
-<main id="app"></main>
+<main id="app"><div id="boot" style="min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px"><img src="icon-192.png" alt="" width="84" height="84" style="border-radius:22px"><b id="bootT" style="font-size:18px">खुल रहा है… / Opening…</b><button type="button" id="bootB" class="btn y" hidden onclick="location.reload()">↻ फिर कोशिश करें / Try again</button></div></main>
+<script>(function(){function bad(){var t=document.getElementById('bootT');if(!t)return;t.innerHTML='Internet कमज़ोर है या बंद है।<br><span style="font-weight:400;font-size:15px">Check your internet and try again.</span>';document.getElementById('bootB').hidden=false}
+setTimeout(bad,15000);window.addEventListener('error',function(e){if(e.target&&e.target.tagName==='SCRIPT'&&e.target.type==='module')bad()},true);window.addEventListener('online',function(){if(document.getElementById('bootB')&&!document.getElementById('bootB').hidden)location.reload()})})()</script>
 <footer><div class="wrap" id="foot"></div></footer>
 <nav class="bnav" id="bnav" aria-label="Main"></nav>
 <div class="ed" id="ed"><div class="panel" id="edp"></div></div>
 <div class="toast" id="toast"></div>
 <button class="btn y inst" id="inst" hidden>📲 Install app</button>
-<script type="module" src="app.js?v=61"></script>
+<script type="module" src="app.js?v=62"></script>
 </body>
 </html>
