@@ -154,7 +154,7 @@ function subMine(){
   subbed.push(db.doc('payreq/'+uid).onSnapshot(s=>{mine.pay=s.exists?s.data():null;upP()},()=>{mine.pay=null}));
   let first=true;
   subbed.push(db.doc('chats/'+uid).onSnapshot(s=>{
-    const old=mine.chat;mine.chat=s.exists?s.data():null;const c=mine.chat;watchCall(uid,'s');
+    const old=mine.chat;mine.chat=s.exists?s.data():null;mine.chatOk=true;const c=mine.chat;watchCall(uid,'s');if(chat.ai)setTimeout(tryAi);
     if(!first&&c&&c.lastBy==='t'&&(!old||c.lastAt>(old.lastAt||0))){
       if(route()==='chat'&&!document.hidden)markSeen();else{toast(T('💬 New message from the Pathora team','💬 Pathora टीम का नया संदेश'));notify(T('Message from Pathora','Pathora टीम का संदेश'),c.last)}
     }
@@ -1862,8 +1862,8 @@ const mkItem=()=>{const s=chat.sel;return {kind:s.kind,cat:s.cat,topic:s.topic,l
 function drawSHead(open){
   const W=$('#chatwrap'),H=$('#shead'),c=mine.chat||{};if(!W||!H)return;
   W.classList.toggle('full',open&&!chat.mini);if(!open)return;
-  const cc=consById(c.consId);
-  H.innerHTML=chat.mini?`<button class="btn s y" data-sfull style="width:100%">⤢ ${T('Open full-screen chat','Chat पूरी स्क्रीन में खोलें')}</button>`:`<button class="x" data-smini aria-label="${T('Back','वापस')}">←</button><div class="cn"><b>${esc(cc?.name||T('Pathora team','Pathora टीम'))}</b><div class="m">${cc&&consLive(cc)?`<span class="onl on">● ${T('Online now','अभी Online')}</span>`:onlineTag()}</div></div>${c.sessKind==='sess'?`<button class="btn s ok" data-vcall aria-label="Video call">📹</button>`:''}<button class="btn s o" data-smini>☰ ${T('Options','विकल्प')}</button>${c.live?`<div class="hrow">${liveBar(c,mine.wallet,'s')}</div>`:''}`;
+  const cc=consById(c.consId),ai=!c.consId&&!c.live&&site.aiOn&&!aiQuiet(c)&&aiUsed()<AI_SESS_MAX;
+  H.innerHTML=chat.mini?`<button class="btn s y" data-sfull style="width:100%">⤢ ${T('Open full-screen chat','Chat पूरी स्क्रीन में खोलें')}</button>`:`<button class="x" data-smini aria-label="${T('Back','वापस')}">←</button><div class="cn"><b>${ai?'🤖 Pathora AI':esc(cc?.name||T('Pathora team','Pathora टीम'))}</b><div class="m">${ai?`<span class="onl on">● ${T('Always on','हमेशा चालू')}</span>`:cc&&consLive(cc)?`<span class="onl on">● ${T('Online now','अभी Online')}</span>`:onlineTag()}</div></div>${c.sessKind==='sess'?`<button class="btn s ok" data-vcall aria-label="Video call">📹</button>`:''}<button class="btn s o" data-smini>☰ ${T('Options','विकल्प')}</button>${c.live?`<div class="hrow">${liveBar(c,mine.wallet,'s')}</div>`:''}`;
 }
 function drawGate(){
   const F=$('#cfoot'),G=$('#cgate');if(!F||!G)return;
@@ -1883,7 +1883,7 @@ function selHtml(showPrice){
 }
 function gateHtml(c){
   const s=chat.sel,p=mine.pay;
-  if(!c.freeUsed||FREE())return `<div class="panel" style="margin-top:16px"><h3>🎁 ${FREE()?T('Chat for free','मुफ़्त Chat करें'):T(`First ${FM()} minutes free`,`पहले ${FM()} मिनट मुफ़्त`)}</h3>${s.cons?`<p class="m">👩‍🏫 ${T('With','के साथ')}: <b>${esc(s.cons.name)}</b></p>`:''}${selHtml(false)}
+  if(!c.freeUsed||FREE())return `<div class="panel" style="margin-top:16px"><h3>🎁 ${FREE()?T('Chat for free','मुफ़्त Chat करें'):T(`First ${FM()} minutes free`,`पहले ${FM()} मिनट मुफ़्त`)}</h3>${s.cons?`<p class="m">👩‍🏫 ${T('With','के साथ')}: <b>${esc(s.cons.name)}</b></p>`:''}${FREE()?`<p class="m">${s.cons?T('One tap and your chat opens.','एक बार दबाएँ, chat खुल जाएगी।'):T('Talk to the Pathora team. To talk to one expert, choose them above.','Pathora टीम से बात करें। किसी एक expert से बात करनी हो तो ऊपर से चुनें।')}</p>`:selHtml(false)}
    <button class="btn y" style="margin-top:16px" data-gfree>${FREE()?T('Start free chat →','मुफ़्त Chat शुरू करें →'):T(`Start ${FM()} min free chat →`,`${FM()} मिनट की मुफ़्त Chat शुरू करें →`)}</button>
    <p class="note" style="margin-top:12px" ${FREE()?'hidden':''}>${T(`After ${FM()} free minutes: live chat with your expert at their per-minute rate from your wallet, or a full session at one price.`,`${FM()} मुफ़्त मिनट के बाद: अपने expert के दाम से (प्रति मिनट) Wallet से Live Chat, या पूरा सेशन एक दाम में।`)}</p></div>`;
   if(c.liveReq&&!c.live)return `<div class="panel" style="margin-top:16px;text-align:center"><div style="font-size:36px">⏳</div><h3>${esc(L(LIVEN[c.liveReqKind])||'Live')} ${T('request sent','की request भेजी गई')}</h3>${c.cons?`<p>👩‍🏫 ${esc(c.cons)}</p>`:''}<p>${T('Time starts when the team joins.','टीम के जुड़ते ही समय शुरू होगा।')} <b>${T('Nothing has been deducted yet.','अभी कोई पैसा नहीं कटा।')}</b></p><p class="m">👛 Wallet: ${rupee(mine.wallet?.bal||0)}</p><button class="btn o" data-lcancel>${T('Cancel request','Request रद्द करें')}</button></div>`;
@@ -1912,15 +1912,28 @@ function pickTopup(a){
   if(route()==='plans')render(true);else drawGate();
   const p=$('#paybox');p&&p.scrollIntoView({behavior:'smooth',block:'start'});
 }
+/* "Pathora AI" दबाते ही chat खुले: कोई form नहीं, AI ख़ुद पूछ लेगा */
+let aiStarting=false;
+async function tryAi(){
+  if(!chat.ai||aiStarting||!uid||!mine.chatOk||route()!=='chat'||!$('#cfoot'))return;
+  chat.ai=false;const c=mine.chat||{},go=t=>{drawChatHead();drawGate();drawMsgs('s');$('#cin')?.focus();if(t)toast(t,3500)};
+  if(!site.aiOn)return go(T('Pathora AI is off right now. The team will answer.','Pathora AI अभी बंद है। टीम जवाब देगी।'));
+  if(isOpen(c)||c.live)return go(c.live||aiQuiet(c)?T('An expert is in your chat now and will answer here.','अभी expert आपकी chat में हैं, वही यहाँ जवाब देंगे।'):aiUsed()>=AI_SESS_MAX?T('Your AI report is ready. Now choose an expert from Options.','आपकी AI report तैयार है। अब "विकल्प" से expert चुनें।'):'');
+  if(c.freeUsed&&!FREE())return toast(T('Your free chat is over. Continue from the options below.','आपकी मुफ़्त Chat पूरी हुई। नीचे के विकल्प से आगे बढ़ें।'),3500);
+  aiStarting=true;const m={open:true,sessKind:'free',freeUsed:true,sessAt:Date.now(),cat:c.cat||guessCat(),topic:c.topic||'Just general guidance',name:meName(),cons:'',consId:''};
+  try{await withTimeout(db.doc('chats/'+uid).set(m,true));mine.chat={...(mine.chat||{}),...m};go('')}
+  catch(e){console.warn('AI chat',e);toast(T('Could not start the chat, try again','Chat शुरू नहीं हो सकी, फिर कोशिश करें'))}
+  finally{aiStarting=false}
+}
 async function startSess(kind){
-  const s=chat.sel;if(!s.cat||!s.topic)return toast(T('First choose "Who are you?" and "What about?"','पहले "आप कौन हैं" और "किस बारे में" चुनें'));
-  const now=Date.now(),m={open:true,sessKind:kind,sessAt:now,cat:s.cat,topic:s.topic,name:meName(),...consFields()};
+  const s=chat.sel,fr=kind==='free'&&FREE();if(!fr&&(!s.cat||!s.topic))return toast(T('First choose "Who are you?" and "What about?"','पहले "आप कौन हैं" और "किस बारे में" चुनें'));
+  const now=Date.now(),m={open:true,sessKind:kind,sessAt:now,cat:s.cat||'',topic:s.topic||'Just general guidance',name:meName(),...(fr?{cons:'',consId:''}:{}),...consFields()};
   if(kind==='free')m.freeUsed=true;
   try{
     await withTimeout(db.doc('chats/'+uid).set(m,true));
     if(mine.chat)Object.assign(mine.chat,m);else mine.chat=m;drawChatHead();
-    const who=L((CATS.find(c=>c[0]===s.cat)||[0,0,''])[2]),tp=topicN(s.topic);
-    await pushMsg(uid,'s',T(`Hello! I am: ${who}. I want to talk about "${tp}".`,`नमस्ते! मैं ${who} हूँ। मुझे "${tp}" के बारे में बात करनी है।`)+(s.cons?T(` I would like to talk to ${s.cons.name}.`,` मैं ${s.cons.name} से बात करना चाहता/चाहती हूँ।`):''));
+    const who=L((CATS.find(c=>c[0]===s.cat)||[0,0,''])[2]),tp=topicN(s.topic||'');
+    await pushMsg(uid,'s',(fr&&(!s.cat||!s.topic)?T('Hello! I need guidance.','नमस्ते! मुझे मार्गदर्शन चाहिए।'):T(`Hello! I am: ${who}. I want to talk about "${tp}".`,`नमस्ते! मैं ${who} हूँ। मुझे "${tp}" के बारे में बात करनी है।`))+(s.cons?T(` I would like to talk to ${s.cons.name}.`,` मैं ${s.cons.name} से बात करना चाहता/चाहती हूँ।`):''));
     toast(kind==='free'?(FREE()?T('🎁 Free chat started ✓','🎁 मुफ़्त Chat शुरू ✓'):T(`🎁 ${FM()} min free chat started ✓`,`🎁 ${FM()} मिनट की मुफ़्त Chat शुरू ✓`)):T('Session started ✓','सेशन शुरू ✓'));
     maybeAI();
   }catch(e){toast(T('Could not start the session, try again','सेशन शुरू नहीं हो सका, फिर कोशिश करें'))}
@@ -1930,7 +1943,7 @@ function startChat(){
   if(!db||!uid||!$('#msgs'))return;
   if(!chat.unsub)chat.unsub=db.collection('chats/'+uid+'/msgs').last('at',300,q=>{chat.msgs=q.docs.map(d=>d.data());tkOpenFull();drawMsgs('s');drawDocs();drawRate();{const n=aiUsed()>=AI_SESS_MAX;if(n!==chat.aiDone){chat.aiDone=n;drawChatHead()}}drawGate();if(!document.hidden)markSeen()},()=>{chat.msgs=[];drawMsgs('s')});
   else drawMsgs('s');
-  markSeen();
+  markSeen();if(chat.ai)tryAi();
   if(chat.sel.want){const g=$('#cgate');g&&setTimeout(()=>g.scrollIntoView({behavior:'smooth',block:'start'}),300)}
 }
 function stopChat(){chat.unsub&&chat.unsub();chat.unsub=null;chat.msgs=null}
@@ -1950,7 +1963,7 @@ const chatActive=c=>!!c&&(isOpen(c)||c.live||c.liveReq);
 function drawCexp(){
   const E=$('#cexp');if(!E)return;
   const all=cons?consActive():[],sel=chat.sel.cons?.id||mine.chat?.consId||'';
-  E.innerHTML=`<div class="hscroll cxs">
+  E.innerHTML=`${site.aiOn&&!isOpen(mine.chat)&&!mine.chat?.live&&(FREE()||!mine.chat?.freeUsed)?`<button class="aicard" data-aigo><span>🤖</span><div><b>${T('Chat with Pathora AI now','Pathora AI से अभी बात करें')}</b><small>${T('No form · answers right away · free','कोई form नहीं · तुरंत जवाब · मुफ़्त')}</small></div></button>`:''}<div class="hscroll cxs">
    <button class="cx ai" data-aigo><span class="av">🤖</span><b>Pathora AI</b><small>${site.aiOn?`<span class="onl on">● ${T('Always on','हमेशा चालू')}</span>`:`<span class="onl">${T('Off','बंद')}</span>`}</small></button>
    <button class="cx ${!sel?'on':''}" data-cchat=""><span class="av">P</span><b>${T('Pathora team','Pathora टीम')}</b><small>${teamOnline()?`<span class="onl on">● Online</span>`:`<span class="onl">${T('Offline','Offline')}</span>`}</small></button>
    ${all.map(c=>`<button class="cx ${sel===c.id?'on':''}" data-cchat="${esc(c.id)}">${avatar(c)}<b>${esc(String(c.name).split(/\s+/).slice(0,2).join(' '))}</b><small>${consLive(c)&&!consBusy(c)?`<span class="onl on">● Online</span>`:consBusy(c)?`<span class="onl">${T('Busy','Busy')}</span>`:`<span class="onl">${T('Offline','Offline')}</span>`}</small></button>`).join('')}
@@ -1970,7 +1983,7 @@ function drawMsgs(side){
   let oldN=0;
   if(side==='s'&&arr){const c=mine.chat,del=chatDelAt(),from=chatActive(c)?(c.sessAt||0):Date.now()+1e12;const vis=arr.filter(m=>(m.at||0)>del),now=Date.now(),cur=m=>(m.at||0)>=from||(m.at||0)>now-30*60000;oldN=vis.filter(m=>!cur(m)).length;arr=chat.showOld?vis:vis.filter(cur);drawCbar(oldN)}
   if(!arr){M.innerHTML=`<p style="text-align:center;color:var(--mut)">${T('Loading…','लोड हो रहा है…')}</p>`;return}
-  if(!arr.length){M.innerHTML=`<div class="empty" style="padding:30px 10px">${side==='s'?T('👋 Hello! Choose an expert above, or just type your question below.','👋 नमस्ते! ऊपर से expert चुनें, या नीचे अपना सवाल लिखें।'):T('No messages yet. Send the first one.','अभी कोई संदेश नहीं। पहला संदेश भेजें।')}</div>`;return}
+  if(!arr.length){M.innerHTML=`<div class="empty" style="padding:30px 10px">${side==='s'?(site.aiOn&&!mine.chat?.consId?T('👋 Hello! I am Pathora AI. Type your question below: studies, job, money, family or stress.','👋 नमस्ते! मैं Pathora AI हूँ। नीचे अपना सवाल लिखें: पढ़ाई, नौकरी, पैसा, परिवार या तनाव।'):T('👋 Hello! Type your question below.','👋 नमस्ते! नीचे अपना सवाल लिखें।')):T('No messages yet. Send the first one.','अभी कोई संदेश नहीं। पहला संदेश भेजें।')}</div>`;return}
   const near=!M._init||M.scrollHeight-M.scrollTop-M.clientHeight<120;let day='';
   M.innerHTML=arr.map(m=>{
     const dt=new Date(m.at||0),d=dt.toLocaleDateString(LOC(),{day:'numeric',month:'short'}),dh=d!==day?(day=d,`<div class="day">${d}</div>`):'',my=m.by===side,tg=parseTag(m.t);
@@ -2329,7 +2342,7 @@ ${aiUsed()+1>=AI_SESS_MAX?`This is your LAST reply. Do not ask any question. Wri
 • their real confusion or problem
 • what is strong in them or in their situation
 • their goal
-• the direction that seems to fit, and the one thing to check first`:''}${c.cat==='school'?'\nThis student is in Class 10 or 12 and may be under 18: keep everything age-appropriate and simple, encourage them to involve their parents in big decisions, and never ask for personal details beyond name, class, city and interests.':''}
+• the direction that seems to fit, and the one thing to check first`:''}${c.cat==='school'?'\nThis student is in Class 10 or 12 and may be under 18: keep everything age-appropriate and simple, encourage them to involve their parents in big decisions, and never ask for personal details beyond name, class, city and interests.':!c.cat?'\nYou do not know yet who this student is. In your first reply also ask, as your one question, whether they are in Class 10/12, after graduation, or working. Until they tell you, treat them as possibly under 18: keep everything age-appropriate and encourage involving parents in big decisions.':''}
 Student: ${who||'unknown'}. Topic: ${c.topic||'general guidance'}.${c.cons?' They asked for the expert '+c.cons+'.':''}
 Reply in ${LANG==='hi'?'simple Hindi (Devanagari; English words for exam and course names are fine)':'simple English'}, unless the student writes in another language; then use theirs (Hinglish is fine).
 Be warm, practical and short (under 120 words): give clear next steps suited to India (for career: exams, eligibility, coaching vs self-study, colleges, timelines, free resources; for relationships, wellness or life: kind, balanced, practical suggestions). Ask one question if you need details.
@@ -2346,7 +2359,7 @@ const RISK=/suicid|self.?harm|kill myself|hurt myself|marna chah|mar ja(?:u|na)|
 const aiTestList=()=>{
   const S=aiSessMsgs(),n=aiUsed()+1;
   if(!TS||n<2||n>AI_SESS_MAX||S.some(m=>['test','result'].includes(parseTag(m.t)?.k))||S.some(m=>m.by==='s'&&RISK.test(m.t)))return [];
-  const sv=tkSaved(),sch=mine.chat?.cat==='school';return [...(stLast()?[]:[ST_T]),...TS].filter(t=>!sv[t.id]&&!(sch&&['marriage','breakup','love'].includes(t.id)));
+  const sv=tkSaved(),sch=!['grad','pro'].includes(mine.chat?.cat);return [...(stLast()?[]:[ST_T]),...TS].filter(t=>!sv[t.id]&&!(sch&&['marriage','breakup','love'].includes(t.id)));
 };
 const aiLast=()=>aiUsed()+1>=AI_SESS_MAX;
 const aiTestPrompt=l=>l.length?`\nPathora has short tests. ${aiLast()?'After your report, add one last line with only the tag of the ONE test below that fits this student best':'Only if the student asks for a test, add one last line with only the tag of the test that fits best; otherwise never add a tag or mention tests'}, for example [test:${l[0].id}]. Do not describe the test yourself; the app shows it. If the student is in danger, add no tag.\nTests: ${l.map(t=>t.id+' = '+t.t[0]).join('; ')}`:'';
@@ -3041,7 +3054,7 @@ document.addEventListener('click',ev=>{
   if(has('oldchat')){chat.showOld=!chat.showOld;drawMsgs('s');return}
   if(has('delchat')){delChat();return}
   if(has('spk')){speak(b);return}
-  if(has('aigo')){chat.sel.cons=null;chat.sel.want='chat';const go=()=>{const i=$('#cfoot textarea,#cfoot input[type=text],#cfoot .in');i&&i.focus();toast(T('Type your question: Pathora AI / team will answer','अपना सवाल लिखें: Pathora AI / टीम जवाब देगी'),3500)};if(route()==='chat'){drawChatHead();go()}else{location.hash='chat';setTimeout(go,700)}return}
+  if(has('aigo')){chat.sel.cons=null;chat.sel.want='';chat.ai=true;chat.mini=false;if(route()==='chat')tryAi();else location.hash='chat';return}
   if(has('hf')){conQ.f=d.hf;conQ.q='';location.hash='experts';return}
   if(has('callgo')){chat.sel.want='video';location.hash='chat';return}
   if(has('cchat')||has('ccall')){
