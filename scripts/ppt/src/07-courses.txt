@@ -1,0 +1,517 @@
+# bba col Briefcase
+T BBA करें या BCom~BBA or BCom: which one?
+S बिज़नेस चलाना है या हिसाब, यहीं से तय होगा~Do you want to run business or handle accounts?
+K bba bcom business course management बीबीए बीकॉम
+N 3-4 साल~3-4 years | दोनों~for both
+N 12वीं~Class 12 | BBA किसी भी स्ट्रीम से~BBA is open to any stream
+N IPMAT | IIM का 5 साल वाला रास्ता~the five-year IIM route
+t फ़र्क़~The difference | बात~Point | BBA | BCom
+- सीखते हैं~You learn | मैनेजमेंट, मार्केटिंग~Management, marketing | खाते, टैक्स, क़ानून~Accounts, tax, law
+- फ़ीस~Fees | अक्सर ज़्यादा~Often higher | सरकारी कॉलेज में कम~Low in government colleges
+- आगे~Next | MBA | CA, CS, CMA, MCom, MBA
+- पहली नौकरी~First job | सेल्स, HR, ऑपरेशन~Sales, HR, operations | अकाउंट्स, बैंक~Accounts, banks
+v किसके लिए~Who it suits
+- BBA | बोलना, टीम चलाना पसंद~You like speaking and leading | आगे MBA पक्का~MBA is your plan
+- BCom | हिसाब में रुचि~You like accounts | साथ में CA / सरकारी तैयारी~CA or exams alongside | कम बजट~Small budget
+s कॉलेज में क्या करें~What to do in college
+- साल 1~Year 1 | Excel और बोलचाल~Excel and speaking
+- साल 2~Year 2 | एक इंटर्नशिप~One internship
+- साल 3~Year 3 | CAT या नौकरी की तैयारी~Prepare for CAT or jobs
+- हमेशा~Always | प्रोजेक्ट दिखाने लायक़ बनाएँ~Make projects worth showing
+R विश्वविद्यालयों के पाठ्यक्रम~University programmes
+# bca-btech eng Laptop
+T BCA या BTech CS: क्या चुनें~BCA or BTech CS: what to choose
+S दोनों से सॉफ़्टवेयर नौकरी मिल सकती है~Both can lead to a software job
+K bca btech cs computer science difference बीसीए बीटेक कंप्यूटर
+N 3 साल~3 years | BCA
+N 4 साल~4 years | BTech
+N PCM | सिर्फ़ BTech में ज़रूरी~needed only for BTech
+t फ़र्क़~The difference | बात~Point | BCA | BTech CS
+- योग्यता~Eligibility | 12वीं, कई जगह कोई भी स्ट्रीम~Class 12, often any stream | 12वीं PCM~Class 12 PCM
+- दाख़िला~Admission | मेरिट, CUET~Merit, CUET | JEE, राज्य परीक्षा~JEE, state exams
+- कुल ख़र्च~Total cost | कम~Lower | ज़्यादा~Higher
+- बड़ी कंपनी~Big companies | MCA के बाद आसान~Easier after MCA | सीधे कैंपस से~Direct campus hiring
+v कौन क्या चुने~Who should choose what
+- BTech | JEE में ठीक रैंक~A fair JEE rank | गणित पसंद~You like maths | GATE, PSU की सोच~You plan GATE, PSU
+- BCA | गणित नहीं था~You had no maths | बजट कम~Small budget | BCA + MCA = 5 साल~BCA + MCA = 5 years
+k दोनों में यह ज़रूरी~Needed in both
+- रोज़ कोड~Code daily | डिग्री से ज़्यादा काम आएगा~Matters more than the degree
+- इंटर्नशिप~Internship | आख़िरी साल से पहले~Before the final year
+- प्रोजेक्ट~Projects | 3 अपने बनाए हुए~Three you built yourself
+- कमज़ोर कॉलेज~Weak college | महँगे BTech से सस्ता BCA बेहतर~A low-cost BCA beats a poor, costly BTech
+R AICTE, Pathora काउंसलर सलाह~AICTE, Pathora counsellor advice
+# btech-branches eng GearSix
+T BTech में कौन सी ब्रांच चुनें~Which BTech branch should you choose?
+S कॉलेज, रुचि और काम, तीनों देखकर~Look at the college, your interest and the work
+K btech branch cse ece mechanical civil electrical ब्रांच बीटेक मैकेनिकल सिविल
+N 5 | सबसे आम ब्रांच~most common branches
+N 1 साल~1 year | बाद ब्रांच बदलने का मौक़ा~later you may get to change
+N रुचि~Interest | चार साल पढ़ना है~you study it for four years
+t ब्रांच और काम~Branches and work | ब्रांच~Branch | काम~Work | सरकारी मौक़े~Government openings
+- CSE / IT | सॉफ़्टवेयर, डेटा~Software, data | NIC, ISRO
+- ECE | चिप, टेलीकॉम~Chips, telecom | ISRO, BEL, DRDO
+- Electrical | बिजली, EV, सोलर~Power, EV, solar | NTPC, बिजली बोर्ड~NTPC, power boards
+- Mechanical | मशीन, गाड़ी~Machines, vehicles | रेलवे, BHEL~Railways, BHEL
+- Civil | सड़क, इमारत~Roads, buildings | PWD, CPWD
+k फ़ैसला कैसे करें~How to decide
+- 12वीं में क्या पसंद~What you liked | भौतिकी, गणित या कंप्यूटर~Physics, maths or computers
+- सीनियर से बात~Ask seniors | उसी ब्रांच के~From that branch
+- प्लेसमेंट~Placements | ब्रांच के हिसाब से माँगें~Ask branch by branch
+- सरकारी लक्ष्य~Government goal | सिविल, इलेक्ट्रिकल में पद ज़्यादा~Civil and electrical have more posts
+v कॉलेज या ब्रांच~College or branch
+- कॉलेज चुनें, जब~Choose college when | IIT, NIT बनाम छोटा कॉलेज~IIT, NIT versus a small college | ब्रांच बदल सकते हैं~You can change branch
+- ब्रांच चुनें, जब~Choose branch when | दोनों कॉलेज एक जैसे~Both colleges are similar | एक ब्रांच बिल्कुल नापसंद~You dislike one branch
+R JoSAA, AICTE
+# lateral-entry eng ArrowsMerge
+T डिप्लोमा के बाद सीधे BTech दूसरे साल में~From diploma straight to second-year BTech
+S लेटरल एंट्री से एक साल बचाइए~Save a year through lateral entry
+K lateral entry leet diploma btech polytechnic पॉलिटेक्निक डिप्लोमा के बाद बीटेक
+N दूसरा साल~Second year | सीधा दाख़िला~direct entry
+N 45% | डिप्लोमा में (सामान्य)~in the diploma (general)
+N LEET | कई राज्यों की परीक्षा~exam in many states
+s रास्ता~The path
+- डिप्लोमा~Diploma | 3 साल, अच्छे अंक~3 years with good marks
+- परीक्षा~Exam | राज्य की LEET / LET~State LEET / LET
+- काउंसलिंग~Counselling | कॉलेज और ब्रांच~College and branch
+- BTech | 3 साल में डिग्री~Degree in 3 years
+v डिप्लोमा के बाद~After the diploma
+- नौकरी~Job | SSC JE, RRB JE | कंपनी में सुपरवाइज़र~Company supervisor | कमाई तुरंत~Income at once
+- BTech | ऊँचे पद~Higher posts | GATE, PSU के रास्ते~Opens GATE, PSU
+- दोनों साथ~Both | पार्ट-टाइम / शाम का BTech~Part-time or evening BTech | नौकरी के साथ~While working
+k ध्यान दें~Keep in mind
+- गणित~Maths | BTech का गणित पहले पढ़ें~Study BTech maths in advance
+- ब्रांच~Branch | ज़्यादातर उसी से जुड़ी~Usually a related one
+- मान्यता~Approval | AICTE और विश्वविद्यालय~AICTE and the university
+- सीटें~Seats | अलग कोटा, जल्दी भरें~Separate quota, apply early
+R AICTE, राज्य तकनीकी शिक्षा~AICTE, state technical education
+# bpharm-vs-nursing med Heartbeat
+T NEET के बिना मेडिकल कोर्स~Medical courses without NEET
+S इन कोर्स में NEET ज़रूरी नहीं~You can study these without NEET
+K medical course without neet paramedical bpharm nursing बिना नीट मेडिकल कोर्स
+N 6+ | कोर्स~courses
+N 12वीं PCB~Class 12 PCB | ज़्यादातर में~for most
+N 2-5 साल~2-5 years | समय~duration
+t कोर्स~Courses | कोर्स~Course | समय~Time | काम~Work
+- B.Pharm | 4 साल~4 years | दवा~Medicines
+- BSc Nursing | 4 साल~4 years | मरीज़ की देखभाल~Patient care
+- BMLT, रेडियोलॉजी~BMLT, Radiology | 3-4 साल~3-4 years | जाँच~Tests
+- BOptom | 4 साल~4 years | आँखें~Eyes
+- BASLP | 4 साल~4 years | सुनना और बोलना~Hearing and speech
+! फ़िज़ियोथेरेपी (BPT) और BOT में 2027-28 से NEET ज़रूरी है। बाक़ी में कॉलेज से पूछें~BPT and BOT need NEET from 2027-28. For the rest, ask the college
+v किसमें क्या अच्छा~What suits whom
+- जल्दी सरकारी नौकरी~Quick government job | BSc Nursing | फ़ार्मेसी~Pharmacy
+- अपना काम~Own practice | ऑप्टोमेट्री~Optometry | दवा की दुकान~A pharmacy
+- कम भीड़~Less crowded | BASLP | डायलिसिस, परफ़्यूज़न~Dialysis, perfusion
+s चुनने का तरीका~How to choose
+- एक दिन~One day | अस्पताल में देखकर आएँ~Spend it watching in a hospital
+- मान्यता~Recognition | कोर्स की काउंसिल~The course's council
+- ट्रेनिंग~Training | कॉलेज का अपना अस्पताल~The college's own hospital
+- ख़र्च~Cost | कुल फ़ीस और हॉस्टल~Total fees and hostel
+R NCAHP, INC, PCI, RCI
+# mbbs-abroad med Globe
+T विदेश से MBBS करें या नहीं~MBBS abroad: yes or no?
+S सस्ती फ़ीस के पीछे के नियम पहले समझें~Understand the rules behind the lower fees
+K mbbs abroad russia foreign medical fmge videsh विदेश एमबीबीएस रूस
+N NEET | पास होना ज़रूरी~you must qualify
+N 54 महीने~54 months | कम से कम पढ़ाई~minimum course
+N FMGE / NExT | लौटकर पास करनी होगी~to clear on return
+k NMC के नियम~NMC rules
+- अंग्रेज़ी में पढ़ाई~Taught in English | पूरा कोर्स~The whole course
+- एक ही कॉलेज~One university | पढ़ाई और इंटर्नशिप~Course and internship there
+- वहाँ का लाइसेंस~Local licence | यह नियम बदलने का प्रस्ताव है, NMC पर ताज़ा देखें~A change is proposed, check NMC for the latest
+- भारत में इंटर्नशिप~Internship in India | लौटकर 1 साल~One year after return
+v सोच-समझकर~Think it through
+- फ़ायदा~Pros | भारत के प्राइवेट से सस्ता~Cheaper than private colleges in India | सीट आसान~Easier to get a seat
+- जोखिम~Risks | FMGE में बहुत लोग फ़ेल होते हैं~Many fail the FMGE | भाषा और मौसम~Language and weather | युद्ध, वीज़ा~War, visa trouble
+s एजेंट से पहले~Before you meet an agent
+- NMC साइट~NMC website | ताज़ा नियम पढ़ें~Read the latest rules
+- कॉलेज~University | FMGE में उसका नतीजा~Its FMGE pass record
+- ख़र्च~Cost | 6 साल का पूरा हिसाब~A full six-year budget
+- छात्र~Students | वहाँ पढ़ रहे लोगों से बात~Talk to those studying there
+R NMC
+# agriculture-course col Plant
+T BSc कृषि के बाद करियर~Careers after BSc Agriculture
+S किसान परिवार ही नहीं, सबके लिए अच्छा कोर्स~A good course for everyone, not only farm families
+K bsc agriculture krishi afo icar bsc ag कृषि बीएससी एग्रीकल्चर
+N 4 साल~4 years | कोर्स~course length
+N CUET ICAR | कृषि विश्वविद्यालयों के लिए~for agricultural universities
+N AFO | बैंक का कृषि अफ़सर~bank agriculture officer
+t नौकरियाँ~Jobs | पद~Post | रास्ता~Route
+- बैंक AFO~Bank AFO | IBPS SO
+- कृषि अधिकारी~Agriculture Officer | राज्य आयोग~State commission
+- FCI, NABARD | उनकी अपनी परीक्षा~Their own exams
+- वैज्ञानिक~Scientist | MSc, PhD, ARS
+- बीज, खाद कंपनी~Seed, fertiliser firms | सीधी भर्ती~Direct hiring
+s दाख़िला~Admission
+- 12वीं~Class 12 | PCB, PCM या कृषि~PCB, PCM or Agriculture
+- परीक्षा~Exam | CUET या राज्य (JET, UPCATET)~CUET or state (JET, UPCATET)
+- कॉलेज~College | ICAR मान्यता देखें~Check ICAR accreditation
+- आगे~Next | JRF से MSc~MSc through JRF
+k अपना काम~Your own work
+- नर्सरी~Nursery | पौधे और बीज~Plants and seeds
+- सलाह केंद्र~Advice centre | दवा, खाद का लाइसेंस~Licence for inputs
+- FPO | किसानों का समूह~A farmers' group
+- मशरूम, शहद~Mushrooms, honey | कम जगह में~Needs little space
+R ICAR, IBPS
+# iti-trades start Hammer
+T ITI में कौन सी ट्रेड चुनें~Which ITI trade should you choose?
+S माँग, रुचि और अपना इलाक़ा देखकर~By demand, interest and your area
+K iti trade fitter electrician copa welder आईटीआई ट्रेड फिटर वेल्डर
+N 6 महीने-2 साल~6 months-2 years | कोर्स~course length
+N 8वीं / 10वीं~Class 8 / 10 | ट्रेड के हिसाब से~depends on the trade
+N NAPS | अप्रेंटिस योजना~apprenticeship scheme
+t ट्रेड और काम~Trades and work | ट्रेड~Trade | समय~Time | कहाँ~Where
+- इलेक्ट्रीशियन~Electrician | 2 साल~2 years | बिजली, रेलवे~Power, railways
+- फ़िटर~Fitter | 2 साल~2 years | फ़ैक्ट्री, रेलवे~Factories, railways
+- COPA | 1 साल~1 year | दफ़्तर, कंप्यूटर~Offices, computers
+- वेल्डर~Welder | 1 साल~1 year | निर्माण, जहाज़~Construction, shipyards
+- डीज़ल मैकेनिक~Diesel Mechanic | 1 साल~1 year | गाड़ियाँ~Vehicles
+- सिलाई~Sewing Technology | 1 साल~1 year | अपना काम~Own work
+v सही चुनाव~Choosing right
+- सरकारी नौकरी~Government job | इलेक्ट्रीशियन~Electrician | फ़िटर~Fitter
+- अपना काम~Own work | AC-फ़्रिज~AC and refrigeration | सिलाई, मैकेनिक~Sewing, mechanic
+- विदेश~Abroad | वेल्डर, प्लंबर~Welder, plumber | सरकारी एजेंसी से ही~Only through official channels
+s ITI के बाद~After ITI
+- अप्रेंटिस~Apprenticeship | 1 साल, स्टाइपेंड~One year with a stipend
+- NAC | सर्टिफ़िकेट, भर्ती में फ़ायदा~Certificate that helps in recruitment
+- नौकरी~Job | रेलवे, PSU, कंपनी~Railways, PSUs, companies
+- पढ़ाई~Study | डिप्लोमा दूसरे साल में~Second year of a diploma
+R NCVT, अप्रेंटिसशिप पोर्टल~NCVT, Apprenticeship portal
+# open-university col BookOpen
+T ओपन और डिस्टेंस से पढ़ाई: कितनी मान्य~Open and distance study: is it valid?
+S IGNOU जैसी डिग्री सरकारी नौकरी में चलती है~An IGNOU-type degree counts for government jobs
+K ignou open university distance correspondence private इग्नू ओपन डिस्टेंस प्राइवेट
+N UGC-DEB | की मान्यता ज़रूरी~approval is a must
+N जनवरी, जुलाई~January, July | साल में 2 दाख़िले~two intakes a year
+N घर से~From home | नौकरी के साथ~alongside a job
+v कौन सा तरीका~Which mode
+- ओपन / डिस्टेंस~Open / distance | किताबें, छुट्टी में क्लास~Books, weekend classes | IGNOU, राज्य ओपन~IGNOU, state open universities
+- ऑनलाइन डिग्री~Online degree | पूरी तरह इंटरनेट पर~Fully on the internet | UGC की सूची देखें~Check the UGC list
+- प्राइवेट~Private candidate | सिर्फ़ परीक्षा~Only exams | राज्य के नियम से~Under state rules
+t कहाँ चलेगी, कहाँ नहीं~Where it works | काम~Purpose | मान्य?~Valid?
+- UPSC, SSC, बैंक~UPSC, SSC, banks | हाँ~Yes
+- MBA, MA, B.Ed में दाख़िला~Entry to MBA, MA, B.Ed | हाँ, अंक पूरे हों तो~Yes, if marks are met
+- BTech, MBBS, नर्सिंग~BTech, MBBS, nursing | डिस्टेंस से नहीं होते~Not offered by distance
+- LLB | डिस्टेंस से मान्य नहीं~Not valid by distance
+s दाख़िला~Admission
+- जाँच~Check | UGC-DEB की सूची~The UGC-DEB list
+- DEB ID | ABC ID से बनाएँ~Create it with your ABC ID
+- फ़ॉर्म~Form | विश्वविद्यालय की साइट~The university's site
+- असाइनमेंट~Assignments | समय पर, अंक जुड़ते हैं~On time, they carry marks
+R UGC-DEB, IGNOU
+# nios start BookOpen
+T NIOS से 10वीं-12वीं कैसे करें~Class 10 and 12 through NIOS
+S पढ़ाई छूट गई थी? दोबारा शुरू हो सकती है~Left school? You can start again
+K nios open school 10th 12th fail padhai chhut gayi एनआईओएस ओपन स्कूल पढ़ाई छूट गई
+N 14 / 15 साल~14 / 15 years | 10वीं / 12वीं की उम्र~age for class 10 / 12
+N 5 विषय~5 subjects | पास करने हैं~to pass
+N 5 साल~5 years | में पूरा कर सकते हैं~to finish
+t क्या यह मान्य है~Is it valid? | कहाँ~Where | मान्य?~Valid?
+- सरकारी नौकरी~Government jobs | हाँ~Yes
+- कॉलेज में दाख़िला~College admission | हाँ~Yes
+- JEE, NEET | हाँ, ज़रूरी विषयों के साथ~Yes, with the required subjects
+- सेना~Armed forces | हाँ, भर्ती की शर्त देखें~Yes, check the notice
+s दाख़िला~Admission
+- फ़ॉर्म~Form | NIOS की साइट या केंद्र~NIOS site or a centre
+- काग़ज़~Papers | जन्म प्रमाण, फ़ोटो, पुरानी मार्कशीट~Birth proof, photo, old marksheet
+- किताबें~Books | मुफ़्त PDF भी~Free PDFs too
+- परीक्षा~Exam | अप्रैल या अक्टूबर~April or October
+k काम की बातें~Useful facts
+- पुराने अंक~Old marks | फ़ेल हुए हों तो 2 विषय तक जुड़ सकते हैं~Up to two passed subjects may transfer
+- ऑन-डिमांड~On-demand exam | तैयारी होने पर परीक्षा~Take it when ready
+- हिंदी में~In Hindi | पूरी पढ़ाई मुमकिन~You can study fully in Hindi
+- ठगी~Fraud | "बिना परीक्षा पास" झूठ है~"Pass without an exam" is a lie
+R NIOS
+# scholarship col HandCoins
+T स्कॉलरशिप कैसे मिलेगी~How to get a scholarship
+S हर साल पैसा बचता है क्योंकि लोग फ़ॉर्म नहीं भरते~Many students miss out only because they do not apply
+K scholarship nsp chhatravritti paise ki kami छात्रवृत्ति स्कॉलरशिप पैसे
+N NSP | केंद्र का एक पोर्टल~the central portal
+N जुलाई-अक्टूबर~July-October | ज़्यादातर फ़ॉर्म~when most forms open
+N बैंक + आधार~Bank + Aadhaar | जुड़ा होना ज़रूरी~must be linked
+t कौन सी स्कॉलरशिप~Which scholarship | नाम~Name | किसके लिए~For whom
+- पोस्ट मैट्रिक~Post Matric | SC, ST, OBC, 11वीं से ऊपर~SC, ST, OBC, above class 10
+- सेंट्रल सेक्टर~Central Sector Scheme | 12वीं के टॉप 20 पर्सेंटाइल~Top 20 percentile in class 12
+- INSPIRE | विज्ञान पढ़ने वाले~Science students
+- प्रगति / सक्षम~Pragati / Saksham | तकनीकी कोर्स: लड़कियाँ / दिव्यांग~Technical courses: girls / students with disability
+- राज्य की योजना~State schemes | अपने राज्य का पोर्टल~Your state's portal
+s आवेदन~How to apply
+- काग़ज़~Papers | आय, जाति, मार्कशीट~Income, caste, marksheets
+- OTR | NSP पर एक बार~Once on NSP
+- फ़ॉर्म~Form | सही संस्था चुनें~Choose the right institute
+- पीछा करें~Follow up | कॉलेज से जाँच करवाएँ~Get the college to verify it
+k फ़ॉर्म क्यों रुकता है~Why forms get stuck
+- नाम अलग~Name mismatch | आधार और बैंक में~Between Aadhaar and bank
+- पुराना आय प्रमाण~Old income certificate | इस साल का बनवाएँ~Get this year's
+- कॉलेज की देरी~College delay | हर हफ़्ते पूछें~Ask every week
+- DBT बंद~DBT inactive | बैंक में जाकर चालू करवाएँ~Activate it at the bank
+R राष्ट्रीय छात्रवृत्ति पोर्टल~National Scholarship Portal
+# education-loan col Bank
+T पढ़ाई के लिए लोन कैसे लें~How to get an education loan
+S लेने से पहले चुकाने का हिसाब~Plan the repayment before you borrow
+K education loan student loan vidya lakshmi padhai karz एजुकेशन लोन पढ़ाई के लिए कर्ज
+N विद्यालक्ष्मी~Vidya Lakshmi | एक फ़ॉर्म, कई बैंक~one form, many banks
+N ₹7.5 लाख~₹7.5 lakh | तक अक्सर बिना गारंटी~often no collateral up to this
+N कोर्स + 1 साल~Course + 1 year | तक आमतौर पर EMI नहीं~usually no EMI until then
+s कैसे लें~How to apply
+- दाख़िला~Admission | पहले कॉलेज का पत्र~The college letter first
+- पोर्टल~Portal | विद्यालक्ष्मी पर फ़ॉर्म~Form on Vidya Lakshmi
+- काग़ज़~Papers | फ़ीस, आय, मार्कशीट~Fees, income, marksheets
+- बैंक~Bank | मंज़ूरी का पत्र लें~Get the sanction letter
+t ₹5 लाख के लोन की अनुमानित EMI (10%)~Approximate EMI on ₹5 lakh (at 10%) | समय~Period | हर महीने~Per month
+- 5 साल~5 years | लगभग ₹10,600~About ₹10,600
+- 7 साल~7 years | लगभग ₹8,300~About ₹8,300
+- 10 साल~10 years | लगभग ₹6,600~About ₹6,600
+k लेने से पहले सोचें~Think before you borrow
+- नौकरी~Jobs | कोर्स के बाद असली सैलरी पूछें~Ask the real salary after the course
+- नियम~Rule of thumb | कुल लोन पहले साल की सैलरी से बहुत ज़्यादा न हो~Not far above your first-year salary
+- सब्सिडी~Subsidy | कम आय पर ब्याज छूट पूछें~Ask about interest relief for low income
+- सह-आवेदक~Co-applicant | माता-पिता भी ज़िम्मेदार~Parents are liable too
+R विद्यालक्ष्मी पोर्टल~Vidya Lakshmi portal
+# science-arts start Shuffle
+T साइंस छोड़कर आर्ट्स लूँ क्या~Should I leave science for arts?
+S स्ट्रीम बदलना हार नहीं है~Changing your stream is not a defeat
+K stream change science to arts commerce fail 11th साइंस छोड़कर आर्ट्स स्ट्रीम बदलना
+N 11वीं~Class 11 | बदलने का सबसे अच्छा समय~the best time to change
+N 1 महीना~1 month | सोचने को दें~to think it over
+N आर्ट्स~Arts | से भी IAS, वकील, शिक्षक~can lead to IAS, law, teaching
+v बदलें या रुकें~Change or stay
+- रुकें, अगर~Stay if | सिर्फ़ एक टेस्ट ख़राब~Only one bad test | एक शिक्षक से दिक़्क़त~One teacher is the problem | डॉक्टर, इंजीनियर बनना है~You want medicine or engineering
+- बदलें, अगर~Change if | 6 महीने से मन नहीं~No interest for six months | दूसरा विषय सच में पसंद~You truly like another subject | सेहत बिगड़ रही है~Your health is suffering
+t बदलने से क्या बंद होगा~What closes if you change | रास्ता~Career | आर्ट्स से~From arts
+- MBBS, BTech | नहीं~No
+- UPSC, SSC, बैंक~UPSC, SSC, banks | हाँ~Yes
+- क़ानून, होटल, डिज़ाइन~Law, hotels, design | हाँ~Yes
+- BCA | कई कॉलेज में हाँ~Yes in many colleges
+- NDA थलसेना~NDA Army wing | हाँ~Yes
+s बदलने का तरीका~How to change
+- बात~Talk | एक शिक्षक, घर पर~To a teacher and at home
+- नियम~Rules | स्कूल से आख़िरी तारीख़~Ask the school's last date
+- आवेदन~Apply | प्रिंसिपल को लिखित~In writing to the principal
+- पढ़ाई~Catch up | छूटा सिलेबस 1 महीने में~Cover missed topics in a month
+R CBSE, Pathora काउंसलर सलाह~CBSE, Pathora counsellor advice
+# humanities-subjects start Bookmarks
+T आर्ट्स में कौन से विषय लें~Which subjects to take in arts
+S अंक आने वाले और आगे काम आने वाले~Subjects that score and help later
+K arts subjects humanities 11th political science geography आर्ट्स विषय कौन से लें
+N 5 | मुख्य विषय~main subjects
+N NCERT | UPSC में भी यही किताबें~the same books help in UPSC
+N भूगोल~Geography | अंक लाने वाला~is a scoring choice
+t विषय और फ़ायदा~Subjects and benefits | विषय~Subject | किसमें काम आता है~Useful for
+- राजनीति विज्ञान~Political Science | UPSC, क़ानून~UPSC, law
+- इतिहास~History | UPSC, राज्य PCS~UPSC, state PCS
+- भूगोल~Geography | UPSC, NDA, शिक्षक~UPSC, NDA, teaching
+- मनोविज्ञान~Psychology | काउंसलर~Counselling
+- अर्थशास्त्र~Economics | बैंक, RBI, MBA~Banks, RBI, MBA
+- अंग्रेज़ी~English | मीडिया, अनुवाद~Media, translation
+v लक्ष्य के हिसाब से~By your goal
+- UPSC / PCS | इतिहास, राजनीति~History, political science | भूगोल~Geography
+- कॉर्पोरेट~Corporate | अर्थशास्त्र~Economics | गणित, मनोविज्ञान~Maths, psychology
+- मीडिया, क़ानून~Media, law | अंग्रेज़ी, राजनीति~English, political science | समाजशास्त्र~Sociology
+k ग़लतियाँ~Mistakes to avoid
+- दोस्त के साथ~Following friends | उनका लक्ष्य अलग है~Their goal is different
+- "आसान" सोचकर~Taking the "easy" one | मन न लगे तो कठिन~It is hard if you are bored
+- गणित छोड़ना~Dropping maths | अर्थशास्त्र में ज़रूरत पड़ेगी~You need it for economics
+- शिक्षक~Teachers | स्कूल में शिक्षक हैं या नहीं~Check the school has a teacher
+R CBSE, NCERT
+# maths-bio start MathOperations
+T 11वीं में मैथ लूँ, बायो या दोनों~Maths, biology or both in class 11?
+S आगे क्या बनना है, यही जवाब देगा~Your goal gives the answer
+K maths biology pcm pcb pcmb 11th मैथ बायो 11वीं विषय
+N PCM | इंजीनियर, NDA, पायलट~engineer, NDA, pilot
+N PCB | डॉक्टर, नर्सिंग~doctor, nursing
+N PCMB | दोनों, पर बोझ ज़्यादा~both, but heavy
+t किससे क्या खुलता है~What each one opens | करियर~Career | PCM | PCB
+- इंजीनियरिंग~Engineering | हाँ~Yes | नहीं~No
+- MBBS, BDS | नहीं~No | हाँ~Yes
+- पायलट, वायुसेना~Pilot, Air Force | हाँ~Yes | नहीं~No
+- कृषि~Agriculture | हाँ~Yes | हाँ~Yes
+- B.Pharm | हाँ~Yes | हाँ~Yes
+v PCMB किसके लिए~Is PCMB for you?
+- लें, अगर~Take it if | 10वीं में दोनों में 85%+~85%+ in both in class 10 | सच में तय नहीं~You are truly undecided
+- न लें, अगर~Avoid it if | सिर्फ़ "सेफ़" रहने को~You only want to be "safe" | JEE या NEET की गंभीर तैयारी~You are serious about JEE or NEET
+s तय करने का तरीका~How to decide
+- 10वीं देखें~Look at class 10 | किस पढ़ाई में समय का पता नहीं चला~Which one made time fly
+- 1 अध्याय~One chapter | दोनों का 11वीं वाला पढ़ें~Read a class 11 chapter of each
+- बात~Talk | एक डॉक्टर, एक इंजीनियर~To a doctor and an engineer
+- तय~Decide | फिर पीछे न देखें~Then do not look back
+R CBSE, NTA
+# low-marks start ChartLineDown
+T 10वीं या 12वीं में कम अंक आए, अब क्या~Low marks in class 10 or 12: what now?
+S एक मार्कशीट पूरी ज़िंदगी तय नहीं करती~One marksheet does not decide your life
+K low marks kam number percentage fail compartment supplementary कम अंक नंबर कम फेल
+N सप्लीमेंट्री~Supplementary | उसी साल का मौक़ा~a chance in the same year
+N पुनर्मूल्यांकन~Re-evaluation | कॉपी दोबारा जाँच~get answers rechecked
+N 33% | से भी कई रास्ते खुले~still opens many doors
+t कम अंक पर भी ये खुले हैं~Open even with low marks | रास्ता~Route | शर्त~Condition
+- SSC, रेलवे, पुलिस~SSC, railways, police | ज़्यादातर में सिर्फ़ पास~Mostly only a pass
+- ITI, पॉलिटेक्निक~ITI, polytechnic | मेरिट या परीक्षा~Merit or exam
+- BA, BCom | पास के कॉलेज में~At a nearby college
+- CUET | परीक्षा के अंक गिने जाते हैं~The exam score counts
+- हुनर~Skills | कोई अंक नहीं पूछता~No one asks for marks
+s पहले हफ़्ते~In the first week
+- शांत~Stay calm | दो दिन कोई बड़ा फ़ैसला नहीं~No big decision for two days
+- जाँच~Check | कॉपी दोबारा जँचवानी है?~Is re-evaluation worth it?
+- सूची~List | 3 रास्ते लिखें~Write down three options
+- बात~Talk | शिक्षक या काउंसलर~To a teacher or counsellor
+v घर वालों से~For your parents
+- मदद करता है~What helps | "अब आगे क्या करें?"~"What shall we do next?" | साथ में रास्ता खोजना~Finding a way together
+- नुक़सान करता है~What hurts | दूसरे बच्चों से तुलना~Comparing with others | ताने, मारपीट~Taunts, violence
+R बोर्ड के नियम, Pathora काउंसलर सलाह~Board rules, Pathora counsellor advice
+# after-12-short start Lightning
+T 12वीं के बाद जल्दी नौकरी वाले कोर्स~Quick job courses after class 12
+S 6 महीने से 2 साल में कमाई शुरू~Start earning in 6 months to 2 years
+K short term course jaldi naukri after 12th diploma job जल्दी नौकरी कोर्स 12वीं के बाद डिप्लोमा
+N 6 महीने~6 months | सबसे छोटे कोर्स~the shortest courses
+N 2 साल~2 years | डिप्लोमा~diplomas
+N साथ में BA~BA alongside | डिग्री न छोड़ें~do not skip the degree
+t कोर्स~Courses | कोर्स~Course | समय~Time | काम~Work
+- Tally + GST | 3-6 महीने~3-6 months | अकाउंट असिस्टेंट~Accounts assistant
+- DMLT | 2 साल~2 years | लैब~Labs
+- D.Pharm | 2 साल + ट्रेनिंग~2 years + training | दवा~Pharmacy
+- डिजिटल मार्केटिंग~Digital marketing | 3-6 महीने~3-6 months | एजेंसी, फ़्रीलांस~Agency, freelance
+- D.El.Ed | 2 साल~2 years | प्राइमरी शिक्षक~Primary teacher
+- वीडियो एडिटिंग~Video editing | 3-6 महीने~3-6 months | स्टूडियो, YouTube~Studio, YouTube
+k चुनने से पहले~Before you choose
+- आसपास काम~Local jobs | शहर में किसकी माँग~What your town needs
+- असली फ़ीस~Real fees | पूरी लिखित में~In full, in writing
+- अभ्यास~Practice | मशीन और सॉफ़्टवेयर ख़ुद चलाएँ~Hands-on time
+- "पक्की नौकरी"~"Guaranteed job" | ऐसे विज्ञापन से बचें~Avoid such adverts
+s साथ में डिग्री~Degree alongside
+- कोर्स~Course | दिन में सीखें~Learn by day
+- BA / BCom | IGNOU या प्राइवेट~IGNOU or private
+- नौकरी~Job | ग्रेजुएट होते-होते अनुभव~Experience by graduation
+- आगे~Next | सरकारी परीक्षा भी खुली~Government exams stay open
+R Pathora काउंसलर सलाह~Pathora counsellor advice
+# tally-accounts col Receipt
+T Tally, GST और अकाउंटेंट की नौकरी~Tally, GST and accountant jobs
+S कॉमर्स वालों की सबसे जल्दी मिलने वाली नौकरी~The quickest job for commerce students
+K tally gst accountant accounts job computer टैली जीएसटी अकाउंटेंट
+N 3-6 महीने~3-6 months | सीखने में~to learn
+N Excel | सबसे ज़रूरी साथी~the most useful partner
+N हर शहर~Every town | में माँग~has demand
+s सीखने का क्रम~Learning order
+- बुनियाद~Basics | डेबिट, क्रेडिट~Debit and credit
+- Tally | बिल, स्टॉक, बैंक~Bills, stock, bank
+- GST, TDS | रिटर्न भरना~Filing returns
+- Excel | VLOOKUP, पिवट~VLOOKUP, pivots
+v कहाँ काम करें~Where to work
+- CA का ऑफ़िस~CA's office | शुरुआती वेतन कम~Low pay at first | सीखने को सबसे ज़्यादा~You learn the most
+- कंपनी~Company | पक्का समय~Regular hours | धीरे तरक़्क़ी~Slower growth
+- अपना काम~Own work | 10 दुकानों का हिसाब~Books for ten shops | 2 साल अनुभव के बाद~After two years
+k आगे बढ़ें~Move ahead
+- CMA, CA इंटर~CMA, CA Inter | नौकरी के साथ भी~Even with a job
+- Zoho, SAP | बड़ी कंपनियों में माँग~Asked for by bigger firms
+- अंग्रेज़ी ईमेल~English email | रोज़ एक लिखें~Write one a day
+- ईमानदारी~Honesty | पैसे का काम, भरोसा सबसे ऊपर~Trust comes first with money
+R Pathora काउंसलर सलाह~Pathora counsellor advice
+# computer-course col Desktop
+T कौन सा कंप्यूटर कोर्स करें~Which computer course should you do?
+S CCC, RS-CIT, DCA, ADCA और O लेवल का फ़र्क़~CCC, RS-CIT, DCA, ADCA and O Level compared
+K computer course ccc rscit dca adca o level कंप्यूटर कोर्स सीसीसी आरएससीआईटी
+N CCC / RS-CIT | सरकारी भर्ती के लिए~for government recruitment
+N 3 महीने~3 months | सबसे छोटा~the shortest
+N NIELIT | केंद्र की संस्था~a central institute
+t कोर्स~Courses | कोर्स~Course | समय~Time | किस काम का~Good for
+- RS-CIT | 3 महीने~3 months | राजस्थान की भर्ती~Rajasthan recruitment
+- CCC | 80 घंटे~80 hours | UP और कई राज्य~UP and many states
+- O लेवल~O Level | 1 साल~1 year | क्लर्क, कंप्यूटर शिक्षक~Clerk, computer teacher
+- DCA / PGDCA | 6 महीने-1 साल~6 months-1 year | दफ़्तर, MP की भर्ती~Offices, MP recruitment
+v लक्ष्य के हिसाब से~By your goal
+- सरकारी नौकरी~Government job | राज्य का मान्य कोर्स~The one your state accepts | टाइपिंग साथ~Typing alongside
+- प्राइवेट नौकरी~Private job | Excel, Tally | अंग्रेज़ी ईमेल~English email
+- IT करियर~IT career | Python, वेब~Python, web | BCA या O/A लेवल~BCA or O/A Level
+k ध्यान रखें~Keep in mind
+- नोटिस पढ़ें~Read the notice | कौन सा सर्टिफ़िकेट माँगा है~Which certificate is asked for
+- मान्यता~Recognition | NIELIT, RKCL या विश्वविद्यालय~NIELIT, RKCL or a university
+- तारीख़~Date | आख़िरी तारीख़ से पहले का हो~Earned before the last date
+- अभ्यास~Practice | रोज़ 1 घंटा कंप्यूटर पर~One hour daily at a computer
+R NIELIT, RKCL
+# study-abroad col Globe
+T विदेश में पढ़ाई कैसे करें~How to study abroad
+S सपना अच्छा है, हिसाब पहले~A fine dream, but do the sums first
+K study abroad videsh padhai canada germany ielts visa विदेश पढ़ाई कनाडा जर्मनी आईईएलटीएस
+N 12-18 महीने~12-18 months | पहले तैयारी~of planning ahead
+N IELTS / TOEFL | अंग्रेज़ी का सबूत~proof of English
+N जर्मनी~Germany | सरकारी कॉलेज में फ़ीस बहुत कम~public universities cost little
+t देश~Countries | देश~Country | ख़ास बात~Key point
+- जर्मनी~Germany | फ़ीस कम, ख़र्च के पैसे खाते में दिखाने होंगे~Low fees, must show living funds
+- अमेरिका~USA | स्कॉलरशिप बड़ी, ख़र्च भी~Large scholarships, high costs
+- ब्रिटेन~UK | मास्टर्स 1 साल में~One-year master's
+- कनाडा, ऑस्ट्रेलिया~Canada, Australia | वीज़ा नियम सख़्त होते जा रहे हैं~Visa rules are getting stricter
+s रास्ता~The path
+- कॉलेज~Universities | 5-6 चुनें~Shortlist 5-6
+- परीक्षा~Tests | IELTS, कुछ में GRE~IELTS, GRE for some
+- आवेदन~Apply | SOP, सिफ़ारिश पत्र~SOP, recommendation letters
+- वीज़ा~Visa | पैसे का सबूत~Proof of funds
+k एजेंट से सावधान~Be careful with agents
+- नकली पत्र~Fake letters | कॉलेज को ख़ुद ईमेल करें~Email the university yourself
+- छोटे कॉलेज~Small colleges | सिर्फ़ वीज़ा के लिए न जाएँ~Do not go only for a visa
+- पूरा लोन~Full loan | नौकरी न मिली तो चुकाना मुश्किल~Hard to repay without a job
+- कमाई के वादे~Earning promises | काम के घंटे सीमित हैं~Work hours are limited
+R देशों की सरकारी शिक्षा साइट~Official education sites of each country
+# mca-msc col Laptop
+T MCA या MSc IT, और किसे करना चाहिए~MCA or MSc IT: who should do it?
+S ग्रेजुएशन के बाद IT में बड़ा क़दम~A bigger step into IT after graduation
+K mca msc it nimcet computer masters एमसीए एमएससी आईटी
+N 2 साल~2 years | MCA
+N NIMCET | NIT में MCA~MCA at NITs
+N गणित~Maths | 12वीं या ग्रेजुएशन में~in class 12 or graduation
+t फ़र्क़~The difference | बात~Point | MCA | MSc IT / CS
+- ज़ोर~Focus | सॉफ़्टवेयर बनाना~Building software | सिद्धांत, रिसर्च~Theory, research
+- नौकरी~Jobs | कंपनियों में ज़्यादा पहचान~Better known to companies | शिक्षक, NET भी~Also teaching, NET
+- परीक्षा~Entrance | NIMCET, CUET PG, राज्य~NIMCET, CUET PG, state | CUET PG, कॉलेज~CUET PG, college
+v करें या नौकरी~Study or work
+- MCA करें~Do an MCA | BCA के बाद नौकरी नहीं~No job after BCA | अच्छा कॉलेज मिल रहा है~You have a good college
+- नौकरी करें~Take the job | अच्छा ऑफ़र हाथ में~A good offer in hand | बाद में ऑनलाइन MCA~An online MCA later
+s 2 साल का इस्तेमाल~Using the two years
+- सेमेस्टर 1~Semester 1 | डेटा स्ट्रक्चर~Data structures
+- सेमेस्टर 2~Semester 2 | वेब प्रोजेक्ट~A web project
+- सेमेस्टर 3~Semester 3 | इंटर्नशिप~Internship
+- सेमेस्टर 4~Semester 4 | प्लेसमेंट~Placements
+R NIMCET, CUET PG
+# clat col Gavel
+T CLAT की तैयारी: 12वीं के बाद क़ानून~CLAT: law straight after class 12
+S NLU में 5 साल की पढ़ाई~A five-year course at an NLU
+K clat nlu law entrance ailet क्लैट कानून एनएलयू
+N 120 सवाल~120 questions | 120 मिनट~in 120 minutes
+N 45% | 12वीं में (सामान्य)~in class 12 (general)
+N दिसंबर~December | आम तौर पर परीक्षा~is the usual exam month
+t पेपर~The paper | भाग~Section | वज़न~Weight
+- अंग्रेज़ी~English | लगभग 20%~About 20%
+- करंट अफ़ेयर्स, GK~Current affairs, GK | लगभग 25%~About 25%
+- क़ानूनी तर्क~Legal reasoning | लगभग 25%~About 25%
+- तर्क~Logical reasoning | लगभग 20%~About 20%
+- गणित~Quantitative | लगभग 10%~About 10%
+s तैयारी~Preparation
+- पढ़ना~Reading | रोज़ अख़बार का संपादकीय~A newspaper editorial daily
+- अभ्यास~Practice | 450 शब्द के पैसेज~450-word passages
+- करंट~Current affairs | महीने की सूची~A monthly list
+- मॉक~Mocks | हफ़्ते में 1, फिर 3~One a week, then three
+k CLAT न निकले तो~If CLAT does not work out
+- AILET | NLU दिल्ली की अलग परीक्षा~Separate exam for NLU Delhi
+- CUET | BHU और दूसरे विश्वविद्यालय~BHU and other universities
+- राज्य परीक्षा~State exams | MH CET Law, LSAT India
+- 3 साल LLB~3-year LLB | ग्रेजुएशन के बाद~After graduation
+R CLAT Consortium
+# cat-exam col ChartPie
+T CAT की तैयारी: IIM तक का रास्ता~CAT preparation: the road to an IIM
+S कोचिंग से ज़्यादा मॉक और ग़लती की जाँच~Mocks and error review matter more than coaching
+K cat exam iim mba entrance preparation कैट आईआईएम एमबीए
+N 50% | ग्रेजुएशन में (सामान्य)~in graduation (general)
+N 3 भाग~3 sections | 40 मिनट हर एक~40 minutes each
+N नवंबर~November | आम तौर पर परीक्षा~is the usual exam month
+t तीन भाग~Three sections | भाग~Section | क्या~What | अभ्यास~Practice
+- VARC | पढ़ना, समझना~Reading, comprehension | रोज़ 2 लेख~Two articles a day
+- DILR | डेटा, पहेली~Data, puzzles | रोज़ 2 सेट~Two sets a day
+- QA | 10वीं तक का गणित~Maths up to class 10 | रोज़ 20 सवाल~20 questions a day
+s 8 महीने~An eight-month plan
+- महीना 1-3~Months 1-3 | बुनियाद~Basics
+- महीना 4-5~Months 4-5 | हर भाग के टेस्ट~Sectional tests
+- महीना 6-7~Months 6-7 | हफ़्ते में 2 मॉक~Two mocks a week
+- महीना 8~Month 8 | दोहराव, नया कुछ नहीं~Revise, nothing new
+v IIM ही सब कुछ नहीं~It is not only IIMs
+- और परीक्षाएँ~Other exams | XAT, SNAP, NMAT | CMAT, MAT
+- अच्छे विकल्प~Good options | FMS, MDI, SPJIMR | राज्य विश्वविद्यालय, कम फ़ीस~State universities, low fees
+- ध्यान~Careful | कमज़ोर कॉलेज का महँगा MBA न लें~Avoid a costly MBA at a weak college | पहले 2 साल नौकरी भी अच्छी~Two years of work first is fine
+R IIM CAT

@@ -1,6 +1,6 @@
 // Pathora service worker: app shell offline चलाने के लिए। Firebase/Google की requests cache नहीं होतीं।
-const CACHE = 'pathora-v64';
-const SHELL = ['./', 'index.html', 'app.js', 'content.js', 'firebase-config.js', 'manifest.webmanifest', 'privacy.html', 'delete-account.html',
+const CACHE = 'pathora-v66';
+const SHELL = ['./', 'index.html', 'app.js', 'content.js', 'ppt.js', 'ppt/index.json', 'firebase-config.js', 'manifest.webmanifest', 'privacy.html', 'delete-account.html',
   'icon-192.png', 'icon-512.png'];
 
 self.addEventListener('install', e => {
@@ -13,6 +13,7 @@ self.addEventListener('activate', e => {
 self.addEventListener('fetch', e => {
   const u = new URL(e.request.url);
   if (e.request.method !== 'GET' || u.origin !== location.origin) return; // बाहर की requests सीधे network पर
+  if (/\/ppt\/(pdf|pptx)\//.test(u.pathname)) return; // PPT/PDF फ़ाइलें बड़ी हैं: cache नहीं
   // पहले network, न मिले तो cache (ताकि नया version तुरंत दिखे)
   e.respondWith(
     fetch(new Request(e.request.url, { cache: 'no-cache', credentials: 'same-origin' })).then(r => {

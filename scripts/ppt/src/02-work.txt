@@ -1,0 +1,493 @@
+# boss work UsersThree
+T बॉस या साथियों से नहीं बनती, क्या करें~Trouble with your boss or colleagues
+S झगड़े से पहले ये तरीके आज़माइए~Try these before it becomes a fight
+K boss manager colleague office politics jhagda बॉस मैनेजर ऑफिस राजनीति झगड़ा साथी
+N 1 | बात अकेले में करें~talk in private
+N लिखित~In writing | काम की बातें रखें~keep work matters
+N HR | आख़िर में, सबूत के साथ~last, with proof
+t दिक़्क़त और हल~Problem and fix | दिक़्क़त~Problem | पहले यह करें~Do this first
+- बॉस सबके सामने डाँटता है~Boss scolds you in public | अकेले में शांत होकर कहें कि बुरा लगा~Tell them calmly, in private, that it hurt
+- काम का श्रेय कोई और लेता है~Someone takes your credit | काम की छोटी रिपोर्ट ईमेल से भेजें~Send short work updates by email
+- ज़रूरत से ज़्यादा काम~Too much work | पूछें कि पहले कौन सा पूरा करूँ~Ask which task comes first
+- साथी बातें फैलाते हैं~Colleagues gossip | सीधे पूछें, जवाब में बात न फैलाएँ~Ask directly, do not gossip back
+v क्या कहें, क्या न कहें~What to say, what to avoid
+- ऐसे कहें~Say this | "मुझे यह काम साफ़ समझना है"~"I want to understand this task clearly" | "इसे कैसे बेहतर करूँ?"~"How can I do this better?"
+- ऐसे न कहें~Avoid this | "आप हमेशा ऐसा करते हैं"~"You always do this" | गुस्से में मैसेज या ईमेल~Messages written in anger
+s बात न बने तो~If talking does not work
+- नोट करें~Write it down | तारीख़ और क्या हुआ~The date and what happened
+- बात करें~Talk | सही समय, अकेले में~Right time, in private
+- HR | सबूत के साथ लिखित में~In writing, with proof
+- फ़ैसला~Decide | टीम बदलें या नई नौकरी खोजें~Change team or find a new job
+R Pathora काउंसलर सलाह~Pathora counsellor advice
+# salary work CurrencyInr
+T सैलरी कम है, बढ़ नहीं रही। क्या करें~Low salary and no growth
+S स्किल, सबूत और सही समय, तीनों चाहिए~You need skill, proof and the right time
+K salary kam increment hike growth tankhwah वेतन सैलरी तनख्वाह कम बढ़ोतरी इंक्रीमेंट
+N 3 | चीज़ें: स्किल, सबूत, समय~things: skill, proof, timing
+N 6 महीने~6 months | नई स्किल का लक्ष्य~target for a new skill
+N 3-5 | कंपनियों में सैलरी पता करें~companies to compare pay
+k सैलरी क्यों रुकती है~Why pay gets stuck
+- पुरानी स्किल~Old skills | वही काम, बाज़ार में माँग कम~Same work, less demand
+- काम दिखता नहीं~Work is not visible | बॉस को नतीजे पता ही नहीं~The boss does not know your results
+- कंपनी छोटी~Small company | बढ़ने की जगह नहीं~No room to grow
+- माँगा ही नहीं~Never asked | बिना कहे कम ही मिलता है~It rarely comes unasked
+t बढ़ोतरी माँगने की तैयारी~Prepare to ask for a raise | क्या~What | कैसे~How
+- नतीजे~Results | अंकों में लिखें: बिक्री, समय, बचत~Write numbers: sales, time, savings
+- बाज़ार भाव~Market rate | जॉब साइट पर अपने पद की सैलरी देखें~Check pay for your role on job sites
+- समय~Timing | अप्रेज़ल से 1-2 महीने पहले~1-2 months before appraisal
+- माँग~The ask | एक साफ़ आँकड़ा बताएँ~Name one clear figure
+s 6 महीने का प्लान~A six-month plan
+- स्किल चुनें~Pick a skill | जो जॉब विज्ञापन में बार-बार दिखे~One that job ads keep asking for
+- सीखें~Learn | रोज़ 1 घंटा, एक प्रोजेक्ट~One hour daily, one project
+- माँगें~Ask | नतीजों के साथ बॉस से बात~Talk to the boss with results
+- बदलें~Move | न बने तो नई नौकरी~If not, look for a new job
+R Pathora काउंसलर सलाह~Pathora counsellor advice
+# job-switch work ArrowsLeftRight
+T नौकरी कब और कैसे बदलें~When and how to change jobs
+S गुस्से में नहीं, तैयारी से बदलिए~Change with a plan, not in anger
+K job switch change resign notice period naukri badalna नौकरी बदलना इस्तीफा नोटिस पीरियड
+N पहले ऑफ़र~Offer first | फिर इस्तीफ़ा~then resign
+N 3-6 महीने~3-6 months | खर्च की बचत रखें~of expenses saved
+N लिखित~Written | ऑफ़र लेटर ही मानें~trust only an offer letter
+v बदलें या रुकें~Switch or stay
+- बदलने का समय~Time to switch | 1-2 साल से कुछ नया नहीं सीखा~Nothing new learnt in 1-2 years | सेहत बिगड़ रही है~Your health is suffering | सैलरी समय पर नहीं~Salary is not on time
+- अभी रुकें~Stay for now | सिर्फ़ एक दिन का झगड़ा~Only one bad day | हाथ में ऑफ़र नहीं~No offer in hand | नई स्किल अभी अधूरी~New skill still half done
+t ऑफ़र मिलने पर क्या जाँचें~Check these in the offer | बात~Point | क्या देखें~What to look for
+- सैलरी~Salary | हाथ में कितनी आएगी, सिर्फ़ CTC नहीं~In-hand pay, not only CTC
+- नोटिस~Notice | पुरानी और नई कंपनी का नोटिस पीरियड~Notice period at both companies
+- बॉन्ड~Bond | कोई बॉन्ड या जुर्माना तो नहीं~Any bond or penalty
+- काम~Role | पद और असली काम लिखित में~Title and actual work in writing
+s सही तरीका~The right way
+- तैयारी~Prepare | रिज़्यूमे और LinkedIn ठीक करें~Fix your resume and LinkedIn
+- इंटरव्यू~Interview | नौकरी में रहते हुए दें~While you still have a job
+- इस्तीफ़ा~Resign | ऑफ़र लेटर के बाद, विनम्र ईमेल~After the offer letter, by polite email
+- काग़ज़~Papers | रिलीविंग लेटर, अनुभव पत्र, PF ट्रांसफ़र~Relieving letter, experience letter, PF transfer
+R EPFO, Pathora काउंसलर सलाह~EPFO, Pathora counsellor advice
+# away-home work HouseLine
+T घर से दूर नौकरी: अकेले कैसे रहें~Working far from home, living alone
+S पहले 3 महीने सबसे कठिन होते हैं, फिर आदत बन जाती है~The first three months are the hardest
+K transfer posting ghar se door akela rehna pg room घर से दूर पोस्टिंग ट्रांसफर अकेले कमरा
+N 3 महीने~3 months | ढलने का समय~to settle in
+N 50-30-20 | ज़रूरत, इच्छा, बचत~needs, wants, savings
+N 112 | आपात नंबर~emergency number
+k पहले महीने के काम~First-month checklist
+- कमरा~Room | ऑफ़िस के पास, किराये का लिखित समझौता~Near work, with a written rent agreement
+- खाना~Food | टिफ़िन या 4-5 आसान चीज़ें बनाना सीखें~Tiffin, or learn 4-5 easy dishes
+- दवा और डॉक्टर~Health | पास का अस्पताल पता रखें~Know the nearest hospital
+- काग़ज़~Papers | आधार और बैंक की कॉपी अलग रखें~Keep copies of Aadhaar and bank papers
+t अकेलापन कम करने के तरीके~Ways to feel less alone | कब~When | क्या करें~What to do
+- रोज़~Daily | घर पर एक छोटी कॉल~One short call home
+- हफ़्ते में~Weekly | जिम, लाइब्रेरी या खेल का ग्रुप~Gym, library or a sports group
+- महीने में~Monthly | शहर की एक नई जगह~One new place in the city
+- त्योहार पर~On festivals | साथियों के साथ मनाएँ~Celebrate with colleagues
+s तबादला चाहिए तो~If you want a transfer
+- नियम पढ़ें~Read the rules | विभाग की तबादला नीति~Your department's transfer policy
+- आधार~Grounds | पति-पत्नी, बीमारी, माता-पिता~Spouse, illness, parents
+- आवेदन~Apply | काग़ज़ के साथ, तय समय में~With papers, in the window
+- इंतज़ार~Meanwhile | आपसी तबादला भी पूछें~Ask about a mutual transfer
+R Pathora काउंसलर सलाह~Pathora counsellor advice
+# harassment work ShieldWarning
+T काम की जगह उत्पीड़न हो तो~If you face harassment at work
+S चुप रहना ज़रूरी नहीं। क़ानून आपके साथ है~You do not have to stay silent. The law is with you
+K harassment posh sexual harassment office chhed chhad उत्पीड़न छेड़छाड़ महिला शिकायत
+N 3 महीने~3 months | में शिकायत दें~to file a complaint
+N 181 | महिला हेल्पलाइन~women's helpline
+N 112 | तुरंत ख़तरे में~if in danger now
+t शिकायत कहाँ करें~Where to complain | कहाँ~Where | किसके लिए~For whom
+- आंतरिक समिति (IC)~Internal Committee (IC) | 10 या ज़्यादा कर्मचारी वाली जगह~Workplaces with 10 or more staff
+- ज़िले की स्थानीय समिति~District Local Committee | छोटी जगह या मालिक के ख़िलाफ़~Small workplaces, or against the employer
+- SHe-Box पोर्टल~SHe-Box portal | सरकारी और प्राइवेट, ऑनलाइन~Government and private, online
+- पुलिस~Police | अपराध हुआ हो तो FIR~FIR if a crime took place
+k सबूत ऐसे रखें~Keep evidence like this
+- मैसेज~Messages | स्क्रीनशॉट, तारीख़ के साथ~Screenshots with dates
+- डायरी~Diary | क्या हुआ, कब, कहाँ~What happened, when, where
+- गवाह~Witnesses | जिसने देखा, उनके नाम~Names of those who saw
+- भरोसेमंद व्यक्ति~A trusted person | किसी एक को ज़रूर बताएँ~Tell at least one person
+s क्या करें~What to do
+- सुरक्षा~Safety | पहले सुरक्षित जगह जाएँ~First get to a safe place
+- लिखें~Write | पूरी घटना काग़ज़ पर~Put the whole incident on paper
+- शिकायत~Complain | लिखित में, रसीद लें~In writing, take a receipt
+- मदद~Support | परिवार, वकील, काउंसलर~Family, lawyer, counsellor
+R कार्यस्थल यौन उत्पीड़न अधिनियम 2013~Sexual Harassment at Workplace Act, 2013
+# job-lost work Briefcase
+T नौकरी छूट गई, अब क्या करें~Lost your job? What to do now
+S यह आपकी क़ीमत का फ़ैसला नहीं है। पहले हफ़्ते ये काम करें~This does not decide your worth. Start here
+K job lost layoff fired naukri chhut gayi नौकरी छूट गई निकाल दिया छंटनी बेरोजगार
+N पहला हफ़्ता~Week one | काग़ज़ और पैसा~papers and money
+N 5-10 | आवेदन रोज़~applications a day
+N 1 घंटा~1 hour | रोज़ नई स्किल~of learning daily
+t पुरानी कंपनी से क्या लेना है~What to collect from the old company | चीज़~Item | क्यों~Why
+- बकाया सैलरी~Pending salary | नोटिस और बची छुट्टी का पैसा भी~Also notice pay and unused leave
+- अनुभव और रिलीविंग लेटर~Experience and relieving letters | नई नौकरी में माँगेंगे~New employers ask for them
+- PF | UAN चालू रखें, ज़रूरत पर निकालें~Keep UAN active, withdraw if needed
+- ग्रेच्युटी~Gratuity | सेवा की शर्त पूरी हो तो~If you meet the service rule
+v पहले 30 दिन~The first 30 days
+- पैसा~Money | ग़ैरज़रूरी खर्च बंद~Stop extra spending | EMI हो तो बैंक से बात~Talk to the bank about EMIs
+- खोज~Search | पुराने साथियों को बताएँ~Tell old colleagues | जॉब साइट और LinkedIn~Job sites and LinkedIn
+- मन~Mind | घर वालों से न छिपाएँ~Do not hide it at home | रोज़ का समय तय रखें~Keep a daily routine
+s नई नौकरी तक~Until the next job
+- रिज़्यूमे~Resume | एक पन्ना, ताज़ा~One page, updated
+- छोटा काम~Small work | फ़्रीलांस, ट्यूशन, पार्ट-टाइम~Freelance, tuition, part-time
+- इंटरव्यू~Interview | छँटनी की वजह सच और छोटी बताएँ~Give the reason honestly and briefly
+- सीखें~Learn | एक सर्टिफ़िकेट पूरा करें~Finish one certificate
+R EPFO, Pathora काउंसलर सलाह~EPFO, Pathora counsellor advice
+# form-tips job ClipboardText
+T ऑनलाइन फ़ॉर्म भरने में ये ग़लतियाँ न करें~Mistakes to avoid in online forms
+S एक छोटी ग़लती से फ़ॉर्म रद्द हो सकता है~One small error can cancel your form
+K form filling online application mistake photo signature फॉर्म भरना गलती फोटो आवेदन
+N 10वीं~Class 10 | के नाम और जन्मतिथि से मिलाएँ~name and birth date must match
+N 3 दिन~3 days | आख़िरी तारीख़ से पहले भरें~before the last date
+N PDF | फ़ॉर्म और रसीद सेव करें~save form and receipt
+t आम ग़लतियाँ~Common mistakes | ग़लती~Mistake | सही तरीका~Right way
+- नाम की स्पेलिंग अलग~Different spelling of name | 10वीं की मार्कशीट जैसा लिखें~Write it as in the class 10 marksheet
+- फ़ोटो धुंधली या पुरानी~Blurred or old photo | सादा बैकग्राउंड, तय साइज़ में~Plain background, in the asked size
+- ग़लत वर्ग~Wrong category | सर्टिफ़िकेट हाथ में हो तभी भरें~Fill it only if you hold the certificate
+- किसी और का मोबाइल नंबर~Someone else's mobile number | अपना नंबर और ईमेल दें~Use your own number and email
+k पहले से तैयार रखें~Keep these ready
+- मार्कशीट~Marksheets | 10वीं, 12वीं, डिग्री~Class 10, 12, degree
+- पहचान~ID | आधार और एक दूसरा ID~Aadhaar and one more ID
+- जाति / EWS / निवास~Caste / EWS / domicile | सही तारीख़ वाला~With a valid date
+- फ़ोटो और साइन~Photo and signature | सही KB साइज़ में~In the right KB size
+s भरने का क्रम~The order to follow
+- नोटिस पढ़ें~Read the notice | योग्यता और उम्र~Eligibility and age
+- फ़ॉर्म~Form | सरकारी साइट पर ही~Only on the official site
+- जाँच~Check | सबमिट से पहले दो बार~Twice before you submit
+- सेव~Save | रजिस्ट्रेशन नंबर, PDF, रसीद~Registration number, PDF, receipt
+R UPSC, SSC, NTA के सामान्य निर्देश~General UPSC, SSC and NTA instructions
+# confidence life Sparkle
+T आत्मविश्वास कम है, कैसे बढ़ाएँ~Low confidence: how to build it
+S आत्मविश्वास सोचने से नहीं, छोटे काम पूरे करने से आता है~Confidence comes from finishing small things
+K confidence self doubt himmat darr sharm आत्मविश्वास हिम्मत डर शर्म झिझक
+N 1 | छोटा काम रोज़~small task a day
+N 30 दिन~30 days | आदत के लिए~to form a habit
+N 2 मिनट~2 minutes | बोलने का अभ्यास~of speaking practice
+k आत्मविश्वास क्यों गिरता है~Why confidence drops
+- तुलना~Comparison | दूसरों की जीत, अपनी कमी~Their wins, your gaps
+- पुरानी हार~Old failures | एक नतीजे को पूरी कहानी मानना~Treating one result as the whole story
+- ताने~Taunts | बार-बार सुनी बातें सच लगने लगती हैं~Repeated words start to feel true
+- तैयारी कम~Poor preparation | यह सबसे आसानी से ठीक होती है~This is the easiest to fix
+t डर और जवाब~Fear and answer | डर~Fear | छोटा क़दम~Small step
+- सबके सामने बोलना~Speaking in public | पहले शीशे के सामने, फिर 1 दोस्त~Mirror first, then one friend
+- सवाल पूछना~Asking questions | क्लास के बाद अकेले में पूछें~Ask privately after class
+- इंटरव्यू~Interviews | 10 आम सवाल लिखकर बोलें~Write and speak 10 common answers
+- नए लोग~New people | सिर्फ़ नमस्ते और एक सवाल~Just a hello and one question
+s 30 दिन का अभ्यास~A 30-day practice
+- हफ़्ता 1~Week 1 | रोज़ एक काम पूरा, लिखें~Finish one task daily, note it
+- हफ़्ता 2~Week 2 | रोज़ 2 मिनट ज़ोर से पढ़ें~Read aloud 2 minutes daily
+- हफ़्ता 3~Week 3 | एक नए व्यक्ति से बात~Talk to one new person
+- हफ़्ता 4~Week 4 | वह करें जिससे डरते थे~Do one thing you feared
+R Pathora काउंसलर सलाह~Pathora counsellor advice
+# lonely life HandHeart
+T मन उदास रहता है, अकेलापन लगता है~Feeling sad or lonely
+S ऐसा बहुत लोगों को होता है। मदद माँगना हिम्मत है~Many people feel this. Asking for help is brave
+K lonely sad akela udaas mann nahi lagta rona अकेलापन उदास अकेला रोना मन दुखी
+N 14416 | टेली-मानस, मुफ़्त, 24 घंटे~Tele-MANAS, free, 24 hours
+N 2 हफ़्ते~2 weeks | से ज़्यादा उदासी, डॉक्टर से मिलें~of sadness: see a doctor
+N 1 | व्यक्ति को आज बताएँ~person to tell today
+k आज क्या कर सकते हैं~What you can do today
+- किसी से बात~Talk to someone | दोस्त, भाई-बहन, शिक्षक~A friend, sibling or teacher
+- बाहर निकलें~Step out | 15 मिनट धूप में चलें~Walk 15 minutes in sunlight
+- नींद और खाना~Sleep and food | दोनों का समय तय करें~Fix a time for both
+- फ़ोन कम~Less phone | दूसरों की ज़िंदगी देखना थोड़ा बंद~Take a break from other people's lives
+v कब मदद ज़रूरी है~When you need help
+- ख़ुद संभल सकता है~May ease by itself | किसी बात से दुख~Sad about a certain event | कुछ दिन में हल्का~Lighter in a few days
+- डॉक्टर या काउंसलर~Doctor or counsellor | 2 हफ़्ते से मन नहीं लगता~No interest for 2 weeks | नींद और भूख बिगड़ी~Sleep and appetite disturbed
+- अभी कॉल करें~Call now | जीने का मन न हो~You do not feel like living | 14416 या 112~14416 or 112
+s मदद कैसे लें~How to get help
+- बताएँ~Tell | "मुझे अच्छा नहीं लग रहा"~"I am not feeling okay"
+- कॉल~Call | 14416, हिंदी में भी~14416, also in Hindi
+- मिलें~Meet | ज़िला अस्पताल का मनोचिकित्सक~A psychiatrist at the district hospital
+- साथ~Stay close | अकेले न रहें~Do not stay alone
+R टेली-मानस, स्वास्थ्य मंत्रालय~Tele-MANAS, Ministry of Health
+# english-fear life ChatsCircle
+T अंग्रेज़ी का डर कैसे निकालें~How to get over the fear of English
+S अंग्रेज़ी भाषा है, अक़्ल का पैमाना नहीं~English is a language, not a measure of intelligence
+K english speaking angrezi kaise seekhe spoken अंग्रेजी बोलना सीखें इंग्लिश डर
+N 30 मिनट~30 minutes | रोज़ काफ़ी है~a day is enough
+N 5 | नए शब्द रोज़~new words a day
+N 6 महीने~6 months | में साफ़ फ़र्क़~for a clear change
+v रोज़ के 30 मिनट~Your 30 minutes a day
+- सुनें, 10 मिनट~Listen, 10 min | आसान वीडियो, सबटाइटल के साथ~Easy videos with subtitles
+- पढ़ें, 10 मिनट~Read, 10 min | छोटी ख़बर, ज़ोर से~A short news item, aloud
+- बोलें, 10 मिनट~Speak, 10 min | अपना दिन अंग्रेज़ी में बताएँ~Describe your day in English
+t ग़लत सोच, सही बात~Myth and truth | सोच~Myth | सच~Truth
+- पहले पूरी ग्रामर~Full grammar first | पहले बोलें, ग्रामर साथ चलेगी~Speak first, grammar follows
+- ग़लती हुई तो हँसेंगे~People will laugh | ज़्यादातर लोग मदद करते हैं~Most people help
+- महँगा कोर्स चाहिए~You need a costly course | फ़ोन और रोज़ का समय काफ़ी~A phone and daily time are enough
+- हिंदी मीडियम वाले नहीं सीख सकते~Hindi-medium students cannot | हर साल लाखों सीखते हैं~Lakhs learn every year
+s 6 महीने का रास्ता~A six-month path
+- महीना 1~Month 1 | 150 आम शब्द, छोटे वाक्य~150 common words, short sentences
+- महीना 2-3~Months 2-3 | रोज़ बोलें, रिकॉर्ड करें~Speak daily and record it
+- महीना 4-5~Months 4-5 | दोस्त के साथ बातचीत~Talk with a friend
+- महीना 6~Month 6 | एक मॉक इंटरव्यू~One mock interview
+R Pathora काउंसलर सलाह~Pathora counsellor advice
+# comparison life Scales
+T दूसरों से तुलना करना कैसे छोड़ें~How to stop comparing yourself
+S हर किसी की शुरुआत अलग जगह से होती है~Everyone starts from a different place
+K compare comparison jealous dusre aage nikal gaye तुलना जलन दूसरे आगे निकल गए रिश्तेदार
+N कल~Yesterday | वाले ख़ुद से मुक़ाबला~compete with who you were
+N 30 मिनट~30 min | सोशल मीडिया की सीमा~social media limit
+N 3 | अच्छी बातें रोज़ लिखें~good things to note daily
+t सोच बदलिए~Change the thought | मन में~In your mind | इसकी जगह~Instead
+- उसकी नौकरी लग गई~They got a job | मेरी तैयारी में आज क्या जुड़ा~What did I add today
+- सब मुझसे आगे हैं~Everyone is ahead | मैं 6 महीने पहले कहाँ था~Where was I six months ago
+- रिश्तेदार क्या कहेंगे~What will relatives say | मेरे लिए क्या सही है~What is right for me
+- मेरी उम्र निकल गई~I am too old | अब जो समय है, उससे क्या बनेगा~What can I do with the time left
+k सोशल मीडिया का सच~The truth about social media
+- सिर्फ़ अच्छे पल~Only the good moments | कोई अपनी हार नहीं डालता~No one posts failures
+- फ़िल्टर~Filters | फ़ोटो और कमाई, दोनों पर~On photos and on income
+- समय~Time | देखने में घंटे, अपने काम में मिनट~Hours watching, minutes on your work
+- उपाय~Fix | जिसे देखकर मन गिरे, उसे म्यूट करें~Mute what pulls you down
+s आज से~Start today
+- लिखें~Write | अपनी 3 ताक़त~Your three strengths
+- लक्ष्य~Goal | इस हफ़्ते का एक~One for this week
+- नापें~Measure | सिर्फ़ अपनी प्रगति~Only your own progress
+- बधाई~Congratulate | दूसरों को दिल से दें~Do it sincerely
+R Pathora काउंसलर सलाह~Pathora counsellor advice
+# anger life Fire
+T गुस्सा बहुत आता है, कैसे संभालें~Too much anger: how to handle it
+S गुस्सा आना ग़लत नहीं, उसमें फ़ैसला लेना ग़लत है~Anger is normal. Deciding in anger is the problem
+K anger gussa control chidchidapan गुस्सा चिड़चिड़ापन क्रोध काबू
+N 90 सेकंड~90 seconds | रुकें, फिर बोलें~pause, then speak
+N 4-6 | 4 तक साँस अंदर, 6 तक बाहर~breathe in for 4, out for 6
+N 14416 | मदद चाहिए तो~if you need help
+s गुस्सा आते ही~The moment you feel it
+- रुकें~Stop | मुँह बंद, हाथ नीचे~Mouth shut, hands down
+- साँस~Breathe | लंबी साँस, 5 बार~Five slow breaths
+- हटें~Walk away | कमरे से बाहर जाएँ~Leave the room
+- लौटें~Return | शांत होकर बात करें~Talk when calm
+k गुस्से के पीछे क्या है~What lies behind anger
+- थकान और भूख~Tired or hungry | नींद पूरी करें, खाना समय पर~Sleep well, eat on time
+- दबाव~Pressure | पढ़ाई, पैसा या काम~Studies, money or work
+- बात न सुनी जाए~Not being heard | पहले से लिखकर कहें~Write it, then say it
+- पुरानी चोट~Old hurt | काउंसलर से बात करें~Talk to a counsellor
+v बाद में क्या करें~What to do afterwards
+- माफ़ी~Apologise | छोटी और सीधी~Short and direct | "पर तुमने भी" न जोड़ें~Do not add "but you too"
+- सीख~Learn | किस बात से भड़के~What set you off | अगली बार क्या करेंगे~What you will do next time
+- मदद लें, जब~Get help when | हाथ उठ जाए~You hit someone | रिश्ते टूट रहे हों~Relationships are breaking
+R Pathora काउंसलर सलाह, टेली-मानस~Pathora counsellor advice, Tele-MANAS
+# time-table life Clock
+T समय कैसे बाँटें: पढ़ाई का टाइम-टेबल~Managing time: a study timetable
+S ऐसा टाइम-टेबल जो 3 दिन में न टूटे~A timetable that does not break in three days
+K time table management timetable samay padhai routine टाइम टेबल समय पढ़ाई दिनचर्या
+N 50 + 10 | 50 मिनट पढ़ाई, 10 आराम~50 min study, 10 rest
+N 7-8 घंटे~7-8 hours | नींद ज़रूरी~of sleep is a must
+N रविवार~Sunday | दोहराने का दिन~revision day
+t स्कूल या कॉलेज वालों का दिन~A day with school or college | समय~Time | काम~Task
+- सुबह 5:30-7:00~5:30-7:00 am | सबसे कठिन विषय~The hardest subject
+- शाम 5:00-6:30~5:00-6:30 pm | आज जो पढ़ाया गया~What was taught today
+- रात 7:30-9:00~7:30-9:00 pm | सवाल हल करना~Solving questions
+- सोने से पहले 15 मिनट~15 min before bed | दिन का दोहराव~Revise the day
+k टाइम-टेबल क्यों टूटता है~Why timetables fail
+- बहुत भरा हुआ~Too full | 70% समय भरें, बाक़ी खाली~Fill 70%, leave the rest free
+- फ़ोन पास में~Phone nearby | दूसरे कमरे में रखें~Keep it in another room
+- सब विषय रोज़~All subjects daily | एक दिन में 2-3 काफ़ी~Two or three a day is enough
+- एक दिन छूटा~Missed a day | अगले दिन से फिर शुरू~Restart the next day
+s आज रात 10 मिनट में बनाइए~Make yours in 10 minutes tonight
+- लिखें~List | तय काम: क्लास, सोना, खाना~Fixed things: class, sleep, meals
+- चुनें~Choose | दो सबसे अच्छे घंटे~Your two best hours
+- भरें~Fill | कठिन विषय पहले~Hard subjects first
+- जाँचें~Review | हर रविवार बदलें~Adjust every Sunday
+R Pathora काउंसलर सलाह~Pathora counsellor advice
+# breakup life HeartBreak
+T ब्रेकअप के बाद पढ़ाई और ज़िंदगी कैसे संभालें~After a breakup: studies and life
+S दुख सच्चा है, पर हमेशा नहीं रहता~The pain is real, but it does not last forever
+K breakup love failure pyar dhokha ब्रेकअप प्यार धोखा रिश्ता टूट गया
+N समय~Time | सबसे बड़ी दवा~the best medicine
+N 0 | बार-बार मैसेज~repeated messages
+N 14416 | मन बहुत भारी हो तो~if it feels too heavy
+v पहले 30 दिन~The first 30 days
+- करें~Do | रो लें, दोस्त से बात करें~Cry, talk to a friend | रोज़ का समय तय रखें~Keep a routine | चलना या खेलना~Walk or play
+- न करें~Avoid | प्रोफ़ाइल बार-बार देखना~Checking their profile | बदला या धमकी~Revenge or threats | नशा~Alcohol or drugs
+k पढ़ाई पर लौटना~Getting back to studies
+- छोटी शुरुआत~Start small | पहले दिन सिर्फ़ 25 मिनट~Only 25 minutes on day one
+- जगह बदलें~Change place | लाइब्रेरी या दोस्त के साथ~Library, or with a friend
+- फ़ोन~Phone | पुरानी चैट आर्काइव करें~Archive old chats
+- परीक्षा पास हो~Exam near | शिक्षक को बता दें, मदद मिलेगी~Tell a teacher and take help
+t ये बातें याद रखें~Remember this | मन कहे~Your mind says | सच~The truth
+- सब ख़त्म हो गया~Everything is over | एक रिश्ता ख़त्म हुआ, ज़िंदगी नहीं~One relationship ended, not life
+- ग़लती मेरी ही थी~It was all my fault | रिश्ता दो लोगों से चलता है~It takes two people
+- कोई नहीं मिलेगा~I will find no one | अभी यह तय नहीं हो सकता~You cannot know that today
+- कोई फ़ोटो से डरा रहा है~Someone threatens with photos | यह अपराध है: 1930, 112~That is a crime: 1930, 112
+R टेली-मानस, Pathora काउंसलर सलाह~Tele-MANAS, Pathora counsellor advice
+# hcs psc Bank
+T HCS और हरियाणा की सरकारी नौकरियाँ~HCS and government jobs in Haryana
+S HPSC अफ़सर चुनता है, HSSC बाक़ी पद~HPSC picks officers, HSSC the other posts
+K hcs hpsc hssc haryana cet jobs हरियाणा एचसीएस सरकारी नौकरी
+N HPSC | HCS और बड़े पद~HCS and senior posts
+N HSSC | क्लर्क, पुलिस, पटवारी~clerk, police, patwari
+N CET | ग्रुप C और D का पहला पड़ाव~first step for Group C and D
+t कौन सी परीक्षा किसके लिए~Which exam for whom | परीक्षा~Exam | योग्यता~Eligibility | पद~Posts
+- HCS | ग्रेजुएट~Graduate | SDM, DSP, BDPO जैसे पद~Posts such as SDM, DSP, BDPO
+- CET ग्रुप C~CET Group C | 12वीं या ज़्यादा, पद के हिसाब से~Class 12 or more, by post | क्लर्क, पटवारी~Clerk, patwari
+- CET ग्रुप D~CET Group D | 10वीं~Class 10 | चपरासी, हेल्पर~Peon, helper
+- HTET | B.Ed या D.El.Ed~B.Ed or D.El.Ed | स्कूल शिक्षक की पात्रता~Eligibility for school teaching
+s HCS के तीन पड़ाव~The three stages of HCS
+- प्रीलिम्स~Prelims | सामान्य अध्ययन और CSAT~General studies and CSAT
+- मेन्स~Mains | 6 अनिवार्य पेपर, वैकल्पिक विषय नहीं~Six compulsory papers, no optional subject
+- इंटरव्यू~Interview | व्यक्तित्व परीक्षण~Personality test
+k तैयारी के लिए~How to prepare
+- हरियाणा GK~Haryana GK | इतिहास, भूगोल, योजनाएँ~History, geography, schemes
+- UPSC के साथ~With UPSC | सिलेबस काफ़ी मिलता है~The syllabus overlaps a lot
+- पुराने पेपर~Past papers | पिछले 5 साल के हल करें~Solve the last five years
+- फ़ॉर्म~Forms | HPSC और HSSC की साइट पर ही~Only on the HPSC and HSSC sites
+R HPSC, HSSC
+# dsssb job BuildingOffice
+T DSSSB: दिल्ली सरकार की नौकरियाँ~DSSSB: Delhi government jobs
+S शिक्षक, क्लर्क, नर्स और कई पद एक ही बोर्ड से~Teachers, clerks, nurses and more from one board
+K dsssb delhi government tgt pgt prt clerk दिल्ली सरकार शिक्षक क्लर्क
+N DSSSB | दिल्ली का भर्ती बोर्ड~Delhi's recruitment board
+N पूरा भारत~All India | कोई भी आवेदन कर सकता है~can apply
+N OARS | आवेदन की वेबसाइट~application portal
+t मुख्य पद~Main posts | पद~Post | योग्यता~Eligibility
+- PRT (प्राइमरी शिक्षक)~PRT (primary teacher) | 12वीं + D.El.Ed + CTET~Class 12 + D.El.Ed + CTET
+- TGT | ग्रेजुएशन + B.Ed + CTET~Graduation + B.Ed + CTET
+- PGT | मास्टर्स + B.Ed~Master's + B.Ed
+- जूनियर असिस्टेंट~Junior Assistant | 12वीं + टाइपिंग~Class 12 + typing
+- नर्सिंग ऑफ़िसर~Nursing Officer | नर्सिंग कोर्स + रजिस्ट्रेशन~Nursing course + registration
+k पेपर में क्या आता है~What the paper covers
+- तर्क और गणित~Reasoning and maths | रोज़ 20-20 सवाल~20 questions each, daily
+- सामान्य ज्ञान~General awareness | दिल्ली के सवाल भी~Including Delhi questions
+- हिंदी और अंग्रेज़ी~Hindi and English | दोनों भाषाएँ आती हैं~Both languages are tested
+- विषय~Subject | शिक्षक पदों में सबसे ज़्यादा असर~Matters most for teaching posts
+s चयन तक का रास्ता~The path to selection
+- रजिस्ट्रेशन~Register | OARS पोर्टल पर एक बार~Once on the OARS portal
+- आवेदन~Apply | पद की योग्यता जाँचकर~After checking eligibility
+- परीक्षा~Exam | ऑनलाइन, कुछ पदों में स्किल टेस्ट~Online, skill test for some posts
+- काग़ज़~Documents | e-dossier अपलोड~Upload the e-dossier
+R DSSSB
+# mudra biz Bank
+T छोटे बिज़नेस के लिए लोन कैसे लें~Loans for a small business
+S मुद्रा, PMEGP और दूसरी सरकारी मदद~Mudra, PMEGP and other government help
+K mudra loan pmegp business loan karz मुद्रा लोन बिजनेस कर्ज व्यापार योजना
+N ₹50 हज़ार~₹50,000 | तक शिशु लोन~Shishu loan limit
+N ₹10 लाख~₹10 lakh | तक तरुण लोन~Tarun loan limit
+N बिना गारंटी~No collateral | मुद्रा लोन~for Mudra loans
+t कौन सी योजना~Which scheme | योजना~Scheme | कितना~How much | किसके लिए~For whom
+- मुद्रा शिशु~Mudra Shishu | ₹50 हज़ार तक~Up to ₹50,000 | बिल्कुल नई शुरुआत~Brand new start
+- मुद्रा किशोर~Mudra Kishor | ₹50 हज़ार-5 लाख~₹50,000-5 lakh | चलती दुकान बढ़ाना~Growing a running shop
+- मुद्रा तरुण~Mudra Tarun | ₹5-10 लाख~₹5-10 lakh | मशीन, बड़ा काम~Machines, bigger work
+- PMEGP | प्रोजेक्ट पर सब्सिडी~Subsidy on the project | नई इकाई लगाने वाले~People setting up a new unit
+k बैंक क्या देखता है~What the bank looks at
+- काम का प्लान~Business plan | खर्च और कमाई, एक पन्ने पर~Costs and income on one page
+- CIBIL | पुराने लोन समय पर चुकाए हों~Past loans paid on time
+- काग़ज़~Papers | आधार, PAN, उद्यम रजिस्ट्रेशन~Aadhaar, PAN, Udyam registration
+- जगह और अनुभव~Place and experience | दुकान का किरायानामा, हुनर~Shop agreement, your skill
+s आवेदन कैसे करें~How to apply
+- उद्यम~Udyam | मुफ़्त रजिस्ट्रेशन करें~Register for free
+- प्लान~Plan | कितना पैसा, किस काम में~How much, and for what
+- बैंक~Bank | पास की शाखा या JanSamarth पोर्टल~Nearest branch or the JanSamarth portal
+- सावधान~Careful | एजेंट को पहले पैसा न दें~Never pay an agent up front
+R मुद्रा, KVIC, JanSamarth~MUDRA, KVIC, JanSamarth
+# online-earn biz Laptop
+T ऑनलाइन कमाई: असली रास्ते और धोखे~Earning online: real ways and scams
+S पहले स्किल, फिर कमाई। जल्दी अमीर होने का कोई ऐप नहीं~Skill first. No app makes you rich quickly
+K online earning paise kaise kamaye ghar baithe freelancing youtube ऑनलाइन कमाई घर बैठे पैसे
+N स्किल~Skill | असली शुरुआत~the real start
+N 3-6 महीने~3-6 months | पहली ठीक कमाई में~to first steady income
+N 1930 | ठगी हो तो कॉल~call if cheated
+t असली रास्ते~Real ways | काम~Work | क्या चाहिए~What you need
+- फ़्रीलांस डिज़ाइन, वीडियो एडिटिंग~Freelance design, video editing | एक सॉफ़्टवेयर और 5 नमूने~One software and 5 samples
+- कंटेंट लिखना, अनुवाद~Writing, translation | अच्छी हिंदी या अंग्रेज़ी~Good Hindi or English
+- ऑनलाइन ट्यूशन~Online tuition | एक विषय पर पकड़~Command of one subject
+- YouTube, Instagram | धैर्य और नियमित काम~Patience and regular work
+- अपना सामान बेचना~Selling products | Meesho, Amazon जैसे मंच~Platforms such as Meesho, Amazon
+v धोखा ऐसे पहचानें~Spot a scam
+- ये धोखे हैं~These are scams | पहले पैसे जमा कराएँ~Asks you to deposit first | लाइक करके रोज़ हज़ारों~Thousands for liking posts | OTP या बैंक पासवर्ड~Asks for OTP or passwords
+- ये सही हैं~These are genuine | काम के बाद पैसा~Pays after work | कंपनी का पता मिले~Has a real address | लिखित शर्तें~Written terms
+s शुरुआत~How to start
+- एक चुनें~Pick one | सिर्फ़ एक स्किल~Only one skill
+- सीखें~Learn | 2-3 महीने, रोज़ 1-2 घंटे~2-3 months, 1-2 hours daily
+- नमूने~Samples | 5 काम बनाकर दिखाएँ~Make five pieces to show
+- ग्राहक~Clients | जान-पहचान, फिर वेबसाइट~People you know, then websites
+R राष्ट्रीय साइबर अपराध पोर्टल~National Cyber Crime portal
+# dairy biz Cow
+T डेयरी, मुर्गी और मछली पालन कैसे शुरू करें~Dairy, poultry and fish farming
+S गाँव में रहकर रोज़ की कमाई का काम~Daily income while living in your village
+K dairy poultry fish farming murgi machhli gaay bhains डेयरी पशुपालन मुर्गी पालन मछली पालन गाय भैंस
+N 2-5 पशु~2-5 animals | से शुरुआत करें~to start with
+N KCC | पशुपालन के लिए भी~also for animal husbandry
+N KVK | मुफ़्त या सस्ती ट्रेनिंग~free or low-cost training
+t कौन सा काम किसके लिए~Which one suits you | काम~Work | क्या चाहिए~Needs | पहली कमाई~First income
+- डेयरी~Dairy | चारा, पानी, रोज़ का समय~Fodder, water, daily time | तुरंत, दूध से~At once, from milk
+- ब्रॉयलर मुर्गी~Broiler poultry | शेड, बिजली, सफ़ाई~Shed, power, hygiene | लगभग 6 हफ़्ते~About 6 weeks
+- अंडे वाली मुर्गी~Layer poultry | बड़ा शेड, ज़्यादा पूँजी~Bigger shed, more capital | लगभग 5 महीने~About 5 months
+- मछली~Fish | तालाब और साफ़ पानी~Pond and clean water | 8-12 महीने~8-12 months
+k नुक़सान से कैसे बचें~How to avoid losses
+- टीका~Vaccines | पशु अस्पताल से समय पर~On time, from the vet hospital
+- चारा~Feed | साल भर का इंतज़ाम पहले~Arrange a full year first
+- बाज़ार~Market | बेचने की जगह पहले तय~Fix the buyer first
+- बीमा~Insurance | पशु बीमा ज़रूर लें~Always insure animals
+s शुरू करने के क़दम~Steps to start
+- ट्रेनिंग~Training | कृषि विज्ञान केंद्र (KVK)~Krishi Vigyan Kendra (KVK)
+- छोटा शुरू~Start small | कम पशु, अपनी जगह~Few animals, own space
+- योजना~Schemes | पशुपालन विभाग से पूछें~Ask the animal husbandry department
+- बढ़ाएँ~Expand | एक साल के हिसाब के बाद~After a year of accounts
+R पशुपालन विभाग, KVK~Department of Animal Husbandry, KVK
+# start-business biz Storefront
+T छोटा बिज़नेस कैसे शुरू करें~How to start a small business
+S कम पैसे से, सही क्रम में~With little money, in the right order
+K business kaise shuru kare vyapar dukan startup idea बिजनेस व्यापार दुकान शुरू
+N 1 | दिक़्क़त चुनें जो आप हल करें~problem you can solve
+N 6 महीने~6 months | का खर्च अलग रखें~of expenses kept aside
+N उद्यम~Udyam | मुफ़्त सरकारी रजिस्ट्रेशन~free registration
+s सही क्रम~The right order
+- माँग जाँचें~Test demand | 20 लोगों से पूछें~Ask 20 people
+- छोटा शुरू~Start small | घर या ठेले से~From home or a cart
+- हिसाब~Accounts | रोज़ लिखें~Write them daily
+- बढ़ाएँ~Expand | मुनाफ़े से, सिर्फ़ उधार से नहीं~From profit, not only loans
+t कौन से काग़ज़~Which papers | काग़ज़~Paper | कब~When
+- उद्यम रजिस्ट्रेशन~Udyam registration | शुरू में, मुफ़्त~At the start, free
+- FSSAI | खाने का कोई भी काम~Any food business
+- GST | तय सीमा से ज़्यादा बिक्री या ऑनलाइन बेचना~Sales above the limit, or selling online
+- दुकान लाइसेंस~Shop licence | नगर निकाय या राज्य का नियम~As per local or state rules
+k नए लोग कहाँ चूकते हैं~Where beginners slip
+- सजावट पर खर्च~Spending on looks | पहले ग्राहक, फिर सजावट~Customers first, décor later
+- उधार देना~Selling on credit | सीमा तय रखें~Set a limit
+- घर और दुकान का पैसा एक~Mixing home and shop money | अलग बैंक खाता~Open a separate account
+- जल्दी हार~Giving up early | कम से कम 6-12 महीने दें~Give it at least 6-12 months
+R उद्यम, FSSAI, GST पोर्टल~Udyam, FSSAI and GST portals
+# modern-farming biz Plant
+T खेती से ज़्यादा कमाई कैसे करें~How to earn more from farming
+S फ़सल वही, तरीका और बाज़ार नया~Same land, better methods and markets
+K kheti farming agriculture kisan sarkari yojana खेती किसान कृषि योजना कमाई
+N KVK | हर ज़िले में मुफ़्त सलाह~free advice in every district
+N 1800-180-1551 | किसान कॉल सेंटर~Kisan Call Centre
+N मिट्टी जाँच~Soil test | सबसे पहला काम~the first job
+k कमाई बढ़ाने के तरीके~Ways to earn more
+- सब्ज़ी और फल~Vegetables and fruit | कम ज़मीन में ज़्यादा कमाई~More income from less land
+- ड्रिप सिंचाई~Drip irrigation | पानी बचे, सब्सिडी भी~Saves water, with subsidy
+- प्रोसेसिंग~Processing | अचार, आटा, तेल ख़ुद बेचें~Sell pickles, flour or oil yourself
+- साथ में पशु~Add animals | दूध और खाद दोनों~Both milk and manure
+t सरकारी मदद~Government help | योजना~Scheme | क्या मिलता है~What you get
+- PM-KISAN | पात्र किसान को साल में ₹6,000~₹6,000 a year for eligible farmers
+- किसान क्रेडिट कार्ड~Kisan Credit Card | कम ब्याज पर फ़सल लोन~Crop loan at low interest
+- फ़सल बीमा~Crop insurance | नुक़सान पर मुआवज़ा~Compensation for losses
+- FPO | मिलकर बेचने पर बेहतर दाम~Better price by selling together
+s इस मौसम से~From this season
+- जाँच~Test | मिट्टी और पानी~Soil and water
+- एक खेत~One plot | नई फ़सल छोटे हिस्से में~Try a new crop on a small part
+- खरीदार~Buyer | बोने से पहले बात~Talk before you sow
+- हिसाब~Accounts | लागत और बिक्री लिखें~Write costs and sales
+R कृषि मंत्रालय, KVK~Ministry of Agriculture, KVK
+# love-family life Heart
+T प्यार, परिवार और करियर में संतुलन~Balancing love, family and career
+S रिश्ता अच्छा वही, जो आपको बढ़ने दे~A good relationship lets you grow
+K love relationship pyar rishta girlfriend boyfriend family प्यार रिश्ता परिवार प्रेमी शादी
+N सम्मान~Respect | पहली शर्त~comes first
+N "नहीं"~"No" | का मतलब नहीं~means no
+N 181 | महिला हेल्पलाइन~women's helpline
+v रिश्ते की पहचान~Know the relationship
+- अच्छा रिश्ता~Healthy | एक-दूसरे की पढ़ाई का साथ~Supports your studies | सच बोल सकें~You can speak honestly | दोस्त, परिवार भी साथ~Friends and family stay
+- ख़राब रिश्ता~Unhealthy | फ़ोन और दोस्तों पर रोक~Controls phone and friends | धमकी या मारपीट~Threats or violence | बार-बार पैसे माँगना~Keeps asking for money
+k पढ़ाई के साथ रिश्ता~Studies and a relationship
+- समय तय~Fixed time | पढ़ाई के घंटे अलग रखें~Keep study hours separate
+- लक्ष्य बताएँ~Share goals | सामने वाला समझे~So the other person understands
+- परीक्षा~Exams | बात कम, नाराज़गी नहीं~Talk less, without anger
+- फ़ोटो~Photos | निजी फ़ोटो कभी न भेजें~Never send private photos
+s घर पर बात कैसे करें~Talking to your family
+- पहले करियर~Career first | अपने पैर मज़बूत करें~Stand on your own feet
+- भरोसेमंद~An ally | बड़े भाई-बहन या चाचा~An elder sibling or uncle
+- शांत बात~Calm talk | उनकी चिंता सुनें~Listen to their worry
+- समय दें~Give time | एक दिन में नहीं मानेंगे~It takes more than a day
+R Pathora काउंसलर सलाह~Pathora counsellor advice

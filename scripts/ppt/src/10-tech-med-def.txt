@@ -1,0 +1,421 @@
+# civil-eng eng Crane
+T सिविल इंजीनियर कैसे बनें~How to become a civil engineer
+S सड़क, पुल, इमारत: सरकारी मौक़े सबसे ज़्यादा~Roads, bridges, buildings, with many government posts
+K civil engineer engineering je ae pwd सिविल इंजीनियर सड़क पुल
+N PCM | 12वीं में~in class 12
+N 3 / 4 साल~3 / 4 years | डिप्लोमा / BTech~diploma / BTech
+N JE, AE | मुख्य सरकारी पद~main government posts
+t काम और मौक़े~Work and openings | क्षेत्र~Area | कहाँ~Where
+- सड़क, पुल~Roads, bridges | PWD, NHAI, BRO
+- पानी, बाँध~Water, dams | सिंचाई विभाग, CWC~Irrigation, CWC
+- इमारत~Buildings | CPWD, बिल्डर~CPWD, builders
+- रेलवे, मेट्रो~Railways, metro | RRB, DMRC
+- डिज़ाइन~Design | सलाहकार कंपनी~Consultancies
+k क्या सीखें~What to learn
+- AutoCAD | पहले साल से~From the first year
+- STAAD, Revit | डिज़ाइन के लिए~For design
+- साइट~Site | 2 महीने इंटर्नशिप ज़रूर~Do two months on site
+- लागत~Estimation | सामान का हिसाब~Working out quantities
+v साइट या दफ़्तर~Site or office
+- साइट~Site | धूप, धूल, लंबे घंटे~Sun, dust, long hours | जल्दी सीख~You learn fast
+- दफ़्तर~Office | डिज़ाइन, सॉफ़्टवेयर~Design, software | MTech मदद करता है~An MTech helps
+- सरकारी~Government | दोनों का मेल~A mix of both | परीक्षा से~Through exams
+R SSC, GATE
+# mechanical-eng eng GearSix
+T मैकेनिकल इंजीनियरिंग में करियर~A career in mechanical engineering
+S मशीन, गाड़ी, रॉकेट: हर उद्योग की ज़रूरत~Machines, cars, rockets: every industry needs it
+K mechanical engineer engineering machine मैकेनिकल इंजीनियर मशीन
+N PCM | 12वीं में~in class 12
+N CAD + CAE | सबसे काम की स्किल~the most useful skills
+N ESE, GATE | सरकारी रास्ते~government routes
+t काम के क्षेत्र~Areas of work | क्षेत्र~Area | उदाहरण~Example
+- गाड़ी~Automobile | डिज़ाइन, EV~Design, EV
+- उत्पादन~Production | फ़ैक्ट्री, क्वालिटी~Factory, quality
+- ऊर्जा~Energy | बिजलीघर, HVAC~Power plants, HVAC
+- सरकारी~Government | रेलवे, ISRO, BHEL, सेना~Railways, ISRO, BHEL, Army
+s कॉलेज में~During college
+- साल 1-2~Years 1-2 | बुनियाद, AutoCAD~Basics, AutoCAD
+- साल 3~Year 3 | SolidWorks, इंटर्नशिप~SolidWorks, internship
+- साल 4~Year 4 | GATE या प्लेसमेंट~GATE or placement
+- साथ में~Alongside | थोड़ा Python~Some Python
+v सच~The honest view
+- अच्छा~Good | हर शहर में उद्योग~Industry in most cities | सरकारी पद ज़्यादा~Many government posts
+- मुश्किल~Hard | शुरुआती वेतन IT से कम~Starts lower than IT | फ़ैक्ट्री में शिफ़्ट~Factory shifts | स्किल बिना नौकरी कठिन~Hard without skills
+R GATE, UPSC ESE
+# electrical-eng eng Lightning
+T इलेक्ट्रिकल और इलेक्ट्रॉनिक्स में करियर~Careers in electrical and electronics
+S बिजली, EV, सोलर और चिप: आने वाला समय~Power, EV, solar and chips: the coming years
+K electrical electronics ece eee chip semiconductor इलेक्ट्रिकल इलेक्ट्रॉनिक्स चिप
+N PCM | 12वीं में~in class 12
+N EE / ECE | दो बड़ी शाखाएँ~two main branches
+N चिप~Chips | भारत में नई फ़ैक्ट्रियाँ~new plants in India
+v EE या ECE~EE or ECE
+- EE | मोटर, बिजली, ग्रिड~Motors, power, grid | बिजली बोर्ड, NTPC~Power boards, NTPC | EV, सोलर~EV, solar
+- ECE | चिप, मोबाइल, नेटवर्क~Chips, mobiles, networks | ISRO, BEL, DRDO | IT में भी आसानी~IT is open too
+t नई नौकरियाँ~New kinds of jobs | काम~Work | क्या सीखें~What to learn
+- VLSI डिज़ाइन~VLSI design | Verilog, डिजिटल~Verilog, digital circuits
+- एम्बेडेड~Embedded | C, माइक्रोकंट्रोलर~C, microcontrollers
+- EV बैटरी~EV battery | पावर इलेक्ट्रॉनिक्स~Power electronics
+- सोलर~Solar | PV डिज़ाइन, साइट~PV design, site work
+s शुरुआत~How to start
+- बुनियाद~Basics | सर्किट, गणित~Circuits, maths
+- किट~A kit | Arduino पर 3 प्रोजेक्ट~Three Arduino projects
+- इंटर्नशिप~Internship | फ़ैक्ट्री, लैब~Factory or lab
+- परीक्षा~Exams | GATE, SSC JE, राज्य~GATE, SSC JE, state
+R GATE, ISRO
+# ai-jobs new Robot
+T AI से किसकी नौकरी जाएगी, किसकी बचेगी~Which jobs will AI change?
+S AI से डरें नहीं, उसे अपना औज़ार बनाइए~Do not fear AI, make it your tool
+K ai artificial intelligence job naukri chatgpt future एआई नौकरी जाएगी भविष्य
+N 1 औज़ार~1 tool | आज से सीखें~start learning today
+N जाँच~Checking | AI ग़लत भी बोलता है~AI can be wrong
+N इंसान~People skills | की समझ बनी रहेगी~will stay valuable
+v बदलाव कहाँ~Where change comes
+- ज़्यादा बदलेगा~Changes more | सिर्फ़ डेटा एंट्री~Pure data entry | साधारण लेख, अनुवाद~Basic writing, translation | रटे हुए जवाब~Scripted replies
+- कम बदलेगा~Changes less | नर्स, इलेक्ट्रीशियन~Nurse, electrician | शिक्षक, काउंसलर~Teacher, counsellor | हाथ और दिल का काम~Work of hand and heart
+t अपने काम में AI~AI in your work | काम~Work | कैसे~How
+- छात्र~Student | समझने, सवाल बनाने को~To explain and make questions
+- शिक्षक~Teacher | पाठ योजना~Lesson plans
+- दुकानदार~Shopkeeper | पोस्टर, संदेश~Posters, messages
+- दफ़्तर~Office | ईमेल, रिपोर्ट का मसौदा~Draft emails and reports
+s आज से~Start today
+- आज़माएँ~Try | एक मुफ़्त AI औज़ार~One free AI tool
+- पूछना सीखें~Ask well | साफ़ और पूरा सवाल~Clear, complete questions
+- जाँचें~Check | हर तथ्य दूसरी जगह~Verify each fact elsewhere
+- न दें~Do not share | OTP, निजी काग़ज़~OTPs, private papers
+R Pathora काउंसलर सलाह~Pathora counsellor advice
+# gaming-career new GameController
+T गेम बनाने का करियर~A career in making games
+S गेम खेलना नहीं, गेम बनाना करियर है~Making games is the career, not only playing them
+K game developer design animation unity gaming गेम डेवलपर गेम बनाना
+N Unity | शुरुआत का औज़ार~the tool to start with
+N C# | सीखने की भाषा~the language to learn
+N 1 छोटा गेम~1 small game | 30 दिन में~in 30 days
+t टीम में कौन-कौन~Who makes a game | काम~Role | हुनर~Skill
+- प्रोग्रामर~Programmer | कोडिंग, तर्क~Coding, logic
+- गेम डिज़ाइनर~Game designer | नियम, मज़ा, संतुलन~Rules, fun, balance
+- आर्टिस्ट~Artist | 2D, 3D चित्र~2D, 3D art
+- साउंड~Sound | संगीत, आवाज़~Music, effects
+- टेस्टर~Tester | ग़लतियाँ पकड़ना~Finding bugs
+s शुरुआत~How to start
+- सीखें~Learn | Unity के मुफ़्त पाठ~Unity's free lessons
+- नक़ल~Copy | साँप-सीढ़ी जैसा गेम~A simple known game
+- अपना~Your own | एक नया छोटा गेम~One new small game
+- दिखाएँ~Publish | Play Store या itch.io~Play Store or itch.io
+v सच~The honest view
+- मेहनत~It takes work | महीनों की कोडिंग~Months of coding | गणित काम आता है~Maths helps
+- खिलाड़ी बनना~Being a pro player | बहुत कम लोग कमाते हैं~Very few earn | पढ़ाई न छोड़ें~Do not quit studies
+R Unity Learn
+# animation-vfx new FilmStrip
+T एनिमेशन और VFX में करियर~A career in animation and VFX
+S फ़िल्म, OTT, विज्ञापन और गेम, सबमें काम~Work in film, OTT, adverts and games
+K animation vfx cartoon 3d maya blender एनिमेशन वीएफएक्स कार्टून
+N Blender | मुफ़्त सॉफ़्टवेयर~is free software
+N 1 मिनट~1 minute | का शोरील काफ़ी~of showreel is enough
+N 12वीं~Class 12 | किसी भी स्ट्रीम से~any stream
+t शाखाएँ~Branches | काम~Work | सॉफ़्टवेयर~Software
+- 2D एनिमेशन~2D animation | Toon Boom, Adobe Animate
+- 3D एनिमेशन~3D animation | Maya, Blender
+- VFX | Nuke, After Effects
+- मोशन ग्राफ़िक्स~Motion graphics | After Effects
+s रास्ता~The path
+- ड्रॉइंग~Drawing | रोज़ 30 मिनट~30 minutes daily
+- एक चुनें~Pick one | सब नहीं, एक शाखा~One branch, not all
+- शोरील~Showreel | सबसे अच्छा काम ही~Only your best work
+- स्टूडियो~Studio | जूनियर से शुरू~Start as a junior
+k कोर्स लेने से पहले~Before paying for a course
+- Blender सीखें~Try Blender | 1 महीना मुफ़्त, मन देखें~A free month to test interest
+- छात्रों का काम~Student work | संस्थान से माँगें~Ask the institute to show it
+- कंप्यूटर~Computer | अच्छा सिस्टम चाहिए~You need a good machine
+- फ़ीस~Fees | ₹ लाखों में हो तो दो बार सोचें~Think twice if it runs into lakhs
+R Pathora काउंसलर सलाह~Pathora counsellor advice
+# ev-solar new SolarPanel
+T सोलर और हरित ऊर्जा में नौकरी~Jobs in solar and green energy
+S 10वीं से BTech तक, सबके लिए काम~Work for class 10 pass to BTech
+K solar green energy panel suryamitra renewable सोलर ऊर्जा सौर सूर्यमित्र
+N सूर्यमित्र~Suryamitra | सरकारी सोलर ट्रेनिंग~government solar training
+N PM सूर्य घर~PM Surya Ghar | से घरों में माँग~drives home demand
+N ITI | इलेक्ट्रीशियन को आसानी~electricians have an edge
+t किस पढ़ाई से क्या काम~Studies and work | पढ़ाई~Studies | काम~Work
+- 10वीं / ITI~Class 10 / ITI | पैनल लगाना, मरम्मत~Installing and repairing panels
+- डिप्लोमा~Diploma | साइट सुपरवाइज़र~Site supervisor
+- BTech | डिज़ाइन, प्रोजेक्ट~Design, projects
+- कोई भी~Any | बिक्री, सर्वे~Sales, survey
+s अपना सोलर काम~Your own solar business
+- ट्रेनिंग~Training | सूर्यमित्र या ITI~Suryamitra or ITI
+- अनुभव~Experience | किसी कंपनी में 1 साल~One year with a company
+- वेंडर~Vendor | बिजली कंपनी में पंजीकरण~Register with the power company
+- ग्राहक~Clients | अपने मोहल्ले से~Start in your own area
+k सुरक्षा~Safety
+- बेल्ट~Harness | छत पर हमेशा~Always on a roof
+- सप्लाई~Supply | दिन में पैनल में करंट रहता है~Panels are live in daylight
+- अर्थिंग~Earthing | कभी न छोड़ें~Never skip it
+- बारिश~Rain | काम रोकें~Stop work
+R NISE, MNRE
+# indian-army def ShieldStar
+T भारतीय सेना में अफ़सर बनने के सभी रास्ते~Every way to become an Army officer
+S 12वीं से लेकर इंजीनियर और वकील तक~From class 12 to engineers and lawyers
+K indian army officer tes tgc jag ncc ssc tech सेना अफसर आर्मी ऑफिसर भारतीय सेना
+N 7+ | रास्ते~routes
+N SSB | हर रास्ते में~in every route
+N OTA, IMA | मुख्य अकादमी~main academies
+t रास्ते~Routes | रास्ता~Route | योग्यता~Eligibility
+- NDA | 12वीं~Class 12
+- TES | 12वीं PCM + JEE Main~Class 12 PCM + JEE Main
+- CDS | ग्रेजुएट~Graduate
+- TGC / SSC Tech | BTech
+- NCC स्पेशल~NCC Special | ग्रेजुएट + NCC C सर्टिफ़िकेट~Graduate + NCC C certificate
+- JAG | LLB + CLAT PG
+v लिखित या सीधा SSB~Written exam or direct SSB
+- पहले लिखित~Written first | NDA | CDS
+- सीधे SSB~Direct SSB | TES, TGC, SSC Tech | NCC स्पेशल, JAG~NCC Special, JAG | शॉर्टलिस्ट अंकों से~Shortlisted on marks
+k अभी से~Start now
+- NCC | स्कूल या कॉलेज में लें~Join at school or college
+- दौड़~Run | 2.4 किमी, 10 मिनट 30 सेकंड के अंदर~2.4 km within 10 min 30 s
+- बोलचाल~Speaking | रोज़ एक विषय पर 2 मिनट~Two minutes on a topic daily
+- नज़र, दाँत~Eyes, teeth | मेडिकल पहले जाँचें~Check medical points early
+R भारतीय सेना, UPSC~Indian Army, UPSC
+# indian-navy def Anchor
+T भारतीय नौसेना में कैसे जाएँ~How to join the Indian Navy
+S अफ़सर और अग्निवीर, दोनों के रास्ते~Routes for officers and Agniveers
+K indian navy nausena sailor ssr mr officer नौसेना नेवी अग्निवीर
+N 10वीं से BTech~Class 10 to BTech | हर स्तर पर~at every level
+N INA | एझिमाला, अफ़सर अकादमी~Ezhimala, the officers' academy
+N तैराकी~Swimming | सिखाई जाती है~is taught
+t रास्ते~Routes | रास्ता~Route | योग्यता~Eligibility
+- अग्निवीर MR~Agniveer MR | 10वीं~Class 10
+- अग्निवीर SSR~Agniveer SSR | 12वीं, गणित और भौतिकी~Class 12 with maths and physics
+- NDA | 12वीं PCM~Class 12 PCM
+- 10+2 B.Tech | JEE Main + SSB
+- CDS / INET | ग्रेजुएट / BTech~Graduate / BTech
+s अफ़सर बनना~Becoming an officer
+- परीक्षा~Exam | NDA, CDS या INET~NDA, CDS or INET
+- SSB | 5 दिन~Five days
+- मेडिकल~Medical | नज़र के कड़े नियम~Strict eyesight rules
+- ट्रेनिंग~Training | INA
+v जहाज़ का जीवन~Life on a ship
+- अच्छा~Good | दुनिया देखना~You see the world | तकनीकी सीख~Technical skills | अनुशासन~Discipline
+- मुश्किल~Hard | हफ़्तों घर से दूर~Weeks away from home | छोटी जगह में रहना~Small living space
+R Join Indian Navy
+# coast-guard def Lifebuoy
+T इंडियन कोस्ट गार्ड में भर्ती~Joining the Indian Coast Guard
+S समुद्र की पुलिस: नाविक, यांत्रिक और अफ़सर~Guardians of the sea: Navik, Yantrik and officers
+K coast guard navik yantrik assistant commandant कोस्ट गार्ड नाविक यांत्रिक
+N 10वीं~Class 10 | नाविक (DB)~Navik (DB)
+N डिप्लोमा~Diploma | यांत्रिक~Yantrik
+N ग्रेजुएट~Graduate | असिस्टेंट कमांडेंट~Assistant Commandant
+t पद~Posts | पद~Post | योग्यता~Eligibility | उम्र~Age
+- नाविक DB~Navik DB | 10वीं~Class 10 | 18-22
+- नाविक GD~Navik GD | 12वीं, गणित और भौतिकी~Class 12 with maths and physics | 18-22
+- यांत्रिक~Yantrik | 10वीं + डिप्लोमा~Class 10 + diploma | 18-22
+- असिस्टेंट कमांडेंट~Assistant Commandant | ग्रेजुएट~Graduate | 21-25
+k शारीरिक टेस्ट~Physical test
+- दौड़~Run | 1.6 किमी, 7 मिनट~1.6 km in 7 minutes
+- उठक-बैठक~Squats | 20
+- पुश-अप~Push-ups | 10
+- क़द~Height | कम से कम 157 cm~At least 157 cm
+s चयन (नाविक)~Selection (Navik)
+- लिखित~Written | कंप्यूटर पर~On a computer
+- फ़िटनेस~Fitness | दौड़, पुश-अप~Run, push-ups
+- मेडिकल~Medical | INS चिल्का~INS Chilka
+- ट्रेनिंग~Training | फिर तैनाती~Then posting
+R Join Indian Coast Guard
+# ncc def Flag
+T NCC के फ़ायदे और सर्टिफ़िकेट~NCC: benefits and certificates
+S स्कूल-कॉलेज में सेना का पहला अनुभव~Your first taste of the forces at school or college
+K ncc certificate a b c cadet camp एनसीसी सर्टिफिकेट कैडेट
+N A, B, C | तीन सर्टिफ़िकेट~three certificates
+N 3 साल~3 years | C तक, कॉलेज में~to reach C, in college
+N SSB | NCC C वालों को सीधा मौक़ा~direct chance for C holders
+t सर्टिफ़िकेट~Certificates | नाम~Name | कब~When
+- A | स्कूल, 2 साल~School, two years
+- B | कॉलेज, 2 साल~College, two years
+- C | कॉलेज, 3 साल~College, three years
+k फ़ायदे~Benefits
+- सेना में अफ़सर~Army officer | NCC स्पेशल एंट्री, लिखित नहीं~NCC Special Entry, no written exam
+- भर्ती में अंक~Bonus marks | अग्निवीर, अर्धसैनिक, कुछ पुलिस~Agniveer, paramilitary, some police
+- कैंप~Camps | पर्वतारोहण, गणतंत्र दिवस~Mountaineering, Republic Day
+- आत्मविश्वास~Confidence | नेतृत्व, अनुशासन~Leadership, discipline
+s कैसे जुड़ें~How to join
+- स्कूल, कॉलेज~School, college | जहाँ NCC यूनिट हो~One with an NCC unit
+- चयन~Selection | दौड़, बातचीत~Run and interview
+- परेड~Parade | हाज़िरी ज़रूरी~Attendance matters
+- परीक्षा~Exam | कैंप के बाद~After the camp
+R NCC
+# territorial-army def Shield
+T टेरिटोरियल आर्मी: नौकरी के साथ सेना~Territorial Army: serve along with your job
+S आम नागरिक के लिए सेना में अफ़सर बनने का मौक़ा~A chance for working citizens to be Army officers
+K territorial army ta officer part time army टेरिटोरियल आर्मी
+N 18-42 | अफ़सर की उम्र~years, age for officers
+N ग्रेजुएट~Graduate | और कमाने वाला~and gainfully employed
+N 2 महीने~2 months | आम तौर पर साल की ट्रेनिंग~of training in a usual year
+s चयन~Selection
+- लिखित~Written | तर्क, गणित, GK, अंग्रेज़ी~Reasoning, maths, GK, English
+- इंटरव्यू~Interview | शुरुआती बोर्ड~A preliminary board
+- SSB | 5 दिन~Five days
+- मेडिकल~Medical | फिर कमीशन~Then commission
+k किसके लिए~Who it suits
+- नौकरी वाले~Employees | सरकारी या प्राइवेट~Government or private
+- अपना काम~Self-employed | व्यापारी, किसान~Traders, farmers
+- उम्र निकल गई~Past the age limit | CDS की उम्र के बाद भी~Even after the CDS age
+- सेवा का मन~A wish to serve | पहला करियर साथ रहे~While keeping your career
+v सच जान लें~Know the facts
+- यह है~It is | अफ़सर की वर्दी, रैंक~An officer's uniform and rank | ट्रेनिंग के समय वेतन~Pay while training or serving
+- यह नहीं~It is not | पक्की पूरी नौकरी~A permanent full-time job | आसान रास्ता~An easy route | ज़रूरत पर बुलावा आ सकता है~You may be called up
+R Territorial Army
+# dentist med Tooth
+T दाँतों के डॉक्टर (BDS) कैसे बनें~How to become a dentist (BDS)
+S NEET से BDS, फिर क्लिनिक या नौकरी~BDS through NEET, then a clinic or a job
+K dentist bds dental teeth daant doctor दांत डॉक्टर बीडीएस डेंटल
+N NEET | ज़रूरी~is required
+N 5 साल~5 years | इंटर्नशिप के साथ~with internship
+N MDS | 3 साल, विशेषज्ञता~3 years, to specialise
+v BDS लें या MBBS दोबारा~BDS now or MBBS again
+- BDS लें, अगर~Take BDS if | हाथ का बारीक काम पसंद~You like fine hand work | अपना क्लिनिक सोचते हैं~You want your own clinic | सरकारी सीट मिल रही है~You have a government seat
+- रुकें, अगर~Wait if | सिर्फ़ MBBS ही चाहिए~You want only MBBS | पहला ही प्रयास था~It was your first attempt | प्राइवेट फ़ीस बहुत ज़्यादा~Private fees are too high
+t BDS के बाद~After BDS | रास्ता~Path | कैसे~How
+- अपना क्लिनिक~Own clinic | पहले 2 साल किसी के साथ~Two years with a senior first
+- MDS | NEET MDS
+- सरकारी~Government | राज्य आयोग, NHM~State commissions, NHM
+- सेना~Army | डेंटल कोर, SSC~Dental Corps, SSC
+- UPSC, MBA | किसी भी ग्रेजुएट की तरह~Like any graduate
+k क्लिनिक खोलने से पहले~Before opening a clinic
+- जगह~Location | पास में कितने डेंटिस्ट~How many dentists nearby
+- मशीन~Equipment | कुर्सी, X-ray, सफ़ाई~Chair, X-ray, steriliser
+- रजिस्ट्रेशन~Registration | राज्य डेंटल काउंसिल~State dental council
+- भरोसा~Trust | सही दाम, ग़ैरज़रूरी इलाज नहीं~Fair price, no needless treatment
+R Dental Council of India, NTA
+# ayurveda med Leaf
+T BAMS, BHMS और आयुष डॉक्टर~BAMS, BHMS and AYUSH doctors
+S आयुर्वेद, होम्योपैथी और यूनानी में करियर~Careers in Ayurveda, homoeopathy and Unani
+K bams bhms ayush ayurveda homeopathy unani आयुर्वेद होम्योपैथी आयुष बीएएमएस
+N NEET | दाख़िले के लिए ज़रूरी~required for admission
+N 5.5 साल~5.5 years | इंटर्नशिप के साथ~with internship
+N AACCC | केंद्र की काउंसलिंग~central counselling
+t कोर्स~Courses | डिग्री~Degree | पद्धति~System
+- BAMS | आयुर्वेद~Ayurveda
+- BHMS | होम्योपैथी~Homoeopathy
+- BUMS | यूनानी~Unani
+- BSMS | सिद्ध~Siddha
+- BNYS | प्राकृतिक चिकित्सा, योग~Naturopathy, yoga
+k BAMS के बाद~After BAMS
+- सरकारी डॉक्टर~Government doctor | आयुष अधिकारी, राज्य भर्ती~AYUSH officer, state recruitment
+- अपना क्लिनिक~Own clinic | पंचकर्म की माँग~Demand for Panchakarma
+- MD / MS | AIAPGET परीक्षा~AIAPGET exam
+- कंपनी~Companies | दवा बनाना, रिसर्च~Making medicines, research
+v सोचकर चुनें~Choose with care
+- सही, अगर~Right if | पद्धति पर सच में भरोसा~You truly believe in the system | संस्कृत पढ़ सकते हैं~You can study some Sanskrit
+- ग़लत, अगर~Wrong if | सिर्फ़ "डॉक्टर" लिखना है~You only want the title | एलोपैथी लिखने की सोच~You plan to prescribe allopathy | राज्य के नियम अलग हैं~State rules differ
+R NCISM, AACCC
+# nutritionist med AppleLogo
+T डाइटीशियन और न्यूट्रिशनिस्ट कैसे बनें~How to become a dietitian or nutritionist
+S खाने से सेहत सुधारने का काम~Improving health through food
+K dietitian nutritionist diet nutrition food science डाइटीशियन न्यूट्रिशन आहार
+N 3-4 साल~3-4 years | BSc Nutrition
+N RD | रजिस्टर्ड डाइटीशियन परीक्षा~Registered Dietitian exam
+N विज्ञान~Science | 12वीं में बेहतर~is better in class 12
+s रास्ता~The path
+- BSc | फ़ूड, न्यूट्रिशन, डाइटेटिक्स~Food, Nutrition, Dietetics
+- MSc / PG डिप्लोमा~MSc / PG diploma | 1-2 साल~1-2 years
+- इंटर्नशिप~Internship | अस्पताल में 6 महीने~Six months in a hospital
+- RD | राष्ट्रीय परीक्षा~The national exam
+t कहाँ काम~Where to work | जगह~Place | काम~Work
+- अस्पताल~Hospitals | मरीज़ का खाना तय करना~Planning patients' food
+- सरकारी~Government | पोषण मिशन, CDPO परीक्षा~Nutrition mission, CDPO exams
+- जिम, खेल~Gyms, sport | खिलाड़ियों की डाइट~Athletes' diets
+- अपना काम~Own practice | ऑनलाइन सलाह~Online advice
+v असली और नक़ली~Real and fake
+- असली~Real | डिग्री और इंटर्नशिप~Degree and internship | बीमारी में डॉक्टर के साथ~Works with doctors | धीरे बदलाव~Slow change
+- नक़ली~Fake | 7 दिन का सर्टिफ़िकेट~A seven-day certificate | पाउडर बेचना~Selling powders | "10 दिन में 10 किलो"~"10 kg in 10 days"
+R Indian Dietetic Association
+# neet-biology med Dna
+T NEET बायोलॉजी में 340+ कैसे लाएँ~Scoring 340+ in NEET biology
+S आधे अंक यहीं हैं, और किताब एक: NCERT~Half the marks are here, and the book is NCERT
+K neet biology ncert botany zoology नीट बायोलॉजी जीवविज्ञान एनसीईआरटी
+N 360 / 720 | अंक बायोलॉजी के~marks from biology
+N 90 सवाल~90 questions | बॉटनी + ज़ूलॉजी~botany + zoology
+N 5 बार~5 times | NCERT हर पंक्ति~every line of NCERT
+s NCERT के पाँच दौर~Five rounds of NCERT
+- दौर 1~Round 1 | समझें~Understand
+- दौर 2~Round 2 | रेखांकित, चित्र~Underline, diagrams
+- दौर 3~Round 3 | सवाल हर पन्ने से~Questions from each page
+- दौर 4-5~Rounds 4-5 | सिर्फ़ भूली बातें~Only what you forget
+t ज़ोर कहाँ~Where to focus | इकाई~Unit | क्यों~Why
+- आनुवंशिकी~Genetics | हर साल ज़्यादा सवाल~Many questions each year
+- मानव शरीर क्रिया~Human physiology | सबसे बड़ा हिस्सा~A very large share
+- पारिस्थितिकी~Ecology | आसान, सीधे NCERT से~Easy, straight from NCERT
+- कोशिका~Cell | हर अध्याय की नींव~The base for the rest
+k ग़लतियाँ~Mistakes
+- चित्र छोड़ना~Skipping diagrams | लेबल से सवाल आते हैं~Labels are asked
+- सिर्फ़ पढ़ना~Only reading | रोज़ 90 सवाल~90 questions daily
+- उदाहरण~Examples | वैज्ञानिक नाम याद~Learn scientific names
+- "मुझे आता है"~"I know this" | टेस्ट से जाँचें~Prove it in a test
+R NTA, NCERT
+# neet-physics med Atom
+T NEET में फ़िज़िक्स से डर कैसे निकालें~Beating the fear of physics in NEET
+S पूरा नहीं, सही अध्याय पक्के करें~Master the right chapters, not everything
+K neet physics numericals weak नीट फिजिक्स भौतिकी डर
+N 180 अंक~180 marks | 45 सवाल~45 questions
+N 100+ | अंक भी रैंक बदल देते हैं~marks can change your rank
+N 30 सवाल~30 questions | रोज़~a day
+s क्रम~The order
+- गणित~Maths tools | वेक्टर, ग्राफ़, लॉग~Vectors, graphs, logs
+- आसान अध्याय~Easier chapters | आधुनिक भौतिकी, अर्धचालक~Modern physics, semiconductors
+- बड़े अध्याय~Big chapters | विद्युत, यांत्रिकी~Electricity, mechanics
+- पुराने पेपर~Past papers | 10 साल~Ten years
+k हर अध्याय में~For each chapter
+- सूत्र~Formulas | एक पन्ना~One page
+- उदाहरण~Examples | NCERT के सारे~All from NCERT
+- 40 सवाल~40 questions | आसान से कठिन~Easy to hard
+- ग़लती~Errors | कॉपी में वजह लिखें~Write why in a notebook
+v परीक्षा में~In the exam
+- पहले~First | सीधे सूत्र वाले~Direct formula questions | सिद्धांत वाले~Theory questions
+- बाद में~Later | लंबी गणना~Long calculations | 1 मिनट से ज़्यादा अटके तो छोड़ें~Skip if stuck over a minute
+R NTA, NCERT
+# jee-maths eng MathOperations
+T JEE मैथ्स की तैयारी~Preparing maths for JEE
+S कम टॉपिक, गहरा अभ्यास~Fewer topics, deeper practice
+K jee maths mathematics calculus algebra जेईई गणित मैथ्स
+N 100 अंक~100 marks | JEE Main में~in JEE Main
+N 25 सवाल~25 questions | हर विषय में~per subject
+N 40 सवाल~40 questions | रोज़ का लक्ष्य~a daily target
+t क्या पहले~What comes first | इकाई~Unit | कब~When
+- कैलकुलस~Calculus | सबसे ज़्यादा अंक, रोज़~Most marks, every day
+- निर्देशांक ज्यामिति~Coordinate geometry | सूत्र + अभ्यास~Formulas + practice
+- बीजगणित~Algebra | छोटे अध्याय में बाँटें~Split into small chapters
+- वेक्टर, 3D~Vectors, 3D | आसान अंक~Easy marks
+- प्रायिकता, आँकड़े~Probability, statistics | Main में ज़रूर~A must for Main
+s एक सवाल का तरीका~How to work on a question
+- कोशिश~Try | 5 मिनट ख़ुद~Five minutes on your own
+- संकेत~Hint | पूरा हल नहीं~Not the full solution
+- लिखें~Write | कहाँ अटके~Where you got stuck
+- दोबारा~Redo | 3 दिन बाद~After three days
+k स्पीड~Speed
+- NCERT पहले~NCERT first | बुनियाद 10 दिन में~Basics in ten days
+- पुराने पेपर~Past papers | पिछले 5 साल के सभी सत्र~All sessions of five years
+- कैलकुलेटर नहीं~No calculator | हाथ से गणना~Calculate by hand
+- छोड़ना~Skip | 3 मिनट से लंबा सवाल~Any question over three minutes
+R NTA
+# state-eng-exam eng ListChecks
+T JEE के अलावा इंजीनियरिंग की परीक्षाएँ~Engineering exams other than JEE
+S BITSAT, राज्य CET और प्राइवेट~BITSAT, state CETs and private universities
+K bitsat viteee mhtcet comedk wbjee kcet reap engineering exam इंजीनियरिंग परीक्षा राज्य
+N 10+ | दूसरी परीक्षाएँ~other exams
+N BITSAT | सबसे जानी-मानी~the best known
+N अप्रैल-मई~April-May | ज़्यादातर इसी समय~when most are held
+t राज्य की परीक्षा~State exams | राज्य~State | रास्ता~Route
+- महाराष्ट्र~Maharashtra | MHT CET
+- पश्चिम बंगाल~West Bengal | WBJEE
+- कर्नाटक~Karnataka | KCET, COMEDK
+- गुजरात~Gujarat | GUJCET
+- राजस्थान~Rajasthan | REAP, JEE और 12वीं से~REAP, on JEE and class 12
+- उत्तर प्रदेश~Uttar Pradesh | UPTAC, JEE Main से~UPTAC, on JEE Main
+v प्राइवेट कॉलेज~Private colleges
+- जाने-माने~Well known | BITS (BITSAT) | VIT (VITEEE) | SRM, मणिपाल~SRM, Manipal
+- फ़ीस देने से पहले~Before you pay | CS का प्लेसमेंट अलग पूछें~Ask for branch-wise placement | कुल 4 साल का ख़र्च~The full four-year cost | सरकारी विकल्प से तुलना~Compare with a government option
+s फ़ॉर्म की योजना~Plan your forms
+- 2 सपने~2 dreams | JEE, BITSAT
+- 2 पक्के~2 likely | राज्य CET~State CETs
+- 1 सुरक्षित~1 safe | पास का कॉलेज~A nearby college
+- तारीख़~Dates | एक कैलेंडर में~In one calendar
+R BITS, राज्य CET सेल~BITS, state CET cells
