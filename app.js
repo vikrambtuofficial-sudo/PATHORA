@@ -130,7 +130,7 @@ if(configured){
   db.collection('reviews').onSnapshot(q=>{const R={};q.docs.forEach(d=>{const x=d.data();(R[x.consId]=R[x.consId]||[]).push(x)});Object.values(R).forEach(a=>a.sort((x,y)=>(y.at||0)-(x.at||0)));reviews=R;if(['experts','call'].includes(route()))drawCons();if(route()==='expert')softRender();if(route()==='chat')drawRate()},()=>{});
   db.doc('presence/team').onSnapshot(s=>{teamAt=+(s.exists&&s.data().at)||0;updOnline()},()=>{});
   db.doc('site/settings').onSnapshot(s=>{site=s.exists?s.data():{};nav();if(['plans','chat','my','','experts','call'].includes(route()))softRender()},()=>{});
-  db.collection('consultants').onSnapshot(q=>{cons=q.docs.map(d=>({id:d.id,...d.data()}));if(route()==='xp'){const e=$('#xstat');if(e)e.innerHTML=xStatHtml();if(xp.cid)drawXHead()}if(['experts','call'].includes(route()))drawCons();if(route()==='expert')softRender();if(route()==='chat'){drawFile();drawChatHead()}if(route()==='book')drawFile();if(route()==='')drawHomeCons();if(route()==='team'&&team.tab==='cons')teamBody()},()=>{cons=[]});
+  db.collection('consultants').onSnapshot(q=>{cons=q.docs.map(d=>({id:d.id,...d.data()}));if(route()==='xp'){xStatDraw();if(xp.cid)drawXHead()}if(['experts','call'].includes(route()))drawCons();if(route()==='expert')softRender();if(route()==='chat'){drawFile();drawChatHead()}if(route()==='book')drawFile();if(route()==='')drawHomeCons();if(route()==='team'&&team.tab==='cons')teamBody()},()=>{cons=[]});
   onAuthStateChanged(auth,async u=>{
     subbed.forEach(f=>f());subbed=[];mine={enq:undefined,rep:undefined,chat:null,sub:null,pay:null,wallet:undefined};team.rows=null;stopChat();stopTeamChat();
     sessMine=new Set();me=u;uid=u?u.uid:null;isTeam=false;myX=null;myApp=undefined;if(appMine){appMine();appMine=null}jSel=[];apps=null;if(appsUnsub){appsUnsub();appsUnsub=null}stopXp();
@@ -1683,9 +1683,16 @@ async function bookSess(id){
     toast(T('Session booked ✓ You are connected.','सेशन Book ✓ आप जुड़ गए।'));
   }catch(e){toast(T('Could not book. Try again.','Book नहीं हो सका। फिर कोशिश करें।'))}
 }
+/* लिखी जा रही fee page ताज़ा होने पर न मिटे */
+let feeEd=null;
+function xStatDraw(){const e=$('#xstat');if(!e)return;const act=document.activeElement?.id;if($('#xs-fee')&&!feeEd&&act==='xs-fee')return;
+  e.innerHTML=xStatHtml();if(feeEd&&$('#xs-fee')){$('#xs-fee').value=feeEd.f;$('#xs-min').value=feeEd.m;$('#xs-fee').closest('details').open=true;if(act==='xs-fee')$('#xs-fee').focus()}}
+document.addEventListener('input',e=>{if(e.target.id==='xs-fee'||e.target.id==='xs-min')feeEd={f:$('#xs-fee').value,m:$('#xs-min').value};
+  if(e.target.closest?.('#tbody')&&$('[data-sset]')){const n=$('#s-un');if(n)n.hidden=false}});
 async function saveXFee(){
   const c=myCons();if(!c)return;const fee=Math.min(50000,+String($('#xs-fee').value).replace(/\D/g,'')||0),mins=+$('#xs-min').value||30;
-  try{await withTimeout(db.doc('consultants/'+c.id).set({sFee:fee,sMin:mins},true));toast(T('Saved ✓','सेव हो गया ✓'))}catch(e){toast(T('Could not save','सेव नहीं हो सका'))}
+  if(!fee)return toast(T('Write the fee in rupees first','पहले fee रुपये में लिखें'));
+  try{await withTimeout(db.doc('consultants/'+c.id).set({sFee:fee,sMin:mins},true));feeEd=null;toast(T(`Fee saved ✓ ${rupee(fee)} for ${mins} min`,`Fee सेव हो गई ✓ ${rupee(fee)} · ${mins} मिनट`),4000);setTimeout(xStatDraw,50)}catch(e){toast(T('Could not save','सेव नहीं हो सका'))}
 }
 async function cancelReq(){try{await db.doc('chats/'+uid).set({liveReq:0},true);if($('#csheet')){if(mine.chat)mine.chat.liveReq=0;callSheet()}}catch(e){}}
 async function endLive(why){
@@ -2688,7 +2695,7 @@ function xStatHtml(){const c=myCons()||{},bk=xp.books||[];return `<div class="pa
     <details style="margin-top:10px"${c.sFee?'':' open'}><summary><b>📅 ${T('My session fee','मेरी सेशन fee')}${c.sFee?': '+rupee(+c.sFee)+' · '+(+c.sMin||30)+' '+T('min','मिनट'):''}</b></summary><div class="acts2" style="margin-top:10px;align-items:end"><div><label class="f" for="xs-fee">📅 ${T('Your session fee ₹','आपकी सेशन fee ₹')}</label><input class="in" id="xs-fee" inputmode="numeric" maxlength="5" style="width:110px" value="${esc(c.sFee||'')}"></div><div><label class="f" for="xs-min">${T('Minutes','मिनट')}</label><select class="in" id="xs-min">${[15,20,30,45,60].map(n=>`<option ${(+c.sMin||30)===n?'selected':''}>${n}</option>`).join('')}</select></div><button class="btn s y" data-xfee>${T('Save','सेव करें')}</button></div><p class="m" style="margin:6px 0 0;font-size:13px">${T('Students pay this from their Pathora wallet and are connected to you directly. Per-minute chat is charged at Pathora rates.','छात्र यह fee अपने Pathora wallet से देता है और सीधे आपसे जुड़ जाता है। मिनट वाली Chat Pathora के दाम पर होती है।')}</p></details></div>`}
 function xpBody(){
   if(!myX||!db||!$('#xbody'))return;
-  if(!xp.bunsub)xp.bunsub=db.collection('book').whereSnap('consId',myX.consId,q=>{xp.books=q.docs.map(d=>d.data());xp.cbooks=xp.books.filter(x=>x.uid===xp.cid);if(route()==='xp'&&xp.cid&&!$('#xslotform'))drawXHead();const e=$('#xstat');if(e)e.innerHTML=xStatHtml()},()=>{});
+  if(!xp.bunsub)xp.bunsub=db.collection('book').whereSnap('consId',myX.consId,q=>{xp.books=q.docs.map(d=>d.data());xp.cbooks=xp.books.filter(x=>x.uid===xp.cid);if(route()==='xp'&&xp.cid&&!$('#xslotform'))drawXHead();xStatDraw()},()=>{});
   if(!xp.unsub)xp.unsub=db.collection('chats').whereSnap('consId',myX.consId,q=>{
     const old=xp.inbox;xp.inbox=q.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>Math.max(b.lastAt||0,b.liveReq||0)-Math.max(a.lastAt||0,a.liveReq||0));
     if(old){const n=xp.inbox.find(c=>c.lastBy==='s'&&(c.lastAt||0)>((old.find(o=>o.id===c.id)||{}).lastAt||0));if(n&&xp.cid!==n.id){toast('💬 '+(n.name||T('Student','छात्र'))+T(': new message',': नया संदेश'));notify('Pathora: '+(n.name||''),n.last||'')}}
@@ -3128,7 +3135,7 @@ function drawSettings(){
    <div class="full"><label class="f">📦 ${T('Full session price (₹)','पूरे सेशन का दाम (₹)')} <small>(${T('first chat minutes are free','पहले मुफ़्त मिनट अलग')})</small></label>${grid('pr',price,6)}</div>
    <div class="full"><label class="f" for="s-pl">💳 ${T('Long-term plans','लंबे समय के Plans')} <small>(${T('optional. Each line: name | price | days | benefits separated by ;','ज़रूरी नहीं। हर लाइन: नाम | दाम | दिन | फ़ायदे, ; से अलग')})</small></label>
    <textarea class="in" id="s-pl" maxlength="3000" style="min-height:90px" placeholder="Monthly | 499 | 30 | Unlimited chat; 1 video call">${esc(pl)}</textarea></div>
-  </div><div class="err" id="s-err" style="margin-top:10px"></div><button class="btn y" data-sset>${T('Save','सेव करें')}</button></div>`;
+  </div><div class="ssave"><div class="err" id="s-err"></div><span id="s-un" hidden>⚠️ ${T('Not saved yet','अभी सेव नहीं हुआ')}</span><button class="btn y" data-sset>💾 ${T('Save','सेव करें')}</button></div></div>`;
 }
 async function saveSettings(btn){
   const v=id=>$('#'+id).value.trim(),err=t=>{$('#s-err').textContent=t};
@@ -3146,7 +3153,7 @@ async function saveSettings(btn){
   }
   if(new Set(P.map(p=>p.n)).size!==P.length)return err(T('Two plans cannot have the same name.','दो Plans का नाम एक जैसा नहीं हो सकता।'));
   btn.disabled=true;
-  try{await withTimeout(db.doc('site/settings').set({phone:ph,wa,upi,upiName:v('s-upn'),rzpOn:!!$('#s-rzp')?.checked,aiOn:!!$('#s-ai')?.checked,freeChat:!!$('#s-free')?.checked,freeMin:Math.min(60,Math.max(1,Math.round(+v('s-fm'))||5)),aiModel:v('s-aim').replace(/[^\w.\-]/g,'').slice(0,60),prices,rates,plans:P.slice(0,6),updated:Date.now()}));toast(T('Saved ✓','सेव हो गया ✓'))}catch(e){err(T('Could not save.','सेव नहीं हो सका।'))}
+  try{await withTimeout(db.doc('site/settings').set({phone:ph,wa,upi,upiName:v('s-upn'),rzpOn:!!$('#s-rzp')?.checked,aiOn:!!$('#s-ai')?.checked,freeChat:!!$('#s-free')?.checked,freeMin:Math.min(60,Math.max(1,Math.round(+v('s-fm'))||5)),aiModel:v('s-aim').replace(/[^\w.\-]/g,'').slice(0,60),prices,rates,plans:P.slice(0,6),updated:Date.now()}));if($('#s-un'))$('#s-un').hidden=true;toast(T('Saved ✓ New prices are live','सेव हो गया ✓ नए दाम चालू'),4000)}catch(e){err(T('Could not save.','सेव नहीं हो सका।'))}
   btn.disabled=false;
 }
 
