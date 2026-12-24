@@ -21,6 +21,7 @@ jobs:
         with:
           node-version: 20
       - run: node scripts/news.mjs
+        timeout-minutes: 6
       - name: Commit news.json if changed
         run: |
           if [ -n "$(git status --porcelain news.json news-full.json)" ]; then

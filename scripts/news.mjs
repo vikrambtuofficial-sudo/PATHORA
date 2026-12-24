@@ -85,7 +85,7 @@ async function grab(list, win) {
   const out = [];
   for (const [q, hl, k] of list) {
     try {
-      const r = await fetch(feed(q, hl, win), { headers: { 'User-Agent': 'Mozilla/5.0 (news-bot)' } });
+      const r = await fetch(feed(q, hl, win), { headers: { 'User-Agent': 'Mozilla/5.0 (news-bot)' }, signal: AbortSignal.timeout(15000) });
       if (!r.ok) { console.warn('feed', r.status, q); continue; }
       out.push(...parse(await r.text()).map(i => ({ ...i, k })));
     } catch (e) { console.warn('feed failed', q, e.message); }
@@ -148,7 +148,7 @@ async function main() {
   const all = [];
   for (const [q, hl, def] of Q) {
     try {
-      const r = await fetch(feed(q, hl), { headers: { 'User-Agent': 'Mozilla/5.0 (news-bot)' } });
+      const r = await fetch(feed(q, hl), { headers: { 'User-Agent': 'Mozilla/5.0 (news-bot)' }, signal: AbortSignal.timeout(15000) });
       if (!r.ok) { console.warn('feed', r.status, q); continue; }
       all.push(...parse(await r.text()).map(i => ({ ...i, def })));
     } catch (e) { console.warn('feed failed', q, e.message); }

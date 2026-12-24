@@ -18,8 +18,14 @@ export function parsePage(h) {
   b = b.replace(/\s*\r?\n\s*/g, ' ').replace(/<li\b[^>]*>/gi, '\n• ').replace(/<\/t[dh]>/gi, m => ' | ')
     .replace(/<br\s*\/?>|<\/?(p|div|tr|ul|ol|table|h[1-6])\b[^>]*>/gi, m => /^<\/?p|^<\/?div/i.test(m) ? '\u0001' : '\n');
   // तालिका के खानों के अंदर के पैराग्राफ़ लाइन न तोड़ें
-  b = b.replace(/(\u0001|\s)+\|/g, ' |').replace(/\|\s*\u0001+/g, '| ').replace(/\u0001/g, '\n');
-  const x = b.split('\n').map(strip).map(s => s.replace(/\s*\|\s*$/, '')).filter(s => s && s !== '•' && !/^[|\s]*$/.test(s));
+  const ends = (p, i, a) => {
+    let x = 0, y = p.length;
+    if (i) while (x < y && (p[x] === ' ' || p[x] === '\u0001')) x++;
+    if (i < a.length - 1) while (y > x && /[\u0001\s]/.test(p[y - 1])) y--;
+    return p.slice(x, y);
+  };
+  b = b.split('|').map(ends).join(' | ').replace(/\u0001/g, '\n');
+  const x = b.split('\n').map(strip).map(s => s.replace(/ ?\| ?$/, '')).filter(s => s && s !== '•' && !/^[|\s]*$/.test(s));
   // सूची का निशान अकेला छूट गया हो तो अगली लाइन से जोड़ो
   const d = el('PrDateTime', 'div').match(/(\d{1,2}) ([A-Z]{3})\w* (\d{4}) (\d{1,2}):(\d{2})\s*([AP]M)/i);
   const hr = d ? (+d[4] % 12) + (/pm/i.test(d[6]) ? 12 : 0) : 0;
