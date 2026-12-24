@@ -8,6 +8,9 @@ export const PCAT={
   job:['💼',['Government jobs','सरकारी नौकरी']],
   def:['🎖️',['Army & defence','सेना और डिफ़ेंस']],
   new:['🚀',['New-age courses','नए ज़माने के कोर्स']],
+  car:['🧑‍💼',['Career paths','करियर कैसे बनाएँ']],
+  work:['🏢',['Problems at work','नौकरी की दिक़्क़तें']],
+  biz:['🌾',['Business & farming','बिज़नेस और खेती']],
   life:['🧘',['Life & study problems','जीवन और पढ़ाई']],
 };
 // बोलचाल के वे शब्द जो गाइड के अपने keywords में नहीं हैं
@@ -44,9 +47,10 @@ export function pptFind(list,q){
 }
 // छात्र के message पर सुझाव: सिर्फ़ तब जब मेल पक्का हो
 export function pptSuggest(list,q){const r=pptFind(list,q);if(!r.length||r[0].sc<3.4)return [];return r.filter(x=>x.sc>=r[0].sc*.55).slice(0,3).map(x=>x.g)}
-// ऐप की हर guide (#guide/…) से जुड़ी PPT; जो यहाँ नहीं है उसकी PPT अभी नहीं बनी
+// ऐप की हर guide (#guide/…) से जुड़ी PPT
 export const GUIDE_PPT={stream10:['after-10'],arts10:['after-10','arts-12'],pcm:['after-10','pcm-no-jee','jee-pattern'],pcb:['after-10','neet-courses','neet-pattern'],pcmb:['after-10'],com10:['after-10','commerce-12'],iti10:['iti-poly'],
-  after12:['pcm-no-jee','commerce-12','arts-12','cuet','admission'],bsc:['after-bsc'],bcom:['after-bcom'],ba:['after-ba'],btech:['after-btech'],llb:['law'],ballb:['law','after-ba'],paramed:['neet-courses'],nursing:['neet-courses'],bca:['after-bca','bca-streams','ai-courses'],bba:['mba'],pharma:['neet-courses'],teach:['teaching'],creative:['journalism','new-courses'],pgstudy:['after-bsc','after-bcom','after-ba','after-btech'],
+  after12:['pcm-no-jee','commerce-12','arts-12','cuet','admission'],bsc:['after-bsc'],bcom:['after-bcom'],ba:['after-ba'],btech:['after-btech'],llb:['law'],ballb:['law','after-ba'],paramed:['lab-tech','physio','neet-courses'],nursing:['nurse','norcet','neet-courses'],bca:['after-bca','bca-streams','ai-courses'],bba:['bba','mba'],pharma:['pharmacist','bpharm-vs-nursing'],teach:['teaching'],creative:['journalism','new-courses'],pgstudy:['after-bsc','after-bcom','after-ba','after-btech'],
   upsc:['upsc-pattern','upsc-books'],bank:['bank-exams','bank-po'],sscrail:['ssc-cgl','ssc-chsl','railway'],defence:['nda','cds','agniveer','airforce','delhi-police'],nda:['nda','ssb'],neetjee:['neet-pattern','jee-pattern'],cacs:['ca'],statejob:['rajasthan-jobs','uppcs','mppcs','bpsc'],govt:['govt-private','ssc-cgl','bank-exams','railway'],
-  firstjob:['resume'],nojob:['resume','govt-private'],workprep:['job-study'],burnout:['exam-stress'],failexam:['jee-fail','neet-fail','govt-fail'],parents:['parents'],procrast:['focus'],phone:['focus'],stress:['exam-stress','focus'],confuse:['after-10','govt-private'],dropyear:['drop-year'],money:['money-study'],marriage:['parents'],
-  ras:['ras-pattern','ras-books'],rsssb:['rajasthan-jobs'],uppcs:['uppcs'],dsssb:['teaching','delhi-police'],asstprof:['teaching'],ugcnet:['teaching'],reet:['teaching'],govteacher:['teaching']};
+  firstjob:['fresher-first-job','interview-tips','resume'],nojob:['resume','govt-private'],workprep:['job-study'],burnout:['work-stress','exam-stress'],failexam:['jee-fail','neet-fail','govt-fail'],parents:['parents'],procrast:['procrastination','focus'],phone:['focus'],stress:['exam-stress','focus'],confuse:['after-10','govt-private'],dropyear:['drop-year'],money:['scholarship','money-problem','money-study'],marriage:['after-marriage','parents'],
+  ras:['ras-pattern','ras-books'],rsssb:['rajasthan-jobs'],uppcs:['uppcs'],dsssb:['dsssb','teaching','delhi-police'],asstprof:['professor','ugc-net'],ugcnet:['ugc-net','professor'],reet:['reet','teaching'],govteacher:['teaching','ctet','kvs-nvs'],
+  rel:['love-family','breakup'],biz:['start-business','mudra','startup'],agri:['modern-farming','farmer-schemes','organic-farming'],formtips:['form-tips','documents'],boss:['boss'],salary:['salary','promotion'],switch:['job-switch'],transfer:['away-home'],harass:['harassment'],joblost:['job-lost'],confid:['confidence'],lonely:['lonely'],english:['english-fear'],compare:['comparison'],anger:['anger'],timemgmt:['time-table'],breakup:['breakup'],hcs:['hcs'],mudra:['mudra'],online:['online-earn','online-selling'],dairy:['dairy']};

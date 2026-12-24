@@ -1,0 +1,844 @@
+# upsc-optional psc BookBookmark
+T UPSC में वैकल्पिक विषय कैसे चुनें~How to choose your UPSC optional
+S 500 अंक का फ़ैसला, सोच-समझकर~A 500-mark decision
+K upsc optional subject vaikalpik यूपीएससी वैकल्पिक विषय
+N 500 अंक~500 marks | दो पेपर~two papers
+N 48 | विषयों की सूची~subjects on the list
+N 4 महीने~4 months | पूरा करने का लक्ष्य~target to finish it
+k चार सवाल पूछें~Ask four questions
+- रुचि~Interest | 6 महीने रोज़ पढ़ सकेंगे?~Can you read it daily for six months?
+- सामग्री~Material | किताब, नोट्स हिंदी में हैं?~Books and notes in your language?
+- मदद~Guidance | पढ़ाने वाला मिलेगा?~Is there someone to teach you?
+- GS से मेल~GS overlap | कितना सिलेबस दोहराता है~How much repeats in GS
+t लोकप्रिय विषय~Popular choices | विषय~Subject | किसके लिए~Good for
+- भूगोल~Geography | चित्र, नक़्शा पसंद~You like maps and diagrams
+- समाजशास्त्र~Sociology | छोटा सिलेबस~A shorter syllabus
+- राजनीति विज्ञान~Political Science | GS-2 से मेल~Overlaps with GS-2
+- इतिहास~History | पढ़ने की आदत~You enjoy long reading
+- हिंदी साहित्य~Hindi Literature | भाषा पर पकड़~Strong in the language
+s चुनने का तरीका~How to choose
+- 3 विषय~3 subjects | सूची बनाएँ~Make a shortlist
+- सिलेबस~Syllabus | पुराने पेपर के साथ पढ़ें~Read it with past papers
+- 5 दिन~5 days | हर एक की एक किताब~One book of each
+- तय~Decide | फिर न बदलें~Then do not change
+R UPSC
+# answer-writing psc PenNib
+T मेन्स में उत्तर कैसे लिखें~How to write mains answers
+S ज्ञान सबके पास है, अंक लिखने से आते हैं~Many know it, marks come from writing it
+K answer writing mains uttar lekhan upsc ras उत्तर लेखन मेन्स
+N 7 मिनट~7 minutes | 150 शब्द के लिए~for 150 words
+N 11 मिनट~11 minutes | 250 शब्द के लिए~for 250 words
+N 2 उत्तर~2 answers | रोज़ लिखें~write daily
+s उत्तर का ढाँचा~Shape of an answer
+- भूमिका~Opening | 2 पंक्ति: परिभाषा या आँकड़ा~Two lines: definition or data
+- मुख्य~Body | छोटे शीर्षक, बिंदु~Short headings and points
+- उदाहरण~Example | योजना, फ़ैसला, रिपोर्ट~Scheme, ruling, report
+- अंत~Close | आगे का रास्ता~The way forward
+t सवाल का शब्द क्या कहता है~What the question word asks | शब्द~Word | क्या लिखें~What to write
+- चर्चा करें~Discuss | सभी पक्ष~All sides
+- समालोचना~Critically examine | अच्छाई, कमी, अपनी राय~Strengths, flaws, your view
+- स्पष्ट करें~Elucidate | उदाहरण से समझाना~Explain with examples
+- टिप्पणी~Comment | आपकी तर्क वाली राय~A reasoned opinion
+k सुधार~How to improve
+- चित्र~Diagrams | नक़्शा, फ़्लोचार्ट~Maps, flowcharts
+- समय~Time | घड़ी लगाकर लिखें~Write against a clock
+- जाँच~Review | साथी या शिक्षक से~By a friend or teacher
+- दोबारा~Rewrite | वही उत्तर सुधारकर~The same answer, improved
+R UPSC
+# csat psc MathOperations
+T CSAT में फ़ेल होने से कैसे बचें~How not to fail in CSAT
+S GS निकला, CSAT में अटके: हर साल बहुतों के साथ~Many clear GS and still fail CSAT
+K csat upsc prelims paper 2 maths सीसैट यूपीएससी पेपर 2
+N 33% | 200 में से 66.67 अंक~66.67 out of 200
+N 80 सवाल~80 questions | 2 घंटे~in two hours
+N 3 महीने~3 months | कमज़ोर हैं तो~if you are weak
+v पहले जाँचें~Test yourself first
+- 90+ अंक~90+ marks | हफ़्ते में 1 पेपर~One paper a week | बाक़ी समय GS~Rest for GS
+- 66-90 अंक~66-90 marks | हफ़्ते में 3 दिन~Three days a week | कमज़ोर भाग पर~On weak areas
+- 66 से कम~Below 66 | रोज़ 1.5 घंटा~1.5 hours daily | NCERT गणित से~Start from NCERT maths
+k कहाँ से अंक~Where the marks are
+- समझ वाले पैसेज~Comprehension | रोज़ 4~Four daily
+- तर्क~Reasoning | सबसे जल्दी सुधरता है~Improves fastest
+- संख्या, प्रतिशत~Numbers, percentages | हर साल आते हैं~Asked every year
+- P&C, संभाव्यता~P&C, probability | सिर्फ़ आसान वाले~Only the easy ones
+s परीक्षा में~In the exam
+- 30 मिनट~30 minutes | आसान तर्क~Easy reasoning
+- 50 मिनट~50 minutes | पैसेज~Passages
+- 30 मिनट~30 minutes | गणित, चुनकर~Selected maths
+- 10 मिनट~10 minutes | OMR जाँच~Check the OMR
+R UPSC
+# upsc-early psc Hourglass
+T 12वीं या कॉलेज से UPSC की तैयारी~UPSC preparation from school or college
+S जल्दी शुरू करें, पर बोझ बनाकर नहीं~Start early, but do not make it a burden
+K upsc 12th ke baad college se taiyari early start यूपीएससी 12वीं के बाद तैयारी
+N 21 साल~21 years | पहला प्रयास इसी उम्र से~the earliest age for an attempt
+N 1-2 घंटे~1-2 hours | रोज़ कॉलेज में काफ़ी~a day is enough in college
+N NCERT | 6 से 12~class 6 to 12
+s साल-दर-साल~Year by year
+- 11वीं-12वीं~Class 11-12 | स्कूल + अख़बार~School + newspaper
+- साल 1~Year 1 | NCERT इतिहास, भूगोल~NCERT history, geography
+- साल 2~Year 2 | मुख्य किताबें, वैकल्पिक~Main books, optional
+- साल 3~Year 3 | टेस्ट, उत्तर लेखन~Tests, answer writing
+t कौन सी डिग्री~Which degree | डिग्री~Degree | फ़ायदा~Benefit
+- BA (इतिहास, राजनीति)~BA (history, politics) | GS से सीधा मेल~Direct GS overlap
+- BTech, BSc | CSAT आसान, नौकरी बैकअप~Easier CSAT, job as backup
+- BCom, BBA | अर्थव्यवस्था, MBA बैकअप~Economy, MBA as backup
+- LLB | संविधान, वकालत बैकअप~Constitution, law as backup
+v करें, न करें~Do and avoid
+- करें~Do | कॉलेज के अंक अच्छे~Keep good college marks | एक खेल या क्लब~One sport or club | लिखने की आदत~A writing habit
+- न करें~Avoid | लाखों की कोचिंग पहले साल~Costly coaching in year one | दोस्त, बचपन छोड़ना~Giving up friends | बैकअप के बिना~Having no backup
+R UPSC, NCERT
+# ras-interview psc UserFocus
+T RAS / PCS इंटरव्यू की तैयारी~Preparing for the RAS / PCS interview
+S ज्ञान नहीं, व्यक्तित्व की जाँच है~It tests your personality, not your knowledge
+K ras interview pcs interview personality test इंटरव्यू आरएएस साक्षात्कार
+N DAF | आधे सवाल यहीं से~half the questions come from it
+N 20-30 मिनट~20-30 minutes | आम समय~usual length
+N 5+ मॉक~5+ mocks | असली से पहले~before the real one
+k सवाल कहाँ से~Where questions come from
+- आपका ज़िला~Your district | इतिहास, दिक़्क़त, योजना~History, problems, schemes
+- पढ़ाई~Your studies | डिग्री का विषय~Your degree subject
+- शौक़~Hobbies | सच में हो तभी लिखें~Write only real ones
+- हालात~Situations | "आप SDM हों तो?"~"If you were the SDM?"
+s तैयारी~Preparation
+- फ़ॉर्म~Your form | हर शब्द से 5 सवाल~Five questions per word
+- अख़बार~Newspaper | राज्य और देश~State and nation
+- मॉक~Mocks | अलग-अलग लोगों से~With different people
+- दिन~The day | सादे कपड़े, शांत मन~Simple clothes, a calm mind
+v बोर्ड के सामने~Before the board
+- करें~Do | "मुझे नहीं पता, सर"~"I do not know, sir" | दोनों पक्ष, फिर राय~Both sides, then a view | हल्की मुस्कान~A light smile
+- न करें~Avoid | बनाकर जवाब~Making up answers | बहस~Arguing | रटी पंक्तियाँ~Memorised lines
+R RPSC, UPSC
+# web-developer car Browser
+T वेब डेवलपर कैसे बनें~How to become a web developer
+S डिग्री के बिना भी, 6-9 महीने की मेहनत से~Possible without a degree, in 6-9 months
+K web developer website html css javascript वेब डेवलपर वेबसाइट
+N HTML, CSS, JS | यही क्रम~in this order
+N 6-9 महीने~6-9 months | पहली नौकरी लायक़~to be job ready
+N 3 साइट~3 websites | असली लोगों के लिए~for real people
+s सीखने का क्रम~Learning order
+- HTML, CSS | 1 महीना~One month
+- JavaScript | 2 महीने, सबसे ज़रूरी~Two months, the key part
+- React / PHP | 2 महीने~Two months
+- प्रोजेक्ट~Projects | GitHub, अपना डोमेन~GitHub, your own domain
+t तीन तरह के काम~Three kinds of work | काम~Role | क्या करता है~What they do
+- फ़्रंट-एंड~Front-end | जो दिखता है~What users see
+- बैक-एंड~Back-end | डेटा, सर्वर, सुरक्षा~Data, server, security
+- फ़ुल-स्टैक~Full-stack | दोनों~Both
+- WordPress | छोटे बिज़नेस की साइट~Sites for small businesses
+v नौकरी या फ़्रीलांस~Job or freelance
+- नौकरी~Job | टीम से सीखना~Learn from a team | पक्की सैलरी~Steady pay
+- फ़्रीलांस~Freelance | दुकान, स्कूल की साइट~Sites for shops, schools | 50% पहले लें~Take 50% first | लिखित काम~Scope in writing
+R MDN Web Docs
+# app-developer car DeviceMobile
+T मोबाइल ऐप बनाना कैसे सीखें~How to learn to make mobile apps
+S एक ऐप ख़ुद बनाइए, वही आपका रिज़्यूमे है~Build one app: that is your resume
+K app developer android flutter ios mobile app ऐप डेवलपर एंड्रॉइड ऐप बनाना
+N Flutter / Kotlin | शुरुआत के लिए~to start with
+N 8GB+ | RAM वाला लैपटॉप~RAM in your laptop
+N 1 ऐप~1 app | Play Store पर~on the Play Store
+t कौन सा रास्ता~Which path | रास्ता~Path | कब~When
+- Kotlin | सिर्फ़ Android~Android only
+- Swift | iPhone, Mac ज़रूरी~iPhone, needs a Mac
+- Flutter | दोनों, एक कोड~Both from one code base
+- React Native | JavaScript आती हो तो~If you know JavaScript
+s 6 महीने~Six months
+- महीना 1-2~Months 1-2 | भाषा की बुनियाद~Language basics
+- महीना 3~Month 3 | पहला ऐप: नोट्स~First app: notes
+- महीना 4-5~Months 4-5 | इंटरनेट से डेटा~Data from the internet
+- महीना 6~Month 6 | Play Store पर डालें~Publish it
+k काम के विचार~App ideas
+- स्कूल~School | हाज़िरी, होमवर्क~Attendance, homework
+- दुकान~Shop | उधार की कॉपी~A credit book
+- किसान~Farmers | मंडी भाव~Market prices
+- छात्र~Students | क्विज़~A quiz
+R Android Developers
+# cloud-devops car Cloud
+T क्लाउड और DevOps में करियर~A career in cloud and DevOps
+S सॉफ़्टवेयर चलाने और संभालने वाले लोग~The people who run and maintain software
+K cloud aws azure devops linux क्लाउड एडब्ल्यूएस डेवऑप्स
+N Linux | पहली सीढ़ी~the first step
+N AWS / Azure | एक चुनें~choose one
+N 6-8 महीने~6-8 months | शुरुआती तैयारी~to get ready
+s क्रम~The order
+- Linux, नेटवर्क~Linux, networks | 2 महीने~Two months
+- क्लाउड~Cloud | एक सर्टिफ़िकेट~One certificate
+- औज़ार~Tools | Git, Docker, CI/CD
+- प्रोजेक्ट~Project | एक साइट क्लाउड पर~Host one site on the cloud
+t नौकरियाँ~Jobs | पद~Role | शुरुआत के लिए?~For beginners?
+- IT सपोर्ट~IT support | हाँ~Yes
+- क्लाउड सपोर्ट~Cloud support | हाँ, सर्टिफ़िकेट के साथ~Yes, with a certificate
+- DevOps इंजीनियर~DevOps engineer | 1-2 साल बाद~After 1-2 years
+- क्लाउड आर्किटेक्ट~Cloud architect | 5+ साल बाद~After 5+ years
+k सावधानी~Be careful
+- मुफ़्त खाता~Free tier | ख़र्च की सीमा और अलर्ट लगाएँ~Set a budget and alerts
+- सर्वर बंद~Shut down | काम के बाद हमेशा~Always, after use
+- पासवर्ड~Keys | GitHub पर कभी न डालें~Never put them on GitHub
+- सिर्फ़ सर्टिफ़िकेट~Only certificates | प्रोजेक्ट भी चाहिए~You also need projects
+R AWS, Microsoft Learn
+# uiux car Layout
+T UI/UX डिज़ाइनर कैसे बनें~How to become a UI/UX designer
+S ऐप को आसान और सुंदर बनाने वाला~The person who makes apps simple and pleasant
+K ui ux designer figma app design यूआई यूएक्स डिजाइनर
+N Figma | मुफ़्त से शुरू~start free
+N 3 केस स्टडी~3 case studies | पोर्टफ़ोलियो में~in your portfolio
+N 6 महीने~6 months | सीखने में~to learn
+v UI और UX का फ़र्क़~UI and UX
+- UI | रंग, बटन, अक्षर~Colours, buttons, type | कैसा दिखता है~How it looks
+- UX | लोग कहाँ अटकते हैं~Where people get stuck | कैसे चलता है~How it works | लोगों से बात~Talking to users
+s केस स्टडी कैसे बनाएँ~Making a case study
+- दिक़्क़त~Problem | रेल टिकट ऐप में क्या मुश्किल~What is hard in a rail app
+- लोग~People | 5 से बात~Talk to five
+- डिज़ाइन~Design | काग़ज़, फिर Figma~Paper, then Figma
+- जाँच~Test | दोबारा 5 लोगों पर~Try it with five again
+k नौकरी~Getting hired
+- पोर्टफ़ोलियो~Portfolio | सोच दिखाएँ, सिर्फ़ चित्र नहीं~Show thinking, not only pictures
+- शुरुआत~Start | इंटर्नशिप, छोटे स्टार्टअप~Internships, small start-ups
+- कोडिंग~Coding | ज़रूरी नहीं, थोड़ी मदद करती है~Not required, a little helps
+- किस डिग्री से~Which degree | कोई भी~Any
+R Figma
+# stock-market car ChartLine
+T शेयर बाज़ार में करियर और सच~The stock market: careers and the truth
+S नौकरी अलग चीज़ है, ट्रेडिंग से अमीर बनना अलग~A job in markets is not the same as trading for riches
+K share market trading stock nism sebi शेयर बाजार ट्रेडिंग स्टॉक
+N 88% | F&O में घाटे वाले आम लोग (SEBI, 2025-26)~of individual F&O traders lost money (SEBI, FY26)
+N NISM | नौकरी के सर्टिफ़िकेट~certificates for jobs
+N 18+ | डीमैट की उम्र~age for a demat account
+t असली नौकरियाँ~Real jobs | पद~Role | पढ़ाई~Studies
+- रिसर्च एनालिस्ट~Research analyst | CA, CFA, MBA + NISM
+- ब्रोकर ऑफ़िस~Broking office | BCom + NISM
+- म्यूचुअल फ़ंड~Mutual funds | NISM V-A
+- निवेश सलाहकार~Investment adviser | SEBI पंजीकरण~SEBI registration
+v निवेश या ट्रेडिंग~Investing or trading
+- निवेश~Investing | सालों के लिए~For years | छोटी SIP से~Start with a small SIP | पढ़ाई साथ चले~Fits with studies
+- ट्रेडिंग~Trading | रोज़ का जोखिम~Daily risk | ज़्यादातर को घाटा~Most lose | क़र्ज़ लेकर कभी नहीं~Never on borrowed money
+k धोखे~Scams
+- टिप ग्रुप~Tip groups | Telegram, WhatsApp से दूर~Stay away from them
+- "दोगुना पैसा"~"Double your money" | हमेशा झूठ~Always a lie
+- नक़ली ऐप~Fake apps | SEBI पर ब्रोकर जाँचें~Check the broker with SEBI
+- महँगा कोर्स~Costly courses | NISM की किताबें पढ़ें~Read NISM workbooks
+R SEBI, NISM
+# actuary-stat car Percent
+T गणित वालों के लिए ख़ास करियर~Careers for people who love maths
+S एक्चुअरी, ISS और डेटा साइंस~Actuary, ISS and data science
+K maths career actuary statistics iss bsc maths गणित करियर एक्चुअरी सांख्यिकी
+N IAI | एक्चुअरी संस्था~the actuaries' institute
+N ISS | सांख्यिकी सेवा, UPSC~statistical service, UPSC
+N ISI, CMI | गणित के बड़े कॉलेज~top maths colleges
+t रास्ते~Paths | करियर~Career | कैसे~How
+- एक्चुअरी~Actuary | ACET, फिर कई पेपर~ACET, then many papers
+- ISS अफ़सर~ISS officer | सांख्यिकी की डिग्री, UPSC~A statistics degree, UPSC
+- डेटा साइंटिस्ट~Data scientist | गणित + कोडिंग~Maths + coding
+- शिक्षक, प्रोफ़ेसर~Teacher, professor | B.Ed, NET, PhD
+- बैंक, SSC JSO~Banks, SSC JSO | एप्टीट्यूड में बढ़त~An edge in aptitude
+s एक्चुअरी~Becoming an actuary
+- 12वीं~Class 12 | गणित, अंग्रेज़ी~Maths, English
+- ACET | प्रवेश परीक्षा~The entrance exam
+- पेपर~Papers | पढ़ाई, नौकरी साथ~With studies or a job
+- फ़ेलो~Fellow | 6-8 साल में~In 6-8 years
+v धैर्य चाहिए~It takes patience
+- सही, अगर~Right if | कठिन सवाल में मज़ा~You enjoy hard problems | लंबी परीक्षा मंज़ूर~You accept long exams
+- ग़लत, अगर~Wrong if | सिर्फ़ सैलरी सुनकर~Only for the salary | गणित रटते हैं~You memorise maths
+R IAI, UPSC
+# biotech car Dna
+T बायोटेक और माइक्रोबायोलॉजी में करियर~Careers in biotech and microbiology
+S लैब, दवा, वैक्सीन और खाना~Labs, medicines, vaccines and food
+K biotechnology microbiology lab research bsc biotech बायोटेक माइक्रोबायोलॉजी
+N MSc | अच्छी नौकरी के लिए लगभग ज़रूरी~almost needed for good jobs
+N GAT-B | MSc का बड़ा प्रवेश~a major MSc entrance
+N CSIR, DBT | रिसर्च फ़ेलोशिप~research fellowships
+t कहाँ काम~Where to work | क्षेत्र~Area | काम~Work
+- दवा, वैक्सीन~Pharma, vaccines | उत्पादन, क्वालिटी~Production, quality
+- खाद्य~Food | जाँच, सुरक्षा~Testing, safety
+- अस्पताल लैब~Hospital labs | माइक्रोबायोलॉजी जाँच~Microbiology tests
+- खेती~Agriculture | बीज, जैव खाद~Seeds, bio-fertiliser
+- रिसर्च~Research | ICMR, CSIR, विश्वविद्यालय~ICMR, CSIR, universities
+v BSc के बाद~After BSc
+- पढ़ाई जारी~Study on | MSc, फिर PhD~MSc, then PhD | विदेश के मौक़े~Openings abroad
+- जल्दी नौकरी~Quick job | QC, QA का छोटा कोर्स~A short QC, QA course | क्लिनिकल रिसर्च~Clinical research
+- दिशा बदलें~Change line | फ़ार्मा MBA~Pharma MBA | सरकारी परीक्षा~Government exams
+k कॉलेज में~During college
+- लैब~Lab work | हर मशीन ख़ुद चलाएँ~Use every machine yourself
+- ट्रेनिंग~Training | 2 महीने किसी लैब में~Two months in a lab
+- बायोइन्फ़ॉर्मेटिक्स~Bioinformatics | थोड़ी कोडिंग~Some coding
+- शोध पत्र~Papers | महीने में 2 पढ़ें~Read two a month
+R DBT, CSIR
+# forensic car Fingerprint
+T फ़ॉरेंसिक साइंस में करियर~A career in forensic science
+S अपराध के सबूत विज्ञान से पढ़ना~Reading crime evidence through science
+K forensic science crime lab cid फॉरेंसिक साइंस अपराध लैब
+N विज्ञान~Science | 12वीं में~in class 12
+N NFSU | राष्ट्रीय विश्वविद्यालय~the national university
+N FSL | राज्य और केंद्र की लैब~state and central labs
+t शाखाएँ~Branches | शाखा~Branch | काम~Work
+- DNA, जीव विज्ञान~DNA, biology | ख़ून, बाल~Blood, hair
+- रसायन, ज़हर~Chemistry, toxicology | नशा, ज़हर~Drugs, poison
+- साइबर~Cyber | मोबाइल, कंप्यूटर~Phones, computers
+- दस्तावेज़~Documents | दस्तख़त, नक़ली नोट~Signatures, fake notes
+- बैलिस्टिक~Ballistics | बंदूक़, गोली~Guns, bullets
+s रास्ता~The path
+- BSc | फ़ॉरेंसिक या विज्ञान~Forensic or science
+- MSc | एक शाखा चुनें~Pick one branch
+- FACT | पात्रता परीक्षा~The aptitude test
+- नौकरी~Job | FSL, बैंक, साइबर कंपनी~FSL, banks, cyber firms
+v टीवी और असल~TV and reality
+- टीवी~On TV | 1 घंटे में केस हल~Case solved in an hour | गोली, पीछा~Shoot-outs
+- असल~In reality | हफ़्तों की लैब जाँच~Weeks of lab work | रिपोर्ट, अदालत में गवाही~Reports, court testimony | सरकारी पद कम, धैर्य रखें~Few government posts, be patient
+R NFSU
+# radio-anchor car Radio
+T एंकर, RJ और न्यूज़ रीडर कैसे बनें~How to become an anchor, RJ or newsreader
+S आवाज़ से पहले समझ, फिर अभ्यास~Understanding first, then the voice
+K anchor rj radio jockey news reader voice over एंकर आरजे न्यूज रीडर आवाज
+N 30 मिनट~30 minutes | रोज़ ज़ोर से पढ़ें~read aloud daily
+N 1 डेमो~1 demo | 2 मिनट की रिकॉर्डिंग~a two-minute recording
+N AIR | कैज़ुअल एंकर के ऑडिशन~auditions for casual announcers
+t काम~Kinds of work | काम~Work | शुरुआत~Where to start
+- न्यूज़ एंकर~News anchor | रिपोर्टर या डेस्क से~As a reporter or on the desk
+- RJ | स्थानीय, सामुदायिक रेडियो~Local or community radio
+- वॉइस ओवर~Voice-over | घर से, विज्ञापन, ऑडियोबुक~From home: adverts, audiobooks
+- कार्यक्रम एंकर~Event host | शहर के कार्यक्रम~Events in your city
+s अभ्यास~Practice
+- साफ़ बोलना~Clarity | श, स, ज़, फ़ का फ़र्क़~Get each sound right
+- रिकॉर्ड~Record | सुनें, सुधारें~Listen and improve
+- बिना पढ़े~Unscripted | 2 मिनट किसी विषय पर~Two minutes on any topic
+- डेमो~Demo | चैनल, स्टूडियो को भेजें~Send to channels, studios
+k जो अलग करता है~What sets you apart
+- जानकारी~Knowledge | रोज़ 2 अख़बार~Two newspapers a day
+- अपनी शैली~Your own style | नक़ल नहीं~Not a copy
+- सेहत~Voice care | पानी, नींद, चिल्लाएँ नहीं~Water, sleep, no shouting
+- भाषा~Language | हिंदी + एक बोली~Hindi + a dialect
+R आकाशवाणी~All India Radio
+# mobile-repair car DeviceMobile
+T मोबाइल और लैपटॉप रिपेयर का काम~Mobile and laptop repair
+S 3-6 महीने में सीखें, हर बाज़ार में माँग~Learn in 3-6 months, needed in every market
+K mobile repairing laptop repair course dukan मोबाइल रिपेयरिंग लैपटॉप मरम्मत
+N 3-6 महीने~3-6 months | सीखने में~to learn
+N 10वीं~Class 10 | या कम भी चलेगा~or less is fine
+N ₹50 हज़ार+~₹50,000+ | छोटी दुकान की शुरुआत~to start a small shop
+s रास्ता~The path
+- कोर्स~Course | PMKVY या अच्छा संस्थान~PMKVY or a good institute
+- दुकान पर~In a shop | 6 महीने काम सीखें~Learn for six months
+- औज़ार~Tools | मीटर, सोल्डर, हॉट एयर~Meter, solder, hot air
+- अपनी दुकान~Own shop | एक्सेसरी भी रखें~Sell accessories too
+t कमाई कहाँ~Where the income is | काम~Job | कठिनाई~Difficulty
+- स्क्रीन, बैटरी~Screen, battery | आसान, रोज़~Easy, daily
+- सॉफ़्टवेयर~Software | आसान~Easy
+- चार्जिंग, माइक~Charging port, mic | बीच का~Medium
+- मदरबोर्ड~Motherboard | कठिन, सबसे ज़्यादा कमाई~Hard, pays the most
+k भरोसा और क़ानून~Trust and law
+- चोरी का फ़ोन~Stolen phones | बिल देखें, ID लें~See the bill, take ID
+- निजी डेटा~Private data | फ़ोटो, चैट कभी न खोलें~Never open photos or chats
+- असली पार्ट~Genuine parts | सच बताएँ कौन सा लगाया~Say honestly what you fitted
+- बैटरी~Batteries | पंचर से आग लगती है~Punctures cause fire
+R स्किल इंडिया~Skill India
+# plumber-ac car Pipe
+T प्लंबर, AC और RO टेक्नीशियन~Plumber, AC and RO technician
+S शहर में सबसे जल्दी काम मिलने वाले हुनर~Skills that find work fastest in a city
+K plumber ac technician ro repair refrigeration प्लंबर एसी मैकेनिक आरओ
+N 6 महीने-2 साल~6 months-2 years | कोर्स~course length
+N गर्मी~Summer | AC का सीज़न~is AC season
+N ऐप~Apps | से भी ग्राहक~also bring customers
+t तीन हुनर~Three skills | हुनर~Skill | पढ़ाई~Study | माँग~Demand
+- प्लंबर~Plumber | ITI, 1 साल~ITI, 1 year | साल भर~All year
+- AC, फ़्रिज~AC, fridge | ITI RAC, 2 साल~ITI RAC, 2 years | मार्च-सितंबर~March-September
+- RO | कंपनी ट्रेनिंग~Company training | साल भर~All year
+s कमाई बढ़ाएँ~Earn more
+- सीखें~Learn | उस्ताद के साथ 1 साल~A year with a senior
+- सर्विस पैक~Service plans | साल भर का AMC~Yearly AMC
+- पहचान~Reputation | काम की फ़ोटो, रिव्यू~Photos and reviews
+- टीम~Team | 2 लड़के साथ रखें~Hire two helpers
+k सुरक्षा~Safety
+- बिजली~Power | काम से पहले बंद~Off before you start
+- गैस~Gas | हवादार जगह~Work in open air
+- ऊँचाई~Heights | बेल्ट के बिना नहीं~Never without a harness
+- बिल~Bills | सामान और मज़दूरी अलग लिखें~List parts and labour separately
+R ITI, स्किल इंडिया~ITI, Skill India
+# tailoring car Scissors
+T सिलाई और बुटीक से कमाई~Earning from tailoring and a boutique
+S एक मशीन से शुरू, नाम से बढ़ता है~Starts with one machine, grows with your name
+K silai tailoring boutique sewing machine सिलाई बुटीक दर्जी
+N 3-6 महीने~3-6 months | बुनियादी सिलाई~for basic sewing
+N 1 मशीन~1 machine | से शुरू~is enough to begin
+N विश्वकर्मा~Vishwakarma | योजना में दर्जी शामिल~scheme covers tailors
+s आगे बढ़ना~How it grows
+- सीखें~Learn | ITI, सिलाई केंद्र~ITI, sewing centre
+- घर से~From home | फ़ॉल, फ़िटिंग, ब्लाउज़~Falls, fitting, blouses
+- ऑर्डर~Orders | स्कूल ड्रेस, शादी~School uniforms, weddings
+- बुटीक~Boutique | अपना डिज़ाइन, 2 कारीगर~Own designs, two workers
+t क्या सिलें~What to stitch | काम~Work | कमाई~Income
+- फ़ॉल, छोटा करना~Falls, alterations | कम, पर रोज़~Low, but daily
+- सूट, ब्लाउज़~Suits, blouses | अच्छी~Good
+- ब्राइडल~Bridal | सबसे ज़्यादा~The highest
+- थैले, कवर~Bags, covers | थोक ऑर्डर~Bulk orders
+k ग्राहक बनाए रखें~Keep customers
+- समय~On time | वादे की तारीख़ पर~On the promised date
+- नाप~Measurements | कॉपी में रखें~Keep them in a book
+- फ़ोटो~Photos | WhatsApp स्टेटस पर~On WhatsApp status
+- पहला काम~First job | कम दाम, बढ़िया फ़िटिंग~Low price, great fitting
+R PM विश्वकर्मा, ITI~PM Vishwakarma, ITI
+# real-estate car HouseLine
+T प्रॉपर्टी डीलर या रियल एस्टेट में करियर~A career in real estate
+S भरोसा बेचते हैं, ज़मीन तो बहाना है~You sell trust, the land comes second
+K property dealer real estate agent zameen makaan प्रॉपर्टी डीलर जमीन मकान एजेंट
+N RERA | एजेंट का पंजीकरण~agent registration
+N 1-2% | आम कमीशन~usual commission
+N 6 महीने~6 months | पहले सौदे तक का ख़र्च रखें~of expenses until the first deal
+s शुरुआत~How to start
+- इलाक़ा~Area | एक इलाक़ा पूरा जानें~Know one area fully
+- सीखें~Learn | किसी एजेंसी में 1 साल~One year in an agency
+- RERA | राज्य की साइट पर~On the state site
+- नेटवर्क~Network | वकील, बैंक, बिल्डर~Lawyers, banks, builders
+k सौदे से पहले जाँचें~Check before a deal
+- मालिक~Owner | रजिस्ट्री, खतौनी~Registry, land record
+- बोझ~Encumbrance | लोन या केस तो नहीं~No loan or court case
+- नक़्शा~Approved plan | मंज़ूर है या नहीं~Sanctioned or not
+- RERA नंबर~RERA number | नए प्रोजेक्ट में~For new projects
+v काम कैसा~What it is like
+- अच्छा~Good | डिग्री नहीं चाहिए~No degree needed | एक सौदा, बड़ी कमाई~One deal, large income
+- मुश्किल~Hard | महीनों सौदा नहीं~Months without a deal | झूठ से नाम ख़राब~One lie ruins your name | नक़द में न फँसें~Avoid cash dealings
+R RERA
+# fire-safety car FireExtinguisher
+T फ़ायरमैन और फ़ायर सेफ़्टी में करियर~Careers as a firefighter and in fire safety
+S जान बचाने का काम, सरकारी और प्राइवेट~Saving lives, in government and private jobs
+K fireman fire brigade safety officer फायरमैन फायर ब्रिगेड सेफ्टी ऑफिसर
+N 12वीं~Class 12 | ज़्यादातर फ़ायरमैन~for most fireman posts
+N NFSC | नागपुर, केंद्र का कॉलेज~Nagpur, the national college
+N फ़िटनेस~Fitness | सबसे ज़रूरी~matters most
+v दो काम~Two kinds of work
+- फ़ायरमैन~Fireman | राज्य अग्निशमन, एयरपोर्ट~State fire service, airports | दौड़, रस्सी, वज़न~Run, rope, weights | राज्य भर्ती~State recruitment
+- सेफ़्टी ऑफ़िसर~Safety officer | फ़ैक्ट्री, निर्माण~Factories, construction | विज्ञान + सेफ़्टी डिप्लोमा~Science + safety diploma | खाड़ी में भी माँग~Also wanted in the Gulf
+t कोर्स~Courses | कोर्स~Course | समय~Time
+- फ़ायरमैन कोर्स~Fireman course | 6 महीने~6 months
+- सब ऑफ़िसर~Sub-Officer | NFSC, लगभग 7-8 महीने~NFSC, about 7-8 months
+- औद्योगिक सेफ़्टी डिप्लोमा~Industrial safety diploma | 1 साल~1 year
+- BTech / BE Fire | 4 साल~4 years
+s तैयारी~Preparation
+- नाप~Measurements | क़द, सीना, नज़र~Height, chest, eyesight
+- दौड़~Run | रोज़~Every day
+- लिखित~Written | GK, विज्ञान, तर्क~GK, science, reasoning
+- सावधान~Careful | संस्थान की मान्यता जाँचें~Check the institute's recognition
+R NFSC नागपुर~NFSC Nagpur
+# jail-warder job Lock
+T जेल प्रहरी और होमगार्ड की भर्ती~Jail warder and home guard recruitment
+S पुलिस जैसी वर्दी, अलग ज़िम्मेदारी~A uniform like the police, a different duty
+K jail prahari warder home guard जेल प्रहरी जेल वार्डर होमगार्ड
+N 10वीं-12वीं~Class 10-12 | राज्य के हिसाब से~depends on the state
+N दौड़~Running | दोनों में~in both
+N राज्य~State | बोर्ड से भर्ती~board recruits
+t दोनों का फ़र्क़~The difference | बात~Point | जेल प्रहरी~Jail warder | होमगार्ड~Home guard
+- नौकरी~Job type | स्थायी~Permanent | स्वयंसेवक, भत्ता~Volunteer, allowance
+- काम~Work | जेल की सुरक्षा~Guarding the jail | भीड़, ट्रैफ़िक, चुनाव~Crowds, traffic, elections
+- वेतन~Pay | महीने का~Monthly | ड्यूटी के दिन का~Per duty day
+s तैयारी~Preparation
+- लिखित~Written | तर्क, GK, राज्य~Reasoning, GK, state
+- दौड़~Run | 3 महीने पहले से~Start three months ahead
+- नाप~Measurement | क़द, सीना~Height, chest
+- मेडिकल~Medical | नज़र~Eyesight
+k साथ में भरें~Apply alongside
+- पुलिस सिपाही~Police constable | वही तैयारी~Same preparation
+- SSC GD | केंद्र की सेना~Central forces
+- वनरक्षक~Forest guard | पैदल चाल~Walk test
+- आबकारी सिपाही~Excise constable | राज्य बोर्ड~State board
+R राज्य भर्ती बोर्ड~State recruitment boards
+# metro-jobs job TrainRegional
+T मेट्रो रेल (DMRC) में नौकरी~Jobs in metro rail (DMRC and others)
+S दिल्ली, लखनऊ, जयपुर, नागपुर और नए शहर~Delhi, Lucknow, Jaipur, Nagpur and new cities
+K metro dmrc maintainer station controller मेट्रो डीएमआरसी नौकरी
+N 15+ शहर~15+ cities | में मेट्रो चल रही है~have a running metro
+N ITI से BTech~ITI to BTech | हर स्तर~every level
+N मेडिकल~Medical | कड़ा, नज़र ज़रूरी~strict on eyesight
+t पद~Posts | पद~Post | योग्यता~Eligibility
+- मेंटेनर~Maintainer | ITI
+- स्टेशन कंट्रोलर / ट्रेन ऑपरेटर~Station Controller / Train Operator | डिप्लोमा या डिग्री (नोटिस देखें)~Diploma or degree (see notice)
+- जूनियर इंजीनियर~Junior Engineer | डिप्लोमा~Diploma
+- असिस्टेंट मैनेजर~Assistant Manager | BTech + GATE
+s चयन~Selection
+- लिखित~Written | विषय + तर्क, GK~Subject + reasoning, GK
+- स्किल / साइको~Skill / psycho test | ऑपरेटर पदों में~For operator posts
+- मेडिकल~Medical | बहुत लोग यहीं रुकते हैं~Many are stopped here
+- ट्रेनिंग~Training | मेट्रो अकादमी~Metro academy
+v जान लें~Good to know
+- अच्छा~Good | एक ही शहर~One city | AC माहौल~Air-conditioned work | तकनीकी सीख~Technical learning
+- मुश्किल~Hard | सुबह-रात की शिफ़्ट~Early and late shifts | कुछ भर्ती ठेके पर~Some hiring is on contract
+R DMRC
+# airport-aai job AirplaneTakeoff
+T AAI और एयर ट्रैफ़िक कंट्रोलर (ATC)~AAI and air traffic controller (ATC)
+S आसमान में जहाज़ों को रास्ता दिखाने वाला~The person who guides aircraft
+K aai atc air traffic controller airport authority एएआई एटीसी एयरपोर्ट अथॉरिटी
+N BSc / BTech | भौतिकी और गणित~with physics and maths
+N 27 साल~27 years | सामान्य उम्र तक~general age limit
+N 120 सवाल~120 questions | 2 घंटे~in two hours
+s चयन~Selection
+- लिखित~Written | भौतिकी, गणित, अंग्रेज़ी, तर्क~Physics, maths, English, reasoning
+- आवाज़ जाँच~Voice test | साफ़ अंग्रेज़ी~Clear English
+- मेडिकल, साइको~Medical, psycho | नशा जाँच भी~Also a substance test
+- ट्रेनिंग~Training | CATC और दूसरे केंद्र~CATC and other centres
+t AAI के और पद~Other AAI posts | पद~Post | योग्यता~Eligibility
+- जूनियर एग्ज़ीक्यूटिव (तकनीकी)~Junior Executive (technical) | BTech + GATE
+- जूनियर असिस्टेंट~Junior Assistant | डिप्लोमा / ग्रेजुएट~Diploma / graduate
+- फ़ायर सर्विस~Fire service | 12वीं / डिप्लोमा + ड्राइविंग लाइसेंस~Class 12 / diploma + driving licence
+v ATC कैसा काम~What ATC work is like
+- अच्छा~Good | बहुत अच्छा वेतन~Very good pay | सम्मान~Respect
+- मुश्किल~Hard | हर सेकंड ध्यान~Total focus | रात की शिफ़्ट~Night shifts | ग़लती की गुंजाइश नहीं~No room for error
+R AAI
+# divyang job Wheelchair
+T दिव्यांग साथियों के लिए नौकरी और योजनाएँ~Jobs and schemes for persons with disabilities
+S हक़ जानिए, फिर आगे बढ़िए~Know your rights, then go ahead
+K divyang disabled pwd handicapped viklang ph quota दिव्यांग विकलांग कोटा
+N 4% | केंद्र की नौकरी में आरक्षण~reservation in central jobs
+N 40%+ | दिव्यांगता पर मान्य~disability to qualify
+N UDID | एक कार्ड, पूरे देश में~one card, valid across India
+t क्या मिलता है~What you are entitled to | सुविधा~Support | कहाँ~Where
+- उम्र में छूट~Age relaxation | आम तौर पर 10 साल~Usually 10 years
+- लेखक, ज़्यादा समय~Scribe, extra time | परीक्षाओं में~In exams
+- फ़ीस माफ़~Fee waiver | UPSC, SSC जैसी परीक्षा~Exams such as UPSC, SSC
+- स्कॉलरशिप~Scholarships | NSP, सक्षम~NSP, Saksham
+- 5% सीटें~5% seats | सरकारी कॉलेज में~In government colleges
+s पहले क़दम~First steps
+- UDID | swavlambancard.gov.in
+- जाँच~Assessment | ज़िला अस्पताल बोर्ड~District hospital board
+- पद~Posts | नोटिस में आपके वर्ग के पद~Posts for your category
+- लेखक~Scribe | फ़ॉर्म में ही चुनें~Choose in the form
+k अच्छे करियर~Good careers
+- बैंक~Banks | कई पद, सुविधा के साथ~Many posts, with support
+- शिक्षक~Teaching | विशेष शिक्षा में भी~Also in special education
+- कंप्यूटर~Computers | स्क्रीन रीडर से कोडिंग भी~Even coding with a screen reader
+- अपना काम~Own business | NDFDC का लोन~Loans from NDFDC
+R दिव्यांगजन अधिकार अधिनियम 2016~Rights of Persons with Disabilities Act, 2016
+# women-jobs job GenderFemale
+T लड़कियों के लिए अच्छी सरकारी नौकरियाँ~Good government jobs for women
+S हर क्षेत्र खुला है, सेना और पुलिस भी~Every field is open, including the forces
+K women girls government job ladkiyon ke liye naukri महिला लड़कियों के लिए सरकारी नौकरी
+N NDA | लड़कियाँ भी दे सकती हैं~is open to girls
+N 26 हफ़्ते~26 weeks | मातृत्व छुट्टी (पहले दो बच्चे)~maternity leave (first two children)
+N फ़ीस नहीं~No fee | UPSC, SSC में महिलाओं को~for women in UPSC, SSC
+t लोकप्रिय नौकरियाँ~Popular jobs | नौकरी~Job | क्यों~Why
+- शिक्षक~Teacher | तय समय, छुट्टियाँ~Fixed hours, holidays
+- बैंक~Bank | हर शहर में शाखा~A branch in every town
+- नर्सिंग ऑफ़िसर~Nursing Officer | ज़्यादा पद, अच्छा वेतन~Many posts, good pay
+- पुलिस~Police | कई राज्यों में अलग कोटा~Separate quota in many states
+- सिविल सेवा~Civil services | बदलाव की ताक़त~Power to bring change
+k अपना हक़~Your rights
+- बराबर वेतन~Equal pay | एक काम, एक वेतन~Same work, same pay
+- चाइल्ड केयर लीव~Child care leave | केंद्र में 730 दिन तक~Up to 730 days in central service
+- सुरक्षा~Safety | आंतरिक समिति (IC)~Internal Committee (IC)
+- तैनाती~Posting | पति-पत्नी एक जगह की नीति~Policy to post spouses together
+s घर से तैयारी~Preparing from home
+- समय~Time | घर के काम बाँटें~Share the housework
+- एक परीक्षा~One exam | पहले तय करें~Decide on it first
+- साथी~A partner | एक सहेली के साथ~Study with a friend
+- सुरक्षा~Travel | सेंटर का रास्ता पहले~Plan the route to the centre
+R UPSC, SSC, मातृत्व लाभ अधिनियम~UPSC, SSC, Maternity Benefit Act
+# documents job Files
+T कौन से काग़ज़ बनवाने हैं और कहाँ~Which documents you need and where to get them
+S फ़ॉर्म आने से पहले तैयार रखें~Get them before the form opens
+K documents caste income ews obc ncl domicile certificate kagaz जाति आय निवास प्रमाण पत्र काग़ज़
+N 1 साल~1 year | EWS और आय की आम वैधता~usual validity of EWS, income
+N OBC-NCL | केंद्र के फ़ॉर्मेट में अलग~separate central format
+N DigiLocker | असली के बराबर मान्य~valid like the original
+t काग़ज़~Documents | काग़ज़~Document | कहाँ~Where
+- जाति, निवास, आय~Caste, domicile, income | तहसील, ई-मित्र, जन सेवा केंद्र~Tehsil, e-Mitra, Jan Seva Kendra
+- EWS | तहसील, हर वित्त वर्ष नया~Tehsil, new each financial year
+- OBC-NCL (केंद्र)~OBC-NCL (central) | तहसील, केंद्र का फ़ॉर्मेट माँगें~Tehsil, ask for the central format
+- चरित्र~Character | स्कूल या पुलिस~School or police
+- मार्कशीट की कॉपी~Marksheet copy | बोर्ड, DigiLocker~Board, DigiLocker
+k ये ग़लती न करें~Do not make these mistakes
+- नाम अलग~Different names | आधार और 10वीं एक जैसे~Match Aadhaar and class 10
+- पुरानी तारीख़~Old dates | नोटिस की तारीख़ से मिलाएँ~Match the notice's cut-off date
+- राज्य का OBC फ़ॉर्म~State OBC format | केंद्र में नहीं चलता~Not valid for central jobs
+- सिर्फ़ फ़ोटो~Only a photo | असली भी रखें~Keep the original too
+s तैयारी~Get ready
+- आधार~Aadhaar | मोबाइल जुड़ा हो~Linked to your mobile
+- आवेदन~Apply | 1 महीना पहले~One month ahead
+- स्कैन~Scan | PDF, सही KB~PDF, in the right KB
+- फ़ाइल~Folder | एक जगह, 5 कॉपी~One place, five copies
+R UPSC, DigiLocker
+# typing job Keyboard
+T टाइपिंग टेस्ट की तैयारी~Preparing for the typing test
+S लिखित निकला, टाइपिंग में मत रुकिए~Do not get stuck in typing after clearing the written test
+K typing test hindi english speed kruti mangal टाइपिंग टेस्ट स्पीड हिंदी
+N 35 / 30 | शब्द प्रति मिनट, अंग्रेज़ी / हिंदी (SSC)~words a minute, English / Hindi (SSC)
+N 45 मिनट~45 minutes | रोज़~a day
+N 3 महीने~3 months | पूरी स्पीड में~to full speed
+s 3 महीने~A three-month plan
+- हफ़्ता 1-2~Weeks 1-2 | बीच की पंक्ति, बिना देखे~Home row, without looking
+- हफ़्ता 3-5~Weeks 3-5 | पूरा कीबोर्ड~The full keyboard
+- हफ़्ता 6-9~Weeks 6-9 | पैराग्राफ़, 20 शब्द~Paragraphs, 20 wpm
+- हफ़्ता 10-12~Weeks 10-12 | 10-15 मिनट का टेस्ट~10-15 minute tests
+t हिंदी में कौन सा फ़ॉन्ट~Which Hindi layout | लेआउट~Layout | कहाँ~Where
+- मंगल इनस्क्रिप्ट~Mangal InScript | SSC और कई राज्य~SSC and many states
+- रेमिंगटन गेल~Remington Gail | SSC में विकल्प~Allowed in SSC
+- कृति देव~Kruti Dev | कुछ राज्य की परीक्षाएँ~Some state exams
+! नोटिस में लिखा लेआउट ही सीखें~Learn only the layout named in your notice
+k स्पीड के नियम~Rules for speed
+- शुद्धता पहले~Accuracy first | स्पीड बाद में आती है~Speed comes later
+- उँगलियाँ~Fingers | दसों का इस्तेमाल~Use all ten
+- बैठना~Posture | पीठ सीधी, कलाई ऊपर~Back straight, wrists up
+- असली कीबोर्ड~A real keyboard | लैपटॉप नहीं, डेस्कटॉप वाला~A desktop one, not a laptop
+R SSC
+# negative-marking life MinusCircle
+T कट-ऑफ़, नॉर्मलाइज़ेशन और नेगेटिव मार्किंग~Cut-off, normalisation and negative marking
+S इन तीनों को समझे बिना रणनीति अधूरी~Your plan is incomplete without these three
+K cut off normalization negative marking percentile कट ऑफ नॉर्मलाइजेशन नेगेटिव मार्किंग
+N 1/3, 1/4 | आम कटौती~usual penalty
+N कट-ऑफ़~Cut-off | हर साल बदलती है~changes every year
+N पर्सेंटाइल~Percentile | प्रतिशत नहीं है~is not percentage
+k तीन शब्द~Three terms
+- कट-ऑफ़~Cut-off | आख़िरी चुने गए के अंक~Marks of the last person selected
+- नॉर्मलाइज़ेशन~Normalisation | कठिन, आसान शिफ़्ट को बराबर करना~Balances hard and easy shifts
+- पर्सेंटाइल~Percentile | आपसे नीचे कितने प्रतिशत लोग~Percent of people below you
+- टाई~Tie-break | बराबर अंक पर उम्र या विषय~Age or subject decides equal marks
+t तुक्का लगाएँ या नहीं (4 विकल्प, 1/3 कटौती)~Should you guess? (4 options, 1/3 penalty) | हालत~Situation | सलाह~Advice
+- कुछ नहीं पता~No idea | छोड़ें~Skip
+- 1 विकल्प ग़लत पता~One option ruled out | थोड़ा फ़ायदा, सोचकर~Slight gain, be careful
+- 2 विकल्प ग़लत पता~Two ruled out | लगाएँ~Attempt
+- कटौती नहीं~No penalty | सब भरें~Answer everything
+s अपनी रणनीति~Your strategy
+- पिछले 3 साल~Last 3 years | कट-ऑफ़ लिखें~Write the cut-offs
+- लक्ष्य~Target | उससे 10-15% ऊपर~10-15% above that
+- मॉक~Mocks | तुक्कों का हिसाब रखें~Track your guesses
+- परीक्षा~Exam | वही नियम~Keep the same rule
+R SSC, UPSC, NTA
+# college-backlog col WarningCircle
+T कॉलेज में बैक या साल ख़राब हो गया~Backlogs or a lost year in college
+S डिग्री रुकी है, ज़िंदगी नहीं~Your degree is delayed, not your life
+K backlog back paper college fail semester kt बैकलॉग बैक पेपर सेमेस्टर फेल
+N सूची~List | पहले सारे बचे पेपर लिखें~write every pending paper first
+N 2-3 पेपर~2-3 papers | एक बार में लक्ष्य~target at one time
+N N+2 | कई जगह डिग्री की आख़िरी सीमा~a common limit to finish
+s निकलने का तरीका~The way out
+- नियम~Rules | आख़िरी साल और मौक़े पूछें~Ask the last year and attempts
+- आसान पहले~Easy first | जो जल्दी निकले~The ones you can clear soon
+- पुराने पेपर~Past papers | 5 साल~Five years
+- शिक्षक~Teacher | ज़रूरी टॉपिक पूछें~Ask for key topics
+t असर कहाँ~Where it matters | जगह~Place | असर~Effect
+- कैंपस प्लेसमेंट~Campus placement | चालू बैक पर रोक लगती है~Active backlogs often block you
+- सरकारी परीक्षा~Government exams | डिग्री पूरी हो, बैक का फ़र्क़ नहीं~Only the finished degree counts
+- मास्टर्स~Master's | कुल अंक देखे जाते हैं~Overall marks are seen
+- विदेश~Abroad | कुछ विश्वविद्यालय गिनते हैं~Some universities count them
+v मन संभालें~Look after your mind
+- करें~Do | घर पर सच बताएँ~Tell the truth at home | एक दोस्त के साथ पढ़ें~Study with a friend
+- न करें~Avoid | छिपाना~Hiding it | बिना सोचे कॉलेज छोड़ना~Quitting without thinking | पैसे से पास कराने वाले~People who sell passes
+R विश्वविद्यालय के नियम~University rules
+# internship col Briefcase
+T इंटर्नशिप कैसे मिलेगी~How to get an internship
+S पहली नौकरी का सबसे छोटा रास्ता~The shortest road to a first job
+K internship intern stipend pm internship इंटर्नशिप स्टाइपेंड
+N 10 आवेदन~10 applications | रोज़ नहीं, हर हफ़्ते अच्छे~good ones each week
+N 2-3 महीने~2-3 months | आम समय~usual length
+N ₹0 | कभी पैसे देकर इंटर्नशिप नहीं~never pay for one
+t कहाँ खोजें~Where to look | जगह~Place | किसके लिए~For whom
+- AICTE पोर्टल~AICTE portal | तकनीकी, सभी छात्र~Technical and other students
+- PM इंटर्नशिप~PM Internship | 18-25 साल, बड़ी कंपनी~Age 18-25, large companies
+- LinkedIn, Internshala | सब~Everyone
+- सीधे ईमेल~Direct email | छोटी कंपनी, NGO~Small firms, NGOs
+s ईमेल कैसे लिखें~How to write the email
+- विषय~Subject line | "इंटर्नशिप: नाम, कोर्स"~"Internship: name, course"
+- 1 पंक्ति~1 line | कंपनी की एक सच्ची बात~One true thing about them
+- 2 पंक्ति~2 lines | आप क्या कर सकते हैं~What you can do
+- जोड़ें~Attach | एक पन्ने का रिज़्यूमे, काम~One-page resume and work
+v इंटर्नशिप में~During it
+- करें~Do | सवाल पूछें~Ask questions | रोज़ क्या सीखा, लिखें~Note what you learn | आख़िर में पत्र माँगें~Ask for a letter
+- न करें~Avoid | सिर्फ़ चाय-फ़ोटोकॉपी में बीत जाए~Letting it pass in errands | फ़ोन पर समय~Time on your phone
+R AICTE, PM इंटर्नशिप योजना~AICTE, PM Internship Scheme
+# linkedin work UserCircle
+T LinkedIn और Naukri प्रोफ़ाइल कैसे बनाएँ~How to build a LinkedIn and Naukri profile
+S भर्ती करने वाला पहले यहीं देखता है~Recruiters look here first
+K linkedin naukri profile job search लिंक्डइन नौकरी प्रोफाइल
+N 1 फ़ोटो~1 photo | साफ़, सादा~clear and simple
+N 5 स्किल~5 skills | जो सच में आती हों~you truly have
+N रोज़ 10 मिनट~10 minutes daily | काफ़ी~is enough
+k प्रोफ़ाइल के चार हिस्से~Four parts of a profile
+- शीर्षक~Headline | "BCom, Tally और GST" जैसा~Such as "BCom, Tally and GST"
+- परिचय~About | 4 पंक्ति: कौन, क्या आता है~Four lines: who and what you do
+- अनुभव~Experience | इंटर्नशिप, प्रोजेक्ट भी~Include internships, projects
+- स्किल~Skills | नौकरी के विज्ञापन के शब्द~Words from job adverts
+s संदेश कैसे भेजें~How to message people
+- जुड़ें~Connect | आपके कॉलेज के सीनियर~Seniors from your college
+- छोटा~Keep it short | 3 पंक्ति, विनम्र~Three polite lines
+- पूछें~Ask | सलाह माँगें, नौकरी नहीं~Ask for advice, not a job
+- धन्यवाद~Thank them | जवाब मिले या न मिले~Whether or not they reply
+v सावधानी~Be careful
+- करें~Do | नौकरी के अलर्ट~Turn on job alerts | हफ़्ते में एक पोस्ट~One post a week | Naukri हर हफ़्ते ताज़ा~Refresh Naukri weekly
+- न करें~Avoid | झूठी डिग्री~False degrees | आधार, OTP देना~Sharing Aadhaar, OTP | राजनीतिक झगड़े~Political fights
+R LinkedIn, Naukri
+# first-savings life PiggyBank
+T पैसे बचाना और पहला निवेश~Saving money and a first investment
+S कमाई कितनी भी हो, आदत पहले~The habit matters more than the amount
+K saving investment paise bachana sip budget बचत निवेश पैसे बचाना एसआईपी
+N 20% | पहले बचाएँ, फिर ख़र्च~save first, then spend
+N 3-6 महीने~3-6 months | का ख़र्च अलग रखें~of expenses set aside
+N ₹500 | से भी SIP शुरू~is enough for a SIP
+s सही क्रम~The right order
+- आपात पैसा~Emergency fund | बैंक या FD~Bank or FD
+- बीमा~Insurance | स्वास्थ्य, फिर टर्म~Health, then term
+- क़र्ज़~Debt | महँगा पहले चुकाएँ~Clear costly loans
+- निवेश~Invest | PPF, SIP
+t कहाँ रखें~Where to keep it | जगह~Option | कब के लिए~For when
+- बचत खाता~Savings account | कभी भी चाहिए~Needed any time
+- FD, RD | 1-3 साल~1-3 years
+- PPF | 15 साल, सुरक्षित~15 years, safe
+- इंडेक्स फ़ंड SIP~Index fund SIP | 5+ साल, उतार-चढ़ाव~5+ years, goes up and down
+k इनसे बचें~Stay away from
+- "20% महीना"~"20% a month" | पक्का धोखा~A sure fraud
+- लोन ऐप~Loan apps | RBI में पंजीकृत है?~Is the lender registered with RBI?
+- क्रेडिट कार्ड~Credit cards | पूरा बिल चुकाएँ, न्यूनतम नहीं~Pay in full, not the minimum
+- दोस्त के कहने पर~A friend's tip | ख़ुद पढ़कर ही~Only after reading yourself
+R RBI, SEBI
+# cyber-safety life LockKey
+T ऑनलाइन ठगी से कैसे बचें~How to stay safe from online fraud
+S जल्दी और डर: ठग के दो हथियार~Hurry and fear: a fraudster's two weapons
+K online fraud cyber thagi otp upi digital arrest ऑनलाइन ठगी साइबर ओटीपी यूपीआई डिजिटल अरेस्ट
+N 1930 | ठगी होते ही~as soon as it happens
+N 0 | बार OTP बताएँ~times to share an OTP
+N PIN | पैसे पाने के लिए नहीं लगता~is never needed to receive money
+t आम धोखे~Common frauds | धोखा~Fraud | सच~The truth
+- "डिजिटल अरेस्ट"~"Digital arrest" | क़ानून में ऐसा कुछ नहीं~No such thing exists in law
+- QR स्कैन से पैसा मिलेगा~Scan a QR to receive money | स्कैन से पैसा जाता है~Scanning sends money out
+- KYC बंद हो जाएगा~Your KYC will expire | बैंक फ़ोन पर नहीं माँगता~Banks do not ask by phone
+- निजी वीडियो से धमकी~Threat with a private video | पैसे न दें, 1930~Do not pay, call 1930
+s ठगी हो जाए तो~If it happens
+- 1930 | तुरंत कॉल~Call at once
+- बैंक~Bank | खाता, UPI रोकें~Block account and UPI
+- शिकायत~Report | cybercrime.gov.in
+- सबूत~Proof | स्क्रीनशॉट, नंबर~Screenshots, numbers
+k आदतें~Good habits
+- 2-स्टेप~Two-step login | WhatsApp, ईमेल पर~On WhatsApp and email
+- लिंक~Links | अनजान पर क्लिक नहीं~Never click unknown ones
+- ऐप~Apps | Play Store से ही~Only from the Play Store
+- घर के बड़े~Elders | उन्हें भी सिखाएँ~Teach them too
+R राष्ट्रीय साइबर अपराध पोर्टल~National Cyber Crime portal
+# parents-guide life UsersFour
+T माता-पिता के लिए: बच्चे का करियर कैसे चुनें~For parents: helping your child choose a career
+S राह दिखाइए, चलने उसे दीजिए~Show the way, let the child walk it
+K parents guide bachche ka career mata pita माता पिता बच्चे का करियर अभिभावक
+N सुनें~Listen | 70%, बोलें 30%~70%, speak 30%
+N 3 विकल्प~3 options | साथ बैठकर~chosen together
+N 14416 | बच्चा बहुत परेशान हो तो~if the child is very low
+v कहें, न कहें~What to say, what not to say
+- कहें~Say | "तुम्हें क्या अच्छा लगता है?"~"What do you enjoy?" | "नतीजा जो भी हो, हम साथ हैं"~"We are with you, whatever the result"
+- न कहें~Do not say | "शर्मा जी का बेटा देखो"~"Look at the neighbour's son" | "इतना पैसा लगाया है"~"We have spent so much" | "लोग क्या कहेंगे"~"What will people say"
+t उम्र के हिसाब से~By age | कक्षा~Class | आपका काम~Your role
+- 8-10 | अलग-अलग चीज़ें आज़माने दें~Let them try different things
+- 10-12 | विषय चुनने में जानकारी दें~Give facts for choosing subjects
+- कॉलेज~College | इंटर्नशिप, फ़ैसले उनके~Internships, their own decisions
+- तैयारी के साल~Exam years | समय सीमा प्यार से तय~Agree on a time limit with love
+k ध्यान दें, अगर~Watch out if
+- चुप रहने लगे~They go quiet | अकेले में पूछें~Ask in private
+- नींद, खाना बिगड़े~Sleep, food change | डॉक्टर से मिलें~See a doctor
+- "मैं बोझ हूँ" कहे~They say "I am a burden" | तुरंत साथ रहें, 14416~Stay with them, call 14416
+- नतीजे के दिन~On result day | पहले गले लगाएँ~Hug them first
+R टेली-मानस, Pathora काउंसलर सलाह~Tele-MANAS, Pathora counsellor advice
+# sanskrit-hindi start BookOpenText
+T हिंदी या संस्कृत पढ़कर क्या बनें~Careers with Hindi or Sanskrit
+S भाषा का विषय, पर नौकरियाँ कई~A language subject with many jobs
+K hindi sanskrit subject career ba hindi हिंदी संस्कृत करियर शिक्षक
+N TGT, PGT | सबसे ज़्यादा पद~the most posts
+N NET | कॉलेज में पढ़ाने के लिए~to teach in college
+N राजभाषा~Rajbhasha | अधिकारी, बैंक और सरकार~officer, banks and government
+t नौकरियाँ~Jobs | पद~Post | पढ़ाई~Studies
+- शिक्षक~Teacher | डिग्री + B.Ed~Degree + B.Ed
+- राजभाषा अधिकारी~Rajbhasha Officer | MA + IBPS SO
+- अनुवादक (JHT)~Translator (JHT) | MA + SSC
+- प्रोफ़ेसर~Professor | MA + NET
+- धर्म शिक्षक, सेना~Religious Teacher, Army | संस्कृत + शास्त्री~Sanskrit + Shastri
+v हिंदी या संस्कृत~Hindi or Sanskrit
+- हिंदी~Hindi | मीडिया, लेखन भी~Also media and writing | अनुवाद~Translation
+- संस्कृत~Sanskrit | भीड़ कम~Less competition | शोध, पांडुलिपि~Research, manuscripts | आयुर्वेद में मदद~Helps in Ayurveda
+s कॉलेज में~In college
+- भाषा~Language | अंग्रेज़ी भी साथ~Learn English alongside
+- लिखना~Write | पत्रिका, ब्लॉग~Magazines, a blog
+- कंप्यूटर~Computer | हिंदी टाइपिंग~Hindi typing
+- परीक्षा~Exams | NET, TGT का सिलेबस~NET and TGT syllabus
+R SSC, IBPS, UGC NET
+# home-science start CookingPot
+T होम साइंस पढ़कर करियर~Careers after home science
+S घर तक नहीं, नौकरी तक का विषय~A subject that leads to jobs, not only to the home
+K home science grih vigyan गृह विज्ञान होम साइंस करियर
+N 5 शाखाएँ~5 branches | खाना, कपड़ा, बच्चे...~food, textiles, children...
+N CDPO | अफ़सर बनने का मौक़ा~a chance to be an officer
+N BSc / BA | दोनों मिलती हैं~both are offered
+t शाखा और काम~Branches and work | शाखा~Branch | काम~Work
+- खाद्य और पोषण~Food and nutrition | डाइटीशियन~Dietitian
+- कपड़ा~Textiles | फ़ैशन, बुटीक~Fashion, boutique
+- बाल विकास~Child development | प्री-स्कूल, NGO~Pre-school, NGO
+- संसाधन प्रबंधन~Resource management | होटल, इंटीरियर~Hotels, interiors
+- विस्तार शिक्षा~Extension | गाँव के कार्यक्रम~Rural programmes
+s सरकारी रास्ते~Government routes
+- CDPO | राज्य आयोग~State commission
+- सुपरवाइज़र~Supervisor | आंगनवाड़ी~Anganwadi
+- शिक्षक~Teacher | TGT, PGT
+- KVK | विषय विशेषज्ञ, MSc~Subject specialist, MSc
+k अपना काम~Your own work
+- बेकरी~Bakery | घर से, FSSAI के साथ~From home, with FSSAI
+- क्रेच~Crèche | कामकाजी माता-पिता के लिए~For working parents
+- सिलाई केंद्र~Sewing centre | सिखाएँ और बेचें~Teach and sell
+- डाइट सलाह~Diet advice | डिग्री के बाद~After the degree
+R विश्वविद्यालयों के पाठ्यक्रम~University programmes
+# geography-geology car Mountains
+T भूगोल, भूविज्ञान और GIS में करियर~Careers in geography, geology and GIS
+S नक़्शे, खनिज और सैटेलाइट का काम~Work with maps, minerals and satellites
+K geography geology gis gsi mapping भूगोल भूविज्ञान नक्शा जीआईएस
+N GSI | UPSC की भूवैज्ञानिक परीक्षा~geologist exam by UPSC
+N QGIS | मुफ़्त सॉफ़्टवेयर~is free software
+N MSc | भूविज्ञान में ज़रूरी~is needed in geology
+t रास्ते~Paths | करियर~Career | पढ़ाई~Studies
+- भूवैज्ञानिक~Geologist | MSc Geology + UPSC
+- GIS एनालिस्ट~GIS analyst | कोई भी डिग्री + GIS कोर्स~Any degree + GIS course
+- शिक्षक, प्रोफ़ेसर~Teacher, professor | B.Ed, NET
+- शहरी योजनाकार~Urban planner | M.Plan
+- मौसम विभाग~Weather department | भौतिकी, गणित~Physics, maths
+s GIS सीखें~Learning GIS
+- QGIS | 1 महीना, मुफ़्त पाठ~One month of free lessons
+- डेटा~Data | Bhuvan, OpenStreetMap
+- प्रोजेक्ट~Project | अपने ज़िले का नक़्शा~A map of your district
+- नौकरी~Job | सर्वे, नगर निगम प्रोजेक्ट~Survey, city projects
+v कौन सा चुनें~Which to choose
+- भूगोल~Geography | UPSC, शिक्षक~UPSC, teaching | आर्ट्स से भी~Open to arts too
+- भूविज्ञान~Geology | खदान, तेल, पानी~Mines, oil, water | फ़ील्ड का काम~Field work | सिर्फ़ विज्ञान से~Only with science
+R UPSC, ISRO भुवन~UPSC, ISRO Bhuvan
+# environment-career car Globe
+T पर्यावरण में करियर~A career in environment
+S प्रकृति से प्यार है तो यह नौकरी भी बन सकता है~Love for nature can become a job
+K environment science paryavaran climate wildlife पर्यावरण जलवायु वन्यजीव
+N विज्ञान~Science | 12वीं में बेहतर~is better in class 12
+N WII | वन्यजीव का संस्थान, देहरादून~wildlife institute, Dehradun
+N EIA | कंपनियों की ज़रूरत~needed by companies
+t काम~Kinds of work | काम~Work | पढ़ाई~Studies
+- पर्यावरण अधिकारी~Environment officer | MSc / BTech, प्रदूषण बोर्ड~MSc / BTech, Pollution Board
+- वन सेवा~Forest service | IFS, राज्य परीक्षा~IFS, state exams
+- वन्यजीव शोध~Wildlife research | MSc Wildlife
+- कंपनी ESG~Company ESG | MSc / MBA
+- NGO | कोई भी, फ़ील्ड अनुभव~Any degree, field experience
+s शुरुआत~How to start
+- जुड़ें~Join | पक्षी गणना, पौधारोपण~Bird counts, tree planting
+- पढ़ें~Study | BSc पर्यावरण, जीव विज्ञान~BSc environment, life science
+- औज़ार~Tools | GIS, डेटा~GIS, data
+- इंटर्नशिप~Internship | WWF, राज्य वन विभाग~WWF, state forest department
+v सच~The honest view
+- अच्छा~Good | मन की ख़ुशी~Deep satisfaction | ESG में माँग बढ़ रही है~ESG demand is growing
+- मुश्किल~Hard | सरकारी पद कम~Few government posts | NGO में शुरुआती वेतन कम~NGO pay starts low | मास्टर्स लगभग ज़रूरी~A master's is almost a must
+R WII, प्रदूषण नियंत्रण बोर्ड~WII, Pollution Control Boards
+# gap-year-explain work CalendarBlank
+T पढ़ाई या नौकरी में गैप: कैसे समझाएँ~Explaining a gap in studies or work
+S गैप छिपाने की नहीं, बताने की चीज़ है~A gap is to be explained, not hidden
+K gap year career gap naukri interview गैप ईयर करियर गैप
+N 2 पंक्ति~2 lines | में वजह बताएँ~to give the reason
+N 1 चीज़~1 thing | जो उस समय सीखी~you learnt in that time
+N सच~Truth | झूठ जाँच में पकड़ा जाता है~lies are caught in checks
+t वजह और जवाब~Reason and answer | वजह~Reason | ऐसे कहें~Say it like this
+- सरकारी तैयारी~Government exams | "2 साल UPSC दी, अब इस क्षेत्र में पक्का मन है"~"I tried UPSC for two years, now I am sure of this field"
+- बीमारी~Illness | "अब पूरी तरह ठीक हूँ"~"I am fully fit now"
+- परिवार~Family | "ज़िम्मेदारी थी, अब समय है"~"I had duties, now I have time"
+- छँटनी~Layoff | "कंपनी ने टीम बंद की"~"The company closed the team"
+s गैप को भरें~Fill the gap
+- कोर्स~Course | एक सर्टिफ़िकेट~One certificate
+- काम~Work | ट्यूशन, फ़्रीलांस~Tuition, freelance
+- सेवा~Volunteer | NGO, स्कूल~NGO, school
+- लिखें~Write it | रिज़्यूमे में साफ़~Clearly in the resume
+k कहाँ फ़र्क़ नहीं पड़ता~Where a gap does not matter
+- सरकारी नौकरी~Government jobs | उम्र के अंदर हों तो~If within the age limit
+- कॉलेज~College | ज़्यादातर में गैप मान्य~Most accept a gap
+- अपना काम~Own business | कोई नहीं पूछता~No one asks
+- हुनर वाली नौकरी~Skill jobs | काम देखकर रखते हैं~They judge your work
+R Pathora काउंसलर सलाह~Pathora counsellor advice

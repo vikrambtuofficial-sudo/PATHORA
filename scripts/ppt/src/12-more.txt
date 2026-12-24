@@ -1,0 +1,132 @@
+# ugc-net job GraduationCap
+T UGC NET और JRF की तैयारी~Preparing for UGC NET and JRF
+S कॉलेज में पढ़ाने और रिसर्च का दरवाज़ा~The door to college teaching and research
+K ugc net jrf assistant professor phd नेट जेआरएफ असिस्टेंट प्रोफेसर
+N 300 अंक~300 marks | 150 सवाल, 3 घंटे~150 questions, 3 hours
+N 55% | मास्टर्स में, सामान्य वर्ग~in master's, general
+N 0 | नेगेटिव मार्किंग~negative marking
+t दो पेपर~Two papers | पेपर~Paper | सवाल~Questions | विषय~Covers
+- पेपर 1~Paper 1 | 50 | पढ़ाना, रिसर्च, तर्क, डेटा~Teaching, research, reasoning, data
+- पेपर 2~Paper 2 | 100 | आपका मास्टर्स विषय~Your master's subject
+! दोनों पेपर एक साथ, 3 घंटे में~Both papers in one three-hour sitting
+v पास होने पर क्या मिलता है~What you qualify for
+- JRF | महीने की फ़ेलोशिप~A monthly fellowship | उम्र 30 साल तक, छूट अलग~Up to age 30, plus relaxation
+- असिस्टेंट प्रोफ़ेसर~Assistant Professor | उम्र की सीमा नहीं~No age limit | भर्ती अलग से होती है~Recruitment is separate
+- PhD | NET के अंक से दाख़िला~Admission on NET scores
+s 6 महीने~Six months
+- महीना 1-3~Months 1-3 | विषय की 10 इकाइयाँ~The 10 subject units
+- महीना 4~Month 4 | पेपर 1~Paper 1
+- महीना 5~Month 5 | 10 पुराने पेपर~Ten past papers
+- महीना 6~Month 6 | मॉक, दोहराना~Mocks, revision
+R UGC, NTA
+# norcet med FirstAid
+T NORCET: AIIMS में नर्सिंग ऑफ़िसर~NORCET: Nursing Officer at AIIMS
+S नर्सिंग की सबसे बड़ी सरकारी परीक्षा~The biggest government exam in nursing
+K norcet aiims nursing officer staff nurse sarkari नॉरसेट एम्स नर्सिंग ऑफिसर
+N BSc / GNM | योग्यता~eligibility
+N 18-30 | उम्र, सामान्य वर्ग~age, general
+N 2 चरण~2 stages | प्रीलिम्स, मेन्स~prelims, mains
+t कौन भर सकता है~Who can apply | पढ़ाई~Study | शर्त~Condition
+- BSc नर्सिंग~BSc Nursing | काउंसिल में पंजीकरण~Council registration
+- पोस्ट बेसिक BSc~Post Basic BSc | काउंसिल में पंजीकरण~Council registration
+- GNM | पंजीकरण + 2 साल का अनुभव, 50 बेड के अस्पताल में~Registration + 2 years in a 50-bed hospital
+s तैयारी~Preparation
+- नींव~Foundation | मेडिकल-सर्जिकल नर्सिंग~Medical-surgical nursing
+- फिर~Then | बच्चे, प्रसूति, सामुदायिक~Child, maternity, community
+- रोज़~Daily | 50 केस वाले सवाल~50 case-based questions
+- साथ में~Alongside | GK, गणित, तर्क~GK, maths, reasoning
+k साथ में ये भी~Apply for these too
+- रेलवे~Railways | नर्सिंग सुपरिंटेंडेंट~Nursing Superintendent
+- ESIC, DSSSB | केंद्र, दिल्ली के अस्पताल~Central and Delhi hospitals
+- राज्य~States | NHM और स्वास्थ्य विभाग~NHM and health departments
+- सेना~Army | MNS अफ़सर~MNS officer
+R AIIMS
+# poultry-fish biz Egg
+T मुर्गी पालन और मछली पालन~Poultry and fish farming
+S छोटे से शुरू करें, बीमारी से बचाव पहले~Start small, and prevent disease first
+K poultry murgi palan fish farming machhli palan मुर्गी पालन मछली पालन अंडा
+N 40-45 दिन~40-45 days | ब्रॉयलर तैयार~broiler is ready
+N 18-20 हफ़्ते~18-20 weeks | लेयर के अंडे शुरू~layers begin to lay
+N 8-10 महीने~8-10 months | मछली का एक चक्र~one fish cycle
+v कौन सा चुनें~Which to choose
+- ब्रॉयलर~Broiler | जल्दी पैसा~Quick money | भाव ऊपर-नीचे~Prices swing
+- देसी मुर्गी~Desi birds | कम ख़र्च~Low cost | आँगन से शुरू~Start in a yard
+- मछली~Fish | तालाब हो तो~If you have a pond | रोहू, कतला, मृगल~Rohu, catla, mrigal
+s शुरुआत~How to start
+- ट्रेनिंग~Training | KVK, मत्स्य विभाग~KVK, fisheries department
+- बाज़ार~Market | पहले ख़रीदार तय~Fix a buyer first
+- छोटा~Small | 200 चूज़े या 1 तालाब~200 chicks or one pond
+- योजना~Schemes | NLM, PMMSY
+k नुक़सान से बचें~Avoid losses
+- टीका~Vaccines | तय दिन पर~On the set day
+- सफ़ाई~Cleanliness | बाहर के लोग अंदर नहीं~No outsiders inside
+- पानी~Water | मछली में ऑक्सीजन, pH~Oxygen and pH for fish
+- बीमा~Insurance | योजना में पूछें~Ask under the scheme
+R KVK, मत्स्य विभाग~KVK, Department of Fisheries
+# tuition-centre biz Chalkboard
+T ट्यूशन या कोचिंग सेंटर कैसे शुरू करें~How to start a tuition or coaching centre
+S 5 बच्चों से शुरू, नतीजे से बढ़ता है~Starts with five children, grows on results
+K tuition coaching centre ghar par padhana ट्यूशन कोचिंग सेंटर
+N 5 बच्चे~5 children | पहला बैच~the first batch
+N 1-2 विषय~1-2 subjects | जो सबसे अच्छे आते हों~you know best
+N टेस्ट~Test | हर रविवार~every Sunday
+s कैसे बढ़ें~How to grow
+- घर से~From home | आस-पास के बच्चे~Children nearby
+- नतीजा~Results | 6 महीने का सुधार दिखाएँ~Show six months of progress
+- कमरा~A room | 20-30 बच्चे~20-30 children
+- टीम~Team | दूसरे विषय के शिक्षक~Teachers for other subjects
+t क्या पढ़ाएँ~What to teach | बैच~Batch | माँग~Demand
+- कक्षा 1-8~Classes 1-8 | सब विषय, हर मोहल्ले में~All subjects, in every area
+- कक्षा 9-12~Classes 9-12 | गणित, विज्ञान, अंग्रेज़ी~Maths, science, English
+- प्रतियोगी~Competitive | SSC, पुलिस, राज्य~SSC, police, state exams
+- स्पोकन इंग्लिश~Spoken English | गृहिणी, नौकरी वाले भी~Homemakers and workers too
+k नियम और भरोसा~Rules and trust
+- पंजीकरण~Registration | राज्य के कोचिंग नियम देखें~Check your state's coaching rules
+- उम्र~Age | केंद्र की गाइडलाइन: 16 से कम बच्चों का कोचिंग में दाख़िला नहीं~Central guideline: no coaching enrolment below 16
+- सुरक्षा~Safety | आग से बचाव, दो रास्ते~Fire safety, two exits
+- माता-पिता~Parents | हर महीने बात~Talk every month
+R शिक्षा मंत्रालय~Ministry of Education
+# apprenticeship col Wrench
+T अप्रेंटिसशिप: सीखो और कमाओ~Apprenticeship: earn while you learn
+S रेलवे, PSU और बड़ी कंपनियों में ट्रेनिंग~Training in railways, PSUs and large companies
+K apprentice apprenticeship iti railway nats naps अप्रेंटिस अप्रेंटिसशिप
+N 6 महीने से~From 6 months | 3 साल तक~up to 3 years
+N हर महीने~Monthly | स्टाइपेंड~stipend
+N मेरिट~Merit | ज़्यादातर बिना परीक्षा~mostly without an exam
+t किसके लिए~Who it is for | पढ़ाई~Study | पोर्टल~Portal
+- 10वीं, ITI~Class 10, ITI | NAPS, रेलवे भर्ती सेल~NAPS, railway recruitment cells
+- डिप्लोमा, डिग्री~Diploma, degree | NATS
+- ग्रेजुएट~Graduate | बैंक, PSU की साइट~Bank and PSU sites
+v फ़ायदा और सच~Benefits and the truth
+- फ़ायदा~Benefits | असली मशीन पर काम~Work on real machines | सर्टिफ़िकेट~A certificate | रेलवे लेवल-1 में सीटें अलग~Seats set apart in railway Level 1
+- सच~The truth | पक्की नौकरी की गारंटी नहीं~A permanent job is not guaranteed | स्टाइपेंड कम~The stipend is small
+s कैसे भरें~How to apply
+- पंजीकरण~Register | NAPS या NATS~NAPS or NATS
+- काग़ज़~Papers | मार्कशीट, ITI, आधार~Marksheets, ITI, Aadhaar
+- खोजें~Search | ज़िला और ट्रेड~District and trade
+- अनुबंध~Contract | पोर्टल पर बना हो~Signed on the portal
+R अप्रेंटिसशिप इंडिया, NATS~Apprenticeship India, NATS
+# farmer-schemes biz Tractor
+T किसानों के लिए मुख्य सरकारी योजनाएँ~Main government schemes for farmers
+S पैसा सीधे खाते में, दलाल की ज़रूरत नहीं~Money goes to your account, no agent needed
+K kisan yojana pm kisan kcc fasal bima kusum soil card किसान योजना फसल बीमा क्रेडिट कार्ड
+N ₹6,000 | PM-KISAN, साल में~PM-KISAN, a year
+N 2% | ख़रीफ़ बीमा का किसान हिस्सा~farmer's share, kharif insurance
+N 1.5% | रबी में~for rabi
+t योजना~Schemes | योजना~Scheme | क्या मिलता है~What you get
+- PM-KISAN | साल में 3 किस्त~Three instalments a year
+- किसान क्रेडिट कार्ड~Kisan Credit Card | खेती के लिए सस्ता लोन~Low-interest farm loan
+- फ़सल बीमा (PMFBY)~Crop insurance (PMFBY) | नुक़सान पर मुआवज़ा~Payment for losses
+- PM-KUSUM | सोलर पंप पर मदद~Support for solar pumps
+- मिट्टी जाँच कार्ड~Soil Health Card | कौन सी खाद, कितनी~Which fertiliser, how much
+s कैसे लें~How to apply
+- काग़ज़~Papers | ज़मीन, आधार, बैंक~Land, Aadhaar, bank
+- e-KYC | पोर्टल या CSC~Portal or CSC
+- आवेदन~Apply | बैंक, कृषि विभाग~Bank, agriculture office
+- जाँचें~Check status | पोर्टल पर ख़ुद~On the portal yourself
+k ध्यान रखें~Remember
+- फ़सल ख़राब~Crop damage | 72 घंटे में सूचना दें~Report within 72 hours
+- KCC चुकाना~Repaying KCC | समय पर, ब्याज कम~On time means less interest
+- दलाल~Agents | "पैसे दो, नाम जोड़ेंगे" ग़लत है~"Pay to be added" is a fraud
+- OTP | किसी को नहीं~Never share it
+R कृषि मंत्रालय, PMFBY~Ministry of Agriculture, PMFBY

@@ -1822,7 +1822,7 @@ function drawPptLib(){
   const n=c=>c==='all'?ppts.length:ppts.filter(g=>g.c===c).length;
   C.innerHTML=[['all',['📚',['All','सभी']]],...Object.entries(PCAT)].map(([k,[ic,t]])=>`<button type="button" class="chip ${pptUi.c===k?'on':''}" data-ppt="cat|${k}">${ic} ${esc(L(t))} (${n(k)})</button>`).join('');
   const q=pptUi.q.trim(),ok=g=>pptUi.c==='all'||g.c===pptUi.c;
-  if(q){const r=pptFind(ppts,q).map(x=>x.g).filter(ok).slice(0,12);
+  if(q){const r=pptFind(ppts,q).map(x=>x.g).filter(ok).slice(0,30);
     E.innerHTML=r.length?`<div class="pptl">${r.map(pptRow).join('')}</div>`:`<div class="empty">${T('No PPT found for this word. Try the exam or course name, or pick a section above.','इस शब्द पर PPT नहीं मिली। परीक्षा या कोर्स का नाम लिखें, या ऊपर से section चुनें।')}</div>`;return}
   E.innerHTML=Object.entries(PCAT).filter(([k])=>pptUi.c==='all'||pptUi.c===k).map(([k,[ic,t]])=>`<h3 class="subh">${ic} ${esc(L(t))}</h3><div class="pptl">${ppts.filter(g=>g.c===k).map(pptRow).join('')}</div>`).join('');
 }

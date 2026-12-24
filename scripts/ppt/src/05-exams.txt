@@ -1,0 +1,563 @@
+# ssc-mts job Broom
+T SSC MTS और हवलदार: 10वीं पास की नौकरी~SSC MTS and Havaldar: jobs after class 10
+S केंद्र सरकार के दफ़्तर में सबसे आसान शुरुआत~The simplest way into a central government office
+K ssc mts havaldar 10th pass job एमटीएस हवलदार दसवीं पास नौकरी
+N 10वीं~Class 10 | पास होना काफ़ी~pass is enough
+N 18-25 | सामान्य उम्र (कुछ पद 27)~general age (27 for some posts)
+N 15 भाषाएँ~15 languages | में पेपर~for the paper
+t पेपर कैसा है~The paper | सत्र~Session | विषय~Subjects | ख़ास बात~Note
+- सत्र 1~Session 1 | गणित, तर्क~Maths, reasoning | ग़लत पर अंक नहीं कटते~No negative marking
+- सत्र 2~Session 2 | GK, अंग्रेज़ी~GK, English | मेरिट इसी से~Merit comes from here
+- हवलदार~Havaldar | शारीरिक परीक्षा~Physical test | सिर्फ़ इसी पद के लिए~Only for this post
+s तैयारी के 4 महीने~A four-month plan
+- महीना 1~Month 1 | गणित, तर्क की बुनियाद~Basics of maths and reasoning
+- महीना 2~Month 2 | GK और अंग्रेज़ी रोज़~GK and English daily
+- महीना 3~Month 3 | पुराने पेपर~Past papers
+- महीना 4~Month 4 | रोज़ एक मॉक~One mock a day
+v नौकरी के बाद~After you join
+- काम~The work | फ़ाइल, डाक, दफ़्तर~Files, post, office | तय समय~Fixed hours
+- आगे~The future | विभागीय परीक्षा से क्लर्क~Clerk through a departmental exam | साथ में CGL की तैयारी~Prepare for CGL alongside
+R SSC
+# ssc-gd def ShieldCheck
+T SSC GD कांस्टेबल: BSF, CRPF, CISF~SSC GD Constable: BSF, CRPF, CISF
+S 10वीं पास युवाओं के लिए वर्दी~A uniform for class 10 pass youth
+K ssc gd constable bsf crpf cisf itbp ssb जीडी कांस्टेबल बीएसएफ सीआरपीएफ
+N 10वीं~Class 10 | पास होना काफ़ी~pass is enough
+N 18-23 | सामान्य उम्र~general age
+N 160 अंक~160 marks | लिखित परीक्षा~written exam
+t शारीरिक मानक (सामान्य)~Physical standards (general) | बात~Point | पुरुष~Men | महिला~Women
+- क़द~Height | 170 cm | 157 cm
+- सीना~Chest | 80-85 cm | लागू नहीं~Not needed
+- दौड़~Run | 5 किमी, 24 मिनट~5 km in 24 min | 1.6 किमी, 8.5 मिनट~1.6 km in 8.5 min
+! SC, ST और कुछ इलाक़ों को छूट मिलती है~Relaxation for SC, ST and some regions
+s चयन~Selection
+- लिखित~Written | 80 सवाल, 60 मिनट~80 questions, 60 minutes
+- दौड़ और नाप~Run and measurement | PET और PST~PET and PST
+- मेडिकल~Medical | नज़र, सेहत~Eyesight and health
+- मेरिट~Merit | लिखित के अंक से~On written marks
+k रोज़ की तैयारी~Daily preparation
+- सुबह~Morning | दौड़, धीरे-धीरे बढ़ाएँ~Run, increase slowly
+- गणित, तर्क~Maths, reasoning | रोज़ 40 सवाल~40 questions a day
+- GK | विज्ञान, इतिहास, ताज़ा ख़बर~Science, history, current affairs
+- हिंदी या अंग्रेज़ी~Hindi or English | एक भाषा चुननी है~You choose one language
+R SSC
+# ssc-je job HardHat
+T SSC JE: जूनियर इंजीनियर की नौकरी~SSC JE: Junior Engineer jobs
+S डिप्लोमा या BTech वालों की पक्की सरकारी नौकरी~A government job for diploma and BTech holders
+K ssc je junior engineer civil electrical mechanical जूनियर इंजीनियर जेई डिप्लोमा
+N डिप्लोमा~Diploma | या BTech~or BTech
+N 3 शाखाएँ~3 branches | सिविल, मैकेनिकल, इलेक्ट्रिकल~civil, mechanical, electrical
+N 2 पेपर~2 papers | दोनों कंप्यूटर पर~both on computer
+t परीक्षा~The exam | पेपर~Paper | विषय~Subjects | अंक~Marks
+- पेपर 1~Paper 1 | तर्क, GK, इंजीनियरिंग~Reasoning, GK, engineering | 200
+- पेपर 2~Paper 2 | सिर्फ़ अपनी शाखा~Your branch only | 300
+k कहाँ तैनाती~Where you may be posted
+- CPWD | सरकारी इमारतें~Government buildings
+- MES | सेना के निर्माण~Army construction
+- BRO | सीमा की सड़कें~Border roads
+- CWC | बाँध और नदी~Dams and rivers
+v और JE की परीक्षाएँ~Other JE exams
+- केंद्र~Central | RRB JE, रेलवे~RRB JE, railways | DDA, DMRC | PSU
+- राज्य~State | PWD, सिंचाई, बिजली~PWD, irrigation, power | राज्य आयोग से भर्ती~Through state boards
+- तैयारी~Preparation | एक ही सिलेबस ज़्यादातर~Mostly the same syllabus | तकनीकी विषय पर ज़ोर~Focus on technical subjects
+R SSC
+# ssc-steno job Keyboard
+T SSC स्टेनोग्राफ़र कैसे बनें~How to become an SSC Stenographer
+S 12वीं पास के लिए, शॉर्टहैंड का हुनर~For class 12 pass, with shorthand skill
+K stenographer steno shorthand typing स्टेनोग्राफर शॉर्टहैंड टाइपिंग
+N 12वीं~Class 12 | किसी भी स्ट्रीम से~any stream
+N 80 / 100 | शब्द प्रति मिनट, ग्रेड D / C~words a minute, Grade D / C
+N 8-12 महीने~8-12 months | स्पीड बनने में~to build speed
+s चयन~Selection
+- लिखित~Written | तर्क, GK, अंग्रेज़ी~Reasoning, GK, English
+- स्टेनो टेस्ट~Steno test | 10 मिनट का श्रुतलेख~10-minute dictation
+- टाइप~Transcribe | कंप्यूटर पर लिखना~Type it on a computer
+- मेरिट~Merit | लिखित के अंक से~On written marks
+v ग्रेड C या D~Grade C or D
+- ग्रेड C~Grade C | 100 शब्द प्रति मिनट~100 words a minute | मंत्रालय में PA~PA in a ministry | वेतन ज़्यादा~Higher pay
+- ग्रेड D~Grade D | 80 शब्द प्रति मिनट~80 words a minute | केंद्र के दफ़्तर~Central offices | शुरू करना आसान~Easier to begin
+k शॉर्टहैंड सीखें~Learning shorthand
+- हिंदी या अंग्रेज़ी~Hindi or English | जिस पर पकड़ हो~Whichever you know better
+- रोज़ 2 घंटे~Two hours daily | एक दिन भी न छोड़ें~Do not skip a day
+- संस्था~Institute | ITI या अच्छा टाइपिंग सेंटर~ITI or a good typing centre
+- और मौक़े~More openings | अदालत, रेलवे, राज्य सचिवालय~Courts, railways, secretariats
+R SSC
+# rrb-ntpc job Train
+T RRB NTPC: स्टेशन मास्टर, क्लर्क, गुड्स मैनेजर~RRB NTPC: station master, clerk, goods manager
+S 12वीं और ग्रेजुएट, दोनों के लिए अलग पद~Separate posts for class 12 and graduates
+K rrb ntpc station master railway clerk goods guard रेलवे एनटीपीसी स्टेशन मास्टर
+N 12वीं / ग्रेजुएट~Class 12 / graduate | दो स्तर~two levels
+N 2 CBT | मुख्य परीक्षा~main tests
+N 1/3 | ग़लत जवाब पर कटता है~cut for a wrong answer
+t कौन सा पद~Which post | पद~Post | योग्यता~Eligibility
+- स्टेशन मास्टर~Station Master | ग्रेजुएट + CBAT~Graduate + CBAT
+- गुड्स ट्रेन मैनेजर~Goods Train Manager | ग्रेजुएट~Graduate
+- सीनियर क्लर्क~Senior Clerk | ग्रेजुएट + टाइपिंग~Graduate + typing
+- जूनियर क्लर्क~Junior Clerk | 12वीं + टाइपिंग~Class 12 + typing
+- टिकट क्लर्क~Ticket Clerk | 12वीं~Class 12
+s चयन~Selection
+- CBT 1 | GK, गणित, तर्क; 100 सवाल~GK, maths, reasoning; 100 questions
+- CBT 2 | वही विषय, 120 सवाल~Same subjects, 120 questions
+- स्किल / CBAT~Skill / CBAT | पद के हिसाब से~Depends on the post
+- मेडिकल~Medical | नज़र के मानक~Eyesight standards
+k तैयारी~Preparation
+- GK सबसे भारी~GK weighs most | CBT 1 में 40 सवाल~40 questions in CBT 1
+- NCERT विज्ञान~NCERT science | कक्षा 6-10~Classes 6-10
+- गणित~Maths | रोज़ 30 सवाल~30 questions daily
+- नज़र~Eyesight | पद चुनने से पहले जाँचें~Check before choosing a post
+R RRB
+# rrb-groupd job Train
+T रेलवे ग्रुप D: 10वीं / ITI पास की नौकरी~Railway Group D: jobs after class 10 or ITI
+S ट्रैकमैन, हेल्पर, पॉइंट्समैन जैसे पद~Track maintainer, helper, pointsman and more
+K railway group d trackman level 1 rrc रेलवे ग्रुप डी ट्रैकमैन हेल्पर
+N 10वीं या ITI~Class 10 or ITI | योग्यता~eligibility
+N 100 सवाल~100 questions | 90 मिनट~in 90 minutes
+N 35 किलो~35 kg | उठाकर चलना (पुरुष)~carry test (men)
+t पेपर~The paper | विषय~Subject | सवाल~Questions
+- विज्ञान~General science | 25
+- गणित~Maths | 25
+- तर्क~Reasoning | 30
+- GK, ताज़ा ख़बर~GK, current affairs | 20
+t शारीरिक परीक्षा~Physical test | किसके लिए~For | वज़न उठाना~Weight carry | दौड़~Run
+- पुरुष~Men | 35 किलो, 100 मीटर, 2 मिनट~35 kg, 100 m, 2 min | 1 किमी, 4 मिनट 15 सेकंड~1 km in 4 min 15 s
+- महिला~Women | 20 किलो, 100 मीटर, 2 मिनट~20 kg, 100 m, 2 min | 1 किमी, 5 मिनट 40 सेकंड~1 km in 5 min 40 s
+- दोनों~Both | एक ही मौक़ा~One attempt only | एक ही मौक़ा~One attempt only
+k काम कैसा है~What the work is like
+- ट्रैक~Track | धूप-बारिश में पटरी की देखभाल~Looks after the line in all weather
+- वर्कशॉप~Workshop | मशीन में मदद~Helps with machines
+- सुविधाएँ~Benefits | पास, इलाज, क्वार्टर~Passes, medical care, quarters
+- प्रमोशन~Promotion | विभागीय परीक्षा से ऊपर~Move up through departmental exams
+R RRB / RRC
+# rrb-alp job TrainSimple
+T लोको पायलट कैसे बनें (RRB ALP)~How to become a loco pilot (RRB ALP)
+S ट्रेन चलाने की नौकरी, ITI या डिप्लोमा से~Drive trains, after ITI or a diploma
+K loco pilot alp train driver रेल ड्राइवर लोको पायलट ट्रेन चलाना
+N ITI / डिप्लोमा~ITI / diploma | योग्यता~eligibility
+N A-1 | सबसे कड़ा नज़र मानक~the strictest eye standard
+N CBAT | दिमाग़ी सतर्कता का टेस्ट~alertness test
+s चयन~Selection
+- CBT 1 | गणित, तर्क, विज्ञान, GK~Maths, reasoning, science, GK
+- CBT 2 | भाग B में ट्रेड का पेपर~Part B covers your trade
+- CBAT | हर हिस्से में 42 अंक ज़रूरी~42 marks needed in each part
+- मेडिकल~Medical | चश्मा, लेज़र मान्य नहीं~No glasses or LASIK
+t योग्यता~Eligibility | पढ़ाई~Studies | मान्य?~Accepted?
+- 10वीं + ITI (तय ट्रेड)~Class 10 + ITI (listed trades) | हाँ~Yes
+- 10वीं + 3 साल डिप्लोमा~Class 10 + 3-year diploma | हाँ~Yes
+- इंजीनियरिंग डिग्री~Engineering degree | हाँ, तय शाखाएँ~Yes, listed branches
+- सिर्फ़ 12वीं~Class 12 only | नहीं~No
+v काम का सच~The reality of the job
+- अच्छा~Good | अच्छा वेतन, भत्ते~Good pay and allowances | तेज़ प्रमोशन~Steady promotions | रेलवे की सुविधाएँ~Railway benefits
+- मुश्किल~Hard | रात की ड्यूटी~Night duty | घर से दूर रुकना~Nights away from home | लगातार सतर्क रहना~Constant alertness
+R RRB
+# rpf-constable job PoliceCar
+T RPF कांस्टेबल और SI: रेलवे की पुलिस~RPF Constable and SI: the railway police
+S 10वीं और ग्रेजुएट के लिए रेलवे की वर्दी~A railway uniform for class 10 pass and graduates
+K rpf railway police constable si आरपीएफ रेलवे पुलिस
+N 10वीं~Class 10 | कांस्टेबल~for Constable
+N ग्रेजुएट~Graduate | SI
+N 120 सवाल~120 questions | 90 मिनट~in 90 minutes
+t पेपर~The paper | विषय~Subject | सवाल~Questions
+- सामान्य ज्ञान~General awareness | 50
+- गणित~Arithmetic | 35
+- तर्क~Reasoning | 35
+t दौड़ और कूद~Running and jumps | पद~Post | दौड़~Run | लंबी कूद~Long jump
+- कांस्टेबल पुरुष~Constable, men | 1600 मीटर, 5 मिनट 45 सेकंड~1600 m in 5 min 45 s | 14 फ़ीट~14 ft
+- कांस्टेबल महिला~Constable, women | 800 मीटर, 3 मिनट 40 सेकंड~800 m in 3 min 40 s | 9 फ़ीट~9 ft
+- SI पुरुष~SI, men | 1600 मीटर, 6 मिनट 30 सेकंड~1600 m in 6 min 30 s | 12 फ़ीट~12 ft
+- SI महिला~SI, women | 800 मीटर, 4 मिनट~800 m in 4 min | 9 फ़ीट~9 ft
+s तैयारी~Preparation
+- GK | सबसे ज़्यादा अंक यहीं~Most marks are here
+- गणित, तर्क~Maths, reasoning | रोज़ 1-1 घंटा~An hour each daily
+- दौड़~Run | फ़ॉर्म भरते ही शुरू~Start when you fill the form
+- मॉक~Mocks | समय देखकर~Against the clock
+R RPF, RRB
+# ibps-clerk job Bank
+T बैंक क्लर्क (IBPS / SBI) कैसे बनें~How to become a bank clerk (IBPS / SBI)
+S इंटरव्यू नहीं, अपने राज्य में नौकरी~No interview, and a job in your own state
+K bank clerk ibps sbi junior associate csa बैंक क्लर्क आईबीपीएस
+N ग्रेजुएट~Graduate | किसी भी विषय से~in any subject
+N 20-28 | सामान्य उम्र~general age
+N इंटरव्यू नहीं~No interview | सिर्फ़ लिखित~written tests only
+s चयन~Selection
+- प्रीलिम्स~Prelims | अंग्रेज़ी, गणित, तर्क; 1 घंटा~English, maths, reasoning; 1 hour
+- मेन्स~Mains | बैंकिंग GK, कंप्यूटर भी~Also banking GK, computers
+- भाषा~Language | राज्य की भाषा की जाँच~Local language check
+- नियुक्ति~Joining | चुने हुए राज्य में~In the state you chose
+v क्लर्क या PO~Clerk or PO
+- क्लर्क~Clerk | अपने राज्य में~In your state | काम का दबाव कम~Less pressure | प्रमोशन से अफ़सर~Officer through promotion
+- PO | पूरे देश में तबादला~Transfers across India | ज़्यादा वेतन~Higher pay | इंटरव्यू भी~Has an interview
+k 6 महीने की तैयारी~Six months of preparation
+- गणित~Maths | पहाड़े, वर्ग, प्रतिशत~Tables, squares, percentages
+- तर्क~Reasoning | पहेली रोज़ 5~Five puzzles a day
+- अंग्रेज़ी~English | रोज़ एक लेख पढ़ें~Read one article a day
+- मॉक~Mocks | हफ़्ते में 3, फिर ग़लती जाँचें~Three a week, then review errors
+R IBPS, SBI
+# rrb-gramin job Bank
+T ग्रामीण बैंक (IBPS RRB) की नौकरी~Regional Rural Bank jobs (IBPS RRB)
+S गाँव और अपने इलाक़े के पास बैंक की नौकरी~A bank job close to your own area
+K gramin bank rrb office assistant officer scale ग्रामीण बैंक ऑफिस असिस्टेंट
+N ग्रेजुएट~Graduate | किसी भी विषय से~in any subject
+N 18-28 / 18-30 | क्लर्क / अफ़सर~clerk / officer
+N हिंदी~Hindi | में भी पेपर~paper available
+t दो मुख्य पद~Two main posts | बात~Point | ऑफ़िस असिस्टेंट~Office Assistant | अफ़सर स्केल 1~Officer Scale I
+- काम~Work | खाते, कैश, ग्राहक~Accounts, cash, customers | लोन, शाखा~Loans, branch
+- परीक्षा~Exam | प्री + मेन्स~Prelims + mains | प्री + मेन्स + इंटरव्यू~Prelims + mains + interview
+- पहला पेपर~First paper | तर्क, गणित~Reasoning, maths | तर्क, गणित~Reasoning, maths
+! मेन्स में हिंदी या अंग्रेज़ी, एक भाषा चुन सकते हैं~In mains you can choose Hindi or English
+v क्यों अच्छा है~Why it is a good option
+- फ़ायदा~Pros | प्री में अंग्रेज़ी नहीं~No English in prelims | राज्य के अंदर तबादला~Transfers within the state
+- ध्यान दें~Note | शाखा गाँव में हो सकती है~The branch may be in a village | स्थानीय भाषा ज़रूरी~Local language needed
+s तैयारी~Preparation
+- तर्क, गणित~Reasoning, maths | स्पीड सबसे ज़रूरी~Speed matters most
+- बैंकिंग GK~Banking GK | 6 महीने की ख़बर~Six months of news
+- कंप्यूटर~Computers | आसान अंक~Easy marks
+- साथ में~Alongside | IBPS क्लर्क, PO भी भरें~Also apply for IBPS Clerk and PO
+R IBPS
+# rbi-gradeb job Bank
+T RBI ग्रेड B अफ़सर कैसे बनें~How to become an RBI Grade B officer
+S देश के सबसे सम्मानित बैंक पदों में से एक~One of India's most respected banking posts
+K rbi grade b officer reserve bank आरबीआई ग्रेड बी रिजर्व बैंक
+N 60% | ग्रेजुएशन में (सामान्य)~in graduation (general)
+N 21-30 | उम्र~years of age
+N 6 प्रयास~6 attempts | सामान्य वर्ग~general category
+s चयन~Selection
+- फ़ेज़ 1~Phase 1 | GK, अंग्रेज़ी, गणित, तर्क~GK, English, maths, reasoning
+- फ़ेज़ 2~Phase 2 | अर्थव्यवस्था, वित्त, अंग्रेज़ी लेखन~Economy, finance, English writing
+- इंटरव्यू~Interview | फ़ेज़ 2 के साथ जुड़ता है~Added to Phase 2 marks
+- नियुक्ति~Joining | मैनेजर के पद पर~At manager level
+k क्या पढ़ें~What to study
+- अर्थव्यवस्था~Economy | आर्थिक सर्वे, बजट~Economic Survey, Budget
+- RBI की साइट~RBI website | भाषण, रिपोर्ट, नियम~Speeches, reports, rules
+- वित्त, प्रबंधन~Finance, management | हर हफ़्ते 2 अध्याय~Two chapters a week
+- लिखना~Writing | निबंध टाइप करने का अभ्यास~Practise typing essays
+v किसके लिए सही~Who should try
+- सही~A good fit | UPSC की तैयारी वाले~UPSC aspirants | अर्थशास्त्र, कॉमर्स वाले~Economics, commerce students
+- साथ में दें~Take alongside | NABARD ग्रेड A~NABARD Grade A | SEBI ग्रेड A~SEBI Grade A | बैंक PO~Bank PO
+R RBI
+# lic-insurance job Umbrella
+T LIC और बीमा कंपनी में नौकरी~Jobs in LIC and insurance companies
+S AAO, ADO, असिस्टेंट और एजेंट का फ़र्क़~AAO, ADO, assistant and agent explained
+K lic aao ado niacl insurance bima एलआईसी बीमा एएओ
+N ग्रेजुएट~Graduate | अफ़सर पदों के लिए~for officer posts
+N 4 | तरह के काम~kinds of work
+N 10वीं~Class 10 | एजेंट बनने के लिए~to become an agent
+t कौन सा पद~Which post | पद~Post | काम~Work | चयन~Selection
+- AAO | अफ़सर, दफ़्तर~Officer, office work | प्री, मेन्स, इंटरव्यू~Prelims, mains, interview
+- ADO | एजेंट की टीम चलाना~Leads a team of agents | लिखित, इंटरव्यू~Written, interview
+- असिस्टेंट~Assistant | क्लर्क का काम~Clerical work | प्री, मेन्स~Prelims, mains
+- एजेंट~Agent | पॉलिसी बेचना~Sells policies | IRDAI की परीक्षा~IRDAI exam
+v नौकरी या एजेंट~Employee or agent
+- कर्मचारी~Employee | पक्की सैलरी~Fixed salary | परीक्षा कठिन~Tough exam
+- एजेंट~Agent | कमाई कमीशन से~Commission income | समय अपना~Your own hours | पार्ट-टाइम भी~Can be part-time
+s तैयारी~Preparation
+- बैंक वाला सिलेबस~Bank syllabus | 80% तक मिलता-जुलता~Very similar
+- बीमा का ज्ञान~Insurance basics | मेन्स में ज़रूरी~Needed in mains
+- और कंपनी~Other firms | NIACL, UIIC, OICL
+- फ़ॉर्म~Form | कंपनी की अपनी साइट~On the company's own site
+R LIC, IRDAI
+# post-office job Envelope
+T डाक विभाग (GDS) में नौकरी~Post office jobs (GDS)
+S 10वीं के अंकों से, बिना परीक्षा~On class 10 marks, with no exam
+K gds post office dak sevak postman डाक सेवक पोस्ट ऑफिस डाकिया
+N 10वीं~Class 10 | गणित, अंग्रेज़ी के साथ~with maths and English
+N 18-40 | उम्र~years of age
+N मेरिट~Merit | कोई लिखित परीक्षा नहीं~no written exam
+t पद~Posts | पद~Post | काम~Work
+- BPM | गाँव का डाकघर चलाना~Runs the village post office
+- ABPM | डाक पहुँचाना, मदद~Delivery and support
+- डाक सेवक~Dak Sevak | डाक, टिकट, खाते~Mail, stamps, accounts
+- पोस्टमैन, MTS~Postman, MTS | विभागीय या SSC से~Departmental or via SSC
+s आवेदन~How to apply
+- साइट~Website | indiapostgdsonline.gov.in
+- फ़ॉर्म~Form | 10वीं के सही अंक~Correct class 10 marks
+- डाकघर~Post office | पसंद क्रम से भरें~Fill choices in order
+- मेरिट सूची~Merit list | कई बार निकलती है~Comes out in rounds
+k ध्यान दें~Keep in mind
+- साइकिल~Cycle | चलाना आना चाहिए~You must be able to ride
+- स्थानीय भाषा~Local language | 10वीं तक पढ़ी हो~Studied up to class 10
+- समय~Hours | 4-5 घंटे रोज़~4-5 hours daily
+- धोखा~Fraud | पैसे से नौकरी नहीं मिलती~No one can sell you this job
+R India Post
+# high-court job Scales
+T अदालत में क्लर्क और दूसरी नौकरियाँ~Clerk and other jobs in the courts
+S हाई कोर्ट, ज़िला अदालत और सुप्रीम कोर्ट~High Court, district courts and the Supreme Court
+K high court clerk district court ldc court job अदालत कोर्ट क्लर्क हाईकोर्ट
+N 10वीं से LLB~Class 10 to LLB | हर स्तर पर पद~posts at every level
+N टाइपिंग~Typing | ज़्यादातर पदों में~for most posts
+N अलग-अलग~Separate | हर हाई कोर्ट की भर्ती~recruitment by each High Court
+t पद और योग्यता~Posts and eligibility | पद~Post | आम योग्यता~Usual eligibility
+- चपरासी, ड्राइवर~Peon, driver | 8वीं-10वीं~Class 8-10
+- क्लर्क (LDC / JA)~Clerk (LDC / JA) | 12वीं या ग्रेजुएट + टाइपिंग~Class 12 or graduate + typing
+- स्टेनो~Stenographer | शॉर्टहैंड~Shorthand
+- पर्सनल असिस्टेंट~Personal Assistant | ग्रेजुएट + शॉर्टहैंड~Graduate + shorthand
+- लॉ क्लर्क~Law Clerk | LLB
+s तैयारी~Preparation
+- साइट~Website | अपने हाई कोर्ट की~Your High Court's site
+- लिखित~Written | हिंदी, अंग्रेज़ी, GK~Hindi, English, GK
+- टाइपिंग~Typing | रोज़ 1 घंटा~One hour daily
+- काग़ज़~Papers | कंप्यूटर सर्टिफ़िकेट भी~Also a computer certificate
+v काम कैसा~What it is like
+- अच्छा~Good | एक ही शहर~Usually one city | तय छुट्टियाँ~Fixed holidays | सम्मान~Respect
+- मुश्किल~Hard | फ़ाइलें बहुत~Heavy files | ग़लती की गुंजाइश नहीं~No room for errors
+R उच्च न्यायालय~High Courts
+# patwari job MapPin
+T पटवारी / लेखपाल कैसे बनें~How to become a Patwari / Lekhpal
+S गाँव की ज़मीन का पूरा हिसाब रखने वाला~The keeper of village land records
+K patwari lekhpal land record zameen पटवारी लेखपाल जमीन राजस्व
+N ग्रेजुएट / 12वीं~Graduate / class 12 | राज्य के हिसाब से~depends on the state
+N कंप्यूटर~Computer | सर्टिफ़िकेट माँगते हैं~certificate is needed
+N राज्य बोर्ड~State board | से भर्ती~recruits
+t अलग राज्यों में नाम~Names in different states | राज्य~State | पद~Post | भर्ती~Recruiter
+- राजस्थान~Rajasthan | पटवारी~Patwari | RSSB
+- उत्तर प्रदेश~Uttar Pradesh | लेखपाल~Lekhpal | UPSSSC
+- मध्य प्रदेश~Madhya Pradesh | पटवारी~Patwari | MPESB
+- हरियाणा~Haryana | पटवारी~Patwari | HSSC
+- बिहार~Bihar | राजस्व कर्मचारी~Rajaswa Karmchari | BSSC
+k क्या काम है~What the job involves
+- नक़्शा, खतौनी~Maps, records | ज़मीन किसकी है~Who owns the land
+- गिरदावरी~Crop survey | किस खेत में क्या फ़सल~Which crop in which field
+- प्रमाण पत्र~Certificates | आय, जाति, निवास की रिपोर्ट~Income, caste, residence reports
+- नुक़सान~Crop damage | मुआवज़े की रिपोर्ट~Compensation reports
+s तैयारी~Preparation
+- राज्य GK~State GK | सबसे ज़्यादा असर~Has the most impact
+- गणित, तर्क~Maths, reasoning | 10वीं स्तर~Class 10 level
+- हिंदी~Hindi | व्याकरण पक्की~Strong grammar
+- कंप्यूटर~Computers | RS-CIT, CCC या O लेवल~RS-CIT, CCC or O Level
+R राज्य भर्ती बोर्ड~State recruitment boards
+# gram-sevak job HouseLine
+T VDO, ग्राम सेवक, पंचायत सचिव कैसे बनें~VDO, Gram Sevak and Panchayat Secretary
+S गाँव में सरकारी योजनाएँ चलाने वाला पद~The post that runs schemes in a village
+K vdo gram sevak panchayat sachiv gram vikas adhikari ग्राम सेवक पंचायत सचिव ग्राम विकास अधिकारी
+N ग्रेजुएट / 12वीं~Graduate / class 12 | राज्य के हिसाब से~depends on the state
+N राज्य GK~State GK | बहुत ज़रूरी~is vital
+N गाँव~Village | में रहकर काम~based work
+k क्या काम है~What the job involves
+- योजनाएँ~Schemes | आवास, शौचालय, ग्रामीण रोज़गार~Housing, toilets, rural employment
+- हिसाब~Accounts | पंचायत का पैसा~Panchayat funds
+- बैठक~Meetings | ग्राम सभा कराना~Holds the Gram Sabha
+- प्रमाण पत्र~Certificates | जन्म, मृत्यु, निवास~Birth, death, residence
+s तैयारी~Preparation
+- राज्य~State | इतिहास, भूगोल, योजनाएँ~History, geography, schemes
+- पंचायती राज~Panchayati Raj | 73वाँ संशोधन, ढाँचा~73rd Amendment, structure
+- गणित, हिंदी~Maths, Hindi | रोज़ थोड़ा~A little daily
+- पुराने पेपर~Past papers | पिछली 5 भर्ती~Last five recruitments
+v पटवारी या ग्राम सेवक~Patwari or Gram Sevak
+- पटवारी~Patwari | ज़मीन और राजस्व~Land and revenue | तहसील के अधीन~Under the tehsil
+- ग्राम सेवक~Gram Sevak | विकास और योजनाएँ~Development and schemes | पंचायत समिति के अधीन~Under the block | लोगों से ज़्यादा मिलना~More public contact
+R राज्य भर्ती बोर्ड~State recruitment boards
+# forest-guard job Tree
+T फ़ॉरेस्ट गार्ड और रेंजर कैसे बनें~How to become a forest guard or ranger
+S जंगल, जानवर और खुली हवा की नौकरी~A job with forests, animals and open air
+K forest guard ranger ifs vanrakshak van vibhag फॉरेस्ट गार्ड वनरक्षक रेंजर जंगल
+N 10वीं / 12वीं~Class 10 / 12 | गार्ड~for Guard
+N ग्रेजुएट~Graduate | रेंजर, विज्ञान विषय~for Ranger, with science
+N 25 किमी~25 km | पुरुषों की पैदल परीक्षा (आम)~usual walk test for men
+t तीन स्तर~Three levels | पद~Post | योग्यता~Eligibility | परीक्षा~Exam
+- वनरक्षक~Forest Guard | 10वीं या 12वीं~Class 10 or 12 | राज्य बोर्ड~State board
+- रेंजर (RFO)~Ranger (RFO) | विज्ञान ग्रेजुएट~Science graduate | राज्य आयोग~State commission
+- IFS अफ़सर~IFS officer | विज्ञान / कृषि ग्रेजुएट~Science / agriculture graduate | UPSC
+s चयन (गार्ड)~Selection (guard)
+- लिखित~Written | GK, विज्ञान, गणित~GK, science, maths
+- नाप~Measurement | क़द, सीना~Height, chest
+- पैदल चाल~Walk test | 4 घंटे में दूरी~A distance in 4 hours
+- मेडिकल~Medical | फिर ट्रेनिंग~Then training
+k काम कैसा~What the work is like
+- गश्त~Patrol | दिन और रात~Day and night
+- शिकार रोकना~Stop poaching | जोखिम भी रहता है~There is some risk
+- पौधे लगाना~Plantation | नर्सरी, देखभाल~Nursery and care
+- गाँव वालों से~With villagers | आग और जानवर के मामले~Fire and animal cases
+R राज्य वन विभाग, UPSC~State forest departments, UPSC
+# capf-ac psc ShieldStar
+T CAPF असिस्टेंट कमांडेंट कैसे बनें~How to become a CAPF Assistant Commandant
+S BSF, CRPF, CISF, ITBP और SSB में सीधे अफ़सर~Direct officer entry to BSF, CRPF, CISF, ITBP, SSB
+K capf assistant commandant upsc ac bsf officer सीएपीएफ असिस्टेंट कमांडेंट
+N ग्रेजुएट~Graduate | किसी भी विषय से~in any subject
+N 20-25 | सामान्य उम्र~general age
+N UPSC | साल में एक बार~once a year
+t लिखित परीक्षा~Written exam | पेपर~Paper | विषय~Subject | अंक~Marks
+- पेपर 1~Paper 1 | GK और तर्क~General ability | 250
+- पेपर 2~Paper 2 | निबंध, सार, समझ~Essay, précis, comprehension | 200
+- इंटरव्यू~Interview | व्यक्तित्व~Personality | 150
+t शारीरिक परीक्षा~Physical test | टेस्ट~Event | पुरुष~Men | महिला~Women
+- 100 मीटर~100 m | 16 सेकंड~16 s | 18 सेकंड~18 s
+- 800 मीटर~800 m | 3 मिनट 45 सेकंड~3 min 45 s | 4 मिनट 45 सेकंड~4 min 45 s
+- लंबी कूद~Long jump | 3.5 मीटर~3.5 m | 3 मीटर~3 m
+- गोला फेंक~Shot put | 4.5 मीटर~4.5 m | नहीं~None
+v साथ में कौन सी परीक्षा~What to take alongside
+- मिलता सिलेबस~Similar syllabus | CDS | UPSC प्रीलिम्स~UPSC prelims
+- तैयारी~Preparation | NCERT, ताज़ा ख़बर~NCERTs, current affairs | हफ़्ते में 1 निबंध~One essay a week | दौड़ हफ़्ते में 5 दिन~Run five days a week
+R UPSC
+# epfo-esic job Briefcase
+T EPFO और ESIC में नौकरी~Jobs in EPFO and ESIC
+S कर्मचारियों के PF और इलाज से जुड़े विभाग~The departments for workers' PF and health
+K epfo esic eo ao ssa udc pf department ईपीएफओ ईएसआईसी
+N ग्रेजुएट~Graduate | ज़्यादातर पद~for most posts
+N UPSC | EO/AO और APFC~for EO/AO and APFC
+N केंद्र~Central | सरकार की सेवा~government service
+t मुख्य पद~Main posts | पद~Post | कौन लेता है~Recruiter | योग्यता~Eligibility
+- EO / AO | UPSC | ग्रेजुएट~Graduate
+- APFC | UPSC | ग्रेजुएट~Graduate
+- SSA (EPFO) | NTA / EPFO | ग्रेजुएट + टाइपिंग~Graduate + typing
+- UDC (ESIC) | ESIC | ग्रेजुएट + कंप्यूटर~Graduate + computer
+k EO/AO में क्या पढ़ें~What to study for EO/AO
+- श्रम क़ानून~Labour laws | श्रम संहिता, PF क़ानून~Labour codes, PF law
+- लेखांकन~Accounting | बुनियादी, 12वीं स्तर~Basic, class 12 level
+- अर्थव्यवस्था, इतिहास~Economy, history | UPSC जैसा~Similar to UPSC
+- अंग्रेज़ी, गणित~English, maths | स्पीड चाहिए~Needs speed
+s चयन (EO/AO)~Selection (EO/AO)
+- लिखित~Written | एक पेपर, 2 घंटे~One paper, two hours
+- इंटरव्यू~Interview | कुल का 25%~25% of the total
+- मेरिट~Merit | दोनों मिलाकर~Both combined
+- तैनाती~Posting | पूरे देश में~Anywhere in India
+R UPSC, EPFO, ESIC
+# ib-acio job Detective
+T IB (ACIO) और ख़ुफ़िया विभाग की नौकरी~IB (ACIO) and intelligence jobs
+S देश की सुरक्षा का चुपचाप किया जाने वाला काम~Quiet work for the nation's security
+K ib acio intelligence bureau raw spy jasoos आईबी खुफिया जासूस
+N ग्रेजुएट~Graduate | ACIO के लिए~for ACIO
+N 10वीं~Class 10 | सिक्योरिटी असिस्टेंट~for Security Assistant
+N 18-27 | आम उम्र~usual age
+t मुख्य पद~Main posts | पद~Post | योग्यता~Eligibility
+- ACIO ग्रेड 2~ACIO Grade II | ग्रेजुएट~Graduate
+- JIO तकनीकी~JIO Technical | डिप्लोमा या विज्ञान डिग्री~Diploma or science degree
+- सिक्योरिटी असिस्टेंट~Security Assistant | 10वीं, स्थानीय भाषा~Class 10, local language
+s ACIO का चयन~ACIO selection
+- टियर 1~Tier 1 | 100 सवाल, 1 घंटा~100 questions, 1 hour
+- टियर 2~Tier 2 | निबंध और अंग्रेज़ी~Essay and English
+- इंटरव्यू~Interview | समझ और व्यवहार~Judgement and conduct
+- पुलिस जाँच~Verification | पूरा रिकॉर्ड~Your full record
+v सच और फ़िल्म~Truth and films
+- फ़िल्म में~In films | बंदूक़, पीछा~Guns and chases | विदेश में जासूस~Spies abroad
+- असल में~In reality | सूचना जुटाना, रिपोर्ट~Collecting information, reports | चुप रहना ज़रूरी~You must stay discreet | पूरे देश में तबादला~Transfers across India
+R गृह मंत्रालय~Ministry of Home Affairs
+# ctet job ChalkboardTeacher
+T CTET और TET: शिक्षक बनने की पात्रता~CTET and TET: the eligibility for teachers
+S यह नौकरी नहीं, नौकरी के लिए पात्रता है~It is eligibility for a job, not the job itself
+K ctet tet reet uptet teacher eligibility सीटेट टेट शिक्षक पात्रता
+N 60% | पास होने के अंक (सामान्य)~to pass (general)
+N जीवन भर~Lifetime | मान्य~validity
+N 150 | सवाल, 150 मिनट~questions in 150 minutes
+t कौन सा पेपर~Which paper | पेपर~Paper | कक्षा~Classes | पढ़ाई~Studies
+- पेपर 1~Paper 1 | 1 से 5~1 to 5 | D.El.Ed
+- पेपर 2~Paper 2 | 6 से 8~6 to 8 | ग्रेजुएशन + B.Ed~Graduation + B.Ed
+! ग़लत जवाब पर अंक नहीं कटते~There is no negative marking
+k पेपर में क्या~What is in the paper
+- बाल विकास~Child development | 30 अंक, सबसे ज़रूरी~30 marks, the key section
+- भाषा 1 और 2~Languages 1 and 2 | 30-30 अंक~30 marks each
+- गणित, EVS / विषय~Maths, EVS / subject | 60 अंक~60 marks
+- पढ़ाने का तरीका~Teaching methods | हर विषय में~In every subject
+s इसके बाद~After you pass
+- पात्रता~Eligible | सर्टिफ़िकेट DigiLocker में~Certificate in DigiLocker
+- भर्ती~Recruitment | KVS, NVS, DSSSB, राज्य~KVS, NVS, DSSSB, states
+- परीक्षा~Exam | भर्ती की अलग परीक्षा~A separate recruitment exam
+- नियुक्ति~Joining | मेरिट से~On merit
+R CBSE CTET
+# bed-deled job ChalkboardTeacher
+T B.Ed या D.El.Ed: कौन सा चुनें~B.Ed or D.El.Ed: which one?
+S किस कक्षा को पढ़ाना है, यही तय करेगा~It depends on the classes you want to teach
+K bed deled btc itep teacher course बीएड डीएलएड बीटीसी शिक्षक कोर्स
+N 2 साल~2 years | दोनों कोर्स~for both
+N 1 से 5~Classes 1-5 | के लिए D.El.Ed~need D.El.Ed
+N ITEP | 12वीं के बाद 4 साल~4 years after class 12
+t फ़र्क़~The difference | बात~Point | D.El.Ed | B.Ed
+- कब~When | 12वीं के बाद~After class 12 | ग्रेजुएशन के बाद~After graduation
+- पढ़ाएँगे~You teach | कक्षा 1-5~Classes 1-5 | कक्षा 6-12~Classes 6-12
+- अंक~Marks | आम तौर पर 50%~Usually 50% | आम तौर पर 50%~Usually 50%
+- फिर~Then | TET पेपर 1~TET Paper 1 | TET पेपर 2~TET Paper 2
+! B.Ed से प्राइमरी (1-5) की नई भर्ती में पात्रता नहीं मिलती~B.Ed no longer qualifies for new primary (1-5) posts
+v किसे क्या चुनना चाहिए~Who should choose what
+- D.El.Ed | छोटे बच्चे पसंद~You like young children | जल्दी नौकरी चाहिए~You want a job sooner
+- B.Ed | एक विषय पर पकड़~Strong in one subject | TGT, PGT का लक्ष्य~Aim for TGT, PGT
+- ITEP | 12वीं में ही तय~Sure right after class 12 | एक साल बचेगा~Saves one year
+s कॉलेज चुनते समय~Choosing a college
+- मान्यता~Recognition | NCTE की सूची देखें~Check the NCTE list
+- दाख़िला~Admission | राज्य की परीक्षा~State entrance exam
+- उपस्थिति~Attendance | "घर बैठे" वाले से बचें~Avoid "no attendance" offers
+- फ़ीस~Fees | सरकारी कॉलेज पहले~Government colleges first
+R NCTE
+# kvs-nvs job Student
+T केंद्रीय विद्यालय और नवोदय में शिक्षक~Teaching in Kendriya and Navodaya schools
+S केंद्र का वेतन, पूरे देश में तबादला~Central pay, with transfers across India
+K kvs nvs kendriya navodaya teacher tgt pgt prt केंद्रीय विद्यालय नवोदय शिक्षक
+N PRT, TGT, PGT | तीन स्तर~three levels
+N CTET | PRT और TGT में~for PRT and TGT
+N 50% | विषय में अंक~marks in the subject
+t योग्यता~Eligibility | पद~Post | कक्षा~Classes | पढ़ाई~Studies
+- PRT | 1-5 | 12वीं + D.El.Ed + CTET 1~Class 12 + D.El.Ed + CTET 1
+- TGT | 6-10 | ग्रेजुएशन + B.Ed + CTET 2~Graduation + B.Ed + CTET 2
+- PGT | 11-12 | मास्टर्स + B.Ed~Master's + B.Ed
+v KVS या NVS~KVS or NVS
+- KVS | शहर, छावनी के पास~Near cities, cantonments | दिन का स्कूल~Day school | परिवार के साथ रहना आसान~Easier with a family
+- NVS | गाँव के इलाक़े~Rural areas | हॉस्टल वाला स्कूल~Residential school | परिसर में घर~Housing on campus | हॉस्टल की ज़िम्मेदारी भी~Hostel duties too
+s चयन~Selection
+- टियर 1~Tier 1 | छँटनी की परीक्षा, KVS-NVS की साझा~Screening test, joint for KVS and NVS
+- टियर 2~Tier 2 | विषय का पेपर, अंक जुड़ते हैं~Subject paper that counts
+- इंटरव्यू~Interview | सिर्फ़ कुछ पदों में, नोटिस देखें~Only for some posts, see the notice
+- तैनाती~Posting | कहीं भी~Anywhere in India
+R KVS, NVS
+# gate eng GraduationCap
+T GATE क्या है, क्यों दें~What GATE is and why to take it
+S MTech और PSU नौकरी, एक ही परीक्षा से~One exam for MTech and PSU jobs
+K gate exam mtech psu iit engineering गेट परीक्षा एमटेक पीएसयू
+N 3 साल~3 years | स्कोर मान्य~score validity
+N 100 अंक~100 marks | 3 घंटे~in 3 hours
+N 30 पेपर~30 papers | एक या तय जोड़ी में दो~take one, or two in set pairs
+t स्कोर से क्या मिलेगा~What the score gets you | रास्ता~Route | कैसे~How
+- MTech (IIT, NIT) | COAP, CCMT काउंसलिंग~COAP, CCMT counselling
+- PSU नौकरी~PSU jobs | NTPC, ONGC, IOCL जैसी~Such as NTPC, ONGC, IOCL
+- PhD | इंटरव्यू के साथ~With an interview
+- स्टाइपेंड~Stipend | MTech में हर महीने~Monthly during MTech
+k पेपर~The paper
+- जनरल एप्टीट्यूड~General aptitude | 15 अंक, आसान~15 marks, easier
+- इंजीनियरिंग गणित~Engineering maths | ज़्यादातर में 13 अंक~13 marks in most papers
+- आपका विषय~Your subject | बाक़ी अंक~The remaining marks
+- ग़लत जवाब~Wrong answers | सिर्फ़ MCQ में कटौती~Penalty only for MCQs
+s तैयारी (8-10 महीने)~Preparation (8-10 months)
+- बुनियाद~Basics | कॉलेज की किताबें~Your college textbooks
+- सवाल~Questions | 15 साल के पुराने पेपर~15 years of papers
+- दोहराव~Revision | सूत्रों की कॉपी~A formula notebook
+- मॉक~Mocks | आख़िरी 2 महीने~The last two months
+R GATE, IIT
+# psu-jobs eng Factory
+T PSU में नौकरी कैसे मिलती है~How to get a PSU job
+S सरकारी कंपनी: अच्छा वेतन और सुरक्षा~Government companies: good pay and security
+K psu job ntpc ongc bhel iocl sail पीएसयू सरकारी कंपनी
+N GATE | इंजीनियरों का मुख्य रास्ता~the main route for engineers
+N ITI, डिप्लोमा~ITI, diploma | के लिए भी पद~posts exist too
+N 3 श्रेणी~3 grades | महारत्न, नवरत्न, मिनीरत्न~Maharatna, Navratna, Miniratna
+t किस पढ़ाई से कौन सा पद~Studies and posts | पढ़ाई~Studies | पद~Post | चयन~Selection
+- BTech | एग्ज़ीक्यूटिव ट्रेनी~Executive Trainee | GATE या अपनी परीक्षा~GATE or own exam
+- डिप्लोमा~Diploma | जूनियर इंजीनियर~Junior Engineer | लिखित, स्किल टेस्ट~Written, skill test
+- ITI | टेक्नीशियन~Technician | लिखित, ट्रेड टेस्ट~Written, trade test
+- CA, MBA, LLB | वित्त, HR, क़ानून~Finance, HR, law | UGC NET, CLAT या अपनी परीक्षा~UGC NET, CLAT or own exam
+s रास्ता~The path
+- अप्रेंटिस~Apprentice | पहले 1 साल सीखें~Learn for a year first
+- सूचना~Notices | कंपनी की करियर साइट~Company career sites
+- परीक्षा~Exam | तकनीकी + एप्टीट्यूड~Technical + aptitude
+- इंटरव्यू~Interview | एग्ज़ीक्यूटिव पदों में~For executive posts
+k धोखे से बचें~Avoid fraud
+- ईमेल~Emails | कंपनी के अपने डोमेन से ही~Only from the company's own domain
+- ट्रेनिंग फ़ीस~Training fee | असली PSU नहीं माँगता~A real PSU never asks
+- नकली पत्र~Fake letters | साइट पर नाम मिलाएँ~Match your name on the site
+- पक्की सूचना~Confirm | रोज़गार समाचार देखें~Check Employment News
+R PSU करियर साइट, GATE~PSU career sites, GATE
+# ese eng Bridge
+T ESE (IES): इंजीनियरों की UPSC~ESE (IES): the UPSC exam for engineers
+S रेलवे, सड़क और बिजली विभाग में क्लास 1 अफ़सर~Class 1 officers in railways, roads and power
+K ese ies engineering services upsc engineer इंजीनियरिंग सेवा
+N 4 शाखाएँ~4 branches | CE, ME, EE, E&T
+N 21-30 | उम्र~years of age
+N 1300 | कुल अंक~total marks
+t परीक्षा~The exam | पड़ाव~Stage | क्या~What | अंक~Marks
+- प्रीलिम्स~Prelims | GS 200 + इंजीनियरिंग 300~GS 200 + engineering 300 | 500
+- मेन्स~Mains | 2 पेपर, लिखित~2 written papers | 600
+- इंटरव्यू~Interview | व्यक्तित्व~Personality | 200
+v ESE या GATE~ESE or GATE
+- ESE | लिखित उत्तर भी~Has written answers | अफ़सर पद~Officer posts | इंटरव्यू भी~Has an interview
+- GATE | सिर्फ़ ऑनलाइन सवाल~Only online questions | PSU, MTech | पहले यह दें~Take this first
+s तैयारी~Preparation
+- साथ में~Together | GATE और ESE एक ही बुनियाद~GATE and ESE share a base
+- GS | इंजीनियरिंग वाला सामान्य पेपर~The engineering general paper
+- लिखना~Writing | रोज़ 2 लंबे उत्तर~Two long answers daily
+- बैकअप~Backup | राज्य AE, SSC JE~State AE, SSC JE
+R UPSC

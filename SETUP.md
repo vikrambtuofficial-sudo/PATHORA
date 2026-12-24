@@ -125,11 +125,11 @@ Firebase का free (Spark) plan शुरुआत के लिए काफ�
 - किसी expert के नाम / फ़ोटो पर tap करें → उनकी पूरी profile (अनुभव, भाषा, शहर, about, दाम) और Chat / Call बटन।
 
 ## Expert → छात्र को PPT / PDF भेजना
-### ऐप की अपनी PPT लाइब्रेरी (62 विषय, हिंदी + English)
+### ऐप की अपनी PPT लाइब्रेरी (305 विषय, हिंदी + English)
 1. Expert या Team dashboard → छात्र की chat खोलें। छात्र के सवाल से मिलती PPT input के ठीक ऊपर दिखती है: दबाते ही चली जाती है।
 2. ख़ुद खोजने के लिए **"📊 PPT / PDF भेजें"** → keyword लिखें (जैसे `12वीं maths`, `after BCA`, `NEET 400`) या section चुनें → **PDF भेजें**।
 3. Profile → **PPT लाइब्रेरी**: सारी PPT देखें, PDF बाहर share करें, PPT download करें।
-4. नई PPT जोड़नी हो: `ppt/pdf/<id>.pdf`, `ppt/pptx/<id>.pptx`, `ppt/s/<id>-1…8.webp`, `<id>-t0/t1.webp` रखें और `ppt/index.json` में एक entry जोड़ें। (`ppt/` की फ़ाइलें public website पर हैं: link जानने वाला कोई भी खोल सकता है।)
+4. नई PPT जोड़नी हो: `ppt/pdf/<id>.pdf`, `ppt/pptx/<id>.pptx`, `ppt/s/<id>-1…8.webp`, `<id>-t0/t1.webp` रखें और `ppt/index.json` में एक entry जोड़ें। या `scripts/ppt/src/*.txt` में गाइड का text लिखकर `python3 scripts/ppt/build.py` चलाएँ: PPT, PDF, slides और index अपने आप बन जाते हैं (तरीका script के ऊपर लिखा है)। (`ppt/` की फ़ाइलें public website पर हैं: link जानने वाला कोई भी खोल सकता है।)
 
 ### कोई दूसरी File (Google Drive link)
 1. PPT / PDF को Google Drive (या Google Slides / OneDrive / Canva) पर डालें → **Share** → General access: **"Anyone with the link"** → **Copy link**।

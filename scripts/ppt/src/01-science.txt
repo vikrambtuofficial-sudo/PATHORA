@@ -1,0 +1,49 @@
+# pcb-no-neet start Leaf
+T 12वीं PCB के बाद, बिना NEET के क्या करें~After class 12 PCB, without NEET
+S डॉक्टरी के अलावा भी Biology के कई अच्छे रास्ते हैं~Biology leads to many good careers besides medicine
+K 12 12th pcb bio biology without neet bina neet बायोलॉजी बायो बिना नीट 12वीं साइंस
+N 8+ | रास्ते~routes
+N CUET | केंद्रीय विश्वविद्यालयों के लिए~for central universities
+N 3-4 साल~3-4 years | ज़्यादातर डिग्री~for most degrees
+t आपके विकल्प~Your options | कोर्स~Course | समय~Time | आगे क्या~Where it leads
+- BSc Biotechnology / Microbiology | 3-4 साल~3-4 years | लैब, फ़ार्मा, रिसर्च~Labs, pharma, research
+- BSc Agriculture | 4 साल~4 years | कृषि अधिकारी, बैंक AFO~Agriculture officer, bank AFO
+- B.Pharm | 4 साल~4 years | फ़ार्मा कंपनी, दवा की दुकान~Pharma company, own pharmacy
+- BMLT / Radiology | 3-4 साल~3-4 years | अस्पताल, जाँच लैब~Hospitals, diagnostic labs
+- BSc Forensic Science | 3-4 साल~3-4 years | फ़ॉरेंसिक लैब~Forensic labs
+- BSc Food / Nutrition | 3-4 साल~3-4 years | डाइटीशियन, फ़ूड कंपनी~Dietitian, food companies
+v पसंद के हिसाब से चुनिए~Choose by what you like
+- मरीज़ों की मदद~Helping patients | नर्सिंग या पैरामेडिकल~Nursing or paramedical | फ़ार्मेसी, लैब~Pharmacy, lab work
+- लैब और रिसर्च~Lab and research | Biotech, Microbiology | आगे MSc, PhD~Then MSc, PhD
+- खेत और प्रकृति~Fields and nature | कृषि, बाग़वानी~Agriculture, horticulture | मत्स्य, डेयरी~Fisheries, dairy
+s अगले चार क़दम~Your next four steps
+- रुचि तय करें~Find your interest | मरीज़, लैब या खेत~Patients, lab or fields
+- फ़ॉर्म भरें~Fill the forms | CUET और राज्य की परीक्षा~CUET and state exams
+- कॉलेज जाँचें~Check the college | मान्यता और फ़ीस देखें~Check approval and fees
+- बैकअप रखें~Keep a backup | पास के कॉलेज में BSc~BSc at a nearby college
+R CUET, राज्य विश्वविद्यालय~CUET, state universities
+# pharmacist med Pill
+T फ़ार्मासिस्ट कैसे बनें~How to become a pharmacist
+S दवा की दुकान से लेकर फ़ार्मा कंपनी तक का रास्ता~From a medical store to a pharma company
+K pharmacist pharmacy d pharm b pharm medical store दवा फार्मेसी फार्मासिस्ट मेडिकल स्टोर
+N 12वीं~Class 12 | PCB या PCM से~with PCB or PCM
+N 2 साल~2 years | D.Pharm
+N 4 साल~4 years | B.Pharm
+t D.Pharm या B.Pharm~D.Pharm or B.Pharm | बात~Point | D.Pharm | B.Pharm
+- समय~Time | 2 साल + ट्रेनिंग~2 years + training | 4 साल~4 years
+- पढ़ाई का स्तर~Level | डिप्लोमा~Diploma | डिग्री~Degree
+- दुकान खोलना~Open a store | हाँ, रजिस्ट्रेशन के बाद~Yes, after registration | हाँ, रजिस्ट्रेशन के बाद~Yes, after registration
+- कंपनी में नौकरी~Company jobs | सीमित~Limited | ज़्यादा मौक़े~More openings
+- आगे पढ़ाई~Further study | B.Pharm दूसरा साल~B.Pharm second year | M.Pharm, MBA
+! कॉलेज PCI से मान्य हो, तभी रजिस्ट्रेशन होगा~Registration needs a PCI-approved college
+k कहाँ काम मिलता है~Where you can work
+- अपनी दुकान~Your own store | ड्रग लाइसेंस और रजिस्टर्ड फ़ार्मासिस्ट ज़रूरी~Needs a drug licence and a registered pharmacist
+- अस्पताल~Hospitals | सरकारी और प्राइवेट दवा काउंटर~Government and private dispensaries
+- फ़ार्मा कंपनी~Pharma company | उत्पादन, क्वालिटी, बिक्री~Production, quality, sales
+- सरकारी पद~Government posts | फ़ार्मासिस्ट, ड्रग इंस्पेक्टर~Pharmacist, drug inspector
+s दुकान खोलने के क़दम~Steps to open a store
+- कोर्स~Course | D.Pharm या B.Pharm पूरा करें~Finish D.Pharm or B.Pharm
+- रजिस्ट्रेशन~Register | राज्य फ़ार्मेसी काउंसिल में~With the state pharmacy council
+- लाइसेंस~Licence | राज्य औषधि विभाग से~From the state drug department
+- शुरुआत~Start | अस्पताल के पास जगह चुनें~Pick a spot near a hospital
+R PCI, राज्य फ़ार्मेसी काउंसिल~PCI, state pharmacy councils

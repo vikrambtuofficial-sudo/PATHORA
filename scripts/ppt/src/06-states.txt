@@ -1,0 +1,355 @@
+# jobs-up job Buildings
+T उत्तर प्रदेश की सरकारी नौकरियाँ~Government jobs in Uttar Pradesh
+S किस विभाग की भर्ती कौन निकालता है~Which body recruits for which post
+K up uttar pradesh sarkari naukri upsssc uppsc उत्तर प्रदेश यूपी सरकारी नौकरी
+N PET | ग्रुप C का पहला पड़ाव~first step for Group C
+N 4 | मुख्य भर्ती संस्थाएँ~main recruiters
+N OTR | एक बार रजिस्ट्रेशन~one-time registration
+t कौन क्या भर्ती करता है~Who recruits for what | संस्था~Body | पद~Posts
+- UPPSC | PCS, RO/ARO, इंजीनियर~PCS, RO/ARO, engineers
+- UPSSSC | लेखपाल, VDO, क्लर्क~Lekhpal, VDO, clerk
+- UPPRPB | सिपाही, SI~Constable, SI
+- शिक्षा सेवा चयन आयोग~Education Service Selection Commission | शिक्षक, प्रोफ़ेसर~Teachers, professors
+s PET से नौकरी तक~From PET to a job
+- PET | 10वीं पास दे सकते हैं~Open to class 10 pass
+- स्कोर~Score | तय समय तक मान्य~Valid for a set period
+- मुख्य परीक्षा~Main exam | PET के अंक से बुलावा~Called on PET marks
+- नियुक्ति~Joining | मुख्य परीक्षा की मेरिट~Merit of the main exam
+k तैयारी का आधार~What to prepare
+- UP GK | ज़िले, इतिहास, योजनाएँ~Districts, history, schemes
+- हिंदी~Hindi | ज़्यादातर परीक्षा में~In most exams
+- गणित, तर्क~Maths, reasoning | 10वीं स्तर से शुरू~Start at class 10 level
+- कंप्यूटर~Computers | CCC सर्टिफ़िकेट काम आता है~A CCC certificate helps
+R UPPSC, UPSSSC, UPPRPB
+# jobs-bihar job Buildings
+T बिहार की सरकारी नौकरियाँ~Government jobs in Bihar
+S BPSC, BSSC, सिपाही भर्ती और शिक्षक~BPSC, BSSC, police and teachers
+K bihar sarkari naukri bssc bpsc csbc bihar police बिहार सरकारी नौकरी
+N BPSC | अफ़सर और शिक्षक~officers and teachers
+N BSSC | ग्रेजुएट और इंटर स्तर~graduate and inter level
+N 35% | महिला आरक्षण~reservation for women
+t कौन क्या भर्ती करता है~Who recruits for what | संस्था~Body | पद~Posts
+- BPSC | PCS, TRE (शिक्षक), इंजीनियर~PCS, TRE (teachers), engineers
+- BSSC | CGL, इंटर स्तर, क्लर्क~CGL, inter level, clerk
+- CSBC | सिपाही~Constable
+- BPSSC | दरोग़ा (SI)~Sub-Inspector
+- BTSC | नर्स, डॉक्टर, तकनीकी पद~Nurses, doctors, technical posts
+v पढ़ाई के हिसाब से~By your education
+- 10वीं-12वीं~Class 10-12 | सिपाही, इंटर स्तर~Constable, inter level | होमगार्ड~Home guard
+- ग्रेजुएट~Graduate | BPSC, दरोग़ा~BPSC, Sub-Inspector | BSSC CGL
+- शिक्षक~Teachers | D.El.Ed या B.Ed~D.El.Ed or B.Ed | CTET या STET~CTET or STET | फिर BPSC TRE~Then BPSC TRE
+k तैयारी~Preparation
+- बिहार GK~Bihar GK | इतिहास और आर्थिक सर्वे~History and economic survey
+- विज्ञान~Science | सिपाही, दरोग़ा में अहम~Key for constable and SI
+- दौड़~Running | पुलिस में मेरिट दौड़ से भी~Police merit also counts running
+- पुराने पेपर~Past papers | हर संस्था के अलग~Separate for each body
+R BPSC, BSSC, CSBC
+# jobs-mp job Buildings
+T मध्य प्रदेश की सरकारी नौकरियाँ~Government jobs in Madhya Pradesh
+S MPPSC और MPESB, दो बड़े दरवाज़े~MPPSC and MPESB: the two main doors
+K mp madhya pradesh vyapam mpesb peb patwari police मध्य प्रदेश व्यापम सरकारी नौकरी
+N MPPSC | अफ़सर पद~officer posts
+N MPESB | ग्रुप C, पुलिस, पटवारी~Group C, police, patwari
+N 35% | महिला आरक्षण~reservation for women
+t कौन क्या भर्ती करता है~Who recruits for what | संस्था~Body | पद~Posts
+- MPPSC | डिप्टी कलेक्टर, DSP, वन सेवा~Deputy Collector, DSP, forest service
+- MPESB | पटवारी, सिपाही, SI, शिक्षक~Patwari, constable, SI, teachers
+- हाई कोर्ट~High Court | क्लर्क, स्टेनो, जज~Clerk, steno, judge
+- बिजली कंपनी~Power companies | लाइन अटेंडेंट, JE~Line attendant, JE
+s शुरू कैसे करें~How to begin
+- प्रोफ़ाइल~Profile | MPESB साइट पर पंजीयन~Register on the MPESB site
+- कैलेंडर~Calendar | साल की परीक्षाएँ देखें~See the year's exams
+- तैयारी~Prepare | MP GK + गणित~MP GK + maths
+- ऑनलाइन परीक्षा~Online test | मॉक से आदत~Practise with mocks
+k MP GK में क्या~What to cover in MP GK
+- नदियाँ, जंगल~Rivers, forests | नर्मदा, राष्ट्रीय उद्यान~Narmada, national parks
+- जनजातियाँ~Tribes | भील, गोंड, बैगा~Bhil, Gond, Baiga
+- इतिहास~History | साँची, खजुराहो, होलकर~Sanchi, Khajuraho, Holkars
+- योजनाएँ~Schemes | राज्य की चालू योजनाएँ~Current state schemes
+R MPPSC, MPESB
+# jobs-gujarat job Buildings
+T गुजरात की सरकारी नौकरियाँ~Government jobs in Gujarat
+S GPSC, GSSSB, पंचायत और पुलिस~GPSC, GSSSB, panchayat and police
+K gujarat sarkari naukri gpsc gsssb talati ojas गुजरात सरकारी नौकरी तलाटी
+N OJAS | आवेदन की साइट~application portal
+N गुजराती~Gujarati | भाषा ज़रूरी~language is needed
+N CCC | कंप्यूटर सर्टिफ़िकेट काम आता है~computer certificate helps
+t कौन क्या भर्ती करता है~Who recruits for what | संस्था~Body | पद~Posts
+- GPSC | क्लास 1-2 अफ़सर~Class 1-2 officers
+- GSSSB | क्लर्क, सीनियर क्लर्क, सर्वेयर~Clerk, senior clerk, surveyor
+- GPSSB | तलाटी, पंचायत क्लर्क~Talati, panchayat clerk
+- पुलिस भर्ती बोर्ड~Police recruitment board | LRD, PSI
+v तैयारी~Preparation
+- सब में एक जैसा~Common to all | गुजराती व्याकरण~Gujarati grammar | गुजरात का इतिहास~History of Gujarat | गणित, तर्क~Maths, reasoning
+- पुलिस में अलग~Extra for police | दौड़ पहले~Running test | क़ानून के सवाल~Questions on law
+s रास्ता~The path
+- OJAS | एक बार पंजीयन~One-time registration
+- फ़ॉर्म~Form | अपनी योग्यता का पद~A post that fits you
+- परीक्षा~Exam | पद के हिसाब से~Depends on the post
+- जाँच~Verification | असली काग़ज़ साथ~Bring original papers
+R GPSC, GSSSB, OJAS
+# jobs-maharashtra job Buildings
+T महाराष्ट्र की सरकारी नौकरियाँ~Government jobs in Maharashtra
+S MPSC, पुलिस भर्ती, तलाठी और ज़िला परिषद~MPSC, police, Talathi and Zilla Parishad
+K maharashtra mpsc talathi police bharti zilla parishad महाराष्ट्र तलाठी एमपीएससी
+N MPSC | अफ़सर पद~officer posts
+N मराठी~Marathi | पढ़ना-लिखना ज़रूरी~reading and writing needed
+N अधिवास~Domicile | सर्टिफ़िकेट तैयार रखें~keep the certificate ready
+t कौन सी भर्ती~Which recruitment | भर्ती~Recruitment | योग्यता~Eligibility
+- MPSC राज्यसेवा~MPSC State Services | ग्रेजुएट~Graduate
+- MPSC ग्रुप B, C~MPSC Group B, C | पद के हिसाब से, ज़्यादातर ग्रेजुएट~By post, mostly graduate
+- तलाठी~Talathi | ग्रेजुएट~Graduate
+- पुलिस सिपाही~Police constable | 12वीं~Class 12
+- ज़िला परिषद~Zilla Parishad | पद के हिसाब से~Depends on the post
+k तैयारी~Preparation
+- मराठी~Marathi | व्याकरण सबसे ज़रूरी~Grammar matters most
+- महाराष्ट्र~Maharashtra | समाज सुधारक, भूगोल~Reformers, geography
+- गणित, बुद्धिमत्ता~Maths, reasoning | रोज़ 1 घंटा~One hour daily
+- मैदान~Ground | पुलिस में दौड़, गोला~Running and shot put for police
+s पुलिस भर्ती~Police recruitment
+- फ़ॉर्म~Form | एक ज़िला या यूनिट चुनें~Choose one district or unit
+- मैदान~Ground test | दौड़ और गोला~Running and shot put
+- लिखित~Written | मराठी, GK, गणित~Marathi, GK, maths
+- मेरिट~Merit | दोनों के अंक से~On both scores
+R MPSC, महाराष्ट्र पुलिस~MPSC, Maharashtra Police
+# jobs-punjab job Buildings
+T पंजाब की सरकारी नौकरियाँ~Government jobs in Punjab
+S PPSC, PSSSB और पंजाब पुलिस~PPSC, PSSSB and Punjab Police
+K punjab sarkari naukri ppsc psssb punjab police patwari पंजाब सरकारी नौकरी
+N पंजाबी~Punjabi | 10वीं स्तर तक ज़रूरी~needed up to class 10 level
+N PPSC | अफ़सर पद~officer posts
+N PSSSB | क्लर्क, पटवारी~clerk, patwari
+t कौन क्या भर्ती करता है~Who recruits for what | संस्था~Body | पद~Posts
+- PPSC | PCS, नायब तहसीलदार~PCS, Naib Tehsildar
+- PSSSB | क्लर्क, पटवारी, VDO~Clerk, patwari, VDO
+- पंजाब पुलिस~Punjab Police | सिपाही, SI~Constable, SI
+- शिक्षा विभाग~Education department | ETT, मास्टर कैडर~ETT, master cadre
+k तैयारी~Preparation
+- पंजाबी पेपर~Punjabi paper | अलग से पास करना होता है~You must pass it separately
+- इतिहास~History | सिख गुरु, महाराजा रणजीत सिंह~Sikh Gurus, Maharaja Ranjit Singh
+- गणित, तर्क~Maths, reasoning | रोज़ अभ्यास~Practise daily
+- कंप्यूटर~Computers | क्लर्क में टाइपिंग~Typing for clerk posts
+v पुलिस या क्लर्क~Police or clerk
+- पुलिस~Police | दौड़, कूद~Running, jumps | क़द का मानक~Height standard | डोप टेस्ट~Dope test
+- क्लर्क~Clerk | लिखित + टाइपिंग~Written + typing | दफ़्तर का काम~Office work
+R PPSC, PSSSB
+# jobs-uttarakhand job Mountains
+T उत्तराखंड की सरकारी नौकरियाँ~Government jobs in Uttarakhand
+S UKPSC, UKSSSC और पुलिस भर्ती~UKPSC, UKSSSC and police recruitment
+K uttarakhand ukpsc uksssc police patwari dehradun उत्तराखंड सरकारी नौकरी
+N UKPSC | अफ़सर पद~officer posts
+N UKSSSC | ग्रुप C~Group C
+N 30% | राज्य की महिलाओं को आरक्षण~reservation for women of the state
+t कौन क्या भर्ती करता है~Who recruits for what | संस्था~Body | पद~Posts
+- UKPSC | PCS, RO/ARO, पटवारी/लेखपाल~PCS, RO/ARO, Patwari/Lekhpal
+- UKSSSC | सहायक, VDO, वाहन चालक~Assistant, VDO, driver
+- UKMSSB | नर्स, स्वास्थ्य पद~Nurses, health posts
+- हाई कोर्ट~High Court | क्लर्क, स्टेनो~Clerk, steno
+k राज्य GK~State GK
+- आंदोलन~Movements | चिपको, राज्य आंदोलन~Chipko, statehood movement
+- भूगोल~Geography | नदियाँ, दर्रे, ग्लेशियर~Rivers, passes, glaciers
+- राजवंश~Dynasties | कत्यूरी, चंद, पंवार~Katyuri, Chand, Panwar
+- संस्कृति~Culture | गढ़वाल, कुमाऊँ, जौनसार~Garhwal, Kumaon, Jaunsar
+v पहाड़ के युवाओं के और रास्ते~More options for hill youth
+- सेना~Army | गढ़वाल, कुमाऊँ रेजिमेंट~Garhwal, Kumaon Regiments | SSC GD में ITBP, SSB~ITBP, SSB through SSC GD
+- पर्यटन~Tourism | होमस्टे, ट्रेकिंग गाइड~Homestay, trekking guide | राज्य की सब्सिडी पूछें~Ask about state subsidy
+- खेती~Farming | सेब, मशरूम, जड़ी-बूटी~Apples, mushrooms, herbs | FPO से बिक्री~Sell through an FPO
+R UKPSC, UKSSSC
+# jobs-himachal job Mountains
+T हिमाचल की सरकारी नौकरियाँ~Government jobs in Himachal Pradesh
+S HPPSC और राज्य चयन आयोग से भर्ती~Recruitment by HPPSC and the state selection commission
+K himachal hp hppsc has shimla patwari police हिमाचल सरकारी नौकरी
+N HAS | राज्य की सिविल सेवा~the state civil service
+N HPPSC | अफ़सर और कई पद~officer and other posts
+N HP GK | हर परीक्षा में~in every exam
+t मुख्य पद~Main posts | पद~Post | आम योग्यता~Usual eligibility
+- HAS | ग्रेजुएट~Graduate
+- पुलिस सिपाही~Police constable | 12वीं~Class 12
+- पटवारी~Patwari | 12वीं~Class 12
+- JOA (IT) | 12वीं + कंप्यूटर~Class 12 + computer
+- TGT / JBT | B.Ed / D.El.Ed + TET
+k क्या पढ़ें~What to study
+- HP GK | मेले, नदियाँ, रियासतें~Fairs, rivers, princely states
+- हिंदी, अंग्रेज़ी~Hindi, English | व्याकरण~Grammar
+- गणित, तर्क~Maths, reasoning | 10वीं स्तर~Class 10 level
+- ताज़ा ख़बर~Current affairs | राज्य का बजट भी~Also the state budget
+s तैयारी~Preparation
+- सूचना~Notices | आयोग की साइट हर हफ़्ते~Check commission sites weekly
+- आधार~Base | HP GK की एक किताब~One HP GK book
+- अभ्यास~Practice | पुराने पेपर~Past papers
+- साथ में~Alongside | SSC, बैंक, सेना~SSC, banks, army
+R HPPSC, हिमाचल पुलिस~HPPSC, Himachal Police
+# jobs-jharkhand job Buildings
+T झारखंड की सरकारी नौकरियाँ~Government jobs in Jharkhand
+S JPSC और JSSC से भर्ती~Recruitment by JPSC and JSSC
+K jharkhand jpsc jssc ranchi police झारखंड सरकारी नौकरी रांची
+N JPSC | सिविल सेवा~civil services
+N JSSC | CGL, सिपाही, शिक्षक~CGL, constable, teacher
+N भाषा~Language | क्षेत्रीय भाषा का पेपर~a regional language paper
+t कौन क्या भर्ती करता है~Who recruits for what | संस्था~Body | पद~Posts
+- JPSC | डिप्टी कलेक्टर, DSP, CDPO~Deputy Collector, DSP, CDPO
+- JSSC CGL | सहायक, BSO, पंचायत~Assistant, BSO, panchayat
+- JSSC इंटर स्तर~JSSC inter level | क्लर्क, स्टेनो~Clerk, steno
+- JSSC सिपाही~JSSC constable | पुलिस, उत्पाद~Police, excise
+k झारखंड GK~Jharkhand GK
+- जनजातियाँ~Tribes | संथाल, मुंडा, उराँव, हो~Santhal, Munda, Oraon, Ho
+- आंदोलन~Movements | बिरसा मुंडा, सिदो-कान्हू~Birsa Munda, Sido-Kanhu
+- खनिज~Minerals | कोयला, लोहा, अभ्रक~Coal, iron, mica
+- क़ानून~Laws | CNT और SPT एक्ट~CNT and SPT Acts
+v राज्य के बाहर भी मौक़ा~Also look beyond the state
+- केंद्र~Central | CCL, BCCL, SAIL | रेलवे, SSC~Railways, SSC
+- हुनर~Skills | ITI + अप्रेंटिस~ITI + apprenticeship | टाटा, HEC, खदान~Tata, HEC, mines
+R JPSC, JSSC
+# jobs-chhattisgarh job Buildings
+T छत्तीसगढ़ की सरकारी नौकरियाँ~Government jobs in Chhattisgarh
+S CGPSC और CG व्यापम~CGPSC and CG Vyapam
+K chhattisgarh cgpsc vyapam raipur patwari छत्तीसगढ़ व्यापम सरकारी नौकरी
+N CGPSC | अफ़सर पद~officer posts
+N व्यापम~Vyapam | ग्रुप C की परीक्षाएँ~Group C exams
+N छत्तीसगढ़ी~Chhattisgarhi | भाषा के सवाल भी~language questions too
+t कौन क्या भर्ती करता है~Who recruits for what | संस्था~Body | पद~Posts
+- CGPSC | डिप्टी कलेक्टर, DSP, नायब तहसीलदार~Deputy Collector, DSP, Naib Tehsildar
+- CG व्यापम~CG Vyapam | पटवारी, हॉस्टल वार्डन, शिक्षक~Patwari, hostel warden, teacher
+- CG पुलिस~CG Police | सिपाही, SI~Constable, SI
+- NMDC, SECL, BSP | ITI, डिप्लोमा, डिग्री~ITI, diploma, degree
+k CG GK
+- इतिहास~History | कल्चुरी, वीर नारायण सिंह~Kalchuri, Veer Narayan Singh
+- जनजातियाँ~Tribes | गोंड, हल्बा, बैगा~Gond, Halba, Baiga
+- संस्कृति~Culture | पंथी, राउत नाचा, बस्तर दशहरा~Panthi, Raut Nacha, Bastar Dussehra
+- योजनाएँ~Schemes | राज्य की नई योजनाएँ~The state's new schemes
+s तैयारी~Preparation
+- पंजीयन~Register | रोज़गार पंजीयन ताज़ा रखें~Keep employment registration live
+- पढ़ाई~Study | CG GK, हिंदी, गणित~CG GK, Hindi, maths
+- अभ्यास~Practise | व्यापम के पुराने पेपर~Past Vyapam papers
+- आवेदन~Apply | साइट हर हफ़्ते देखें~Check the site weekly
+R CGPSC, CG व्यापम~CGPSC, CG Vyapam
+# rajasthan-cet job MapPin
+T राजस्थान CET: कौन सी नौकरी के लिए~Rajasthan CET: which jobs need it
+S RSSB की कई भर्तियों का पहला दरवाज़ा~The first door to many RSSB jobs
+K cet rajasthan rssb rsmssb samaan patrata राजस्थान सीईटी समान पात्रता परीक्षा
+N 2 स्तर~2 levels | ग्रेजुएट और 12वीं~graduate and class 12
+N 300 अंक~300 marks | 150 सवाल~for 150 questions
+N RSSB | कराने वाला बोर्ड~the board that holds it
+t किस स्तर से कौन सा पद~Level and posts | स्तर~Level | पद (उदाहरण)~Posts (examples)
+- ग्रेजुएट~Graduate | पटवारी, VDO, जूनियर अकाउंटेंट~Patwari, VDO, Junior Accountant
+- 12वीं~Class 12 | LDC, वनपाल, हॉस्टल अधीक्षक~LDC, Forester, Hostel Superintendent
+! पदों की सूची बदल सकती है, हर भर्ती का नोटिस देखें~The list can change, so read each notice
+s CET से नौकरी~From CET to a job
+- OTR | SSO ID से पंजीयन~Register with an SSO ID
+- CET | पात्रता के अंक लाएँ~Score the qualifying marks
+- मुख्य परीक्षा~Main exam | पद की अलग परीक्षा~A separate exam for the post
+- मेरिट~Merit | मुख्य परीक्षा से~From the main exam
+k क्या पढ़ें~What to study
+- राजस्थान GK~Rajasthan GK | सबसे बड़ा हिस्सा~The largest share
+- हिंदी, अंग्रेज़ी~Hindi, English | व्याकरण~Grammar
+- विज्ञान, गणित~Science, maths | 10वीं स्तर~Class 10 level
+- कंप्यूटर~Computers | RS-CIT की किताब~The RS-CIT book
+R RSSB
+# rajasthan-police def PoliceCar
+T राजस्थान पुलिस कांस्टेबल कैसे बनें~Joining Rajasthan Police as a constable
+S लिखित, दौड़ और नाप, तीनों की तैयारी~Prepare for the written test, run and measurement
+K rajasthan police constable bharti daud राजस्थान पुलिस कांस्टेबल भर्ती
+N 12वीं + CET~Class 12 + CET | सामान्य कांस्टेबल~for General Constable
+N 150 अंक~150 marks | लिखित~written test
+N 5 किमी~5 km | दौड़~run
+t शारीरिक मानक (सामान्य)~Physical standards (general) | बात~Point | पुरुष~Men | महिला~Women
+- क़द~Height | 168 cm | 152 cm
+- सीना~Chest | 81-86 cm | लागू नहीं~Not needed
+- वज़न~Weight | क़द के अनुसार~By height | 47.5 किलो~47.5 kg
+- दौड़ 5 किमी~5 km run | 25 मिनट~25 min | 35 मिनट~35 min
+k लिखित में क्या~What the written test covers
+- तर्क, कंप्यूटर~Reasoning, computers | सबसे ज़्यादा अंक~The most marks
+- GK, विज्ञान~GK, science | ताज़ा ख़बर, योजनाएँ~Current affairs, schemes
+- महिला-बाल अपराध~Crimes against women, children | क़ानून के सवाल~Questions on the law
+- राजस्थान~Rajasthan | इतिहास, कला, भूगोल~History, art, geography
+s तैयारी~Preparation
+- महीना 1-2~Months 1-2 | राजस्थान GK, हल्की दौड़~Rajasthan GK, light running
+- महीना 3-4~Months 3-4 | तर्क, क़ानून, 3 किमी~Reasoning, law, 3 km
+- महीना 5~Month 5 | पुराने पेपर, 5 किमी~Past papers, 5 km
+- महीना 6~Month 6 | मॉक, समय के साथ दौड़~Mocks, timed runs
+R राजस्थान पुलिस~Rajasthan Police
+# reet job ChalkboardTeacher
+T REET: राजस्थान में शिक्षक कैसे बनें~REET: becoming a teacher in Rajasthan
+S पहले पात्रता, फिर भर्ती परीक्षा~First eligibility, then the recruitment exam
+K reet rajasthan teacher third grade 3rd grade रीट राजस्थान शिक्षक थर्ड ग्रेड
+N 150 अंक~150 marks | 150 मिनट~150 minutes
+N 60% | सामान्य वर्ग पास~general category pass
+N जीवन भर~Lifetime | मान्य~validity
+t लेवल~Levels | लेवल~Level | कक्षा~Classes | पढ़ाई~Studies
+- लेवल 1~Level 1 | 1-5 | D.El.Ed (BSTC)
+- लेवल 2~Level 2 | 6-8 | ग्रेजुएशन + B.Ed~Graduation + B.Ed
+s पूरा रास्ता~The full path
+- BSTC / PTET | कोर्स में दाख़िला~Entry to the course
+- REET | पात्रता~Eligibility
+- भर्ती परीक्षा~Recruitment exam | RSSB की मुख्य परीक्षा~The RSSB main exam
+- नियुक्ति~Joining | थर्ड ग्रेड शिक्षक~Third Grade teacher
+v बड़े शिक्षक पद~Higher teaching posts
+- सेकंड ग्रेड~Second Grade | कक्षा 9-10~Classes 9-10 | ग्रेजुएशन + B.Ed~Graduation + B.Ed | RPSC
+- फ़र्स्ट ग्रेड~First Grade | कक्षा 11-12~Classes 11-12 | मास्टर्स + B.Ed~Master's + B.Ed | RPSC
+R RBSE, RPSC, RSSB
+# rpsc-si job PoliceCar
+T RPSC सब इंस्पेक्टर (SI) राजस्थान~RPSC Sub-Inspector (SI), Rajasthan
+S ग्रेजुएशन के बाद राजस्थान पुलिस में दरोग़ा~Become a Sub-Inspector in Rajasthan after graduation
+K rpsc si rajasthan sub inspector thanedar राजस्थान एसआई थानेदार
+N ग्रेजुएट~Graduate | किसी भी विषय से~in any subject
+N 400 अंक~400 marks | 2 लिखित पेपर~two written papers
+N 50 अंक~50 marks | इंटरव्यू~interview
+t लिखित पेपर~Written papers | पेपर~Paper | विषय~Subject | अंक~Marks
+- पेपर 1~Paper 1 | सामान्य हिंदी~General Hindi | 200
+- पेपर 2~Paper 2 | सामान्य ज्ञान और विज्ञान~General knowledge and science | 200
+s चयन~Selection
+- लिखित~Written | दोनों पेपर~Both papers
+- शारीरिक~Physical | दौड़, कूद, चिनअप~Run, jump, chin-ups
+- इंटरव्यू~Interview | RPSC, अजमेर~RPSC, Ajmer
+- ट्रेनिंग~Training | पुलिस अकादमी~Police academy
+k तैयारी~Preparation
+- हिंदी~Hindi | आधे अंक यहीं हैं~Half the marks are here
+- राजस्थान~Rajasthan | इतिहास, कला, भूगोल, राजव्यवस्था~History, art, geography, polity
+- तर्क~Reasoning | रोज़ 20 सवाल~20 questions daily
+- शरीर~Fitness | फ़ॉर्म के साथ ही दौड़ शुरू~Start running with the form
+R RPSC
+# fssai-food job ForkKnife
+T फ़ूड इंस्पेक्टर कैसे बनें~How to become a food safety officer
+S मिलावट पकड़ने वाला सरकारी अफ़सर~The officer who catches food adulteration
+K food inspector fssai food safety officer milawat फूड इंस्पेक्टर खाद्य सुरक्षा अधिकारी
+N विज्ञान~Science | की डिग्री~degree needed
+N FSO | असली पद का नाम~the actual post name
+N राज्य~State | आयोग से भर्ती~commission recruits
+t कौन सी डिग्री मान्य~Accepted degrees | विषय~Subject | उदाहरण~Example
+- फ़ूड~Food | फ़ूड टेक्नोलॉजी, डेयरी~Food Technology, Dairy
+- जीव विज्ञान~Life sciences | माइक्रोबायोलॉजी, बायोटेक~Microbiology, Biotech
+- कृषि और पशु~Agriculture, veterinary | BSc कृषि, BVSc~BSc Agriculture, BVSc
+- रसायन, चिकित्सा~Chemistry, medicine | MSc रसायन, MBBS~MSc Chemistry, MBBS
+k क्या काम~What the job involves
+- जाँच~Inspections | दुकान, होटल, फ़ैक्ट्री~Shops, hotels, factories
+- नमूने~Samples | लैब में भेजना~Sends them to the lab
+- लाइसेंस~Licences | नियम पूरे हैं या नहीं~Checks rules are met
+- कार्रवाई~Action | मिलावट पर मुक़दमा~Prosecutes adulteration
+s तैयारी~Preparation
+- डिग्री~Degree | सूची में है या नहीं, जाँचें~Check it is on the list
+- FSS एक्ट~FSS Act | 2006 का क़ानून पूरा~The full 2006 law
+- विज्ञान~Science | माइक्रोबायोलॉजी, रसायन~Microbiology, chemistry
+- राज्य GK~State GK | राज्य आयोग के लिए~For state commissions
+R FSSAI
+# excise-tax job Receipt
+T इनकम टैक्स और GST इंस्पेक्टर कैसे बनें~How to become an income tax or GST inspector
+S SSC CGL का सबसे पसंदीदा पद~The most wanted posts in SSC CGL
+K income tax inspector gst excise cgl inspector इनकम टैक्स इंस्पेक्टर जीएसटी
+N ग्रेजुएट~Graduate | किसी भी विषय से~in any subject
+N SSC CGL | एक ही परीक्षा~one exam
+N ग्रुप B/C~Group B/C | केंद्र सरकार~central government
+t कौन सा इंस्पेक्टर~Which inspector | पद~Post | विभाग~Department
+- इनकम टैक्स इंस्पेक्टर~Income Tax Inspector | CBDT
+- GST / एक्साइज़ इंस्पेक्टर~GST / Excise Inspector | CBIC
+- प्रिवेंटिव ऑफ़िसर~Preventive Officer | कस्टम~Customs
+- एग्ज़ामिनर~Examiner | कस्टम~Customs
+- टैक्स असिस्टेंट~Tax Assistant | CBDT / CBIC
+s रास्ता~The path
+- CGL टियर 1~CGL Tier 1 | पास करना है~Qualifying
+- CGL टियर 2~CGL Tier 2 | रैंक यहीं बनती है~Your rank is made here
+- पसंद~Preferences | पद क्रम से भरें~Fill posts in order
+- प्रमोशन~Promotion | विभागीय परीक्षा से अफ़सर~Officer through departmental exams
+v टेबल या मैदान~Desk or field
+- इनकम टैक्स~Income Tax | ज़्यादातर दफ़्तर~Mostly office | कभी-कभी छापे~Raids at times
+- कस्टम~Customs | पोर्ट, एयरपोर्ट~Ports, airports | वर्दी और शिफ़्ट~Uniform and shifts | शारीरिक मानक लागू~Physical standards apply
+R SSC, CBIC, CBDT

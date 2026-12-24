@@ -1,0 +1,442 @@
+# food-business biz ForkKnife
+T खाने का काम: ढाबा, टिफ़िन, क्लाउड किचन~Food business: dhaba, tiffin, cloud kitchen
+S स्वाद से शुरू, सफ़ाई और हिसाब से चलता है~It starts with taste and runs on hygiene and accounts
+K food business restaurant tiffin cloud kitchen dhaba खाने का बिजनेस टिफिन ढाबा होटल
+N FSSAI | रजिस्ट्रेशन ज़रूरी~registration is a must
+N 30-35% | सामान की लागत इससे ज़्यादा नहीं~keep ingredient cost under this
+N 6 महीने~6 months | पहचान बनने में~to build a name
+t कौन सा रूप~Which format | काम~Format | शुरुआती ख़र्च~Starting cost | ख़ास बात~Note
+- टिफ़िन~Tiffin | सबसे कम~Lowest | घर से, महीने का पैसा पहले~From home, monthly advance
+- ठेला~Food cart | कम~Low | भीड़ वाली जगह~Needs a busy spot
+- क्लाउड किचन~Cloud kitchen | बीच का~Medium | सिर्फ़ डिलीवरी, ऐप का कमीशन~Delivery only, app commission
+- रेस्टोरेंट~Restaurant | सबसे ज़्यादा~Highest | किराया, कर्मचारी~Rent and staff
+s शुरू कैसे करें~How to start
+- चखाएँ~Test | 20 लोगों को मुफ़्त~Free to 20 people
+- FSSAI | foscos साइट पर~On the FoSCoS site
+- 5 चीज़ें~5 items | छोटा मेन्यू~A small menu
+- हिसाब~Accounts | हर थाली की लागत~Cost of each plate
+k नुक़सान कहाँ होता है~Where money is lost
+- बर्बादी~Waste | बचा खाना रोज़ लिखें~Note leftovers daily
+- उधार~Credit | सीमा तय करें~Set a limit
+- ऐप कमीशन~App commission | दाम उसी हिसाब से~Price it in
+- एक ही रसोइया~One cook only | दूसरे को भी सिखाएँ~Train a second person
+R FSSAI
+# kirana-shop biz ShoppingCart
+T किराना या जनरल स्टोर कैसे चलाएँ~How to run a grocery store
+S छोटा मुनाफ़ा, रोज़ की बिक्री~Small margins, daily sales
+K kirana shop general store dukan grocery किराना दुकान जनरल स्टोर
+N 5-15% | आम मुनाफ़ा~usual margin
+N रोज़~Daily | स्टॉक और नक़द जाँचें~check stock and cash
+N UPI | भुगतान आसान रखें~keep payment easy
+k दुकान चलाने के नियम~Rules of the shop
+- जगह~Location | घर, स्कूल के पास~Near homes and schools
+- तेज़ बिकने वाला~Fast sellers | दूध, ब्रेड, आटा आगे~Milk, bread, flour in front
+- एक्सपायरी~Expiry | पुराना सामान आगे~Older stock in front
+- उधार की कॉपी~Credit book | महीने में एक बार साफ़~Clear it every month
+t ज़्यादा कमाई~Earning more | तरीका~Way | कैसे~How
+- होम डिलीवरी~Home delivery | WhatsApp पर ऑर्डर~Orders on WhatsApp
+- साथ में सेवा~Extra services | रिचार्ज, बिल, फ़ोटोकॉपी~Recharge, bills, photocopy
+- थोक ख़रीद~Bulk buying | 3-4 दुकानदार मिलकर~Join with 3-4 shops
+- घर का सामान~Home products | अचार, मसाले~Pickles, spices
+s शुरुआत~Getting started
+- जगह~Place | किराया बिक्री के 10% से कम~Rent under 10% of sales
+- काग़ज़~Papers | उद्यम, FSSAI, दुकान लाइसेंस~Udyam, FSSAI, shop licence
+- पहला स्टॉक~First stock | कम क़िस्म, ज़रूरी चीज़ें~Few types, only essentials
+- 3 महीने~3 months | जो न बिके, बंद करें~Drop what does not sell
+R FSSAI, उद्यम~FSSAI, Udyam
+# online-selling biz Package
+T Amazon, Meesho पर सामान कैसे बेचें~How to sell on Amazon and Meesho
+S घर से पूरे देश में बिक्री~Sell across India from home
+K amazon flipkart meesho seller online bechna ecommerce अमेज़न मीशो ऑनलाइन बेचना
+N PAN + बैंक~PAN + bank | खाता ज़रूरी~account needed
+N GST | ज़्यादातर सामान में~for most products
+N 10-20 | चीज़ों से शुरू~items to begin with
+s शुरू कैसे करें~How to start
+- सामान~Product | हल्का, जल्दी न टूटे~Light and hard to break
+- खाता~Account | सेलर साइट पर मुफ़्त~Free on the seller site
+- फ़ोटो~Photos | साफ़, 4-5 कोण~Clear, 4-5 angles
+- पहले ऑर्डर~First orders | समय पर भेजें~Ship on time
+t दाम कैसे तय करें~How to set the price | जोड़ें~Add up | उदाहरण~Example
+- सामान~Product cost | ₹200
+- पैकिंग + भेजना~Packing + shipping | ₹60
+- प्लेटफ़ॉर्म शुल्क~Platform fee | ₹40
+- वापसी का नुक़सान~Returns | ₹20
+- मुनाफ़ा~Profit | ₹60
+- बिक्री दाम~Selling price | ₹380
+k नए सेलर की ग़लतियाँ~Beginner mistakes
+- नक़ली ब्रांड~Fake brands | खाता बंद, मुक़दमा~Account closed, legal case
+- बहुत स्टॉक~Too much stock | पहले 20 पीस~Start with 20 pieces
+- वापसी भूलना~Ignoring returns | कपड़ों में ज़्यादा~High in clothing
+- "कोर्स से करोड़पति"~"Crorepati course" | सेलर ट्रेनिंग मुफ़्त मिलती है~Seller training is free
+R प्लेटफ़ॉर्म के सेलर नियम~Marketplace seller policies
+# csc-cyber biz Desktop
+T CSC / ई-मित्र या साइबर कैफ़े कैसे खोलें~How to open a CSC, e-Mitra or cyber cafe
+S गाँव में सरकारी सेवा, आपकी कमाई~Government services in the village, income for you
+K csc emitra cyber cafe jan seva kendra सीएससी ई मित्र जन सेवा केंद्र साइबर कैफे
+N 18+ | उम्र, 10वीं पास~age, class 10 pass
+N मुफ़्त~Free | CSC पंजीकरण, एजेंट को पैसे नहीं~CSC registration, pay no agent
+N 1 कंप्यूटर~1 computer | प्रिंटर, इंटरनेट से शुरू~with a printer and internet
+t क्या सेवाएँ~Which services | सेवा~Service | कमाई~Income
+- फ़ॉर्म भरना~Filling forms | हर फ़ॉर्म की फ़ीस~A fee per form
+- आधार, PAN से जुड़े काम~Aadhaar, PAN work | तय कमीशन~Fixed commission
+- बैंकिंग (BC)~Banking (BC) | लेन-देन पर कमीशन~Commission per transaction
+- फ़ोटो, प्रिंट~Photo, print | सीधी कमाई~Direct income
+- बिजली बिल, रिचार्ज~Bills, recharge | छोटा कमीशन~Small commission
+s कैसे खोलें~How to open one
+- TEC | छोटा कोर्स और परीक्षा~A short course and test
+- आवेदन~Apply | register.csc.gov.in
+- जाँच~Verification | ज़िला टीम~By the district team
+- शुरू~Start | CSC ID से काम~Work with your CSC ID
+k भरोसा ही कमाई है~Trust is your income
+- सही दाम~Fair prices | दीवार पर सूची~List on the wall
+- काग़ज़~Documents | ग्राहक के काग़ज़ सुरक्षित रखें~Keep customer papers safe
+- OTP | किसी का OTP न रखें~Never store anyone's OTP
+- रसीद~Receipts | हर काम की दें~Give one for each job
+R CSC e-Governance
+# franchise biz Storefront
+T फ़्रैंचाइज़ी लेनी चाहिए या नहीं~Should you buy a franchise?
+S बना-बनाया नाम मिलता है, पक्का मुनाफ़ा नहीं~You get a known name, not a sure profit
+K franchise amul agency dealership distributor फ्रेंचाइजी एजेंसी डीलरशिप
+N 3 दुकान~3 outlets | पहले से चल रही, जाकर देखें~visit running ones first
+N 2-3 साल~2-3 years | लागत वापसी का आम समय~usual time to recover cost
+N समझौता~Agreement | वकील से पढ़वाएँ~have a lawyer read it
+v फ़्रैंचाइज़ी या अपना नाम~Franchise or own brand
+- फ़्रैंचाइज़ी~Franchise | जाना हुआ नाम~A known name | ट्रेनिंग मिलती है~Training included | फ़ीस और हिस्सा देना~Fees and royalty
+- अपना नाम~Own brand | कम ख़र्च~Lower cost | पूरी आज़ादी~Full freedom | पहचान ख़ुद बनानी~Build your own name
+t पैसे देने से पहले पूछें~Ask before you pay | सवाल~Question | क्यों~Why
+- कुल ख़र्च~Total cost | फ़ीस, सजावट, स्टॉक अलग हैं~Fee, interiors, stock are separate
+- रॉयल्टी~Royalty | हर महीने कितना प्रतिशत~What percent each month
+- इलाक़ा~Territory | पास में दूसरी दुकान तो नहीं~No second outlet nearby
+- बंद करने पर~On closing | पैसा वापस मिलेगा?~Do you get money back?
+k धोखे के निशान~Signs of fraud
+- कॉल और जल्दी~Pushy calls | "आज ही बुक करें"~"Book today"
+- नकली साइट~Fake sites | कंपनी की असली साइट से मिलाएँ~Compare with the real site
+- निजी खाता~Personal account | पैसे कंपनी के खाते में ही~Pay only the company account
+- पक्का मुनाफ़ा~Guaranteed profit | कोई ईमानदार कंपनी नहीं कहती~No honest company says so
+R Pathora काउंसलर सलाह~Pathora counsellor advice
+# startup biz RocketLaunch
+T स्टार्टअप कैसे शुरू करें~How to start a start-up
+S पैसा बाद में, पहले एक असली दिक़्क़त~Money comes later, a real problem comes first
+K startup idea funding investor company register स्टार्टअप कंपनी फंडिंग
+N 20 ग्राहक~20 customers | से बात पहले~talk to them first
+N DPIIT | स्टार्टअप इंडिया की मान्यता~Startup India recognition
+N 2-3 साथी~2-3 founders | अलग हुनर वाले~with different skills
+s शुरुआत~The first steps
+- दिक़्क़त~Problem | किसकी, कितनी बड़ी~Whose, and how big
+- छोटा रूप~Small version | 30 दिन में बनाएँ~Build it in 30 days
+- पहला पैसा~First money | एक ग्राहक जो भुगतान करे~One customer who pays
+- कंपनी~Company | Pvt Ltd या LLP~Pvt Ltd or LLP
+t पैसा कहाँ से~Where the money comes from | स्रोत~Source | कब~When
+- अपनी बचत, ग्राहक~Savings, customers | शुरू में~At the start
+- इनक्यूबेटर~Incubators | विचार और पहला रूप~Idea and first version
+- सीड फ़ंड योजना~Seed Fund Scheme | DPIIT मान्यता के बाद~After DPIIT recognition
+- एंजेल निवेशक~Angel investors | बिक्री दिखने पर~When sales show
+v सच~The truth
+- मिथक~Myths | अच्छा विचार काफ़ी है~A good idea is enough | फ़ंडिंग ही सफलता है~Funding is success
+- असल~Reality | ज़्यादातर बंद हो जाते हैं~Most close down | सीख हमेशा काम आती है~The learning stays | पढ़ाई पूरी करना समझदारी~Finishing studies is wise
+R Startup India
+# goat-farming biz PawPrint
+T बकरी पालन कैसे शुरू करें~How to start goat farming
+S कम पूँजी, कम जगह, जल्दी बढ़ने वाला काम~Low capital, little space, quick growth
+K goat farming bakri palan बकरी पालन पशुपालन
+N 10 + 1 | बकरियाँ और बकरा~goats and a buck
+N 5 महीने~5 months | गर्भ का समय~of pregnancy
+N 8-12 महीने~8-12 months | में बेचने लायक़~until ready to sell
+t कौन सी नस्ल~Which breed | नस्ल~Breed | इलाक़ा~Region | ख़ास~Best for
+- सिरोही~Sirohi | राजस्थान, सूखे इलाक़े~Rajasthan, dry areas | मांस, मज़बूत~Meat, hardy
+- जमुनापारी~Jamunapari | उत्तर प्रदेश~Uttar Pradesh | दूध~Milk
+- बरबरी~Barbari | छोटी जगह, शहर~Small spaces, towns | बाँधकर पालना~Stall feeding
+- ब्लैक बंगाल~Black Bengal | पूर्वी भारत~Eastern India | ज़्यादा बच्चे~More kids
+k बीमारी से बचाव~Preventing disease
+- PPR टीका~PPR vaccine | सबसे ज़रूरी~The most important
+- कीड़े की दवा~Deworming | साल में 2-3 बार~2-3 times a year
+- सूखी जगह~Dry floor | बरसात में ऊँचा फ़र्श~Raised in the rains
+- नई बकरी~New goats | 2-3 हफ़्ते अलग~Keep apart 2-3 weeks
+s शुरू~How to start
+- ट्रेनिंग~Training | KVK या CIRG मथुरा~KVK or CIRG Mathura
+- शेड~Shed | हवादार, सूखा~Airy and dry
+- ख़रीद~Buying | सेहतमंद, भरोसेमंद किसान से~Healthy, from a trusted farmer
+- मदद~Support | राष्ट्रीय पशुधन मिशन~National Livestock Mission
+R KVK, राष्ट्रीय पशुधन मिशन~KVK, National Livestock Mission
+# mushroom biz Plant
+T मशरूम की खेती घर से~Growing mushrooms at home
+S बिना खेत के, एक कमरे से शुरू~No field needed, just one room
+K mushroom farming kheti ghar se मशरूम की खेती
+N 1 कमरा~1 room | छायादार, नम~shaded and humid
+N 25-30 दिन~25-30 days | में पहली तुड़ाई (ऑयस्टर)~to first harvest (oyster)
+N 80-90% | नमी चाहिए~humidity needed
+t कौन सा मशरूम~Which mushroom | क़िस्म~Type | तापमान~Temperature | मौसम~Season
+- ऑयस्टर (ढिंगरी)~Oyster | 20-30°C | लगभग साल भर~Almost all year
+- बटन~Button | 14-18°C | सर्दी~Winter
+- मिल्की~Milky | 25-35°C | गर्मी~Summer
+s ऑयस्टर के क़दम~Steps for oyster
+- भूसा~Straw | भिगोकर गर्म पानी से साफ़~Soak, treat with hot water
+- बीज~Spawn | थैली में परत लगाकर~Layer it in bags
+- अँधेरा~Dark | 15-20 दिन~For 15-20 days
+- तुड़ाई~Harvest | हवा, रोशनी, पानी~Air, light, water
+k बेचना पहले सोचें~Plan the selling first
+- जल्दी ख़राब~Spoils fast | 1-2 दिन में बेचें~Sell within 1-2 days
+- होटल, शादी~Hotels, weddings | पहले से बात~Talk in advance
+- सुखाकर~Dried | ऑयस्टर सुखाकर रखें~Oyster can be dried
+- ट्रेनिंग~Training | KVK, DMR सोलन~KVK, DMR Solan
+R KVK, ICAR-DMR
+# organic-farming biz Leaf
+T जैविक खेती कैसे करें और बेचें~Organic farming: how to grow and sell
+S लागत कम, सही ग्राहक मिले तो दाम ज़्यादा~Lower inputs, better price with the right buyer
+K organic farming jaivik kheti natural prakritik जैविक खेती प्राकृतिक खेती
+N 2-3 साल~2-3 years | बदलाव का समय~to convert
+N PGS-India | सस्ता समूह सर्टिफ़िकेट~low-cost group certificate
+N 1 एकड़~1 acre | से शुरुआत~is enough to begin
+s बदलाव~Making the change
+- छोटा हिस्सा~A small part | पूरा खेत एक साथ नहीं~Not the whole farm at once
+- खाद~Manure | गोबर, केंचुआ, हरी खाद~Dung, worm compost, green manure
+- समूह~Group | PGS के लिए 5+ किसान~5+ farmers for PGS
+- बाज़ार~Market | सीधे ग्राहक, FPO~Direct buyers, FPO
+v सच~The honest view
+- फ़ायदा~Pros | मिट्टी सुधरती है~Soil improves | रसायन का ख़र्च घटता है~Less spent on chemicals | शहर में अच्छा दाम~Good price in cities
+- मुश्किल~Cons | पहले 1-2 साल उपज कम~Lower yield for 1-2 years | मेहनत ज़्यादा~More labour | सर्टिफ़िकेट बिना दाम नहीं~No premium without a certificate
+t कहाँ बेचें~Where to sell | जगह~Channel | कैसे~How
+- शहर के परिवार~City families | WhatsApp ग्रुप, हफ़्ते की टोकरी~WhatsApp group, weekly basket
+- जैविक दुकान~Organic shops | सर्टिफ़िकेट के साथ~With a certificate
+- किसान बाज़ार~Farmers' markets | रविवार को~On Sundays
+- FPO | मिलकर, थोक में~Together, in bulk
+R PGS-India, कृषि मंत्रालय~PGS-India, Ministry of Agriculture
+# beekeeping biz Drop
+T मधुमक्खी पालन से कमाई~Earning from beekeeping
+S शहद भी, फ़सल की पैदावार भी~Honey, and better crop yields too
+K honey bee keeping madhumakkhi shahad मधुमक्खी पालन शहद
+N 10 डिब्बे~10 boxes | से शुरू~to start with
+N अक्टूबर-मार्च~October-March | फूलों का मौसम~the main flower season
+N NBHM | राष्ट्रीय शहद मिशन~National Honey Mission
+s शुरुआत~How to start
+- ट्रेनिंग~Training | KVK, 5-7 दिन~KVK, 5-7 days
+- डिब्बे~Boxes | मज़बूत कॉलोनी ख़रीदें~Buy strong colonies
+- जगह~Place | सरसों, लीची, यूकेलिप्टस~Mustard, litchi, eucalyptus
+- शहद~Honey | मशीन से निकालें~Extract with a machine
+t कमाई के रास्ते~Sources of income | उत्पाद~Product | ग्राहक~Buyer
+- शहद~Honey | सीधे ग्राहक, कंपनी~Direct buyers, companies
+- मोम~Beeswax | मोमबत्ती, कॉस्मेटिक~Candles, cosmetics
+- डिब्बे किराये पर~Renting boxes | सेब, सरसों के किसान~Apple and mustard farmers
+- नई कॉलोनी~New colonies | दूसरे पालक~Other beekeepers
+k ध्यान रखें~Take care
+- कीटनाशक~Pesticides | पास के किसानों से बात~Talk to nearby farmers
+- गर्मी~Summer | छाया और पानी~Shade and water
+- एलर्जी~Allergy | डंक से एलर्जी है तो न करें~Avoid if allergic to stings
+- मिलावट~Adulteration | कभी नहीं, FSSAI जाँच~Never, FSSAI tests it
+R राष्ट्रीय मधुमक्खी बोर्ड, KVK~National Bee Board, KVK
+# export-import biz Boat
+T एक्सपोर्ट का काम कैसे शुरू करें~How to start exporting
+S गाँव का सामान विदेश तक~From your village to the world
+K export import iec business videsh bechna एक्सपोर्ट इंपोर्ट विदेश बेचना
+N IEC | पहला लाइसेंस, DGFT~the first licence, from DGFT
+N RCMC | सही काउंसिल की सदस्यता~membership of the right council
+N 1 सामान~1 product | 1 देश से शुरू~and 1 country to begin
+s रास्ता~The path
+- IEC | DGFT साइट पर ऑनलाइन~Online on the DGFT site
+- सामान~Product | हस्तशिल्प, मसाले, कपड़ा~Crafts, spices, textiles
+- ख़रीदार~Buyer | मेले, काउंसिल, दूतावास~Fairs, councils, embassies
+- नमूना~Sample | फिर छोटा ऑर्डर~Then a small order
+t पैसा सुरक्षित कैसे~Keeping your payment safe | तरीका~Method | सुरक्षा~Safety
+- पूरा पैसा पहले~Full advance | सबसे सुरक्षित~The safest
+- LC (बैंक गारंटी)~Letter of credit | सुरक्षित, काग़ज़ सही हों~Safe if papers are right
+- उधार~Open credit | जोखिम, ECGC बीमा लें~Risky, take ECGC cover
+k धोखे से बचें~Avoid fraud
+- ख़रीदार की जाँच~Check the buyer | दूतावास, ECGC से~Through embassy or ECGC
+- बड़ा पहला ऑर्डर~A huge first order | सावधान~Be careful
+- फ़ीस माँगे~They ask for fees | ख़रीदार फ़ीस नहीं लेता~Buyers do not charge you
+- नियम~Rules | उस देश की पैकिंग, जाँच~That country's packing and tests
+R DGFT, FIEO
+# work-stress work Lifebuoy
+T काम का तनाव बहुत है, थक गया हूँ~Too much stress at work
+S थकान और बर्नआउट में फ़र्क़ है~Tiredness and burnout are not the same
+K stress burnout work pressure thak gaya job tension काम का तनाव थकान टेंशन
+N 1 दिन~1 day | हफ़्ते में पूरा आराम~of full rest a week
+N 50 मिनट~50 minutes | काम, फिर 5 आराम~of work, then 5 of rest
+N 14416 | बात करने के लिए~to talk to someone
+v थकान या बर्नआउट~Tired or burnt out
+- थकान~Tired | सोने से ठीक~Sleep fixes it | छुट्टी के बाद ताज़ा~Fresh after a holiday
+- बर्नआउट~Burnt out | सुबह उठने का मन नहीं~Dread every morning | हर बात पर चिढ़~Irritated by everything | छुट्टी से भी ठीक नहीं~Holidays do not help
+t क्या करें~What to do | दिक़्क़त~Problem | क़दम~Step
+- काम बहुत~Too much work | बॉस से पूछें पहले क्या करूँ~Ask the boss what comes first
+- फ़ोन बजता रहता है~The phone never stops | रात 9 के बाद सिर्फ़ ज़रूरी~Only urgent after 9 pm
+- घर, काम एक~No line between home and work | लौटते ही 20 मिनट अपने~20 minutes for yourself on return
+- सेहत~Health suffers | डॉक्टर, छुट्टी लें~See a doctor, take leave
+s फिर भी न सुधरे~If it does not improve
+- लिखें~Write | क्या सबसे ज़्यादा थकाता है~What drains you most
+- माँगें~Ask | काम या टीम बदलने को~For a new role or team
+- समय~Give it time | 2-3 महीने~2-3 months
+- बदलें~Move | नई नौकरी ढूँढकर~After finding a new job
+R टेली-मानस, Pathora काउंसलर सलाह~Tele-MANAS, Pathora counsellor advice
+# fresher-first-job work Backpack
+T पहली नौकरी के पहले 90 दिन~The first 90 days of your first job
+S सीखने की भूख दिखाइए, सब आता है यह नहीं~Show you want to learn, not that you know it all
+K fresher new job first job pehli naukri नई नौकरी पहली नौकरी फ्रेशर
+N 90 दिन~90 days | में छवि बनती है~shape your image
+N 10 मिनट~10 minutes | पहले पहुँचें~arrive early
+N 1 कॉपी~1 notebook | हर बात लिखें~write everything
+s 90 दिन~The 90 days
+- हफ़्ता 1~Week 1 | नाम, नियम, सिस्टम~Names, rules, systems
+- महीना 1~Month 1 | पूछें, लिखें, दोहराएँ~Ask, note, repeat
+- महीना 2~Month 2 | एक काम पूरा ख़ुद~Own one task fully
+- महीना 3~Month 3 | बॉस से राय माँगें~Ask your boss for feedback
+v करें, न करें~Do and avoid
+- करें~Do | ग़लती हो तो पहले बताएँ~Report your mistakes first | ईमेल दो बार पढ़ें~Read emails twice | सबको नमस्ते~Greet everyone
+- न करें~Avoid | चुगली में शामिल होना~Joining gossip | "यह मेरा काम नहीं"~"That is not my job" | हर समय फ़ोन~Always on the phone
+k पहली सैलरी~Your first salary
+- बचत~Save | पहले 20% अलग~Set aside 20% first
+- बीमा~Insurance | कंपनी का स्वास्थ्य बीमा समझें~Know your health cover
+- PF | UAN नंबर लिख लें~Note your UAN
+- लोन~Loans | फ़ोन की EMI से बचें~Avoid phone EMIs
+R EPFO, Pathora काउंसलर सलाह~EPFO, Pathora counsellor advice
+# salary-not-paid work CurrencyInr
+T कंपनी सैलरी नहीं दे रही, क्या करूँ~My company is not paying my salary
+S यह आपका हक़ है, माँगना ग़लत नहीं~It is your right, asking is not wrong
+K salary nahi mili company paisa roka labour court full and final सैलरी नहीं मिली पैसा रोका वेतन
+N लिखित~In writing | पहली माँग ईमेल से~first demand by email
+N श्रम विभाग~Labour department | मुफ़्त शिकायत~free complaint
+N सबूत~Proof | ऑफ़र लेटर, बैंक, चैट~offer letter, bank, chats
+s क्रम~The steps
+- ईमेल~Email | HR और बॉस, तारीख़ के साथ~HR and boss, with a date
+- याद दिलाएँ~Remind | 7 दिन बाद दोबारा~Again after seven days
+- नोटिस~Notice | वकील से क़ानूनी नोटिस~A legal notice via a lawyer
+- शिकायत~Complain | श्रम विभाग, समाधान पोर्टल~Labour department, Samadhan portal
+k क्या-क्या आपका बनता है~What you are owed
+- काम के दिन~Days worked | पूरी सैलरी~Full salary
+- छुट्टियाँ~Leave | बची अर्जित छुट्टी का पैसा~Pay for earned leave
+- PF | कंपनी का हिस्सा भी~Including the employer's share
+- पत्र~Letters | रिलीविंग, अनुभव~Relieving and experience
+v ध्यान रखें~Keep in mind
+- करें~Do | सब कुछ लिखित~Everything in writing | पुराने साथियों से मिलकर~Join with colleagues | अपने असली काग़ज़ माँगें~Ask for your original papers
+- न करें~Avoid | धमकी या तोड़फोड़~Threats or damage | कंपनी का डेटा ले जाना~Taking company data | बिना पढ़े साइन~Signing without reading
+R श्रम एवं रोज़गार मंत्रालय~Ministry of Labour and Employment
+# job-scam work ShieldWarning
+T नकली नौकरी के धोखे से कैसे बचें~How to avoid fake job scams
+S असली नौकरी के लिए पैसे नहीं देने पड़ते~Real jobs never ask you for money
+K fake job scam fraud paise maange offer letter नकली नौकरी धोखा ठगी जॉब फ्रॉड
+N ₹0 | असली कंपनी की फ़ीस~fee charged by a real employer
+N 1930 | ठगी होते ही कॉल~call at once if cheated
+N gov.in / nic.in | सरकारी साइट की पहचान~mark of a government site
+t धोखे के प्रकार~Types of scams | धोखा~Scam | पहचान~How to spot it
+- रजिस्ट्रेशन फ़ीस~Registration fee | "सिर्फ़ ₹999 जमा करें"~"Just deposit ₹999"
+- सरकारी नौकरी का दलाल~Government job broker | "सीट पक्की, आधा पैसा पहले"~"Seat fixed, half in advance"
+- घर बैठे टास्क~Work-from-home tasks | पहले कमाई, फिर बड़ा जमा~Small pay first, then a big deposit
+- विदेश की नौकरी~Overseas job | टूरिस्ट वीज़ा पर भेजना~Sending you on a tourist visa
+s जाँच कैसे करें~How to check
+- ईमेल~Email | कंपनी के डोमेन से है?~Is it from the company domain?
+- साइट~Website | करियर पेज पर वही पद~Same post on the careers page
+- कॉल~Call | कंपनी के दफ़्तर में पूछें~Ask the company office
+- विदेश~Overseas | eMigrate पर एजेंट जाँचें~Check the agent on eMigrate
+k ठगी हो जाए तो~If you were cheated
+- 1930 | पहले कुछ घंटे सबसे अहम~The first hours matter most
+- बैंक~Bank | खाता, कार्ड रुकवाएँ~Block the account and card
+- शिकायत~Report | cybercrime.gov.in
+- सबूत~Proof | चैट, नंबर, रसीद~Chats, numbers, receipts
+R साइबर अपराध पोर्टल, eMigrate~Cyber Crime portal, eMigrate
+# gulf-jobs work AirplaneTilt
+T खाड़ी देश या विदेश में नौकरी कैसे करें~Working in the Gulf or abroad safely
+S पहले काग़ज़, फिर टिकट~Papers first, ticket later
+K gulf dubai saudi foreign job videsh naukri visa विदेश नौकरी दुबई सऊदी खाड़ी
+N eMigrate | असली एजेंट की सूची~list of genuine agents
+N वर्क वीज़ा~Work visa | टूरिस्ट वीज़ा पर कभी नहीं~never on a tourist visa
+N PBBY | प्रवासी बीमा~insurance for workers
+s रास्ता~The path
+- हुनर~Skill | सर्टिफ़िकेट, अनुभव~Certificate and experience
+- एजेंट~Agent | eMigrate पर लाइसेंस नंबर~Licence number on eMigrate
+- कॉन्ट्रैक्ट~Contract | वेतन, घंटे, छुट्टी लिखित~Pay, hours, leave in writing
+- क्लियरेंस~Clearance | ECR पासपोर्ट हो तो~If you hold an ECR passport
+k जाने से पहले~Before you leave
+- कॉपी~Copies | पासपोर्ट, वीज़ा घर पर भी~Keep passport, visa copies at home
+- दूतावास~Embassy | पता और फ़ोन नंबर~Address and phone number
+- पासपोर्ट~Passport | मालिक को रखने का हक़ नहीं~The employer may not keep it
+- भाषा~Language | 50 ज़रूरी शब्द~50 essential words
+v सोच लें~Think it over
+- फ़ायदा~Pros | बचत ज़्यादा~Higher savings | नया अनुभव~New experience
+- मुश्किल~Cons | गर्मी में मेहनत~Hard work in heat | परिवार से दूर~Away from family | बीच में लौटना कठिन~Hard to return midway
+R eMigrate, विदेश मंत्रालय~eMigrate, Ministry of External Affairs
+# work-from-home work HouseLine
+T घर से नौकरी (Work from home) कैसे मिलेगी~How to find a work-from-home job
+S असली काम मिलता है, पर हुनर चाहिए~Real work exists, but it needs a skill
+K work from home ghar se kaam wfh typing data entry घर से काम नौकरी डाटा एंट्री
+N हुनर~Skill | पहले, नौकरी बाद में~first, job later
+N इंटरनेट~Internet | और एक शांत कोना~and a quiet corner
+N ₹0 | किसी को जमा न करें~deposit nothing
+t असली काम~Genuine work | काम~Work | क्या चाहिए~What you need
+- ग्राहक सेवा~Customer support | साफ़ बोलचाल, कंप्यूटर~Clear speech, a computer
+- ऑनलाइन शिक्षक~Online teacher | विषय, डिजिटल बोर्ड~Subject, digital board
+- कंटेंट, अनुवाद~Content, translation | अच्छी भाषा~Good language
+- डिज़ाइन, कोड~Design, code | पोर्टफ़ोलियो~Portfolio
+- अकाउंट~Accounts | Tally, GST
+v नक़ली और असली~Fake and real
+- नक़ली~Fake | "टाइपिंग से ₹30,000"~"₹30,000 for typing" | पहले सिक्योरिटी जमा~Security deposit first | WhatsApp पर ही सब~Everything on WhatsApp
+- असली~Real | इंटरव्यू होता है~There is an interview | कॉन्ट्रैक्ट मिलता है~You get a contract | LinkedIn पर कंपनी~Company is on LinkedIn
+s कैसे खोजें~How to find it
+- हुनर~Skill | एक चुनें, 3 महीने~Pick one, three months
+- प्रोफ़ाइल~Profile | LinkedIn, Naukri
+- फ़िल्टर~Filter | "Remote" चुनें~Choose "Remote"
+- रोज़~Daily | 5 आवेदन~Five applications
+R Pathora काउंसलर सलाह~Pathora counsellor advice
+# promotion work TrendUp
+T प्रमोशन कैसे मिलेगा~How to earn a promotion
+S अगले पद का काम आज से दिखाइए~Start doing the next role today
+K promotion tarakki growth career job प्रमोशन तरक्की पदोन्नति
+N 1 साल~1 year | पहले से तैयारी~of preparing ahead
+N 3 नतीजे~3 results | अंकों के साथ~with numbers
+N 1 बात~1 talk | बॉस से, हर 3 महीने~with the boss every quarter
+k प्रमोशन किसे मिलता है~Who gets promoted
+- भरोसेमंद~Reliable | काम समय पर, हर बार~On time, every time
+- समस्या सुलझाए~Problem solver | शिकायत नहीं, हल लाए~Brings solutions, not complaints
+- सिखाए~Teaches others | नए लोगों की मदद~Helps newcomers
+- दिखे~Visible | काम की छोटी रिपोर्ट~Short updates on work
+s योजना~The plan
+- पूछें~Ask | अगले पद के लिए क्या चाहिए~What the next role needs
+- सीखें~Learn | वही एक स्किल~That one skill
+- लें~Take on | एक मुश्किल काम~One hard task
+- माँगें~Request | नतीजों के साथ, अप्रेज़ल से पहले~With results, before appraisal
+v सरकारी और प्राइवेट~Government and private
+- सरकारी~Government | सेवा के साल~Years of service | विभागीय परीक्षा~Departmental exam | साफ़ रिकॉर्ड~A clean record
+- प्राइवेट~Private | नतीजे~Results | नई स्किल~New skills | न मिले तो बदलना भी ठीक~Moving is fine if it stalls
+R Pathora काउंसलर सलाह~Pathora counsellor advice
+# govt-job-unhappy work Buildings
+T सरकारी नौकरी मिल गई पर मन नहीं लगता~I got a government job but I am unhappy
+S यह महसूस करना ग़लत नहीं है~It is not wrong to feel this way
+K sarkari naukri mann nahi lagta unhappy bore सरकारी नौकरी मन नहीं लगता ऊब
+N 6-12 महीने~6-12 months | पहले दें~give it first
+N NOC | दूसरी परीक्षा से पहले~before another exam
+N लियन~Lien | पुराना पद बचाने का नियम~a rule that can hold your old post
+t वजह और हल~Reason and fix | वजह~Reason | हल~What to do
+- काम बहुत आसान~The work is too easy | विभागीय परीक्षा, डेपुटेशन~Departmental exam, deputation
+- घर से दूर~Far from home | आपसी तबादला~Mutual transfer
+- माहौल ख़राब~A bad atmosphere | शाखा बदलवाएँ~Ask for another section
+- सपना कुछ और~A different dream | नौकरी के साथ तैयारी~Prepare alongside the job
+v छोड़ें या रुकें~Leave or stay
+- रुकें, अगर~Stay if | नौकरी नई है~The job is new | घर इसी से चलता है~Your family depends on it
+- सोचकर छोड़ें, अगर~Leave with care if | दूसरा रास्ता पक्का~The next path is sure | 1 साल का ख़र्च बचा है~You have a year's savings | घर से बात हो चुकी~Family has agreed
+s साथ में नई तैयारी~Preparing alongside
+- सुबह~Morning | 2 घंटे~Two hours
+- सप्ताहांत~Weekend | मॉक, दोहराव~Mocks and revision
+- छुट्टी~Leave | परीक्षा से पहले बचाएँ~Save it for the exam
+- NOC | विभाग से समय पर~From the office, in time
+R सेवा नियम, Pathora काउंसलर सलाह~Service rules, Pathora counsellor advice
+# pf-esi work PiggyBank
+T PF, ESI और ग्रेच्युटी: अपना हक़ जानें~PF, ESI and gratuity: know your rights
+S सैलरी से कटा पैसा कहाँ जाता है~Where the money cut from your salary goes
+K pf esi gratuity uan pension provident fund पीएफ ईएसआई ग्रेच्युटी पेंशन
+N 12% | बेसिक से आपका PF हिस्सा~of basic pay is your PF share
+N UAN | एक ही, हर नौकरी में~one number for every job
+N UMANG | ऐप पर बैलेंस देखें~check balance in the app
+t क्या किस काम का~What each one does | नाम~Name | फ़ायदा~Benefit
+- EPF | बुढ़ापे की बचत, ब्याज के साथ~Retirement savings with interest
+- EPS | तय शर्त पर पेंशन~Pension on set conditions
+- ESI | पूरे परिवार का इलाज~Medical care for the family
+- ग्रेच्युटी~Gratuity | लंबी सेवा पर एकमुश्त पैसा~A lump sum for long service
+s नौकरी बदलते समय~When you change jobs
+- UAN | वही नंबर नई कंपनी को~Give the same number
+- ट्रांसफ़र~Transfer | पुराना PF नए में~Move old PF to the new account
+- KYC | आधार, PAN, बैंक जोड़ें~Link Aadhaar, PAN, bank
+- जाँच~Check | हर महीने पासबुक~See the passbook monthly
+k ध्यान रखें~Keep in mind
+- निकालना~Withdrawing | ज़रूरत पर ही, ब्याज रुकता है~Only if needed, you lose interest
+- कंपनी जमा न करे~Employer not paying | EPFiGMS पर शिकायत~Complain on EPFiGMS
+- नॉमिनी~Nominee | आज ही भरें~Add one today
+- एजेंट~Agents | ज़रूरत नहीं, ऑनलाइन है~Not needed, it is online
+R EPFO, ESIC
