@@ -2,7 +2,7 @@
 """ConsultBaat की सेहत: live app खुल रहा है या नहीं, और app ने कौन-सी गड़बड़ी दर्ज की। चलाएँ: python3 scripts/health.py
 गड़बड़ी की सूची में सिर्फ़ तकनीकी पता है (file, line, प्रकार), किसी का नाम या संदेश नहीं।"""
 import json, re, sys, urllib.request, urllib.error, datetime
-B = 'https://vikrambtuofficial-sudo.github.io/PATHORA/'
+B = 'https://consultbaat.com/'
 P = re.search(r'projectId:\s*"([^"]+)"', open(__file__.rsplit('/', 2)[0] + '/firebase-config.js' if '/scripts/' in __file__ else 'firebase-config.js').read()).group(1)
 bad = 0
 def get(u):

@@ -24,7 +24,7 @@ Who is it for?
 • Professionals planning a career change
 
 ConsultBaat gives guidance and information; the final decision is always yours and your family's.
-Privacy Policy: https://vikrambtuofficial-sudo.github.io/PATHORA/privacy.html
+Privacy Policy: https://consultbaat.com/privacy.html
 
 ## पूरा विवरण (हिंदी)
 करियर को लेकर उलझन है? ConsultBaat छात्रों और युवाओं को करियर, पढ़ाई और ज़िंदगी के फ़ैसलों में सही राह दिखाता है।
