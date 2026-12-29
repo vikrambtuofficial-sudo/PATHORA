@@ -122,7 +122,7 @@ const rupee=n=>'₹'+Number(n||0).toLocaleString('en-IN');
 
 /* ---------- App की गड़बड़ी अपने-आप दर्ज (errs) ----------
    सिर्फ़ तकनीकी पता: file, line, गड़बड़ी का प्रकार, screen का नाम और version। नाम, uid, संदेश या error का text कभी नहीं */
-const APPV=96,errSeen=new Set();
+const APPV=97,errSeen=new Set();
 function errLog(e,kind){
   try{
     if(!db||!uid||!navigator.onLine||errSeen.size>=5)return;
@@ -1054,7 +1054,7 @@ function drawTake(){
     const R=report(t,sv.a,sv.f||{},L),vf=sv.f||{},vb=[[T('Class / work','कक्षा / काम'),vf.c],[T('Marks','अंक'),vf.m],[T('Place','जगह'),vf.p],[T('Goal','लक्ष्य'),vf.g],[T('Date','तारीख़'),fmtD(sv.at)]].filter(x=>x[1]);
     B.innerHTML=`<div class="noprint">${tkLang()}</div>${R.alert.length?`<div class="ral">🤝 <b>${T('You are not alone.','आप अकेले नहीं हैं।')}</b> ${esc(L(HELP))}</div>`:''}<div class="stres" style="--c:${t.k==='c'?'#4338ca':['#15803d','#b45309','#b91c1c'][level(R.all)]}"><small>${esc(L(t.t))}</small><h2>${esc(t.k==='c'?L(t.a[R.rank[0]][0]):L(LV[level(R.all)]))}</h2></div>
      <p class="stread">${esc(R.gist[0])}</p>${ttBars(t,R)}<div class="panel rpt rpfull"><div class="rph"><b>${T('ConsultBaat personal report','ConsultBaat व्यक्तिगत रिपोर्ट')}</b><span>${vb.map(([k,v])=>`${k}: <b>${esc(v)}</b>`).join(' · ')}</span></div>${repFull(t,sv.a,vf,sv.at,sv.old)}<details><summary>${T('All my answers','मेरे सारे जवाब')} (${R.t.q.length})</summary><ol>${R.t.q.map((q,i)=>`<li>${esc(L(q[0]))}<br><b>→ ${esc(L(t.k==='c'?q[1][sv.a.charCodeAt(i)-97]:SCALE[+sv.a[i]]))}</b></li>`).join('')}</ol></details></div>
-     ${`<button type="button" class="btn s o noprint" style="width:100%;margin:6px 0" data-print>🖨️ ${T('Save report as PDF / print','रिपोर्ट PDF में सेव / प्रिंट करें')}</button>`}<div class="noprint">
+     <div class="noprint">
      ${sv.sent?`<p class="stok">✅ ${T('Sent to your expert in chat','चैट में आपके expert को भेज दिया')}</p><a class="btn y" style="width:100%" href="#chat">💬 ${T('Back to chat','चैट पर वापस')}</a>`:stCanSend()?`<button type="button" class="btn y" style="width:100%;margin:6px 0" data-tt="sendres">📤 ${T('Send result to my expert','नतीजा मेरे expert को भेजें')}</button>`:`<p class="note">${T('Your result is saved on this phone. Start a chat with an expert and send it from here.','नतीजा इस phone में सेव है। Expert से chat शुरू करें और यहीं से भेजें।')}</p><a class="btn y" style="width:100%" href="#experts">💬 ${T('Talk to an expert','Expert से बात करें')}</a>`}
      <div class="acts2" style="margin-top:10px"><button type="button" class="btn s o" data-tt="start">🔁 ${T('Take again','दोबारा दें')}</button></div>${canPpt()?'':bookBox()}</div>
      <p class="note">${T('This is guidance, not a diagnosis or a final decision.','यह मार्गदर्शन है, बीमारी की जाँच या अंतिम फ़ैसला नहीं।')}</p>`;return}
@@ -2115,14 +2115,14 @@ const pptUrl=(id,k='pdf')=>pptBase()+k+'/'+id+'.'+k;
 const deckId=u=>{u=newB(u);const b=pptBase();if(!String(u).startsWith(b))return '';const m=String(u).slice(b.length).match(/^(?:pdf|pptx)\/([a-z0-9-]+)\.(?:pdf|pptx)$/);return m?m[1]:''};
 const deckImg=(id,l)=>`<img class="dkt" src="ppt/s/${id}-c${l}.webp" alt="" loading="lazy" width="320" height="180">`;
 const dLang=()=>LANG==='hi'?0:1;
-const deckCard=(id,f)=>`<div class="deck"><button type="button" data-ppt="view|${id}">${deckImg(id,dLang())}<b>${esc(nb(f.n))}</b><small>▶️ ${T('Tap to read all pages (Hindi & English)','पूरे पेज पढ़ने के लिए दबाएँ (हिंदी और English)')}</small></button><a href="${esc(f.u)}" target="_blank" rel="noopener noreferrer">${/\.pptx$/.test(f.u)?'📊 PPT':'📄 PDF'} ${T('open / save','खोलें / save करें')} ↗</a></div>`;
+const deckCard=(id,f)=>`<div class="deck"><button type="button" data-ppt="view|${id}">${deckImg(id,dLang())}<b>${esc(nb(f.n))}</b><small>▶️ ${T('Tap to read all pages (Hindi & English)','पूरे पेज पढ़ने के लिए दबाएँ (हिंदी और English)')}</small></button>${canPpt()?`<a href="${esc(f.u)}" target="_blank" rel="noopener noreferrer">${/\.pptx$/.test(f.u)?'📊 PPT':'📄 PDF'} ${T('open / save','खोलें / save करें')} ↗</a>`:''}</div>`;
 const pptConv=()=>route()==='xp'?xp.cid:route()==='team'?team.cid:null;
 function vPpt(){
   const head=`<div class="pg"><div class="wrap"><a class="back" href="#">← ${T('Home','होम')}</a><h2>📊 ${canPpt()?T('PPT library','PPT लाइब्रेरी'):T('Free guides (PPT / PDF)','मुफ़्त Guide (PPT / PDF)')}</h2>`;
   if(!ready)return head+`<p>${T('Loading…','लोड हो रहा है…')}</p></div></div>`;
   if(!uid)return head+loginBox(T('Login once and every guide is free: careers, exams, courses, jobs and life.','एक बार Login करें, सारी Guide मुफ़्त हैं: करियर, परीक्षा, कोर्स, नौकरी और जीवन।'))+`</div></div>`;
   if(!$('#pptcats'))pptUi={q:'',c:'all'};
-  if(!canPpt())return head+`<p class="lead">${T('Tap a guide to read it here in Hindi or English, or save it.','Guide पर दबाकर यहीं हिंदी या English में पढ़ें, या save करें।')}</p>${pptPanel()}${bookBox()}</div></div>`;
+  if(!canPpt())return head+`<p class="lead">${T('Tap a guide to read it here in Hindi or English.','Guide पर दबाकर यहीं हिंदी या English में पढ़ें।')}</p>${pptPanel()}${bookBox()}</div></div>`;
   return head+`<p class="lead">${T('To send one to a student, open their chat and tap "Send a PPT / PDF".','छात्र को भेजने के लिए उनकी chat खोलें और "PPT / PDF भेजें" दबाएँ।')}</p>${pptPanel()}</div></div>`;
 }
 const pptPanel=()=>`<input class="in" id="pptq" type="search" autocomplete="off" value="${esc(pptUi.q)}" placeholder="${T('Search: 12th maths, after BCA, NEET 400, RAS…','खोजें: 12वीं maths, BCA के बाद, NEET 400, RAS…')}">
@@ -2130,6 +2130,7 @@ const pptPanel=()=>`<input class="in" id="pptq" type="search" autocomplete="off"
 function pptRow(g){
   const send=!!pptConv(),l=dLang();
   return `<div class="pptr"><button type="button" class="pv" data-ppt="view|${g.id}" aria-label="${T('See pages','पेज देखें')}">${deckImg(g.id,l)}</button><div><b>${esc(L(g.t))}</b><div class="acts2">${send?`<button type="button" class="btn s y" data-ppt="send|${g.id}">📤 ${T('Send PDF','PDF भेजें')}</button><button type="button" class="btn s o" data-ppt="sendx|${g.id}">${T('Send PPT','PPT भेजें')}</button>`
+   :!canPpt()?`<button type="button" class="btn s y" data-ppt="view|${g.id}">📖 ${T('Read','पढ़ें')}</button>`
    :`<button type="button" class="btn s y" data-ppt="share|${g.id}">📤 ${T('Share PDF','PDF Share करें')}</button><a class="btn s o" href="${pptUrl(g.id,'pptx')}" download="ConsultBaat-${g.id}.pptx">⬇ PPT</a>`}</div></div></div>`;
 }
 function drawPptLib(){
@@ -2252,6 +2253,7 @@ async function pptSend(id,k){
   finally{pptBusy=false}
 }
 async function pptShare(id){
+  if(!canPpt())return;
   const g=(ppts||[]).find(x=>x.id===id);if(!g)return;const u=pptUrl(id);
   try{const f=new File([await (await fetch(u)).blob()],'ConsultBaat-'+id+'.pdf',{type:'application/pdf'});
     if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:L(g.t)});return}
@@ -2261,7 +2263,7 @@ async function pptShare(id){
 function closeDeck(){const D=$('#deckv');if(D){D.remove();document.body.style.overflow=''}}
 function openDeck(id,l){
   deckL=l;let D=$('#deckv');if(!D){D=document.createElement('div');D.id='deckv';D.setAttribute('role','dialog');D.setAttribute('aria-modal','true');document.body.appendChild(D);document.body.style.overflow='hidden'}
-  D.innerHTML=`<div class="dkh"><span class="lang inl">${[['हिंदी',0],['English',1]].map(([n,i])=>`<button type="button" data-ppt="lang|${id}|${i}" class="${l===i?'on':''}">${n}</button>`).join('')}</span><a class="btn s y" href="${pptUrl(id)}" target="_blank" rel="noopener noreferrer">📄 PDF</a><button type="button" class="btn s o" data-ppt="close" aria-label="${T('Close','बंद करें')}">✖</button></div>
+  D.innerHTML=`<div class="dkh"><span class="lang inl">${[['हिंदी',0],['English',1]].map(([n,i])=>`<button type="button" data-ppt="lang|${id}|${i}" class="${l===i?'on':''}">${n}</button>`).join('')}</span>${canPpt()?`<a class="btn s y" href="${pptUrl(id)}" target="_blank" rel="noopener noreferrer">📄 PDF</a>`:''}<button type="button" class="btn s o" data-ppt="close" aria-label="${T('Close','बंद करें')}">✖</button></div>
    <div class="dks">${[1,2,3].map(i=>`<img src="ppt/s/${id}-${l?'e':'h'}${i}.webp" alt="${T('Page','पेज')} ${i}" width="794" height="1123">`).join('')}</div>`;
 }
 function drawGuidePpt(){
@@ -2277,6 +2279,10 @@ function pptClick(v){
   if(a==='send')return pptSend(id,'pdf');if(a==='sendx')return pptSend(id,'pptx');if(a==='share')return pptShare(id);
 }
 document.addEventListener('keydown',e=>{if(e.key==='Escape')closeDeck()});
+/* छात्र Guide और टेस्ट सिर्फ़ app में देखे: पेज दबाकर save नहीं, print नहीं (screenshot कोई website नहीं रोक सकती) */
+document.addEventListener('contextmenu',e=>{if(!canPpt()&&e.target.closest?.('#deckv,.deck,.pptr,#tkbox'))e.preventDefault()});
+document.addEventListener('dragstart',e=>{if(!canPpt()&&e.target.closest?.('#deckv,.deck,.pptr'))e.preventDefault()});
+addEventListener('beforeprint',()=>document.documentElement.classList.toggle('nosave',!canPpt()&&(!!$('#deckv')||['t','test','tests','ppt','chat','guide'].includes(route()))));
 async function pushMsg(cid,side,t,file){
   const now=Date.now();t=String(t).slice(0,1000);
   const meta={last:t.slice(0,120),lastAt:now,lastBy:side};

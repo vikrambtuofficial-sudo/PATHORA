@@ -229,6 +229,8 @@ details.panel summary{cursor:pointer}
 .prices{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}.prices>div{background:var(--soft);border-radius:12px;padding:12px;display:grid;gap:8px}
 .prices label{display:grid;grid-template-columns:70px 1fr;align-items:center;gap:6px;font-weight:600}@media(max-width:700px){.prices{grid-template-columns:1fr}}
 .paysteps{padding-left:20px;margin:10px 0 14px}.paysteps li{margin-bottom:10px}
+@media print{.nosave body{display:none!important}}
+#deckv img,.dkt{-webkit-touch-callout:none;-webkit-user-select:none;user-select:none;-webkit-user-drag:none;pointer-events:none}
 @media print{header,footer,.noprint,.back,#toast,.rpt summary,nav{display:none!important}.rpt details{display:block}.rin,.rar h5,.rpl li,.rsg{break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff;color:#000}.pg{padding:0}.rep{border-color:#000}}
 /* ---------- App layout (header, bottom tabs, home) ---------- */
 header .wrap{flex-wrap:nowrap;gap:10px;min-height:60px}
@@ -501,6 +503,6 @@ setTimeout(bad,15000);window.addEventListener('error',function(e){if(e.target&&e
 <div class="ed" id="ed"><div class="panel" id="edp"></div></div>
 <div class="toast" id="toast"></div>
 <button class="btn y inst" id="inst" hidden>📲 Install app</button>
-<script type="module" src="app.js?v=70"></script>
+<script type="module" src="app.js?v=71"></script>
 </body>
 </html>
