@@ -1,4 +1,4 @@
-# Pathora को Google Play Store पर लाना (step by step)
+# ConsultBaat को Google Play Store पर लाना (step by step)
 
 खर्च: Play Console **$25 (≈ ₹2,100) एक बार** + domain **≈ ₹800–1,000 / साल**। बाकी सब free।
 समय: लगभग 3–4 हफ़्ते (नए account पर 14 दिन की testing ज़रूरी है)।
@@ -30,7 +30,7 @@
 1. https://www.pwabuilder.com खोलें → नया domain (या अभी वाला link) डालें → **Start**।
 2. **Package for stores → Android → Generate**।
    - Package ID: `com.pathora.app` (यह बाद में कभी नहीं बदलता — सोच कर रखें)
-   - App name: Pathora
+   - App name: ConsultBaat
 3. Zip download होगी। उसमें `.aab` file (Play पर upload करने के लिए), `signing.keystore` और `signing-key-info.txt` होते हैं।
    **keystore और key-info को सँभाल कर 2 जगह रखें (Google Drive + pen drive)।** यह खो गई तो app update नहीं कर पाएँगे।
 4. Zip में `assetlinks.json` भी होती है → Claude को उसका SHA-256 fingerprint बताएँ (यह secret नहीं है) → Claude उसे website पर डाल देगा (`/.well-known/assetlinks.json`), जिससे app में ऊपर browser bar नहीं दिखेगा।
