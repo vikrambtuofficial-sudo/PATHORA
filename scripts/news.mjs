@@ -1,4 +1,4 @@
-// ताज़ा खबरें: Google News RSS से Pathora की हर category (शिक्षा, भर्ती, रिश्ते, सेहत, जीवन, business, कृषि) की headlines लेकर news.json बनाता है।
+// ताज़ा खबरें: Google News RSS से ConsultBaat की हर category (शिक्षा, भर्ती, रिश्ते, सेहत, जीवन, business, कृषि) की headlines लेकर news.json बनाता है।
 // GitHub Action (.github/workflows/news.yml) इसे हर 3 घंटे चलाता है। हाथ से: node scripts/news.mjs
 import { writeFileSync, readFileSync, existsSync } from 'node:fs';
 import { pib } from './pib.mjs';
@@ -114,7 +114,7 @@ const FOREIGN = /kenya|\bkdf\b|nigeria|ghana|uganda|zambia|tanzania|pakistan|mar
 const DARK = /murder|हत्या|rape|बलात्कार|दुष्कर्म|शोषण|abuse|suicide|आत्महत्या|सुसाइड|killed|death|मौत|मृत्यु|crime|अपराध|गिरफ्तार|arrest|हमला|attack|accident|हादसा|दहेज|dowry|घर से भाग|जहर|poison|खौफनाक|झांसा/i;
 // default category वाली खबर तभी लो जब वह छात्र / करियर / सेहत से जुड़ी हो
 const RELEVANT = /student|छात्र|विद्यार्थी|career|करियर|exam|परीक्षा|youth|युवा|job|नौकरी|study|पढ़ाई|college|कॉलेज|school|स्कूल|skill/i;
-// Pathora की consulting categories से मिलते विषय
+// ConsultBaat की consulting categories से मिलते विषय
 export const TOPIC = {
   career: /career|करियर|कैरियर|scholarship|छात्रवृत्ति|internship|skill|placement|course/i,
   biz: /startup|स्टार्टअप|entrepreneur|उद्यमी|msme|mudra|मुद्रा|business|बिज़नेस|बिजनेस|व्यापार|कारोबार|self.?employ|स्वरोजगार/i,

@@ -92,7 +92,7 @@ def build(d,out):
     svg=open(icon_path(d['ic'])).read()
     png=lambda c:io.BytesIO(cairosvg.svg2png(svg.replace('currentColor','#'+c).encode(),output_width=500))
     P=Presentation();P.slide_width=Pt(960);P.slide_height=Pt(540);LAY=P.slide_layouts[5]
-    P.core_properties.title=d['T'][0];P.core_properties.author='Pathora'
+    P.core_properties.title=d['T'][0];P.core_properties.author='ConsultBaat'
     for l in(0,1):
         g=lambda x:x[l]
         for i in range(4):
@@ -182,7 +182,7 @@ def build(d,out):
                         shape(O,cx[j]-32,164,65,65,ac);text(cx[j]-32,164,65,65,str(j+1),26,dk,True,A.CENTER,V.MIDDLE)
                         x=50+j*(cw+gap);shape(RR,x,251,cw,222,'FFFFFF' if j%2==0 else lt,14);text(x+17,264,iw,56,r[0],hs,dk,True,None,V.MIDDLE);text(x+17,328,iw,136,r[1],bs,'24282B')
             src=(('स्रोत: %s · सामान्य जानकारी, आख़िरी नियम official website पर देखें' if l==0 else 'Source: %s · General guidance, check the official website for current rules')%g(d['R']))
-            text(50,505,734,18,src,10,foot);text(799,505,112,18,f'Pathora   {i+1}/4',10,foot if dark else dk,True,A.RIGHT)
+            text(50,505,734,18,src,10,foot);text(799,505,112,18,f'ConsultBaat   {i+1}/4',10,foot if dark else dk,True,A.RIGHT)
     P.save(out+'/'+d['id']+'.pptx');return [(d['id'],b) for b in BAD]
 def chunk(a):
     ds,W=a;from PIL import Image

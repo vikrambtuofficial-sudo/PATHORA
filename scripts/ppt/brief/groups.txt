@@ -3,12 +3,12 @@ G start | ug emp hours | 3 विकल्प~3 options | लिखकर तु
 Y दोस्तों या रिश्तेदारों के कहने पर विषय न चुनें। एक महीना हर विकल्प की NCERT किताब पढ़कर देखें, फिर तय करें।~Do not choose a subject because friends or relatives say so. Read the NCERT book of each option for a month, then decide.
 L राजस्थान में~In Rajasthan | 12वीं के बाद: REAP (BTech), BSTC, राज्य विश्वविद्यालय~After class 12: REAP (BTech), BSTC, state universities | 10वीं के बाद: ITI और पॉलिटेक्निक दाख़िला~After class 10: ITI and polytechnic admission | पढ़ाई छूटी हो तो RSOS से 10वीं-12वीं~If you left school: class 10 and 12 through RSOS
 L पूरे देश में~Across India | CUET: DU, BHU, JNU जैसे केंद्रीय विश्वविद्यालय~CUET: central universities such as DU, BHU, JNU | JEE, NEET, CLAT, NDA: अपने लक्ष्य के हिसाब से~JEE, NEET, CLAT, NDA: as per your goal | NSP पर छात्रवृत्ति~Scholarships on NSP
-C अपनी रुचि~Your interest | Pathora टेस्ट, शिक्षक~Pathora test, teachers | मन का विषय लंबा चलता है~You last longer in a subject you like
+C अपनी रुचि~Your interest | ConsultBaat टेस्ट, शिक्षक~ConsultBaat test, teachers | मन का विषय लंबा चलता है~You last longer in a subject you like
 C आगे के कोर्स~Courses ahead | कॉलेज की वेबसाइट~College websites | कौन-से दरवाज़े खुलेंगे~Which doors it opens
 C कुल ख़र्च~Total cost | फ़ीस सूची, हॉस्टल~Fee list, hostel | पूरे कोर्स का जोड़ें~Add up the whole course
 C कॉलेज की मान्यता~College approval | UGC, AICTE, NIRF | डिग्री मान्य रहे~So the degree is valid
 C पुराने छात्र~Past students | कॉलेज, LinkedIn~College, LinkedIn | सच्ची जानकारी~The true picture
-Q बच्चा तय नहीं कर पा रहा, क्या करें?~My child cannot decide. What should we do? | तीन विकल्प काग़ज़ पर लिखें, हर एक के एक इंसान से मिलवाएँ और Pathora का टेस्ट दिलाएँ। दो हफ़्ते में तस्वीर साफ़ होगी।~Write three options on paper, meet one person from each and take the Pathora test. Two weeks will clear the picture.
+Q बच्चा तय नहीं कर पा रहा, क्या करें?~My child cannot decide. What should we do? | तीन विकल्प काग़ज़ पर लिखें, हर एक के एक इंसान से मिलवाएँ और ConsultBaat का टेस्ट दिलाएँ। दो हफ़्ते में तस्वीर साफ़ होगी।~Write three options on paper, meet one person from each and take the ConsultBaat test. Two weeks will clear the picture.
 Q क्या साइंस ही सबसे अच्छी है?~Is science always the best? | नहीं। साइंस तभी अच्छी है जब गणित या जीव विज्ञान पसंद हो। CA, वकील, IAS और डिज़ाइनर दूसरी स्ट्रीम से भी बनते हैं।~No. It is good only if you like maths or biology. CAs, lawyers, IAS officers and designers come from other streams too.
 Q बाद में विषय बदलना हो तो?~What if we want to change later? | 11वीं के शुरू में बदलना सबसे आसान है। 12वीं के बाद भी साइंस से आर्ट्स या कॉमर्स में जाया जा सकता है।~Early class 11 is easiest. After class 12 too, you can move from science to arts or commerce.
 G col | emp ug emi | 3 साल~3 years | का मीडियन पैकेज देखें~of median package to check
@@ -170,7 +170,7 @@ Q सब्सिडी कैसे मिलेगी?~How do we get a subsidy
 G mind | day habit | 1 इंसान~1 person | जिससे खुलकर बात हो~you can talk to openly
 Y दो हफ़्ते से ज़्यादा उदासी, नींद न आना या जीने का मन न होना, इनमें अकेले न रहें। अभी 14416 या 112 पर बात करें।~If you feel low for over two weeks, cannot sleep or do not feel like living, do not stay alone with it. Call 14416 or 112 now.
 L मुफ़्त मदद~Free help | 14416: Tele-MANAS, हिंदी में भी~14416: Tele-MANAS, in Hindi too | 1098: 18 साल से कम उम्र के लिए~1098: for those under 18 | 181: महिला हेल्पलाइन~181: women's helpline
-L अपने आस-पास~Around you | ज़िला अस्पताल का मन कक्ष~The mental health room at the district hospital | स्कूल-कॉलेज के शिक्षक~School or college teachers | Pathora में काउंसलर से बात~Talk to a counsellor on Pathora
+L अपने आस-पास~Around you | ज़िला अस्पताल का मन कक्ष~The mental health room at the district hospital | स्कूल-कॉलेज के शिक्षक~School or college teachers | ConsultBaat में काउंसलर से बात~Talk to a counsellor on ConsultBaat
 C नींद~Sleep | 7-8 घंटे~7-8 hours | मन और याददाश्त दोनों~For mood and memory
 C फ़ोन का समय~Screen time | सेटिंग में देखें~Check in settings | सबसे पहले यहीं से घटाएँ~Cut down here first
 C एक भरोसेमंद इंसान~One trusted person | घर, दोस्त, शिक्षक~Home, friend, teacher | बोझ आधा होता है~It halves the load
@@ -181,7 +181,7 @@ Q काउंसलर के पास जाना बीमारी है?
 Q पढ़ाई का दबाव कितना ठीक है?~How much pressure is right? | लक्ष्य साथ बनाएँ, तुलना न करें। अंक से पहले मेहनत की तारीफ़ करें, इससे बच्चा सच बताता है।~Set goals together and do not compare. Praise effort before marks; then the child tells you the truth.
 G prep | hours day habit | 1 मॉक~1 mock | हर हफ़्ते~every week
 Y एक साथ सब कुछ बदलने की कोशिश न करें। इस हफ़्ते सिर्फ़ एक आदत चुनें और 21 दिन निभाएँ।~Do not try to change everything at once. Pick one habit this week and keep it for 21 days.
-L मुफ़्त पढ़ाई~Free study material | NCERT की किताबें: Pathora ऐप में~NCERT books: in the Pathora app | DIKSHA, SWAYAM: वीडियो और कोर्स~DIKSHA, SWAYAM: videos and courses | पुराने पेपर: बोर्ड और आयोग की साइट~Past papers: board and commission sites
+L मुफ़्त पढ़ाई~Free study material | NCERT की किताबें: ConsultBaat ऐप में~NCERT books: in the ConsultBaat app | DIKSHA, SWAYAM: वीडियो और कोर्स~DIKSHA, SWAYAM: videos and courses | पुराने पेपर: बोर्ड और आयोग की साइट~Past papers: board and commission sites
 L पास की मदद~Help nearby | सरकारी पुस्तकालय, सुबह का समय~Public library, morning hours | दो दोस्तों का पढ़ाई समूह~A study group of two friends | स्कूल के शिक्षक से हफ़्ते में एक सवाल घंटा~A weekly doubt hour with a teacher
 C समय~Time | 7 दिन लिखें~Note it for 7 days | कहाँ जा रहा है~Where it goes
 C किताबें~Books | एक विषय, एक किताब~One subject, one book | दोहराना आसान~Easy to revise

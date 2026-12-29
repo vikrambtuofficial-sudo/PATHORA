@@ -20,7 +20,7 @@ t बहाना और जवाब~Excuse and answer | बहाना~Excuse
 - पहले कमरा साफ़ करूँ~Let me clean the room first | पढ़ाई के बाद इनाम में~After study, as a break
 - अब तो देर हो गई~It is too late now | आधा काम भी काम है~Half done is still progress
 - मूड नहीं है~I am not in the mood | शुरू करने से मूड बनता है~Starting creates the mood
-R Pathora काउंसलर सलाह~Pathora counsellor advice
+R ConsultBaat काउंसलर सलाह~ConsultBaat counsellor advice
 # memory-tips life Brain
 T पढ़ा हुआ याद नहीं रहता, क्या करें~I forget what I study: what to do
 S दिमाग़ कमज़ोर नहीं, दोहराने का तरीका ग़लत है~Your brain is fine, the revision method is not
@@ -41,7 +41,7 @@ k याद करने के तरीके~Ways to remember
 v ग़लत और सही तरीका~Wrong and right way
 - असर कम~Works poorly | पूरा पन्ना रंगना~Highlighting whole pages | एक दिन में 12 घंटे~12 hours in one day | बार-बार वही पढ़ना~Rereading again and again
 - असर ज़्यादा~Works well | किताब बंद करके लिखना~Writing with the book closed | रोज़ थोड़ा~A little daily | ग़लतियों की कॉपी~An error notebook
-R Pathora काउंसलर सलाह~Pathora counsellor advice
+R ConsultBaat काउंसलर सलाह~ConsultBaat counsellor advice
 # hindi-medium life Translate
 T हिंदी मीडियम से हूँ, क्या पीछे रह जाऊँगा~Hindi medium: will I be left behind?
 S बड़ी परीक्षाएँ हिंदी में भी होती हैं~Major exams are held in Hindi too
@@ -131,7 +131,7 @@ k करियर में गैप~A career gap
 - ताज़ा करें~Refresh | एक नया सर्टिफ़िकेट~One new certificate
 - पार्ट-टाइम~Part-time | 6 महीने, फिर पूरा~Six months, then full-time
 - समूह~Groups | स्वयं सहायता समूह से जुड़ें~Join a self-help group
-R Pathora काउंसलर सलाह~Pathora counsellor advice
+R ConsultBaat काउंसलर सलाह~ConsultBaat counsellor advice
 # age-over life Calendar
 T उम्र निकल रही है, अब क्या कर सकता हूँ~I am getting older: what can I still do?
 S 30 के बाद भी कई दरवाज़े खुले हैं~Many doors stay open after 30
@@ -177,7 +177,7 @@ k फ़ोन की जगह क्या~What to do instead
 - दोस्त~Friends | आमने-सामने मिलें~Meet in person
 - फ़ोन का घर~A home for the phone | रात को दूसरे कमरे में~In another room at night
 - पैसे वाला गेम~Money games | बिल्कुल नहीं, नुक़सान पक्का~Never, you will lose
-R टेली-मानस, Pathora काउंसलर सलाह~Tele-MANAS, Pathora counsellor advice
+R टेली-मानस, ConsultBaat काउंसलर सलाह~Tele-MANAS, ConsultBaat counsellor advice
 # betting-debt life WarningCircle
 T सट्टे या ऑनलाइन गेम में पैसा हार गया~Lost money in betting or online games
 S और हारकर वापस नहीं मिलेगा। यहीं रुकिए~You cannot win it back by losing more. Stop here
@@ -242,7 +242,7 @@ k नींद नहीं आती तो~If you cannot sleep
 v ध्यान दें~Take care
 - ग़लत आदत~Bad habits | पूरी रात जागना~Staying up all night | नींद भगाने की गोली~Pills to stay awake | नाश्ता छोड़ना~Skipping breakfast
 - डॉक्टर को दिखाएँ~See a doctor | 2 हफ़्ते से नींद नहीं~No sleep for two weeks | चक्कर, कमज़ोरी~Dizziness, weakness | लगातार सिरदर्द~Constant headache
-R Pathora काउंसलर सलाह~Pathora counsellor advice
+R ConsultBaat काउंसलर सलाह~ConsultBaat counsellor advice
 # decide-career life Signpost
 T समझ नहीं आ रहा क्या करूँ: करियर कैसे चुनें~I do not know what to do: choosing a career
 S जवाब सोचने से कम, आज़माने से ज़्यादा मिलता है~You find the answer by trying, not only by thinking
@@ -265,7 +265,7 @@ t ऐसे न चुनें~Do not choose this way | वजह~Reason | द�
 - सैलरी सुनकर~Only for the salary | मन न लगा तो टिकेंगे नहीं~You will not last without interest
 - घर वालों के डर से~From fear of family | बाद में पछतावा~Regret later
 - एक वीडियो देखकर~After one video | पूरी सच्चाई नहीं होती~It is not the full truth
-R Pathora काउंसलर सलाह~Pathora counsellor advice
+R ConsultBaat काउंसलर सलाह~ConsultBaat counsellor advice
 # plan-b life Path
 T सरकारी तैयारी के साथ प्लान B कैसे रखें~A plan B alongside government exams
 S प्लान B कमज़ोरी नहीं, मन की शांति है~Plan B is not weakness, it is peace of mind
@@ -308,7 +308,7 @@ k अकेलापन और भटकाव~Staying on track alone
 - लाइब्रेरी~Library | 4-5 घंटे~4-5 hours
 - यूट्यूब~YouTube | एक ही शिक्षक, एक विषय~One teacher per subject
 - रविवार~Sunday | हफ़्ते की जाँच~Review the week
-R Pathora काउंसलर सलाह~Pathora counsellor advice
+R ConsultBaat काउंसलर सलाह~ConsultBaat counsellor advice
 # failure-comeback life ArrowClockwise
 T बार-बार फ़ेल हो रहा हूँ, वापसी कैसे करूँ~I keep failing: how to come back
 S हार की वजह लिखिए, तब वह सीख बनेगी~Write why it happened, and it becomes a lesson
@@ -329,7 +329,7 @@ s वापसी~The comeback
 v मन की बात~About your feelings
 - सामान्य है~This is normal | दुख, रोना~Sadness, tears | कुछ दिन न पढ़ पाना~Not studying for some days
 - मदद लें~Get help | ख़ुद को बेकार मानना~Feeling worthless | सबसे कट जाना~Cutting off from all | 14416 पर बात करें~Talk to 14416
-R टेली-मानस, Pathora काउंसलर सलाह~Tele-MANAS, Pathora counsellor advice
+R टेली-मानस, ConsultBaat काउंसलर सलाह~Tele-MANAS, ConsultBaat counsellor advice
 # exam-hall life Exam
 T परीक्षा के दिन क्या करें, क्या न करें~Exam day: what to do and what to avoid
 S साल भर की मेहनत 3 घंटे में दिखानी है~Show a year of work in three hours
@@ -350,7 +350,7 @@ k साथ ले जाएँ~What to carry
 v रात पहले~The night before
 - करें~Do | सेंटर का रास्ता देखें~Check the route | 7 घंटे सोएँ~Sleep seven hours | सिर्फ़ सूत्र दोहराएँ~Revise only formulas
 - न करें~Avoid | लीक पेपर के पीछे भागना~Chasing "leaked" papers | दोस्तों से तुलना~Comparing with friends | भारी, नया खाना~Heavy or new food
-R Pathora काउंसलर सलाह~Pathora counsellor advice
+R ConsultBaat काउंसलर सलाह~ConsultBaat counsellor advice
 # interview-tips life Microphone
 T इंटरव्यू में क्या पूछते हैं, कैसे बोलें~What interviews ask and how to answer
 S सही जवाब से ज़्यादा साफ़ और सच्चा जवाब~Clear and honest beats perfect
@@ -372,7 +372,7 @@ k तैयारी~Preparation
 v ऑनलाइन इंटरव्यू~Online interviews
 - करें~Do | रोशनी चेहरे पर~Light on your face | कैमरे में देखें~Look into the camera | इंटरनेट पहले जाँचें~Test the internet
 - न करें~Avoid | जवाब पढ़कर बोलना~Reading out answers | बीच में काटना~Interrupting | झूठा अनुभव~False experience
-R Pathora काउंसलर सलाह~Pathora counsellor advice
+R ConsultBaat काउंसलर सलाह~ConsultBaat counsellor advice
 # group-discussion life ChatsCircle
 T ग्रुप डिस्कशन (GD) कैसे पास करें~How to clear a group discussion
 S सबसे ज़्यादा नहीं, सबसे काम की बात बोलिए~Say the most useful thing, not the most things
@@ -393,7 +393,7 @@ k विषय~Topics to prepare
 - अर्थव्यवस्था~Economy | नौकरी, स्टार्टअप~Jobs, start-ups
 - तकनीक~Technology | AI, ऑनलाइन पढ़ाई~AI, online learning
 - सोच वाले~Abstract | "लाल रंग", "एक पहिया"~"Red", "one wheel"
-R Pathora काउंसलर सलाह~Pathora counsellor advice
+R ConsultBaat काउंसलर सलाह~ConsultBaat counsellor advice
 # public-speaking life MicrophoneStage
 T सबके सामने बोलने का डर~The fear of speaking in public
 S डर सबको लगता है, अभ्यास वाले छिपा लेते हैं~Everyone is scared, practice hides it
@@ -415,7 +415,7 @@ t डर और सच~Fear and truth | डर~Fear | सच~Truth
 - हाथ काँपेंगे~My hands will shake | पीछे वालों को नहीं दिखता~The audience cannot see it
 - लोग हँसेंगे~People will laugh | वे चाहते हैं आप ठीक बोलें~They want you to do well
 - भूल जाऊँगा~I will forget | पर्ची रखना ठीक है~Notes are allowed
-R Pathora काउंसलर सलाह~Pathora counsellor advice
+R ConsultBaat काउंसलर सलाह~ConsultBaat counsellor advice
 # notes-making life Notebook
 T नोट्स कैसे बनाएँ~How to make good notes
 S कम लिखिए, ताकि दोहरा सकें~Write less, so you can revise more
@@ -437,7 +437,7 @@ k ग़लतियाँ~Mistakes
 - बहुत सजाना~Too much decoration | सुंदर नहीं, काम के हों~Useful, not pretty
 - कभी न देखना~Never opening them | हफ़्ते में एक बार~Look once a week
 - दूसरों के नोट्स~Others' notes | सिर्फ़ मिलान के लिए~Only to compare
-R Pathora काउंसलर सलाह~Pathora counsellor advice
+R ConsultBaat काउंसलर सलाह~ConsultBaat counsellor advice
 # current-affairs life Newspaper
 T करंट अफ़ेयर्स कैसे तैयार करें~How to prepare current affairs
 S रोज़ 45 मिनट, महीने में एक दोहराव~45 minutes a day, one revision a month

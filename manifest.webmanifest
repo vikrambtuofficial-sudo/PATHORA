@@ -66,11 +66,11 @@
       "label": "Chat"
     },
     {
-      "src": "store/screenshot-5-wallet.png",
+      "src": "store/screenshot-5-tests.png",
       "sizes": "1080x1920",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "Wallet & prices"
+      "label": "Free tests"
     }
   ],
   "shortcuts": [

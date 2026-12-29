@@ -18,7 +18,7 @@ s बात न बने तो~If talking does not work
 - बात करें~Talk | सही समय, अकेले में~Right time, in private
 - HR | सबूत के साथ लिखित में~In writing, with proof
 - फ़ैसला~Decide | टीम बदलें या नई नौकरी खोजें~Change team or find a new job
-R Pathora काउंसलर सलाह~Pathora counsellor advice
+R ConsultBaat काउंसलर सलाह~ConsultBaat counsellor advice
 # salary work CurrencyInr
 T सैलरी कम है, बढ़ नहीं रही। क्या करें~Low salary and no growth
 S स्किल, सबूत और सही समय, तीनों चाहिए~You need skill, proof and the right time
@@ -41,7 +41,7 @@ s 6 महीने का प्लान~A six-month plan
 - सीखें~Learn | रोज़ 1 घंटा, एक प्रोजेक्ट~One hour daily, one project
 - माँगें~Ask | नतीजों के साथ बॉस से बात~Talk to the boss with results
 - बदलें~Move | न बने तो नई नौकरी~If not, look for a new job
-R Pathora काउंसलर सलाह~Pathora counsellor advice
+R ConsultBaat काउंसलर सलाह~ConsultBaat counsellor advice
 # job-switch work ArrowsLeftRight
 T नौकरी कब और कैसे बदलें~When and how to change jobs
 S गुस्से में नहीं, तैयारी से बदलिए~Change with a plan, not in anger
@@ -62,7 +62,7 @@ s सही तरीका~The right way
 - इंटरव्यू~Interview | नौकरी में रहते हुए दें~While you still have a job
 - इस्तीफ़ा~Resign | ऑफ़र लेटर के बाद, विनम्र ईमेल~After the offer letter, by polite email
 - काग़ज़~Papers | रिलीविंग लेटर, अनुभव पत्र, PF ट्रांसफ़र~Relieving letter, experience letter, PF transfer
-R EPFO, Pathora काउंसलर सलाह~EPFO, Pathora counsellor advice
+R EPFO, ConsultBaat काउंसलर सलाह~EPFO, ConsultBaat counsellor advice
 # away-home work HouseLine
 T घर से दूर नौकरी: अकेले कैसे रहें~Working far from home, living alone
 S पहले 3 महीने सबसे कठिन होते हैं, फिर आदत बन जाती है~The first three months are the hardest
@@ -85,7 +85,7 @@ s तबादला चाहिए तो~If you want a transfer
 - आधार~Grounds | पति-पत्नी, बीमारी, माता-पिता~Spouse, illness, parents
 - आवेदन~Apply | काग़ज़ के साथ, तय समय में~With papers, in the window
 - इंतज़ार~Meanwhile | आपसी तबादला भी पूछें~Ask about a mutual transfer
-R Pathora काउंसलर सलाह~Pathora counsellor advice
+R ConsultBaat काउंसलर सलाह~ConsultBaat counsellor advice
 # harassment work ShieldWarning
 T काम की जगह उत्पीड़न हो तो~If you face harassment at work
 S चुप रहना ज़रूरी नहीं। क़ानून आपके साथ है~You do not have to stay silent. The law is with you
@@ -130,7 +130,7 @@ s नई नौकरी तक~Until the next job
 - छोटा काम~Small work | फ़्रीलांस, ट्यूशन, पार्ट-टाइम~Freelance, tuition, part-time
 - इंटरव्यू~Interview | छँटनी की वजह सच और छोटी बताएँ~Give the reason honestly and briefly
 - सीखें~Learn | एक सर्टिफ़िकेट पूरा करें~Finish one certificate
-R EPFO, Pathora काउंसलर सलाह~EPFO, Pathora counsellor advice
+R EPFO, ConsultBaat काउंसलर सलाह~EPFO, ConsultBaat counsellor advice
 # form-tips job ClipboardText
 T ऑनलाइन फ़ॉर्म भरने में ये ग़लतियाँ न करें~Mistakes to avoid in online forms
 S एक छोटी ग़लती से फ़ॉर्म रद्द हो सकता है~One small error can cancel your form
@@ -176,7 +176,7 @@ s 30 दिन का अभ्यास~A 30-day practice
 - हफ़्ता 2~Week 2 | रोज़ 2 मिनट ज़ोर से पढ़ें~Read aloud 2 minutes daily
 - हफ़्ता 3~Week 3 | एक नए व्यक्ति से बात~Talk to one new person
 - हफ़्ता 4~Week 4 | वह करें जिससे डरते थे~Do one thing you feared
-R Pathora काउंसलर सलाह~Pathora counsellor advice
+R ConsultBaat काउंसलर सलाह~ConsultBaat counsellor advice
 # lonely life HandHeart
 T मन उदास रहता है, अकेलापन लगता है~Feeling sad or lonely
 S ऐसा बहुत लोगों को होता है। मदद माँगना हिम्मत है~Many people feel this. Asking for help is brave
@@ -220,7 +220,7 @@ s 6 महीने का रास्ता~A six-month path
 - महीना 2-3~Months 2-3 | रोज़ बोलें, रिकॉर्ड करें~Speak daily and record it
 - महीना 4-5~Months 4-5 | दोस्त के साथ बातचीत~Talk with a friend
 - महीना 6~Month 6 | एक मॉक इंटरव्यू~One mock interview
-R Pathora काउंसलर सलाह~Pathora counsellor advice
+R ConsultBaat काउंसलर सलाह~ConsultBaat counsellor advice
 # comparison life Scales
 T दूसरों से तुलना करना कैसे छोड़ें~How to stop comparing yourself
 S हर किसी की शुरुआत अलग जगह से होती है~Everyone starts from a different place
@@ -243,7 +243,7 @@ s आज से~Start today
 - लक्ष्य~Goal | इस हफ़्ते का एक~One for this week
 - नापें~Measure | सिर्फ़ अपनी प्रगति~Only your own progress
 - बधाई~Congratulate | दूसरों को दिल से दें~Do it sincerely
-R Pathora काउंसलर सलाह~Pathora counsellor advice
+R ConsultBaat काउंसलर सलाह~ConsultBaat counsellor advice
 # anger life Fire
 T गुस्सा बहुत आता है, कैसे संभालें~Too much anger: how to handle it
 S गुस्सा आना ग़लत नहीं, उसमें फ़ैसला लेना ग़लत है~Anger is normal. Deciding in anger is the problem
@@ -265,7 +265,7 @@ v बाद में क्या करें~What to do afterwards
 - माफ़ी~Apologise | छोटी और सीधी~Short and direct | "पर तुमने भी" न जोड़ें~Do not add "but you too"
 - सीख~Learn | किस बात से भड़के~What set you off | अगली बार क्या करेंगे~What you will do next time
 - मदद लें, जब~Get help when | हाथ उठ जाए~You hit someone | रिश्ते टूट रहे हों~Relationships are breaking
-R Pathora काउंसलर सलाह, टेली-मानस~Pathora counsellor advice, Tele-MANAS
+R ConsultBaat काउंसलर सलाह, टेली-मानस~ConsultBaat counsellor advice, Tele-MANAS
 # time-table life Clock
 T समय कैसे बाँटें: पढ़ाई का टाइम-टेबल~Managing time: a study timetable
 S ऐसा टाइम-टेबल जो 3 दिन में न टूटे~A timetable that does not break in three days
@@ -288,7 +288,7 @@ s आज रात 10 मिनट में बनाइए~Make yours in 10 mi
 - चुनें~Choose | दो सबसे अच्छे घंटे~Your two best hours
 - भरें~Fill | कठिन विषय पहले~Hard subjects first
 - जाँचें~Review | हर रविवार बदलें~Adjust every Sunday
-R Pathora काउंसलर सलाह~Pathora counsellor advice
+R ConsultBaat काउंसलर सलाह~ConsultBaat counsellor advice
 # breakup life HeartBreak
 T ब्रेकअप के बाद पढ़ाई और ज़िंदगी कैसे संभालें~After a breakup: studies and life
 S दुख सच्चा है, पर हमेशा नहीं रहता~The pain is real, but it does not last forever
@@ -309,7 +309,7 @@ t ये बातें याद रखें~Remember this | मन कहे
 - ग़लती मेरी ही थी~It was all my fault | रिश्ता दो लोगों से चलता है~It takes two people
 - कोई नहीं मिलेगा~I will find no one | अभी यह तय नहीं हो सकता~You cannot know that today
 - कोई फ़ोटो से डरा रहा है~Someone threatens with photos | यह अपराध है: 1930, 112~That is a crime: 1930, 112
-R टेली-मानस, Pathora काउंसलर सलाह~Tele-MANAS, Pathora counsellor advice
+R टेली-मानस, ConsultBaat काउंसलर सलाह~Tele-MANAS, ConsultBaat counsellor advice
 # hcs psc Bank
 T HCS और हरियाणा की सरकारी नौकरियाँ~HCS and government jobs in Haryana
 S HPSC अफ़सर चुनता है, HSSC बाक़ी पद~HPSC picks officers, HSSC the other posts
@@ -490,4 +490,4 @@ s घर पर बात कैसे करें~Talking to your family
 - भरोसेमंद~An ally | बड़े भाई-बहन या चाचा~An elder sibling or uncle
 - शांत बात~Calm talk | उनकी चिंता सुनें~Listen to their worry
 - समय दें~Give time | एक दिन में नहीं मानेंगे~It takes more than a day
-R Pathora काउंसलर सलाह~Pathora counsellor advice
+R ConsultBaat काउंसलर सलाह~ConsultBaat counsellor advice

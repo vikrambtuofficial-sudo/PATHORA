@@ -47,4 +47,4 @@ Education
 ## Graphics (this folder)
 - App icon: app-icon-512.png (512×512)
 - Feature graphic: feature-graphic-1024x500.png
-- Phone screenshots: screenshot-1-home.png … screenshot-5-wallet.png (1080×1920)
+- Phone screenshots: screenshot-1-home.png … screenshot-5-tests.png (1080×1920)

@@ -728,7 +728,7 @@ k ध्यान दें, अगर~Watch out if
 - नींद, खाना बिगड़े~Sleep, food change | डॉक्टर से मिलें~See a doctor
 - "मैं बोझ हूँ" कहे~They say "I am a burden" | तुरंत साथ रहें, 14416~Stay with them, call 14416
 - नतीजे के दिन~On result day | पहले गले लगाएँ~Hug them first
-R टेली-मानस, Pathora काउंसलर सलाह~Tele-MANAS, Pathora counsellor advice
+R टेली-मानस, ConsultBaat काउंसलर सलाह~Tele-MANAS, ConsultBaat counsellor advice
 # sanskrit-hindi start BookOpenText
 T हिंदी या संस्कृत पढ़कर क्या बनें~Careers with Hindi or Sanskrit
 S भाषा का विषय, पर नौकरियाँ कई~A language subject with many jobs
@@ -841,4 +841,4 @@ k कहाँ फ़र्क़ नहीं पड़ता~Where a gap does 
 - कॉलेज~College | ज़्यादातर में गैप मान्य~Most accept a gap
 - अपना काम~Own business | कोई नहीं पूछता~No one asks
 - हुनर वाली नौकरी~Skill jobs | काम देखकर रखते हैं~They judge your work
-R Pathora काउंसलर सलाह~Pathora counsellor advice
+R ConsultBaat काउंसलर सलाह~ConsultBaat counsellor advice

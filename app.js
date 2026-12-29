@@ -1463,7 +1463,7 @@ const myCat=()=>chat.sel.cat||mine.chat?.cat||guessCat();
 function guessCat(){const c=mine.enq?.cls||'';return /Graduat/.test(c)?'grad':/नौकरी|Working/.test(c)?'pro':c?'school':''}
 /* Consultant का अपना दाम (अगर टीम ने रखा है), नहीं तो छात्र की category का */
 function consRate(c,kind){const k=myCat();return k?rate(k,kind):Math.min(...CATS.map(x=>rate(x[0],kind)))}
-function jitsiLink(seed){const r=[...crypto.getRandomValues(new Uint8Array(4))].map(x=>x.toString(16).padStart(2,'0')).join('');return 'https://meet.jit.si/Pathora-'+String(seed||'call').replace(/[^\w-]/g,'').slice(0,24)+'-'+r}
+function jitsiLink(seed){const r=[...crypto.getRandomValues(new Uint8Array(4))].map(x=>x.toString(16).padStart(2,'0')).join('');return 'https://meet.jit.si/ConsultBaat-'+String(seed||'call').replace(/[^\w-]/g,'').slice(0,24)+'-'+r}
 
 /* ---------- Experts: Chat / Call tab (field-wise search) ---------- */
 function vCons(){
@@ -2356,7 +2356,7 @@ async function sendVideoLink(){
   const own=($('#vl-own')?.value||'').trim();if(own&&!/^https:\/\/meet\.google\.com\/[a-z-]{6,40}(\?\S*)?$/i.test(own))return toast(T('Paste a Google Meet link, or leave the box empty.','Google Meet का link डालें, या डिब्बा ख़ाली छोड़ें।'));
   const room=[...crypto.getRandomValues(new Uint8Array(14))].map(x=>'abcdefghjkmnpqrstuvwxyz'[x%23]).join('');
   vlBusy=true;
-  try{await withTimeout(pushMsg(cid,callRole(),`📹 ${T('Join the ConsultBaat video call','ConsultBaat Video Call से जुड़ें')}:\n${own||'https://meet.jit.si/Pathora-'+room}`));$('#tsendf').innerHTML='';toast(T('Video link sent ✓','Video link भेज दिया ✓'))}
+  try{await withTimeout(pushMsg(cid,callRole(),`📹 ${T('Join the ConsultBaat video call','ConsultBaat Video Call से जुड़ें')}:\n${own||'https://meet.jit.si/ConsultBaat-'+room}`));$('#tsendf').innerHTML='';toast(T('Video link sent ✓','Video link भेज दिया ✓'))}
   catch(e){console.warn(e);toast(T('Not sent, try again','नहीं गया, फिर कोशिश करें'))}finally{vlBusy=false}
 }
 /* Call सिर्फ़ paid: छात्र यहीं से सेशन book करे या मिनट वाली video माँगे */

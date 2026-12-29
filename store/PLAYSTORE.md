@@ -7,7 +7,7 @@
 
 ## भाग 1 — Domain खरीदें (आप)
 1. GoDaddy / Hostinger / BigRock / Namecheap / Cloudflare में से किसी पर जाएँ।
-2. नाम search करें (जैसे `pathoracareer.com` या `pathora.in`) → खरीदें।
+2. नाम search करें (जैसे `consultbaat.com`) → खरीदें।
 3. DNS settings में ये records डालें (पुराने `A` / `CNAME` records जो "parked" हों, हटा दें):
 
    | Type | Name / Host | Value |
@@ -29,7 +29,7 @@
 ## भाग 3 — App file (.aab) बनाना
 1. https://www.pwabuilder.com खोलें → नया domain (या अभी वाला link) डालें → **Start**।
 2. **Package for stores → Android → Generate**।
-   - Package ID: `com.pathora.app` (यह बाद में कभी नहीं बदलता — सोच कर रखें)
+   - Package ID: `com.consultbaat.app` (यह बाद में कभी नहीं बदलता — सोच कर रखें)
    - App name: ConsultBaat
 3. Zip download होगी। उसमें `.aab` file (Play पर upload करने के लिए), `signing.keystore` और `signing-key-info.txt` होते हैं।
    **keystore और key-info को सँभाल कर 2 जगह रखें (Google Drive + pen drive)।** यह खो गई तो app update नहीं कर पाएँगे।

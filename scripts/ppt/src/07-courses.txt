@@ -39,7 +39,7 @@ k दोनों में यह ज़रूरी~Needed in both
 - इंटर्नशिप~Internship | आख़िरी साल से पहले~Before the final year
 - प्रोजेक्ट~Projects | 3 अपने बनाए हुए~Three you built yourself
 - कमज़ोर कॉलेज~Weak college | महँगे BTech से सस्ता BCA बेहतर~A low-cost BCA beats a poor, costly BTech
-R AICTE, Pathora काउंसलर सलाह~AICTE, Pathora counsellor advice
+R AICTE, ConsultBaat काउंसलर सलाह~AICTE, ConsultBaat counsellor advice
 # btech-branches eng GearSix
 T BTech में कौन सी ब्रांच चुनें~Which BTech branch should you choose?
 S कॉलेज, रुचि और काम, तीनों देखकर~Look at the college, your interest and the work
@@ -289,7 +289,7 @@ s बदलने का तरीका~How to change
 - नियम~Rules | स्कूल से आख़िरी तारीख़~Ask the school's last date
 - आवेदन~Apply | प्रिंसिपल को लिखित~In writing to the principal
 - पढ़ाई~Catch up | छूटा सिलेबस 1 महीने में~Cover missed topics in a month
-R CBSE, Pathora काउंसलर सलाह~CBSE, Pathora counsellor advice
+R CBSE, ConsultBaat काउंसलर सलाह~CBSE, ConsultBaat counsellor advice
 # humanities-subjects start Bookmarks
 T आर्ट्स में कौन से विषय लें~Which subjects to take in arts
 S अंक आने वाले और आगे काम आने वाले~Subjects that score and help later
@@ -357,7 +357,7 @@ s पहले हफ़्ते~In the first week
 v घर वालों से~For your parents
 - मदद करता है~What helps | "अब आगे क्या करें?"~"What shall we do next?" | साथ में रास्ता खोजना~Finding a way together
 - नुक़सान करता है~What hurts | दूसरे बच्चों से तुलना~Comparing with others | ताने, मारपीट~Taunts, violence
-R बोर्ड के नियम, Pathora काउंसलर सलाह~Board rules, Pathora counsellor advice
+R बोर्ड के नियम, ConsultBaat काउंसलर सलाह~Board rules, ConsultBaat counsellor advice
 # after-12-short start Lightning
 T 12वीं के बाद जल्दी नौकरी वाले कोर्स~Quick job courses after class 12
 S 6 महीने से 2 साल में कमाई शुरू~Start earning in 6 months to 2 years
@@ -382,7 +382,7 @@ s साथ में डिग्री~Degree alongside
 - BA / BCom | IGNOU या प्राइवेट~IGNOU or private
 - नौकरी~Job | ग्रेजुएट होते-होते अनुभव~Experience by graduation
 - आगे~Next | सरकारी परीक्षा भी खुली~Government exams stay open
-R Pathora काउंसलर सलाह~Pathora counsellor advice
+R ConsultBaat काउंसलर सलाह~ConsultBaat counsellor advice
 # tally-accounts col Receipt
 T Tally, GST और अकाउंटेंट की नौकरी~Tally, GST and accountant jobs
 S कॉमर्स वालों की सबसे जल्दी मिलने वाली नौकरी~The quickest job for commerce students
@@ -404,7 +404,7 @@ k आगे बढ़ें~Move ahead
 - Zoho, SAP | बड़ी कंपनियों में माँग~Asked for by bigger firms
 - अंग्रेज़ी ईमेल~English email | रोज़ एक लिखें~Write one a day
 - ईमानदारी~Honesty | पैसे का काम, भरोसा सबसे ऊपर~Trust comes first with money
-R Pathora काउंसलर सलाह~Pathora counsellor advice
+R ConsultBaat काउंसलर सलाह~ConsultBaat counsellor advice
 # computer-course col Desktop
 T कौन सा कंप्यूटर कोर्स करें~Which computer course should you do?
 S CCC, RS-CIT, DCA, ADCA और O लेवल का फ़र्क़~CCC, RS-CIT, DCA, ADCA and O Level compared
