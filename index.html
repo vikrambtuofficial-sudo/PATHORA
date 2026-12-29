@@ -274,6 +274,8 @@ header .logo{margin-left:-2px}
 body{padding-bottom:84px}
 .circ i.fold{display:grid;grid-template-columns:1fr 1fr;place-items:center;align-content:center;gap:2px 3px;padding:0 11px;box-sizing:border-box;font-size:min(17px,4.2vw);line-height:1.15}.circ i.fold u{text-decoration:none}.circ i.fold u:first-child{grid-column:1/-1}
 .fzone{display:grid;gap:12px;margin-top:16px}.fzone a{display:flex;align-items:center;gap:14px;padding:16px;background:var(--card);border:1px solid var(--ln);border-radius:20px;color:inherit;text-decoration:none}.fzone i{font-style:normal;font-size:28px;width:58px;height:58px;border-radius:50%;background:var(--y);display:grid;place-items:center;flex-shrink:0}.fzone span{flex:1}.fzone b{display:block;font-size:19px}.fzone small{color:var(--mut);font-size:14.5px}.fzone em{font-style:normal;font-weight:700}
+/* Google Play वाली app: दाम और wallet नहीं */
+.playApp :is([data-book],.wcard,.rate,.prow.paid,.wchip,.bookb,.livep,.nopl,a[href="#plans"]){display:none!important}
 .bnav[hidden]{display:none!important}
 #vprobe{position:fixed;left:0;bottom:0;width:1px;height:1px;visibility:hidden;pointer-events:none}
 .vfix .bnav,.vfix body.onHome .hcta{transform:translate(-50%,var(--vgap))}.vfix .inst{transform:translateY(var(--vgap))}.vfix header{transform:translateY(var(--vtop))}
@@ -515,6 +517,6 @@ setTimeout(bad,15000);window.addEventListener('error',function(e){if(e.target&&e
 <div class="ed" id="ed"><div class="panel" id="edp"></div></div>
 <div class="toast" id="toast"></div>
 <button class="btn y inst" id="inst" hidden>📲 Install app</button>
-<script type="module" src="app.js?v=78"></script>
+<script type="module" src="app.js?v=79"></script>
 </body>
 </html>

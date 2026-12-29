@@ -10,7 +10,7 @@ Chat with career experts. First chat free. Govt jobs, NEET, JEE, UPSC & more.
 Confused about your career? ConsultBaat helps students and young people make better decisions about career, education and life.
 
 💬 Chat with career experts: your first chat is FREE
-⏱ Live chat and video call by the minute from your wallet, or a full session at one fixed price
+⏱ Live chat and video call sessions with experts, on request
 🤖 ConsultBaat AI answers when the team is offline and prepares your file
 📋 Share your details once – the team gives you a session slot
 👩‍🏫 Choose the expert you want, by field: Engineering, Medical, Govt jobs, UPSC, Banking and more
@@ -30,7 +30,7 @@ Privacy Policy: https://consultbaat.com/privacy.html
 करियर को लेकर उलझन है? ConsultBaat छात्रों और युवाओं को करियर, पढ़ाई और ज़िंदगी के फ़ैसलों में सही राह दिखाता है।
 
 💬 करियर experts से Chat: पहली Chat मुफ़्त
-⏱ Wallet से मिनट के हिसाब से Live Chat और Video Call, या एक दाम में पूरा सेशन
+⏱ Expert के साथ 1-to-1 Live Chat और Video सेशन, request पर
 🤖 टीम offline हो तो ConsultBaat AI जवाब देता है और आपकी file बनाता है
 📋 एक बार details दें, टीम आपको session का slot देगी
 👩‍🏫 field के हिसाब से अपना expert चुनें: Engineering, Medical, सरकारी नौकरी, UPSC, Banking और भी

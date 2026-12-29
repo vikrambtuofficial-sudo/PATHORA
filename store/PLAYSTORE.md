@@ -56,6 +56,6 @@
 - Shared with third parties: No (Google Firebase / Gemini, Razorpay "service providers" हैं)
 
 ## ध्यान दें
-- Payments: expert से live बात जैसी services के लिए UPI / Razorpay आम तौर पर चल जाता है; Google review में पूछे तो बताएँ कि यह "real-time one-to-one consultation" है।
+- Payments: Play Store वाली app (`?source=play`) में wallet, दाम और payment नहीं दिखते; छात्र 1-to-1 की request भेजता है। Payment की बात app के बाहर (WhatsApp / फ़ोन) करें, app की chat में UPI या payment link न भेजें।
 - App का नाम बाद में बदल सकते हैं, **Package ID नहीं**।
 - Website में कोई भी बदलाव अपने-आप app में भी आ जाता है — हर बार नया .aab नहीं बनाना पड़ता।
