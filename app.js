@@ -79,7 +79,9 @@ function fieldsFromText(t){
   return out;
 }
 const FLN=k=>{const f=FIELDS.find(x=>x[0]===k);return f?f[1]+' '+L(f[2]):k};
-const linkify=t=>esc(t).replace(/https?:\/\/[^\s<]+/g,u=>!u.startsWith('https://')&&!u.startsWith(location.origin)?u:u.startsWith(location.origin+location.pathname+'#')?`<a href="${u.slice(u.indexOf('#'))}">${u.includes('#enquiry')?'📝 '+T('Open the Enquiry form','Enquiry form खोलें'):u.endsWith('#experts')?'👩‍🏫 '+T('Choose an expert','Expert चुनें'):u}</a>`:/^https:\/\/(meet\.jit\.si|meet\.google\.com)\//.test(u)?`<a class="btn s y" style="margin-top:6px" href="${u}" target="_blank" rel="noopener noreferrer">📹 ${T('Join video call','Video Call से जुड़ें')}</a>`:`<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
+/* पुराने संदेशों और settings में बचा पुराना नाम; link और email नहीं बदलते */
+const nb=t=>String(t??'').replace(/(^|[^\/\w.@-])(?:pathora|पाथोरा)(?![\w-]*(?:@|\/|\.\w))/gi,'$1ConsultBaat');
+const linkify=t=>esc(nb(t)).replace(/https?:\/\/[^\s<]+/g,u=>!u.startsWith('https://')&&!u.startsWith(location.origin)?u:u.startsWith(location.origin+location.pathname+'#')?`<a href="${u.slice(u.indexOf('#'))}">${u.includes('#enquiry')?'📝 '+T('Open the Enquiry form','Enquiry form खोलें'):u.endsWith('#experts')?'👩‍🏫 '+T('Choose an expert','Expert चुनें'):u}</a>`:/^https:\/\/(meet\.jit\.si|meet\.google\.com)\//.test(u)?`<a class="btn s y" style="margin-top:6px" href="${u}" target="_blank" rel="noopener noreferrer">📹 ${T('Join video call','Video Call से जुड़ें')}</a>`:`<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
 const httpsOk=u=>/^https:\/\/\S+$/.test(u||'');
 const digits=v=>String(v||'').replace(/\D/g,'').slice(-10);
 
@@ -119,7 +121,7 @@ const rupee=n=>'₹'+Number(n||0).toLocaleString('en-IN');
 
 /* ---------- App की गड़बड़ी अपने-आप दर्ज (errs) ----------
    सिर्फ़ तकनीकी पता: file, line, गड़बड़ी का प्रकार, screen का नाम और version। नाम, uid, संदेश या error का text कभी नहीं */
-const APPV=90,errSeen=new Set();
+const APPV=91,errSeen=new Set();
 function errLog(e,kind){
   try{
     if(!db||!uid||!navigator.onLine||errSeen.size>=5)return;
@@ -172,7 +174,7 @@ function subMine(){
   subbed.push(db.doc('chats/'+uid).onSnapshot(s=>{
     const old=mine.chat;mine.chat=s.exists?s.data():null;mine.chatOk=true;const c=mine.chat;watchCall(uid,'s');if(chat.ai)setTimeout(tryAi);
     if(!first&&c&&c.lastBy==='t'&&(!old||c.lastAt>(old.lastAt||0))){
-      if(route()==='chat'&&!document.hidden)markSeen();else{toast(T('💬 New message from the ConsultBaat team','💬 ConsultBaat टीम का नया संदेश'));notify(T('Message from ConsultBaat','ConsultBaat टीम का संदेश'),c.last)}
+      if(route()==='chat'&&!document.hidden)markSeen();else{toast(T('💬 New message from the ConsultBaat team','💬 ConsultBaat टीम का नया संदेश'));notify(T('Message from ConsultBaat','ConsultBaat टीम का संदेश'),nb(c.last))}
     }
     first=false;nav();
     if(c&&c.live&&(!old||!old.live)){toast(T('🔴 The team has joined! Live started','🔴 टीम जुड़ गई! Live शुरू'));notify(T('ConsultBaat: Live started','ConsultBaat: Live शुरू'),L(LIVEN[c.liveKind])||'');liveTick()}
@@ -1110,7 +1112,7 @@ function drawSessions(){
   const H=$('#hsess');if(!H)return;
   if(!uid){H.innerHTML='';return}
   const c=mine.chat,e=mine.enq,r=mine.rep||{},cards=[];
-  if(c)cards.push(`<div class="sess"><span class="av">${c.cons?esc(c.cons.split(/\s+/).filter(w=>!/^(dr|mr|ms|mrs)\.?$/i.test(w)).map(w=>w[0]).join('').slice(0,2).toUpperCase()):'P'}</span><div style="flex:1;min-width:0"><b>${c.cons?esc(c.cons):T('ConsultBaat team','ConsultBaat टीम')}</b><div class="m">${fmtD(c.lastAt)}${c.live?' · 🔴 Live':isOpen(c)?' · 🟢 '+T('Open','चालू'):''}</div><div class="m ell">${esc(c.last||'')}</div>
+  if(c)cards.push(`<div class="sess"><span class="av">${c.cons?esc(c.cons.split(/\s+/).filter(w=>!/^(dr|mr|ms|mrs)\.?$/i.test(w)).map(w=>w[0]).join('').slice(0,2).toUpperCase()):'P'}</span><div style="flex:1;min-width:0"><b>${c.cons?esc(c.cons):T('ConsultBaat team','ConsultBaat टीम')}</b><div class="m">${fmtD(c.lastAt)}${c.live?' · 🔴 Live':isOpen(c)?' · 🟢 '+T('Open','चालू'):''}</div><div class="m ell">${esc(nb(c.last))}</div>
     <div class="acts2" style="margin-top:8px"><a class="btn s y" href="#chat">💬 ${T('Chat','Chat')}</a><button class="btn s o" data-callgo>📞 ${T('Call','Call')}</button></div></div></div>`);
   if(e)cards.push(`<a class="sess" href="#my" style="text-decoration:none"><span class="av">📄</span><div style="flex:1;min-width:0"><b>${T('My request','मेरी Request')} · ${esc(e.rid)}</b><div class="m">${fmtD(e.created)}</div><span class="badge b-${esc(r.status||'new')}">${esc(STN(r.status||'new'))}</span></div></a>`);
   H.innerHTML=cards.length?`<div class="shead"><h2>${T('My sessions','मेरे सेशन')}</h2><a href="#chat">${T('View all','सभी देखें')}</a></div><div class="hscroll">${cards.join('')}</div>`:'';
@@ -2062,8 +2064,8 @@ function fileIcon(f){const x=((f.n||'')+' '+(f.u||'')).toLowerCase();
 const okUrl=u=>/^https:\/\/[^\s"'<>]+$/.test(String(u||''));
 function fileCard(f){if(!f||!okUrl(f.u))return '';
   const did=deckId(f.u);if(did)return deckCard(did,f);
-  if(upRef(f.u))return `<button type="button" class="fatt" data-up="open" data-upu="${esc(f.u)}" data-upn="${esc(f.n)}"><span class="fi">${fileIcon({n:f.n})}</span><span class="fn"><b>${esc(f.n)}</b><small>${T('Tap to open','खोलने के लिए tap करें')} · ${upSize(upRef(f.u).size)}</small></span><span class="fo">↗</span></button>`;
-  return `<a class="fatt" href="${esc(f.u)}" target="_blank" rel="noopener noreferrer"><span class="fi">${fileIcon(f)}</span><span class="fn"><b>${esc(f.n)}</b><small>${T('Tap to open','खोलने के लिए tap करें')}</small></span><span class="fo">↗</span></a>`}
+  if(upRef(f.u))return `<button type="button" class="fatt" data-up="open" data-upu="${esc(f.u)}" data-upn="${esc(f.n)}"><span class="fi">${fileIcon({n:f.n})}</span><span class="fn"><b>${esc(nb(f.n))}</b><small>${T('Tap to open','खोलने के लिए tap करें')} · ${upSize(upRef(f.u).size)}</small></span><span class="fo">↗</span></button>`;
+  return `<a class="fatt" href="${esc(f.u)}" target="_blank" rel="noopener noreferrer"><span class="fi">${fileIcon(f)}</span><span class="fn"><b>${esc(nb(f.n))}</b><small>${T('Tap to open','खोलने के लिए tap करें')}</small></span><span class="fo">↗</span></a>`}
 function drawDocs(){
   const E=$('#cdocs');if(!E)return;
   const fs=(chat.msgs||[]).filter(m=>(m.by==='t'||m.by==='e')&&m.file&&okUrl(m.file.u)).reverse();
@@ -2107,7 +2109,7 @@ const pptUrl=(id,k='pdf')=>pptBase()+k+'/'+id+'.'+k;
 const deckId=u=>{const b=pptBase();if(!String(u).startsWith(b))return '';const m=String(u).slice(b.length).match(/^(?:pdf|pptx)\/([a-z0-9-]+)\.(?:pdf|pptx)$/);return m?m[1]:''};
 const deckImg=(id,l)=>`<img class="dkt" src="ppt/s/${id}-c${l}.webp" alt="" loading="lazy" width="320" height="180">`;
 const dLang=()=>LANG==='hi'?0:1;
-const deckCard=(id,f)=>`<div class="deck"><button type="button" data-ppt="view|${id}">${deckImg(id,dLang())}<b>${esc(f.n)}</b><small>▶️ ${T('Tap to read all pages (Hindi & English)','पूरे पेज पढ़ने के लिए दबाएँ (हिंदी और English)')}</small></button><a href="${esc(f.u)}" target="_blank" rel="noopener noreferrer">${/\.pptx$/.test(f.u)?'📊 PPT':'📄 PDF'} ${T('open / save','खोलें / save करें')} ↗</a></div>`;
+const deckCard=(id,f)=>`<div class="deck"><button type="button" data-ppt="view|${id}">${deckImg(id,dLang())}<b>${esc(nb(f.n))}</b><small>▶️ ${T('Tap to read all pages (Hindi & English)','पूरे पेज पढ़ने के लिए दबाएँ (हिंदी और English)')}</small></button><a href="${esc(f.u)}" target="_blank" rel="noopener noreferrer">${/\.pptx$/.test(f.u)?'📊 PPT':'📄 PDF'} ${T('open / save','खोलें / save करें')} ↗</a></div>`;
 const pptConv=()=>route()==='xp'?xp.cid:route()==='team'?team.cid:null;
 function vPpt(){
   const head=`<div class="pg"><div class="wrap"><a class="back" href="#">← ${T('Home','होम')}</a><h2>📊 ${canPpt()?T('PPT library','PPT लाइब्रेरी'):T('Free guides (PPT / PDF)','मुफ़्त Guide (PPT / PDF)')}</h2>`;
@@ -2561,7 +2563,7 @@ function aiHistory(){
 const aiClean=t=>String(t).replace(/[0-9](?:[^0-9a-zA-Z]{0,3}[0-9]){9,}/g,'…').replace(/[a-z0-9._%+-]+@[a-z0-9-]+\.[a-z.]{2,}/gi,'…').replace(/(?:https?:\/\/)?(?:wa\.me|t\.me\/|(?:www\.)?instagram\.com)\S*/gi,'…').replace(/whatsapp|telegram/gi,'chat');
 let typ=null;
 const typN=m=>typ&&m.by==='ai'&&m.at===typ.at?Math.min(m.t.length,Math.floor((Date.now()-typ.t0)/typ.ms*m.t.length)):-1;
-const typCut=(t,n)=>esc(t.slice(0,n).replace(/\S*$/,''));
+const typCut=(t,n)=>esc(nb(t).slice(0,n).replace(/\S*$/,''));
 function typStart(at,t){
   if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;
   const me=typ={at,t0:Date.now(),ms:Math.min(3200,Math.max(500,t.length*14))};
@@ -2747,7 +2749,7 @@ function drawXInbox(){
   const B=$('#xbody');if(!B)return;const Lb=xp.inbox;
   if(!Lb){B.innerHTML=`<p>${T('Loading…','लोड हो रहा है…')}</p>`;return}
   B.innerHTML=`<div class="acts2" style="margin:0 0 12px">${notifyBtn()}</div>`+(Lb.length?`<div class="list">${Lb.map(c=>`<button class="row" data-xconv="${esc(c.id)}"><span class="id">${c.liveReq&&!c.live?'🔔':c.live?'⏱':xUnread(c)?'🔴':'💬'}</span>
-    <span><b>${esc(String(c.name||T('Student','छात्र')).split(/\s+/)[0])}</b><br><span class="m">${sessTag(c)}</span><br><span class="m">${c.lastBy==='e'?T('You: ','आप: '):''}${esc(c.last||'')}</span></span><span class="m">${fmtDT(c.lastAt)}</span></button>`).join('')}</div>`
+    <span><b>${esc(String(c.name||T('Student','छात्र')).split(/\s+/)[0])}</b><br><span class="m">${sessTag(c)}</span><br><span class="m">${c.lastBy==='e'?T('You: ','आप: '):''}${esc(nb(c.last))}</span></span><span class="m">${fmtDT(c.lastAt)}</span></button>`).join('')}</div>`
    :`<div class="panel empty"><div style="font-size:40px">💬</div>${T('No students yet. When a student chooses you, or the team assigns a student to you, the chat appears here.','अभी कोई छात्र नहीं। जब कोई छात्र आपको चुनेगा या टीम आपको छात्र सौंपेगी, chat यहाँ दिखेगी।')}</div>`);
 }
 function drawXConv(){
@@ -2853,7 +2855,7 @@ function drawInbox(){
   B.innerHTML=`<div class="acts2" style="margin:12px 0">${notifyBtn()}</div>`
    +(need.length?`<div class="panel" style="margin-bottom:14px"><b>📋 ${T('Files waiting for a slot','Slot का इंतज़ार कर रही files')} (${need.length})</b><div class="chips" style="margin-top:8px">${need.map(([id,f])=>`<button class="chip" data-conv="${esc(id)}">${esc(f.name||T('Student','छात्र'))}${f.goal||f.want?' · '+esc((f.goal||f.want).slice(0,30)):''}</button>`).join('')}</div></div>`:'')
    +(Lb.length?`<div class="list">${Lb.map(c=>`<button class="row" data-conv="${esc(c.id)}"><span class="id">${c.liveReq&&!c.live?'🔔':c.live?'⏱':tUnread(c)?'🔴':'💬'}</span>
-   <span><b>${esc(c.name||T('Student','छात्र'))}</b>${rid(c.id)}${fileTag(c.id)}<br><span class="m">${sessTag(c)}</span><br><span class="m">${c.lastBy==='t'?T('You: ','आप: '):c.lastBy==='e'?'👩‍🏫 '+esc(c.cons||'')+': ':''}${esc(c.last||'')}</span></span><span class="m">${fmtDT(c.lastAt)}</span></button>`).join('')}</div>`
+   <span><b>${esc(c.name||T('Student','छात्र'))}</b>${rid(c.id)}${fileTag(c.id)}<br><span class="m">${sessTag(c)}</span><br><span class="m">${c.lastBy==='t'?T('You: ','आप: '):c.lastBy==='e'?'👩‍🏫 '+esc(c.cons||'')+': ':''}${esc(nb(c.last))}</span></span><span class="m">${fmtDT(c.lastAt)}</span></button>`).join('')}</div>`
    :`<div class="panel empty"><div style="font-size:40px">💬</div>${T('No chats yet. Students will start a free chat from "Chat", or you can start one from an enquiry.','अभी कोई Chat नहीं। छात्र "💬 Chat" से मुफ़्त Chat शुरू करेंगे, या आप किसी Enquiry से Chat शुरू कर सकते हैं।')}</div>`);
 }
 function openConv(id){
@@ -3013,7 +3015,7 @@ function payBox(it){
   return on?online+(site.upi?`<details class="panel" style="margin-top:12px"><summary>${T('Or pay to our UPI ID and send the UTR','या हमारी UPI ID पर pay करके UTR भेजें')}</summary>${man}</details>`:''):man;
 }
 function manualPay(it){
-  const upi=site.upi,nm=site.upiName||'ConsultBaat';
+  const upi=site.upi,nm=nb(site.upiName)||'ConsultBaat';
   if(!upi)return `<div class="panel" style="margin-top:16px"><h3>${esc(it.label)}: ${rupee(it.amt)}</h3><p class="note">${T('Online payment is starting soon. For now,','Online payment जल्द शुरू होगा। अभी के लिए')} <a href="#chat">${T('message the team in chat','chat में टीम को लिखें')}</a>.</p></div>`;
   const link=`upi://pay?pa=${encodeURIComponent(upi)}&pn=${encodeURIComponent(nm)}&am=${encodeURIComponent(it.amt)}&cu=INR&tn=${encodeURIComponent('ConsultBaat '+it.label)}`;
   return `<div class="panel" style="margin-top:16px;border:2px solid var(--yd)"><h3>${esc(it.label)}: ${T('pay','pay करें')} ${rupee(it.amt)}</h3>
@@ -3162,8 +3164,8 @@ function drawSettings(){
   B.innerHTML=`<div class="panel" style="margin-top:12px"><h3>⚙️ ${T('Settings','सेटिंग्स')}</h3><p class="note">${T('Students see this on the chat and wallet pages.','ये जानकारी छात्रों को Chat और Wallet पेज पर दिखती है।')}</p>
   <div class="form" style="margin-top:12px">
    <div><label class="f" for="s-ph">📞 ${T('Number for calls','Call के लिए नंबर')}</label><input class="in" id="s-ph" inputmode="numeric" maxlength="10" value="${esc(site.phone)}"></div>
-   <div><label class="f" for="s-upi">UPI ID <small>(${T('for payments','payment के लिए')})</small></label><input class="in" id="s-upi" maxlength="60" placeholder="pathora@okaxis" value="${esc(site.upi)}"></div>
-   <div><label class="f" for="s-upn">${T('Name shown on UPI','UPI पर दिखने वाला नाम')}</label><input class="in" id="s-upn" maxlength="60" value="${esc(site.upiName)}"></div>
+   <div><label class="f" for="s-upi">UPI ID <small>(${T('for payments','payment के लिए')})</small></label><input class="in" id="s-upi" maxlength="60" placeholder="consultbaat@okaxis" value="${esc(site.upi)}"></div>
+   <div><label class="f" for="s-upn">${T('Name shown on UPI','UPI पर दिखने वाला नाम')}</label><input class="in" id="s-upn" maxlength="60" value="${esc(nb(site.upiName))}"></div>
    <div class="full"><label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" id="s-rzp" style="width:20px;height:20px" ${site.rzpOn?'checked':''}> 💳 ${T('Online payment (Razorpay) on','Online payment (Razorpay) चालू')}</label><p class="note" style="margin-top:6px">${T('Turn on only after the Razorpay keys and Cloud Functions are set up (see SETUP.md). Students then pay online and everything activates automatically; the UPI + UTR option stays as a backup.','Razorpay keys और Cloud Functions सेट होने के बाद ही चालू करें (SETUP.md देखें)। फिर छात्र online pay करेंगे और सब अपने-आप चालू होगा; UPI + UTR वाला तरीका backup में रहेगा।')}</p></div>
    <div class="full"><label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" id="s-ai" style="width:20px;height:20px" ${site.aiOn?'checked':''}> 🤖 ${T('ConsultBaat AI answers when the team is offline','टीम offline हो तो ConsultBaat AI जवाब दे')}</label>
     <p class="note" style="margin-top:6px">${T('Uses Google Gemini through Firebase AI Logic (free tier). Turn on only after enabling AI Logic in the Firebase console (see SETUP.md). AI answers every student: up to 12 replies in one chat and 25 a day per student. The team shows as Online while this dashboard is open.','Firebase AI Logic से Google Gemini (free tier)। Firebase Console में AI Logic चालू करने के बाद ही on करें (SETUP.md देखें)। AI हर छात्र को जवाब देता है: एक chat में 12 तक, दिन में 25 तक। यह dashboard खुला रहने तक टीम Online दिखती है।')}</p>
