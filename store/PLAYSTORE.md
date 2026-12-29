@@ -26,15 +26,11 @@
 1. https://play.google.com/console/signup → **Personal** account (या business हो तो Organization) चुनें।
 2. $25 pay करें, PAN / Aadhaar से identity verify करें, फ़ोन नंबर verify करें (1–3 दिन)।
 
-## भाग 3 — App file (.aab) बनाना
-1. https://www.pwabuilder.com खोलें → नया domain (या अभी वाला link) डालें → **Start**।
-2. **Package for stores → Android → Generate**।
-   - Package ID: `com.consultbaat.app` (यह बाद में कभी नहीं बदलता — सोच कर रखें)
-   - App name: ConsultBaat
-3. Zip download होगी। उसमें `.aab` file (Play पर upload करने के लिए), `signing.keystore` और `signing-key-info.txt` होते हैं।
-   **keystore और key-info को सँभाल कर 2 जगह रखें (Google Drive + pen drive)।** यह खो गई तो app update नहीं कर पाएँगे।
-4. Zip में `assetlinks.json` भी होती है → Claude को उसका SHA-256 fingerprint बताएँ (यह secret नहीं है) → Claude उसे website पर डाल देगा (`/.well-known/assetlinks.json`), जिससे app में ऊपर browser bar नहीं दिखेगा।
-   Play Console → Setup → **App signing** में जो SHA-256 दिखे, वह भी Claude को दें।
+## भाग 3 — App file (.aab)
+बन चुकी है: `android/` फ़ोल्डर से (package `com.consultbaat.app`, Android 16 / API 36, version 1.0)।
+- `.aab`, keystore और password repo में **नहीं** हैं। वे मालिक के पास हैं; keystore और password 2 जगह सँभाल कर रखें।
+- दोबारा बनाना हो: `versionCode` बढ़ाएँ, फिर `CB_KEYSTORE` और `CB_PASSFILE` देकर `gradle bundleRelease`।
+- `/.well-known/assetlinks.json` में upload key का SHA-256 है। Play Console → **App signing** में दिखने वाला **दूसरा SHA-256** भी इसमें जोड़ना ज़रूरी है, वरना app में ऊपर browser bar दिखेगा।
 
 ## भाग 4 — Play Console में app बनाना
 1. **Create app** → नाम, भाषा English, App, Free → घोषणाएँ ✔।

@@ -58,11 +58,11 @@
       "label": "Chat with experts"
     },
     {
-      "src": "store/screenshot-3-services.png",
+      "src": "store/screenshot-3-guides.png",
       "sizes": "1080x1920",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "Services"
+      "label": "Free guides"
     },
     {
       "src": "store/screenshot-4-chat.png",

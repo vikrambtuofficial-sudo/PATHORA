@@ -1,0 +1,11 @@
+<resources>
+  <string name="app_name" translatable="false">ConsultBaat</string>
+  <string name="asset_statements" translatable="false">[{\"relation\":[\"delegate_permission/common.handle_all_urls\"],\"target\":{\"namespace\":\"web\",\"site\":\"https://consultbaat.com\"}}]</string>
+  <color name="navy">#06194a</color>
+  <color name="white">#ffffff</color>
+  <style name="Launch" parent="@android:style/Theme.Material.NoActionBar">
+    <item name="android:windowBackground">@color/navy</item>
+    <item name="android:statusBarColor">@color/navy</item>
+    <item name="android:navigationBarColor">@color/navy</item>
+  </style>
+</resources>
