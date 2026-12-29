@@ -39,7 +39,7 @@ header nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
 header nav a{color:#ddd7cb;text-decoration:none;padding:7px 11px;border-radius:9px;font-weight:600;font-size:15.5px;white-space:nowrap}
 header nav a:hover,header nav a.on{color:#fff;background:#1c3470}
 header nav a.cta{background:var(--y);color:var(--ink)}
-@media(max-width:760px){header nav{order:3;flex-basis:100%;margin:0 -6px 8px;overflow-x:auto;flex-wrap:nowrap}header .logo{flex:1}}
+@media(max-width:760px){header nav{order:3;flex-basis:100%;margin:0 -6px 8px;overflow-x:auto;flex-wrap:nowrap}}
 /* buttons */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border:0;border-radius:12px;padding:12px 20px;font-weight:700;cursor:pointer;text-decoration:none;font-size:16.5px}
 .btn.y{background:var(--y);color:var(--ink)}.btn.y:hover{background:var(--yd)}
@@ -235,7 +235,7 @@ details.panel summary{cursor:pointer}
 @media print{header,footer,.noprint,.back,#toast,.rpt summary,nav{display:none!important}.rpt details{display:block}.rin,.rar h5,.rpl li,.rsg{break-inside:avoid}*{-webkit-print-color-adjust:exact;print-color-adjust:exact}body{background:#fff;color:#000}.pg{padding:0}.rep{border-color:#000}}
 /* ---------- App layout (header, bottom tabs, home) ---------- */
 header .wrap{flex-wrap:nowrap;gap:10px;min-height:60px}
-header .logo{flex:1;min-width:0}header .logo b{font-size:17px}
+header .logo{flex:0 1 auto;min-width:0}header .logo img{max-width:100%;height:auto}header .hright{margin-left:auto}header .logo b{font-size:17px}
 .avbtn{width:40px;height:40px;border-radius:50%;background:#1c3470;color:#fff;display:grid;place-items:center;text-decoration:none;font-size:20px;flex-shrink:0;overflow:hidden}
 .avbtn img{width:100%;height:100%;object-fit:cover}
  .avbtn svg{width:28px;height:28px}.avbtn img{position:absolute;inset:0}.avbtn .ini{font-family:Poppins;font-weight:800;font-size:15px;color:var(--y)}
@@ -489,11 +489,11 @@ a.stinv{text-decoration:none!important;text-align:center}
 <body>
 <header><div class="wrap">
   <a class="logo" href="#"><img src="consultbaat/logo/logo-white.svg" alt="ConsultBaat" width="120" height="40"></a>
+  <a class="avbtn" href="#me" id="hav" aria-label="Profile"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="46" r="19" fill="#fff"/><path d="M24 100a36 32 0 0 1 72 0Z" fill="#fff"/></svg></a>
   <div class="hright">
     <div class="lang" role="group" aria-label="Language"><button data-lang="en">EN</button><button data-lang="hi">हिं</button></div>
     <a class="wchip" href="#plans" id="wchip" hidden>👛 <b>₹0</b> <i>+</i></a>
     <a class="hicon" href="#help" id="hhelp" aria-label="Help & support">🎧</a>
-    <a class="avbtn" href="#me" id="hav" aria-label="Profile"><svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="46" r="19" fill="#fff"/><path d="M24 100a36 32 0 0 1 72 0Z" fill="#fff"/></svg></a>
   </div>
 </div></header>
 <svg width="0" height="0" style="position:absolute"><defs><symbol id="mk" viewBox="0 0 512 512"><clipPath id="mkc"><rect width="512" height="512" rx="112"/></clipPath><g clip-path="url(#mkc)"><rect width="512" height="512" fill="#ffffff"/><path d="M0 0H175Q35 45 0 165Z" fill="#ffa312"/><path d="M512 512H300Q470 470 512 330Z" fill="#ffa312"/><path d="M512 512H325Q480 478 512 375Z" fill="#06194a"/><g transform="translate(-128.0 28.0) scale(0.6)"><path fill="#06194a" d="M915 244A311 278 0 1 0 395 547L350 656Q418 566 517 516A200 172 0 1 1 800 280ZM816 485L905 537A311 278 0 0 1 552 648C563 612 588 578 622 551A200 172 0 0 0 816 485Z"/><path fill="#ffa312" d="M350 656C450 530 640 440 912 446C740 460 580 510 541 645Q505 632 470 612Q420 628 350 656Z"/><g transform="translate(-158 -40) scale(1.15)"><rect x="703" y="291" width="230" height="121" rx="58" fill="#06194a"/><path d="M752 396Q748 422 727 438Q766 432 792 408Z" fill="#06194a"/><circle cx="769" cy="351" r="14" fill="#ffffff"/><circle cx="823" cy="351" r="14" fill="#ffffff"/><circle cx="876" cy="351" r="14" fill="#ffffff"/></g></g></g></symbol></defs></svg>
@@ -505,6 +505,6 @@ setTimeout(bad,15000);window.addEventListener('error',function(e){if(e.target&&e
 <div class="ed" id="ed"><div class="panel" id="edp"></div></div>
 <div class="toast" id="toast"></div>
 <button class="btn y inst" id="inst" hidden>📲 Install app</button>
-<script type="module" src="app.js?v=74"></script>
+<script type="module" src="app.js?v=75"></script>
 </body>
 </html>
