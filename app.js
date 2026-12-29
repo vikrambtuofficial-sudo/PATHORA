@@ -80,7 +80,8 @@ function fieldsFromText(t){
 }
 const FLN=k=>{const f=FIELDS.find(x=>x[0]===k);return f?f[1]+' '+L(f[2]):k};
 /* पुराने संदेशों और settings में बचा पुराना नाम; link और email नहीं बदलते */
-const nb=t=>String(t??'').replace(/(^|[^\/\w.@-])(?:pathora|पाथोरा)(?![\w-]*(?:@|\/|\.\w))/gi,'$1ConsultBaat');
+const OLDB='https://vikrambtuofficial-sudo.github.io/PATHORA/',newB=t=>String(t??'').split(OLDB).join(location.origin+location.pathname.replace(/[^/]*$/,''));
+const nb=t=>newB(t).replace(/(^|[^\/\w.@-])(?:pathora|पाथोरा)(?![\w-]*(?:@|\/|\.\w))/gi,'$1ConsultBaat');
 const linkify=t=>esc(nb(t)).replace(/https?:\/\/[^\s<]+/g,u=>!u.startsWith('https://')&&!u.startsWith(location.origin)?u:u.startsWith(location.origin+location.pathname+'#')?`<a href="${u.slice(u.indexOf('#'))}">${u.includes('#enquiry')?'📝 '+T('Open the Enquiry form','Enquiry form खोलें'):u.endsWith('#experts')?'👩‍🏫 '+T('Choose an expert','Expert चुनें'):u}</a>`:/^https:\/\/(meet\.jit\.si|meet\.google\.com)\//.test(u)?`<a class="btn s y" style="margin-top:6px" href="${u}" target="_blank" rel="noopener noreferrer">📹 ${T('Join video call','Video Call से जुड़ें')}</a>`:`<a href="${u}" target="_blank" rel="noopener noreferrer">${u}</a>`);
 const httpsOk=u=>/^https:\/\/\S+$/.test(u||'');
 const digits=v=>String(v||'').replace(/\D/g,'').slice(-10);
@@ -121,7 +122,7 @@ const rupee=n=>'₹'+Number(n||0).toLocaleString('en-IN');
 
 /* ---------- App की गड़बड़ी अपने-आप दर्ज (errs) ----------
    सिर्फ़ तकनीकी पता: file, line, गड़बड़ी का प्रकार, screen का नाम और version। नाम, uid, संदेश या error का text कभी नहीं */
-const APPV=91,errSeen=new Set();
+const APPV=92,errSeen=new Set();
 function errLog(e,kind){
   try{
     if(!db||!uid||!navigator.onLine||errSeen.size>=5)return;
@@ -2106,7 +2107,7 @@ const loadPpt=()=>pptP||(pptP=fetch('ppt/index.json').then(r=>{if(!r.ok)throw Er
 const pptErr=()=>`<div class="empty">${T('Could not load the PPTs. Check the internet and open this again.','PPT नहीं खुलीं। Internet देखें और दोबारा खोलें।')}</div>`;
 const pptBase=()=>new URL('ppt/',location.origin+location.pathname).href;
 const pptUrl=(id,k='pdf')=>pptBase()+k+'/'+id+'.'+k;
-const deckId=u=>{const b=pptBase();if(!String(u).startsWith(b))return '';const m=String(u).slice(b.length).match(/^(?:pdf|pptx)\/([a-z0-9-]+)\.(?:pdf|pptx)$/);return m?m[1]:''};
+const deckId=u=>{u=newB(u);const b=pptBase();if(!String(u).startsWith(b))return '';const m=String(u).slice(b.length).match(/^(?:pdf|pptx)\/([a-z0-9-]+)\.(?:pdf|pptx)$/);return m?m[1]:''};
 const deckImg=(id,l)=>`<img class="dkt" src="ppt/s/${id}-c${l}.webp" alt="" loading="lazy" width="320" height="180">`;
 const dLang=()=>LANG==='hi'?0:1;
 const deckCard=(id,f)=>`<div class="deck"><button type="button" data-ppt="view|${id}">${deckImg(id,dLang())}<b>${esc(nb(f.n))}</b><small>▶️ ${T('Tap to read all pages (Hindi & English)','पूरे पेज पढ़ने के लिए दबाएँ (हिंदी और English)')}</small></button><a href="${esc(f.u)}" target="_blank" rel="noopener noreferrer">${/\.pptx$/.test(f.u)?'📊 PPT':'📄 PDF'} ${T('open / save','खोलें / save करें')} ↗</a></div>`;
