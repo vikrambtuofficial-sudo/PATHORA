@@ -122,7 +122,7 @@ const rupee=n=>'₹'+Number(n||0).toLocaleString('en-IN');
 
 /* ---------- App की गड़बड़ी अपने-आप दर्ज (errs) ----------
    सिर्फ़ तकनीकी पता: file, line, गड़बड़ी का प्रकार, screen का नाम और version। नाम, uid, संदेश या error का text कभी नहीं */
-const APPV=94,errSeen=new Set();
+const APPV=95,errSeen=new Set();
 function errLog(e,kind){
   try{
     if(!db||!uid||!navigator.onLine||errSeen.size>=5)return;
@@ -1999,7 +1999,7 @@ async function startSess(kind){
     const who=L((CATS.find(c=>c[0]===s.cat)||[0,0,''])[2]),tp=topicN(s.topic||'');
     await pushMsg(uid,'s',(fr&&(!s.cat||!s.topic)?T('Hello! I need guidance.','नमस्ते! मुझे मार्गदर्शन चाहिए।'):T(`Hello! I am: ${who}. I want to talk about "${tp}".`,`नमस्ते! मैं ${who} हूँ। मुझे "${tp}" के बारे में बात करनी है।`))+(s.cons?T(` I would like to talk to ${s.cons.name}.`,` मैं ${s.cons.name} से बात करना चाहता/चाहती हूँ।`):''));
     toast(kind==='free'?(FREE()?T('🎁 Free chat started ✓','🎁 मुफ़्त Chat शुरू ✓'):T(`🎁 ${FM()} min free chat started ✓`,`🎁 ${FM()} मिनट की मुफ़्त Chat शुरू ✓`)):T('Session started ✓','सेशन शुरू ✓'));
-    maybeAI().finally(()=>autoHelp([mine.intake?.goal,mine.intake?.q].filter(Boolean).join(' ')));
+    maybeAI().then(a=>autoHelp([mine.intake?.goal,mine.intake?.q].filter(Boolean).join(' '),a));
   }catch(e){toast(T('Could not start the session, try again','सेशन शुरू नहीं हो सका, फिर कोशिश करें'))}
 }
 function startChat(){
@@ -2049,7 +2049,7 @@ function drawMsgs(side){
   let oldN=0;
   if(side==='s'&&arr){const c=mine.chat,del=chatDelAt(),from=chatActive(c)?(c.sessAt||0):Date.now()+1e12;const vis=arr.filter(m=>(m.at||0)>del),now=Date.now(),cur=m=>(m.at||0)>=from||(m.at||0)>now-30*60000;oldN=vis.filter(m=>!cur(m)).length;arr=chat.showOld?vis:vis.filter(cur);drawCbar(oldN)}
   if(!arr){M.innerHTML=`<p style="text-align:center;color:var(--mut)">${T('Loading…','लोड हो रहा है…')}</p>`;return}
-  if(!arr.length){M.innerHTML=`<div class="empty" style="padding:30px 10px">${side==='s'?(site.aiOn&&!mine.chat?.consId?T('👋 Hello! I am ConsultBaat AI. Type your question below: studies, job, money, family or stress.','👋 नमस्ते! मैं ConsultBaat AI हूँ। नीचे अपना सवाल लिखें: पढ़ाई, नौकरी, पैसा, परिवार या तनाव।'):T('👋 Hello! Type your question below.','👋 नमस्ते! नीचे अपना सवाल लिखें।')):T('No messages yet. Send the first one.','अभी कोई संदेश नहीं। पहला संदेश भेजें।')}</div>`;return}
+  if(!arr.length){M.innerHTML=`<div class="empty" style="padding:30px 10px">${side==='s'?(site.aiOn&&!mine.chat?.consId?T('👋 Hello! I am ConsultBaat AI. Type your question below: studies, job, money, family or stress. After we talk, you get your report with the right test, PPT / PDF and books.','👋 नमस्ते! मैं ConsultBaat AI हूँ। नीचे अपना सवाल लिखें: पढ़ाई, नौकरी, पैसा, परिवार या तनाव। बातचीत के बाद आपकी रिपोर्ट और उसी के हिसाब से टेस्ट, PPT / PDF और किताबें मिलेंगी।'):T('👋 Hello! Type your question below.','👋 नमस्ते! नीचे अपना सवाल लिखें।')):T('No messages yet. Send the first one.','अभी कोई संदेश नहीं। पहला संदेश भेजें।')}</div>`;return}
   const near=!M._init||M.scrollHeight-M.scrollTop-M.clientHeight<120;let day='';
   M.innerHTML=arr.map(m=>{
     const dt=new Date(m.at||0),d=dt.toLocaleDateString(LOC(),{day:'numeric',month:'short'}),dh=d!==day?(day=d,`<div class="day">${d}</div>`):'',my=m.by===side,tg=parseTag(m.t),hp=m.by==='ai'&&parseHelp(m.t);
@@ -2433,7 +2433,7 @@ function endCall(quiet,msg){
 }
 /* ---------- ConsultBaat AI: टीम offline हो तो Gemini (Firebase AI Logic, free tier) जवाब देता है ---------- */
 const AI_DAY_MAX=25,AI_SESS_MAX=12;
-const aiUsed=()=>{const c=mine.chat||{};return (chat.msgs||[]).filter(m=>m.by==='ai'&&(m.at||0)>=(c.sessAt||0)&&!parseTag(m.t)&&!parseHelp(m.t)&&!/#experts$/.test(m.t)).length};
+const aiUsed=()=>{const c=mine.chat||{};if((chat.msgs||[]).some(m=>m.by==='ai'&&(m.at||0)>=(c.sessAt||0)&&String(m.t).startsWith('📋')))return AI_SESS_MAX;return (chat.msgs||[]).filter(m=>m.by==='ai'&&(m.at||0)>=(c.sessAt||0)&&!parseTag(m.t)&&!parseHelp(m.t)&&!/#experts$/.test(m.t)).length};
 // AI सभी छात्रों के लिए (Class 10/12 भी); 11 सवाल, 12वाँ जवाब = बातचीत की report + टेस्ट, फिर Enquiry form
 const aiFor=c=>!!c;
 const humanRecent=c=>(chat.msgs||[]).some(m=>(m.by==='t'||m.by==='e')&&(m.at||0)>=(c?.sessAt||0)&&(m.at||0)>Date.now()-15*60000);
@@ -2481,7 +2481,7 @@ Your job: give a short helpful answer to whatever they ask AND collect their bas
 3) their career goal for the next few years; 4) what they want in life (e.g. stable income, family, respect, freedom, service);
 5) preferred day and time for a session, and whether they want chat, phone call or video call.
 Ask exactly ONE question per reply (10 to 12 questions in total over the chat): besides the details above, also ask about their marks or experience, what they enjoy, what they have tried, money at home, and what the family wants, as far as it fits their problem; do not ask again for details already given. Respond briefly to what they shared before asking.
-${aiUsed()+1>=AI_SESS_MAX?`This is your LAST reply. Do not ask any question. Write a short personal report from this chat, in their language, under 90 words, only from what they said, exactly in this shape:
+${aiLast()?`This is your LAST reply. Do not ask any question. Write a short personal report from this chat, in their language, under 90 words, only from what they said, exactly in this shape:
 📋 ${T('Your report from this chat','आपकी बातचीत की रिपोर्ट')}
 • who they are (class or work, city)
 • their real confusion or problem
@@ -2489,7 +2489,7 @@ ${aiUsed()+1>=AI_SESS_MAX?`This is your LAST reply. Do not ask any question. Wri
 • their goal
 • the direction that seems to fit, and the one thing to check first`:''}${c.cat==='school'?'\nThis student is in Class 10 or 12 and may be under 18: keep everything age-appropriate and simple, encourage them to involve their parents in big decisions, and never ask for personal details beyond name, class, city and interests.':!c.cat?'\nYou do not know yet who this student is. In your first reply also ask, as your one question, whether they are in Class 10/12, after graduation, or working. Until they tell you, treat them as possibly under 18: keep everything age-appropriate and encourage involving parents in big decisions.':''}
 Student: ${who||'unknown'}. Topic: ${c.topic||'general guidance'}.${c.cons?' They asked for the expert '+c.cons+'.':''}
-After your reply the app itself adds matching free guides (PDF) and a free test when it has them. Never write links to them or name a file yourself.
+${aiLast()?'':'First have the full talk. Do not suggest any test, PPT, PDF or book yet: when your report is ready, the app sends the ones that fit it. If they ask for the report early, say they can write "report" any time.'} Never write links or file names yourself.
 Reply in ${LANG==='hi'?'simple Hindi (Devanagari; English words for exam and course names are fine)':'simple English'}, unless the student writes in another language; then use theirs (Hinglish is fine).
 Be warm, practical and short (under 120 words): give clear next steps suited to India (for career: exams, eligibility, coaching vs self-study, colleges, timelines, free resources; for relationships, wellness or life: kind, balanced, practical suggestions). Ask one question if you need details.
 Write plain text only: no markdown, no ** or # symbols; use simple lines or • bullets.
@@ -2499,48 +2499,68 @@ You are an AI, not a human; say so if asked. For health, legal or money matters 
 If a test result (📊) is in the chat: say in one or two lines what it means for them, and that the full report with a 30-day plan is already open to them for free. If they want more help, they can book a 1-to-1 session with a ConsultBaat expert.
 If the student mentions self-harm, abuse or danger, reply with care and share: Tele-MANAS 14416 (free, 24x7) and emergency 112, and tell them a team member will contact them.`;
 }
-/* AI 10-12 सवालों के बाद बातचीत की रिपोर्ट और उसी के हिसाब से एक टेस्ट भेजता है; छात्र पहले टेस्ट माँगे तो पहले भी */
+/* AI की बातचीत: 11 सवाल, 12वाँ जवाब report (या छात्र पहले "report" माँगे) */
 const aiSessMsgs=()=>(chat.msgs||[]).filter(m=>(m.at||0)>=(mine.chat?.sessAt||0));
 const RISK=/suicid|self.?harm|kill myself|hurt myself|marna chah|mar ja(?:u|na)|jaan de|आत्महत्या|ख़ुदकुशी|खुदकुशी|मरना चाह|मर जा|जान दे|जीना नहीं|abuse|मारपीट|छेड़/i;
-const aiTestList=()=>{
-  const S=aiSessMsgs(),n=aiUsed()+1;
-  if(!TS||n<2||n>AI_SESS_MAX||S.some(m=>['test','result'].includes(parseTag(m.t)?.k))||S.some(m=>m.by==='s'&&RISK.test(m.t)))return [];
-  const sv=tkSaved(),sch=!['grad','pro'].includes(mine.chat?.cat);return [...(stLast()?[]:[ST_T]),...TS].filter(t=>!sv[t.id]&&!(sch&&['marriage','breakup','love'].includes(t.id)));
-};
-const aiLast=()=>aiUsed()+1>=AI_SESS_MAX;
-const aiTestPrompt=l=>l.length?`\nConsultBaat has short tests. ${aiLast()?'After your report, add one last line with only the tag of the ONE test below that fits this student best':'Only if the student asks for a test, add one last line with only the tag of the test that fits best; otherwise never add a tag or mention tests'}, for example [test:${l[0].id}]. Do not describe the test yourself; the app shows it. If the student is in danger, add no tag.\nTests: ${l.map(t=>t.id+' = '+t.t[0]).join('; ')}`:'';
-function aiPickTest(l,raw){
-  const id=(raw.match(/\[test:([a-z0-9]{2,20})\]/)||[])[1],hit=l.find(t=>t.id===id);if(hit||!l.length||!aiLast())return hit;
-  const ask=aiSessMsgs().filter(m=>m.by==='s').map(m=>String(m.t)).reverse();ask.push([mine.intake?.goal,mine.intake?.q,mine.intake?.want].filter(Boolean).join(' '));
-  for(const q of ask){if(/stream|स्ट्रीम/i.test(q)&&l[0].id==='stream')return l[0];const g=pptSuggest(TS.map(t=>t.g),q).find(g=>l.some(t=>t.id===g.id));if(g)return tById(g.id)}
-  return l.find(t=>t.id==='goal');
+// आख़िरी जवाब = report: 12वाँ जवाब, या 3 जवाब के बाद छात्र ख़ुद report माँगे
+const aiLast=()=>{const n=aiUsed();if(n>=AI_SESS_MAX)return false;if(n+1>=AI_SESS_MAX)return true;const c=mine.chat||{};if(n>=3&&c.sessKind==='free'&&!FREE()&&freeEnd(c)-Date.now()<90000)return true;const m=aiSessMsgs().filter(m=>m.by==='s').pop();return n>=3&&!!m&&/\breport\b|रिपोर्ट/i.test(m.t)&&/\b(do|de|dedo|dena|dijiye|bana\w*|chahiye|send|give|make|ready|now|abhi|my|meri)\b|दो|दे|बना|चाहिए|अभी|मेरी/i.test(m.t)};
+/* पहले पूरी बातचीत, फिर report, और report के हिसाब से guide (PPT/PDF), टेस्ट और किताबें।
+   बीच में सिर्फ़ तब, जब छात्र ख़ुद माँगे या AI जवाब न दे सके। tag: [help:guide,guide|test|book,book|r] (r = report के बाद) */
+const HTAG=/\n?\[help:([a-z0-9-]*(?:,[a-z0-9-]+)*)\|([a-z0-9]*)(?:\|([a-z0-9]*(?:,[a-z0-9]+)*)(\|r)?)?\]\s*$/;
+const parseHelp=t=>{const m=String(t||'').match(HTAG);return m?{p:m[1]?m[1].split(','):[],x:m[2],b:m[3]?m[3].split(','):[],r:!!m[4],t:String(t).slice(0,m.index)}:null};
+/* किताबों की खोज: id नाम से बनती है, ताकि सूची का क्रम बदले तब भी पुराने संदेश सही किताब दिखाएँ */
+const BKW={k10:'10th class 9th 8th school ncert',k12:'12th 11th jee neet pcm pcb cuet science commerce arts boards',grad:'ba bsc bcom bca btech graduation college degree',govt:'upsc ias ips ssc cgl bank railway sarkari govt government exam gk',ras:'ras rajasthan rpsc patwar',uppcs:'uppcs up uttar pradesh',hcs:'hcs haryana',dsssb:'dsssb delhi',teach:'teacher teaching ctet reet net bed',com:'bcom ca commerce finance money paisa',job:'job naukri office work boss promotion salary',biz:'business startup dukan shop',yt:'youtube content creator video reels',all:'stress anxiety motivation confidence habit focus life relationship sad lonely'};
+let bkL=null;
+const bkId=b=>{let h=5381;for(const c of (b.t||b.h)+b.a)h=(h*33^c.codePointAt(0))>>>0;return 'b'+h.toString(36)};
+const bkList=()=>bkL||(bkL=prepare(BOOKS.map(b=>({B:b,id:bkId(b),c:b.c,t:[b.t||'',b.h||''],s:[...b.w],b:b.a,k:BKW[b.c]||''}))));
+const helpOk=id=>['grad','pro'].includes(mine.chat?.cat)||!['marriage','after-marriage','breakup','love','love-family'].includes(id);
+const helpHad=()=>new Set(aiSessMsgs().flatMap(m=>{const h=parseHelp(m.t),g=parseTag(m.t);return h?[...h.p,'t:'+h.x,...h.b]:g?['t:'+g.id]:[]}));
+const recTests=()=>{const sv=tkSaved();return (TS||[]).filter(t=>!sv[t.id]&&helpOk(t.id)&&!aiSessMsgs().some(m=>parseTag(m.t)?.id===t.id))};
+// खोज से पहले बोलचाल के आम शब्द हटाएँ, ताकि असली विषय (RAS, NEET, BCom…) से मेल हो
+const FILL=/^(ghar|par|se|karni|karna|kar|raha|rahi|rahe|hu|hun|report|book|books|kitab|kitabe|kitaben|ppt|pdf|guide|test|bhejo|bhej|send|give|suggest|padhunga|padhungi|padhna|taiyari|tayari|preparation|prepare|pasand|like|want|soch|meri|mera|bas|itna|aur|batao|bana|dijiye|good|achhi|acchi|achha|घर|पर|तैयारी|किताब|किताबें|गाइड|टेस्ट|रिपोर्ट|भेजो|भेजिए|पसंद|सोच|करनी|चाहता|चाहती)$/i;
+const bare=q=>String(q||'').split(/[\s,.?!।]+/).filter(w=>w&&!FILL.test(w)).join(' ');
+/* पूरी बातचीत से सबसे क़रीब की चीज़ें; इन्हीं में से AI report के हिसाब से चुनता है */
+function recCands(extra){
+  const I=mine.intake||{},Q=[...aiSessMsgs().filter(m=>m.by==='s').map(m=>String(m.t)).slice(-14),I.goal,I.q,I.want,I.career,extra].filter(Boolean);
+  const top=(list,n)=>{const S=new Map();for(const q of Q)pptFind(list,bare(q)).slice(0,12).forEach(x=>S.set(x.g,(S.get(x.g)||0)+Math.min(x.sc,12)));return [...S].sort((a,b)=>b[1]-a[1]).slice(0,n).map(([g,v],i,A)=>(g._w=v/A[0][1],g))};
+  return {p:top((ppts||[]).filter(g=>helpOk(g.id)),14),x:top(recTests().map(t=>t.g),8),b:top(bkList(),12)};
 }
-const aiTestMsg=(t,last)=>`📝 ${last?T('Based on your report, this test is for you','आपकी रिपोर्ट के आधार पर यह टेस्ट आपके लिए है'):T('A short test for you','आपके लिए एक छोटा टेस्ट')}: ${L(t.t)}\n${T('It takes about 3 minutes. You see your result at once.','लगभग 3 मिनट लगेंगे। नतीजा तुरंत दिखेगा।')}\n[test:${t.id}]`;
-/* छात्र के सवाल से मिलती guide (2 तक) और एक टेस्ट chat में अपने-आप; AI बंद हो या जवाब न दे तब भी। tag: [help:guide,guide|test] */
-const HTAG=/\n?\[help:([a-z0-9-]*(?:,[a-z0-9-]+)*)\|([a-z0-9]*)\]\s*$/;
-const parseHelp=t=>{const m=String(t||'').match(HTAG);return m?{p:m[1]?m[1].split(','):[],x:m[2],t:String(t).slice(0,m.index)}:null};
+const recPrompt=C=>`\nAfter the report add ONE last line, exactly in this form: [pick:guide,guide|test|book,book]. Choose only ids from these lists that truly fit THIS student's report and goal: 1 to 3 guides, one test, 1 to 2 books. Leave a part empty if nothing fits. Do not mention them in the report; the app shows them.
+Guides: ${C.p.map(g=>g.id+' = '+g.t[0]).join('; ')||'none'}
+Tests: ${C.x.map(g=>g.id+' = '+g.T.t[0]).join('; ')||'none'}
+Books: ${C.b.map(g=>g.id+' = '+(g.t[0]||g.t[1])+' ('+L(BOOKCAT[g.c][1])+')').join('; ')||'none'}`;
+/* AI ने जो चुना (सिर्फ़ सूची वाली id मानी जाती है); न चुने तो सबसे क़रीब वाली */
+function recPick(raw,C){
+  const m=String(raw).match(/\[pick:\s*([^\]|]*)\|([^\]|]*)\|?([^\]|]*)\]/),f=(t,l,n)=>[...new Set(String(t||'').split(',').map(x=>x.trim()))].filter(x=>l.some(g=>g.id===x)).slice(0,n);
+  if(m){const o={p:f(m[1],C.p,3),x:f(m[2],C.x,1)[0]||'',b:f(m[3],C.b,2)};if(o.p.length||o.x||o.b.length)return o}
+  return {p:C.p.filter(g=>g._w>.6).slice(0,2).map(g=>g.id),x:C.x[0]?.id||(recTests().some(t=>t.id==='goal')?'goal':''),b:C.b.slice(0,1).map(g=>g.id)};
+}
+const recMsg=(o,rep)=>`${rep?'🎯 '+T('Chosen for you from your report. All free.','आपकी रिपोर्ट के हिसाब से आपके लिए चुना गया। सब मुफ़्त।'):'📚 '+T('Free help for your question','आपके सवाल से जुड़ी मुफ़्त मदद')}\n${T('Need more help? Book a 1-to-1 session with our expert.','और मदद चाहिए? हमारे expert के साथ 1-to-1 सेशन बुक करें।')}\n[help:${o.p.join(',')}|${o.x}|${o.b.join(',')}${rep?'|r':''}]`;
 const helpSent=new Set();
-async function autoHelp(q){
+const ASKS=/\b(ppt|pdf|guide|book|books|kitab|kitabe|kitaben|test)\b|पीपीटी|पीडीएफ|गाइड|किताब|टेस्ट/i,ASKV=/\b(do|dedo|dena|dijiye|bhej\w*|chahiye|send|give|suggest\w*|bata\w*|padh\w*|dikha\w*)\b|दो|दीजिए|भेज|चाहिए|बता|पढ़ूँ|पढ़ूं|दिखा/i;
+async function autoHelp(q,answered){
   const c=mine.chat;if(!q||!uid||!c||!isOpen(c)||c.live)return;
   const from=c.sessAt||0,u=uid;
   // ख़तरे की बात: AI चले या न चले, helpline हर हाल में दिखे (सेशन में एक बार)
   if(RISK.test(q)){if(helpSent.has(from+'risk'))return;helpSent.add(from+'risk');return aiSay('🤝 '+T('You are not alone.','आप अकेले नहीं हैं।')+' '+L(HELP)).catch(()=>helpSent.delete(from+'risk'))}
-  if(aiQuiet(c))return;
+  const ask=ASKS.test(q)&&ASKV.test(q);
+  if(aiQuiet(c)||answered==='report'||(answered&&!ask))return;
   try{await withTimeout(Promise.all([loadPpt(),loadTests()]),12000)}catch(e){return}
   if(uid!==u)return;
-  const S=aiSessMsgs(),got=new Set(S.flatMap(m=>{const h=parseHelp(m.t),g=parseTag(m.t);return h?[...h.p,'t:'+h.x]:g?['t:'+g.id]:[]})),had=k=>got.has(k)||helpSent.has(from+k);
-  const adult=['grad','pro'].includes(c.cat),ok=id=>adult||!['marriage','after-marriage','breakup','love','love-family'].includes(id);
-  const p=pptSuggest(ppts,q).map(g=>g.id).filter(id=>ok(id)&&!had(id)).slice(0,2);
-  const x=pptSuggest(TS.map(t=>t.g),q).map(g=>g.id).find(id=>ok(id)&&!had('t:'+id)&&!tkSaved()[id])||'';
-  if(!p.length&&!x)return;
-  [...p,'t:'+x].forEach(k=>helpSent.add(from+k));
-  const what=p.length&&x?T('Free guide and test for your question','आपके सवाल से जुड़ी मुफ़्त Guide और टेस्ट'):p.length?T('Free guide for your question','आपके सवाल से जुड़ी मुफ़्त Guide'):T('Free test for your question','आपके सवाल से जुड़ा मुफ़्त टेस्ट');
-  await aiSay(`📚 ${what}\n${T('Need more help? Book a 1-to-1 session with our expert.','और मदद चाहिए? हमारे expert के साथ 1-to-1 सेशन बुक करें।')}\n[help:${p.join(',')}|${x}]`).catch(e=>console.warn('help',e));
+  const got=helpHad(),had=k=>got.has(k)||helpSent.has(from+k);let o;
+  if(ask){const C=recCands(),near=(l,A)=>{const F=pptFind(l,bare(q)).filter(x=>x.sc>=3).map(x=>x.g);return F.length?F:A};C.p=near(ppts.filter(g=>helpOk(g.id)),C.p);C.x=near(recTests().map(t=>t.g),C.x);C.b=near(bkList(),C.b);o={p:C.p.map(g=>g.id).filter(id=>!had(id)).slice(0,2),x:C.x.map(g=>g.id).find(id=>!had('t:'+id))||'',b:C.b.map(g=>g.id).filter(id=>!had(id)).slice(0,2)};
+    // जो माँगा वही दें
+    const w={p:/\b(ppt|pdf|guide)\b|पीपीटी|पीडीएफ|गाइड/i.test(q),x:/\btest\b|टेस्ट/i.test(q),b:/\b(book|kitab)\w*|किताब/i.test(q)};if(!w.p)o.p=[];if(!w.x)o.x='';if(!w.b)o.b=[]}
+  else o={p:pptSuggest(ppts,q).map(g=>g.id).filter(id=>helpOk(id)&&!had(id)).slice(0,2),x:pptSuggest(recTests().map(t=>t.g),q).map(g=>g.id).find(id=>!had('t:'+id))||'',b:pptSuggest(bkList(),q).map(g=>g.id).filter(id=>!had(id)).slice(0,1)};
+  if(!o.p.length&&!o.x&&!o.b.length)return;
+  [...o.p,'t:'+o.x,...o.b].forEach(k=>helpSent.add(from+k));
+  await aiSay(recMsg(o)).catch(e=>console.warn('help',e));
 }
 function helpBub(h,side){
-  const [a,...b]=h.t.split('\n'),x=h.x&&tById(h.x);
-  return linkify(a)+h.p.map(id=>{const g=(ppts||[]).find(z=>z.id===id);return deckCard(id,{n:g?L(g.t):T('Guide','Guide'),u:pptUrl(id)})}).join('')
-   +(x?(side==='s'?`<a class="btn y stinv" href="#t/${h.x}">🧩 ${esc(L(x.t))}</a>`:`<div>🧩 ${esc(L(x.t))}</div>`):'')
+  const [a,...b]=h.t.split('\n'),x=h.x&&tById(h.x),B=h.b.map(id=>bkList().find(g=>g.id===id)?.B).filter(Boolean),H=t=>`<div style="margin:12px 0 6px"><b>${t}</b></div>`;
+  return linkify(a)+(h.p.length?H('📊 '+T('Guides (PPT / PDF)','Guide (PPT / PDF)')):'')+h.p.map(id=>{const g=(ppts||[]).find(z=>z.id===id);return deckCard(id,{n:g?L(g.t):T('Guide','Guide'),u:pptUrl(id)})}).join('')
+   +(x?H('🧩 '+T('Test','टेस्ट'))+(side==='s'?`<a class="btn y stinv" href="#t/${h.x}">📝 ${esc(L(x.t))}</a>`:`<div>${esc(L(x.t))}</div>`):'')
+   +(B.length?H('📖 '+T('Books to read','पढ़ने लायक किताबें'))+B.map(bCard).join(''):'')
    +(side==='s'?`<div style="margin-top:10px">${linkify(b.join('\n'))}</div><a class="btn d stinv" href="#book">📅 ${T('Book a 1-to-1 session','1-to-1 सेशन बुक करें')}</a>`:'');
 }
 const aiSay=t=>db.collection('chats/'+uid+'/msgs').add({t:t.slice(0,1000),by:'ai',at:Date.now(),from:uid});
@@ -2582,16 +2602,17 @@ async function maybeAI(){
   try{
     await new Promise(r=>setTimeout(r,700)); // नया संदेश chat.msgs में आ जाए
     const h=aiHistory();if(!h.length||h[h.length-1].role!=='user')return;
-    await withTimeout(loadTests(),8000).catch(()=>{});const tl=aiTestList(),last=aiLast();
-    const res=await aiGen({systemInstruction:aiSystem()+aiTestPrompt(tl),generationConfig:{maxOutputTokens:last?1000:700,temperature:0.6}},{contents:h});
-    let t=String(res.response.text()||'').replace(/\*\*|__/g,'').replace(/^#{1,6}\s*/gm,'').replace(/^\s*\*\s+/gm,'• ').trim();const pick=aiPickTest(tl,t);t=t.replace(/\[(?:test|result|full):[^\]]*\]/g,'').trim();if(!t&&!pick)throw new Error('empty');
-    if(aiUsed()+1>=AI_SESS_MAX){const {list,matched}=matchCons(mine.intake||{});t=t.slice(0,600)+'\n\n'+doneMsg()+(matched&&list.length?'\n\n👩‍🏫 '+T('Experts suggested for you','आपके लिए सुझाए गए experts')+': '+list.slice(0,3).map(c=>c.name).join(', ')+'. '+T('Choose one in "Experts for you" above the chat.','Chat के ऊपर "आपके लिए Experts" में से चुनें।'):'')}
+    const last=aiLast();if(last)await withTimeout(Promise.all([loadTests(),loadPpt()]),12000).catch(()=>{});const C=last&&!aiSessMsgs().some(m=>m.by==='s'&&RISK.test(m.t))?recCands():null;
+    const res=await aiGen({systemInstruction:aiSystem()+(C?recPrompt(C):''),generationConfig:{maxOutputTokens:last?1000:700,temperature:0.6}},{contents:h});
+    let t=String(res.response.text()||'').replace(/\*\*|__/g,'').replace(/^#{1,6}\s*/gm,'').replace(/^\s*\*\s+/gm,'• ').trim();const raw=t;t=t.replace(/\[(?:test|result|full|pick|help):[^\]]*\]?/g,'').trim();if(!t)throw new Error('empty');
+    if(last){if(!t.startsWith('📋'))t='📋 '+T('Your report from this chat','आपकी बातचीत की रिपोर्ट')+'\n'+t;const {list,matched}=matchCons(mine.intake||{});t=t.slice(0,600)+'\n\n'+doneMsg()+(matched&&list.length?'\n\n👩‍🏫 '+T('Experts suggested for you','आपके लिए सुझाए गए experts')+': '+list.slice(0,3).map(c=>c.name).join(', ')+'. '+T('Choose one in "Experts for you" above the chat.','Chat के ऊपर "आपके लिए Experts" में से चुनें।'):'')}
     aiCount(1);
     const out=(aiClean(t)||'👍').slice(0,1000),outAt=Date.now();typStart(outAt,out);
     await db.collection('chats/'+uid+'/msgs').add({t:out,by:'ai',at:outAt,from:uid});
-    if(pick)await new Promise(r=>setTimeout(r,30)).then(()=>aiSay(aiTestMsg(pick,last)));
+    if(C){const o=recPick(raw,C);if(o.p.length||o.x||o.b.length){[...o.p,'t:'+o.x,...o.b].forEach(k=>helpSent.add((c.sessAt||0)+k));await new Promise(r=>setTimeout(r,30));await aiSay(recMsg(o,1)).catch(e=>console.warn('recs',e))}}
     aiBusy=false;drawMsgs('s');
     setTimeout(()=>{const n=aiUsed();if(n>=2&&(n%2===0||n>=AI_SESS_MAX))aiFile().catch(e=>console.warn('AI file',e))},900);
+    return last?'report':true;
   }catch(e){console.warn('AI',e);errLog({name:'AI',code:'ai/'+(/app.?check/i.test(e)?'app-check':/quota|429|RESOURCE_EXHAUSTED/i.test(e)?'limit':aiGone(e)?'model-gone':/timeout/i.test(e)?'timeout':/not.?enabled|not been used/i.test(e)?'not-enabled':'other')});toast(T('AI could not answer right now. The team will reply soon.','AI अभी जवाब नहीं दे सका। टीम जल्द जवाब देगी।')+' ['+aiWhy(e)+']',8000)}
   finally{aiBusy=false;drawMsgs('s')}
 }
@@ -2630,7 +2651,7 @@ async function sendChat(){
   if(side!=='t'&&hasContact(t))return toast(noContactMsg());
   if(side==='e'){const c=(xp.inbox||[]).find(x=>x.id===cid)||{};if(!isOpen(c)&&!c.live)return toast(T('This student has no open session. They need to start a paid session or live chat first.','इस छात्र का कोई सेशन चालू नहीं है। पहले उन्हें paid सेशन या Live Chat शुरू करना होगा।'))}
   if(rec){micOff();recStop='sent'}I.value='';I.style.height='';cinSync();plusShow(false);
-  try{await pushMsg(cid,side,t);if(side==='s')maybeAI().finally(()=>autoHelp(t))}catch(e){toast(side==='s'&&!isOpen(mine.chat)&&!mine.chat?.live?T('Session is closed, start a new one','सेशन बंद है, नया सेशन लें'):T('Message not sent, try again','संदेश नहीं गया, फिर कोशिश करें'));if(!I.value){I.value=t;cinSync()}}
+  try{await pushMsg(cid,side,t);if(side==='s')maybeAI().then(a=>autoHelp(t,a))}catch(e){toast(side==='s'&&!isOpen(mine.chat)&&!mine.chat?.live?T('Session is closed, start a new one','सेशन बंद है, नया सेशन लें'):T('Message not sent, try again','संदेश नहीं गया, फिर कोशिश करें'));if(!I.value){I.value=t;cinSync()}}
 }
 async function quickMsg(){
   let ph=mine.enq?.phone;
