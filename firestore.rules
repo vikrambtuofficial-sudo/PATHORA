@@ -329,6 +329,24 @@ service cloud.firestore {
         && expertReplied(request.auth.uid, request.resource.data.consId)
         && request.resource.data.at is int;
     }
+    // App की गड़बड़ी (अपने-आप): सिर्फ़ तकनीकी पता, कोई नाम / uid / संदेश नहीं, और खुला text लिखा ही नहीं जा सकता।
+    // इसलिए पढ़ना खुला है, ताकि ठीक करने वाला बिना किसी password के देख सके
+    match /errs/{id} {
+      allow get: if true;
+      allow list: if request.query.limit <= 100;
+      allow delete: if isAdmin();
+      allow create, update: if signedIn() && validErr()
+        && request.resource.data.n == (resource == null ? 1 : resource.data.n + 1)
+        && id.matches('^[0-9]{1,5}-[a-z0-9-]{1,30}-[0-9]{1,6}-[0-9]{1,6}-[A-Za-z]{2,24}-[a-z0-9]{0,40}$');
+    }
+    function validErr() {
+      let d = request.resource.data;
+      return d.keys().hasOnly(['v','f','l','c','k','code','r','n','at']) && d.keys().hasAll(['v','f','l','c','k','code','r','n','at'])
+        && d.v is int && d.v > 0 && d.v < 100000 && d.l is int && d.l >= 0 && d.l < 1000000 && d.c is int && d.c >= 0 && d.c < 1000000
+        && d.f is string && d.f.matches('^(none|[a-z0-9-]{1,30}[.]js)$') && d.k is string && d.k.matches('^[A-Za-z]{2,24}$')
+        && d.code is string && d.code.matches('^[a-z0-9/-]{0,40}$') && d.r is string && d.r.matches('^[a-z]{0,12}$')
+        && d.n is int && d.at is int && d.at > request.time.toMillis() - 300000 && d.at < request.time.toMillis() + 300000;
+    }
     // Feedback: हर user का एक doc (नया भेजने पर बदल जाता है), सिर्फ़ टीम पढ़ सकती है
     match /feedback/{uid} {
       allow read, delete: if isAdmin();
@@ -345,7 +363,7 @@ service cloud.firestore {
       allow create, update: if signedIn() && validReview(id);
     }
     match /experts/{email} {
-      allow read: if isAdmin() || (signedIn() && myEmail() == email);
+      allow read: if isAdmin() || (signedIn() && request.auth.token.get('email_verified', false) == true && myEmail() == email);
       allow write: if isAdmin()
         && (request.resource == null || (request.resource.data.keys().hasOnly(['consId', 'name', 'at'])
             && request.resource.data.consId is string && request.resource.data.name is string));

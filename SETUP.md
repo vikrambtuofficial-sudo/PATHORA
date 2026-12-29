@@ -231,3 +231,11 @@ Play Store के लिए यही PWA, Bubblewrap/TWA से Android app ब
 ## Feedback (Help & support / Home)
 छात्र "Pathora को बेहतर बनाने में मदद करें" box से feedback भेजते हैं; टीम Team dashboard → **📣 Feedback** tab में देखती है।
 इसके लिए एक बार नए rules deploy करें: `firebase deploy --only firestore:rules` (वरना feedback सेव नहीं होगा)।
+
+## मुफ़्त Guide, टेस्ट और गड़बड़ी की रिपोर्ट (29 दिसंबर 2026)
+
+- Login के बाद सारी 305 Guide (PPT/PDF) और 58 टेस्ट सबको दिखते हैं। Chat में सवाल से मिलती Guide और टेस्ट अपने-आप जाते हैं (AI बंद हो तब भी)।
+- **Rules बदले हैं:** `firestore.rules` फिर से Firebase Console में Publish करें, तभी गड़बड़ी दर्ज होगी।
+- App कहाँ टूटी, यह `errs` में दर्ज होता है: सिर्फ़ file, line और प्रकार; नाम, uid या संदेश कभी नहीं। देखें: `python3 scripts/health.py`
+- Privacy की जाँच: `node scripts/rules/check.mjs` (Firestore emulator पर)।
+- नया version निकालें तो `app.js` का `APPV` और `sw.js` का `pathora-v…` दोनों साथ बदलें।
