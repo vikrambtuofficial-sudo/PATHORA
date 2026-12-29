@@ -122,7 +122,7 @@ const rupee=n=>'₹'+Number(n||0).toLocaleString('en-IN');
 
 /* ---------- App की गड़बड़ी अपने-आप दर्ज (errs) ----------
    सिर्फ़ तकनीकी पता: file, line, गड़बड़ी का प्रकार, screen का नाम और version। नाम, uid, संदेश या error का text कभी नहीं */
-const APPV=107,errSeen=new Set();
+const APPV=108,errSeen=new Set();
 function errLog(e,kind){
   try{
     if(!db||!uid||!navigator.onLine||errSeen.size>=5)return;
@@ -2232,12 +2232,12 @@ function drawPptLib(){
   if(q){const r=pptFind(ppts,q).map(x=>x.g).filter(ok).slice(0,30);
     E.innerHTML=r.length?`<div class="pptl">${r.map(pptRow).join('')}</div>`:`<div class="empty">${T('No PPT found for this word. Try the exam or course name, or pick a section above.','इस शब्द पर PPT नहीं मिली। परीक्षा या कोर्स का नाम लिखें, या ऊपर से section चुनें।')}</div>`;return}
   // 305 PPT एक साथ नहीं: पहले कुछ, बाक़ी टुकड़ों में
-  const all=[];Object.entries(PCAT).filter(([k])=>pptUi.c==='all'||pptUi.c===k).forEach(([k,[ic,t]])=>ppts.filter(g=>g.c===k).forEach((g,i)=>all.push([k,i?'':`<h3 class="subh">${ic} ${esc(L(t))}</h3>`,g])));
+  const all=[],aw=pptUi.c==='all';if(aw)ppts.filter(g=>g.top).forEach((g,i)=>all.push(['top',i?'':`<h3 class="subh">⭐ ${T('Read these first','सबसे पहले ये पढ़ें')}</h3>`,g]));Object.entries(PCAT).filter(([k])=>aw||pptUi.c===k).forEach(([k,[ic,t]])=>ppts.filter(g=>g.c===k&&!(aw&&g.top)).forEach((g,i)=>all.push([k,i?'':`<h3 class="subh">${ic} ${esc(L(t))}</h3>`,g])));
   E.innerHTML='';const run=E._run={};let at=0,box=null;
   const more=n=>{if(E._run!==run||!E.isConnected)return;let h='';
     for(const [,hd,g] of all.slice(at,at+n)){if(hd){if(h&&box)box.insertAdjacentHTML('beforeend',h);h='';E.insertAdjacentHTML('beforeend',hd+'<div class="pptl"></div>');box=E.lastElementChild}h+=pptRow(g)}
     if(h&&box)box.insertAdjacentHTML('beforeend',h);at+=n;if(at<all.length)setTimeout(()=>more(40),60)};
-  more(12);
+  more(18);
 }
 const lastAsk=arr=>{const m=(arr||[]).filter(m=>m.by==='s').slice(-1)[0],g=m&&parseTag(m.t);return m?g?readForm(g.t).w||'':String(m.t):''};
 /* chat खुलते ही पीछे से मँगा लें, ताकि बटन दबाते ही खुले */
@@ -2698,19 +2698,19 @@ const FILL=/^(card|kharab|aaya|कार्ड|ख़राब|खराब|ghar
 const bare=q=>String(q||'').split(/[\s,.?!।]+/).filter(w=>w&&!FILL.test(w)).join(' ');
 /* "इसके बाद क्या करूँ" जैसे खुले सवाल: उस रास्ते के सारे विकल्प (पढ़ाई, course, सरकारी नौकरी, teaching) की guide और एक टेस्ट।
    एक ही चीज़ पूछी हो (NEET, nursing, SSC…) तो यह सूची नहीं, सिर्फ़ उसी विषय की guide जाती है */
-const PATHS={bsc:['after-bsc bed-deled teaching ctet scientist biotech data-analyst mca-msc mba ugc-net ssc-cgl bank-po cds afcat upsc-pattern fresher-first-job','aftergrad'],
- bcom:['after-bcom ca cma company-secretary mba banker bank-po ibps-clerk ssc-cgl tally-accounts stock-market bed-deled cds upsc-pattern fresher-first-job','aftergrad'],
+const PATHS={bsc:['top-bsc after-bsc bed-deled teaching ctet scientist biotech data-analyst mca-msc mba ugc-net ssc-cgl bank-po cds afcat upsc-pattern fresher-first-job','aftergrad'],
+ bcom:['top-bcom after-bcom ca cma company-secretary mba banker bank-po ibps-clerk ssc-cgl tally-accounts stock-market bed-deled cds upsc-pattern fresher-first-job','aftergrad'],
  btech:['after-btech gate psu-jobs ese ssc-je mba software-eng data-analyst ai-courses cds afcat upsc-pattern fresher-first-job','afterbtech'],
- bca:['after-bca mca-msc bca-streams web-developer app-developer data-analyst cyber cloud-devops ai-courses mba ssc-cgl bank-po fresher-first-job','aftergrad'],
- bba:['mba cat-exam hr-career sales-marketing digital-marketing banker bank-po ssc-cgl start-business startup fresher-first-job','aftergrad'],
+ bca:['top-bca after-bca mca-msc bca-streams web-developer app-developer data-analyst cyber cloud-devops ai-courses mba ssc-cgl bank-po fresher-first-job','aftergrad'],
+ bba:['top-bba mba cat-exam hr-career sales-marketing digital-marketing banker bank-po ssc-cgl start-business startup fresher-first-job','aftergrad'],
  ba:['after-ba bed-deled teaching ctet law journalism social-worker ugc-net ssc-cgl bank-po upsc-pattern cds mba fresher-first-job','aftergrad'],
  grad:['govt-private after-ba after-bsc after-bcom after-btech mba bed-deled ssc-cgl bank-po rrb-ntpc upsc-pattern cds fresher-first-job','aftergrad'],
- bio:['pcb-no-neet neet-pattern doctor neet-courses nurse bpharm-vs-nursing pharmacist physio lab-tech ayurveda vet biotech after-bsc bed-deled ssc-chsl after-12-short','pcb12'],
- pcm:['pcm-no-jee jee-pattern btech-branches state-eng-exam bca-btech after-bsc bed-deled nda airforce pilot merchant-navy architect ssc-chsl railway after-12-short','pcm12'],
- com:['commerce-12 ca company-secretary cma bba after-bcom banker tally-accounts stock-market cuet bed-deled ssc-chsl after-12-short','com12'],
- arts:['arts-12 cuet clat after-ba bed-deled teaching journalism psychologist upsc-early social-worker nda ssc-chsl after-12-short','arts12'],
- c12:['pcm-no-jee pcb-no-neet commerce-12 arts-12 cuet admission bed-deled ssc-chsl nda delhi-police after-12-short decide-career scholarship','strength'],
- c10:['after-10 maths-bio humanities-subjects iti-poly iti-trades lateral-entry ssc-mts decide-career','skill10']};
+ bio:['top-12-bio top-mbbs pcb-no-neet neet-pattern doctor neet-courses nurse bpharm-vs-nursing pharmacist physio lab-tech ayurveda vet biotech after-bsc bed-deled ssc-chsl after-12-short','pcb12'],
+ pcm:['top-12-maths top-btech top-tech pcm-no-jee jee-pattern btech-branches state-eng-exam bca-btech after-bsc bed-deled nda airforce pilot merchant-navy architect ssc-chsl railway after-12-short','pcm12'],
+ com:['top-12-commerce top-bba commerce-12 ca company-secretary cma bba after-bcom banker tally-accounts stock-market cuet bed-deled ssc-chsl after-12-short','com12'],
+ arts:['top-12-arts arts-12 cuet clat after-ba bed-deled teaching journalism psychologist upsc-early social-worker nda ssc-chsl after-12-short','arts12'],
+ c12:['top-12-maths top-12-bio top-12-commerce top-12-arts pcm-no-jee pcb-no-neet commerce-12 arts-12 cuet admission bed-deled ssc-chsl nda delhi-police after-12-short decide-career scholarship','strength'],
+ c10:['top-10-stream-test top-10-pcm top-10-pcb top-10-commerce top-10-arts after-10 maths-bio humanities-subjects iti-poly iti-trades lateral-entry ssc-mts decide-career','skill10']};
 const PATHRE=[['bsc',/\bbsc\b|बीएससी/i],['bcom',/\bbcom\b|बीकॉम/i],['btech',/\b(?:btech|be)\b(?= (?:ke|k|ho|kar|ki|complete|final|after|baad)|$)|बीटेक/i],['bca',/\bbca\b|बीसीए/i],['bba',/\bbba\b|बीबीए/i],['ba',/\bba\b(?! ?bsc)|बीए(?![ससी])/i],['grad',/\bgraduat\w*|ग्रेजु|स्नातक/i],
  ['c10',/\b(?:10th|class 10|10|tenth|dasvi|dasvin)\b|10वीं|10वी|दसवीं|दसवी/i],['bio',/\b(?:pcb|bio|biology)\b|बायो|जीव ?विज्ञान/i],['pcm',/\bpcm\b|non ?medical|\b12(?:th)?\b.*\bmaths?\b|\bmaths?\b.*\b12(?:th)?\b|पीसीएम|(?:12|बारह).*(?:मैथ|गणित)|(?:मैथ|गणित).*(?:12|बारह)/i],['com',/\bcommerce\b|कॉमर्स|वाणिज्य/i],['arts',/\b(?:arts|humanities)\b|आर्ट्स|कला वर्ग/i],['c12',/\b(?:12th|class 12|12|twelfth|barahvi|barvi|inter)\b|12वीं|12वी|बारहवीं|बारहवी/i]];
 const ONE=/\b(?:neet|jee|iit|cuet|nurs\w*|pharm\w*|physio\w*|mbbs|doctor|engineer\w*|upsc|ias|ips|ras|ssc|cgl|chsl|bank\w*|railway|police|army|navy|air ?force|nda|cds|agniveer|teach\w*|bed|ctet|reet|law|llb|clat|ca|cs|cma|mba|msc|mca|pilot|psychology|scholarship|loan|drop\w*|fail|marks|percent|number|nios|iti|polytechnic|diploma|fees?|stress|tension|book\w*|kitab\w*|likes?|pasand)\b|नीट|जेईई|नर्सिंग|फार्मेसी|डॉक्टर|इंजीनियर|यूपीएससी|बैंक|रेलवे|पुलिस|सेना|टीचर|शिक्षक|छात्रवृत्ति|फेल|नंबर|आईटीआई|डिप्लोमा|फीस|तनाव|किताब|पसंद/i;
