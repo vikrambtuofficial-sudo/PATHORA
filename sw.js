@@ -1,9 +1,9 @@
 // ConsultBaat service worker: app shell offline चलाने के लिए। Firebase/Google की requests cache नहीं होतीं।
-const CACHE = 'pathora-v101';
+const CACHE = 'pathora-v102';
 const LIB = 'pathora-lib-13.5.1';
 const LIBS = ['app', 'auth', 'firestore'].map(x => 'https://www.gstatic.com/firebasejs/13.5.1/firebase-' + x + '.js');
 const SHELL = ['./', 'index.html', 'app.js', 'content.js', 'ppt.js', 'tests.js', 'tests-data.js', 'tests-adv.js', 'stories-more.js', 'ncert.js', 'ppt/index.json', 'firebase-config.js', 'manifest.webmanifest', 'privacy.html', 'delete-account.html',
-  'icon-192.png', 'icon-512.png', 'consultbaat/logo/logo-white.svg'];
+  'icon-192.png', 'icon-512.png', 'consultbaat/logo/ring-white.svg', 'consultbaat/logo/word-white.svg'];
 
 self.addEventListener('install', e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL.map(u => new Request(u, { cache: 'reload' })))).then(() => self.skipWaiting()));
