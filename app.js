@@ -122,7 +122,7 @@ const rupee=n=>'₹'+Number(n||0).toLocaleString('en-IN');
 
 /* ---------- App की गड़बड़ी अपने-आप दर्ज (errs) ----------
    सिर्फ़ तकनीकी पता: file, line, गड़बड़ी का प्रकार, screen का नाम और version। नाम, uid, संदेश या error का text कभी नहीं */
-const APPV=105,errSeen=new Set();
+const APPV=106,errSeen=new Set();
 function errLog(e,kind){
   try{
     if(!db||!uid||!navigator.onLine||errSeen.size>=5)return;
@@ -148,7 +148,7 @@ if(configured){
   // सबके लिए खुली जानकारी: सेटिंग्स (फ़ोन, UPI, दाम) और Consultants
   db.collection('reviews').onSnapshot(q=>{const R={};q.docs.forEach(d=>{const x=d.data();(R[x.consId]=R[x.consId]||[]).push(x)});Object.values(R).forEach(a=>a.sort((x,y)=>(y.at||0)-(x.at||0)));reviews=R;if(['experts','call'].includes(route()))drawCons();if(route()==='expert')softRender();if(route()==='chat')drawRate()},()=>{});
   db.doc('presence/team').onSnapshot(s=>{teamAt=+(s.exists&&s.data().at)||0;updOnline()},()=>{});
-  db.doc('site/settings').onSnapshot(s=>{site=s.exists?s.data():{};nav();if(['plans','chat','my','','experts','call'].includes(route()))softRender()},()=>{});
+  db.doc('site/settings').onSnapshot(s=>{site=s.exists?s.data():{};setPlay();nav();if(['plans','chat','my','','experts','call'].includes(route()))softRender()},()=>{});
   db.collection('consultants').onSnapshot(q=>{cons=q.docs.map(d=>({id:d.id,...d.data()}));if(route()==='xp'){xStatDraw();if(xp.cid)drawXHead()}if(['experts','call'].includes(route()))drawCons();if(route()==='expert')softRender();if(route()==='chat'){drawFile();drawChatHead()}if(route()==='book')drawFile();if(route()==='')drawHomeCons();if(route()==='team'&&team.tab==='cons')teamBody()},()=>{cons=[]});
   onAuthStateChanged(auth,async u=>{
     subbed.forEach(f=>f());subbed=[];mine={enq:undefined,rep:undefined,chat:null,sub:null,pay:null,wallet:undefined};team.rows=null;stopChat();stopTeamChat();
@@ -1474,10 +1474,12 @@ const rate=(cat,kind)=>pick('rates',DEF_RATE,cat,kind);
 /* पहली मुफ़्त Chat: सिर्फ़ FM() मिनट (Settings में बदल सकते हैं, default 5) */
 /* अभी Chat पूरी तरह free (Settings से बदल सकते हैं) */
 const FREE=()=>site.freeChat===true;
-/* Google Play से खुली app: यहाँ wallet, दाम और payment नहीं दिखते। 1-to-1 सेशन की request जाती है, टीम आगे संपर्क करती है।
+/* Google Play से खुली app: जब तक टीम Settings में चालू न करे (site.playPay), wallet, दाम और payment नहीं दिखते; 1-to-1 की request जाती है।
    sessionStorage इसलिए कि Chrome में खुली website पर असर न हो */
-const PLAY=(()=>{try{const S=sessionStorage;if(new URLSearchParams(location.search).get('source')==='play'||document.referrer.startsWith('android-app://com.consultbaat.app'))S.setItem('cbPlay','1');return S.getItem('cbPlay')==='1'}catch(e){return false}})();
-if(PLAY)document.documentElement.classList.add('playApp');
+const INPLAY=(()=>{try{const S=sessionStorage;if(new URLSearchParams(location.search).get('source')==='play'||document.referrer.startsWith('android-app://com.consultbaat.app'))S.setItem('cbPlay','1');return S.getItem('cbPlay')==='1'}catch(e){return false}})();
+let PLAY=INPLAY;
+function setPlay(){PLAY=INPLAY&&site.playPay!==true;document.documentElement.classList.toggle('playApp',PLAY)}
+setPlay();
 const playReq=()=>`<div class="panel" style="margin-top:16px;text-align:center"><h3>📅 ${T('1-to-1 session with an expert','Expert के साथ 1-to-1 सेशन')}</h3><p>${T('Send a request with your day and time. Our team will contact you and arrange the session.','दिन और समय चुनकर request भेजें। हमारी टीम आपसे संपर्क करके सेशन तय करेगी।')}</p><a class="btn y" href="#book">${T('Send request →','Request भेजें →')}</a></div>`;
 const playGo=()=>{if($('#tsendf'))$('#tsendf').innerHTML='';location.hash='book'};
 const freeLbl=()=>FREE()?T('Chat FREE','Chat मुफ़्त'):T(`First ${FM()} min FREE`,`पहले ${FM()} मिनट मुफ़्त`);
@@ -3277,7 +3279,11 @@ function drawSettings(){
   const B=$('#tbody');if(!B)return;
   const pl=plans().map(p=>[p.n,p.price,p.days,(p.pts||[]).join('; ')].join(' | ')).join('\n');
   const grid=(pre,fn,max)=>`<div class="prices">${CATS.map(([k,i,t])=>`<div><b>${i} ${L(t)}</b><label>${pre==='rt'?'⏱':'💬'} Chat <input class="in" id="${pre}-${k}-chat" inputmode="numeric" maxlength="${max}" value="${fn(k,'chat')}"></label><label>📹 Video <input class="in" id="${pre}-${k}-video" inputmode="numeric" maxlength="${max}" value="${fn(k,'video')}"></label></div>`).join('')}</div>`;
-  B.innerHTML=`<div class="panel" style="margin-top:12px"><h3>⚙️ ${T('Settings','सेटिंग्स')}</h3><p class="note">${T('Students see this on the chat and wallet pages.','ये जानकारी छात्रों को Chat और Wallet पेज पर दिखती है।')}</p>
+  const sw=(k,on,t,d,b)=>`<div class="paysw ${on?'on':''}"><div><b>${t}</b><p>${d}</p></div><button type="button" class="btn ${on?'o':'y'}" data-paysw="${k}">${b}</button></div>`,fr=FREE(),pp=site.playPay===true;
+  const payCard=`<div class="panel" style="margin-top:12px"><h3>💰 ${T('Free or paid','मुफ़्त या Paid')}</h3>
+   ${sw('chat',!fr,fr?'🎁 '+T('Live chat is FREE now','Live Chat अभी मुफ़्त है'):'💰 '+T('Live chat is PAID now','Live Chat अभी Paid है'),fr?T(`When you turn on paid: first ${FM()} minutes free, then the per-minute price from the wallet.`,`Paid चालू करने पर: पहले ${FM()} मिनट मुफ़्त, फिर मिनट के हिसाब से Wallet से पैसे।`):T('New students get free minutes first, then pay per minute.','नए छात्र को पहले मुफ़्त मिनट, फिर मिनट के हिसाब से पैसे।'),fr?T('Turn on paid','Paid चालू करें'):T('Make it free','मुफ़्त करें'))}
+   ${sw('play',pp,'📱 '+(pp?T('Google Play app: payment is ON','Play Store वाली app: payment चालू'):T('Google Play app: payment is OFF','Play Store वाली app: payment बंद')),pp?T('Wallet and prices are shown there too.','वहाँ भी Wallet और दाम दिखते हैं।'):T('Wallet and prices are hidden there. Students send a request.','वहाँ Wallet और दाम छिपे हैं। छात्र request भेजते हैं।'),pp?T('Turn off','बंद करें'):T('Turn on','चालू करें'))}</div>`;
+  B.innerHTML=payCard+`<div class="panel" style="margin-top:12px"><h3>⚙️ ${T('Settings','सेटिंग्स')}</h3><p class="note">${T('Students see this on the chat and wallet pages.','ये जानकारी छात्रों को Chat और Wallet पेज पर दिखती है।')}</p>
   <div class="form" style="margin-top:12px">
    <div><label class="f" for="s-ph">📞 ${T('Number for calls','Call के लिए नंबर')}</label><input class="in" id="s-ph" inputmode="numeric" maxlength="10" value="${esc(site.phone)}"></div>
    <div><label class="f" for="s-upi">UPI ID <small>(${T('for payments','payment के लिए')})</small></label><input class="in" id="s-upi" maxlength="60" placeholder="consultbaat@okaxis" value="${esc(site.upi)}"></div>
@@ -3286,13 +3292,23 @@ function drawSettings(){
    <div class="full"><label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" id="s-ai" style="width:20px;height:20px" ${site.aiOn?'checked':''}> 🤖 ${T('ConsultBaat AI answers when the team is offline','टीम offline हो तो ConsultBaat AI जवाब दे')}</label>
     <p class="note" style="margin-top:6px">${T('Uses Google Gemini through Firebase AI Logic (free tier). Turn on only after enabling AI Logic in the Firebase console (see SETUP.md). AI answers every student: up to 12 replies in one chat and 25 a day per student. The team shows as Online while this dashboard is open.','Firebase AI Logic से Google Gemini (free tier)। Firebase Console में AI Logic चालू करने के बाद ही on करें (SETUP.md देखें)। AI हर छात्र को जवाब देता है: एक chat में 12 तक, दिन में 25 तक। यह dashboard खुला रहने तक टीम Online दिखती है।')}</p>
     <label class="f" for="s-aim" style="margin-top:8px">${T('AI model','AI model')}</label><input class="in" id="s-aim" maxlength="60" placeholder="gemini-2.5-flash" value="${esc(site.aiModel||'')}"></div>
-   <div class="full"><label style="display:flex;gap:10px;align-items:center;font-weight:700"><input type="checkbox" id="s-free" style="width:20px;height:20px" ${FREE()?'checked':''}> 🎁 ${T('Chat is completely FREE for now (no time limit; video and voice calls stay paid)','अभी Chat पूरी तरह मुफ़्त (कोई समय सीमा नहीं; video और आवाज़ वाली call paid रहेगी)')}</label></div>
    <div><label class="f" for="s-fm">🎁 ${T('Free minutes for the first chat','पहली Chat के मुफ़्त मिनट')}</label><input class="in" id="s-fm" type="number" min="1" max="60" value="${FM()}"></div>
    <div class="full"><label class="f">⏱ ${T('Live price (₹ per minute, from wallet). Each expert can also have their own price (Experts → Edit).','Live का दाम (₹ प्रति मिनट, Wallet से कटता है)। हर expert का अपना दाम भी रख सकते हैं (Experts → Edit)।')}</label>${grid('rt',rate,5)}</div>
    <div class="full"><label class="f">📦 ${T('Full session price (₹)','पूरे सेशन का दाम (₹)')} <small>(${T('first chat minutes are free','पहले मुफ़्त मिनट अलग')})</small></label>${grid('pr',price,6)}</div>
    <div class="full"><label class="f" for="s-pl">💳 ${T('Long-term plans','लंबे समय के Plans')} <small>(${T('optional. Each line: name | price | days | benefits separated by ;','ज़रूरी नहीं। हर लाइन: नाम | दाम | दिन | फ़ायदे, ; से अलग')})</small></label>
    <textarea class="in" id="s-pl" maxlength="3000" style="min-height:90px" placeholder="Monthly | 499 | 30 | Unlimited chat; 1 video call">${esc(pl)}</textarea></div>
   </div><div class="ssave"><div class="err" id="s-err"></div><span id="s-un" hidden>⚠️ ${T('Not saved yet','अभी सेव नहीं हुआ')}</span><button class="btn y" data-sset>💾 ${T('Save','सेव करें')}</button></div></div>`;
+}
+/* एक बटन से: chat मुफ़्त / paid, और Play Store वाली app में payment चालू / बंद */
+async function paySwitch(k){
+  const un=$('#s-un');if(un&&!un.hidden)return toast(T('First press Save below, then change this.','पहले नीचे Save दबाएँ, फिर इसे बदलें।'),4500);
+  const fr=FREE(),pp=site.playPay===true;let v,q;
+  if(k==='chat'){
+    if(fr&&!site.upi&&!site.rzpOn)return toast(T('First add your UPI ID below and save it, so students can pay.','पहले नीचे अपनी UPI ID डालकर Save करें, ताकि छात्र पैसे दे सकें।'),5500);
+    v={freeChat:!fr};q=fr?T(`Turn on paid chat? Students get ${FM()} free minutes, then pay per minute. Free chats running longer than that will stop now.`,`Paid Chat चालू करें? छात्र को ${FM()} मिनट मुफ़्त, फिर मिनट के हिसाब से पैसे। इससे लंबी चल रही मुफ़्त Chat अभी रुक जाएँगी।`):T('Make chat free for everyone?','सबके लिए Chat मुफ़्त करें?')}
+  else{v={playPay:!pp};q=pp?T('Hide wallet and payment in the Google Play app?','Play Store वाली app में Wallet और payment छिपाएँ?'):T('Show wallet and payment in the Google Play app?','Play Store वाली app में Wallet और payment दिखाएँ?')}
+  if(!confirm(q))return;
+  try{await withTimeout(db.doc('site/settings').set({...v,updated:Date.now()},true));Object.assign(site,v);setPlay();drawSettings();toast(T('Changed ✓','बदल गया ✓'))}catch(e){toast(T('Could not change. Try again.','नहीं बदला। फिर कोशिश करें।'))}
 }
 async function saveSettings(btn){
   const v=id=>$('#'+id).value.trim(),err=t=>{$('#s-err').textContent=t};
@@ -3310,7 +3326,7 @@ async function saveSettings(btn){
   }
   if(new Set(P.map(p=>p.n)).size!==P.length)return err(T('Two plans cannot have the same name.','दो Plans का नाम एक जैसा नहीं हो सकता।'));
   btn.disabled=true;
-  try{await withTimeout(db.doc('site/settings').set({phone:ph,wa,upi,upiName:v('s-upn'),rzpOn:!!$('#s-rzp')?.checked,aiOn:!!$('#s-ai')?.checked,freeChat:!!$('#s-free')?.checked,freeMin:Math.min(60,Math.max(1,Math.round(+v('s-fm'))||5)),aiModel:v('s-aim').replace(/[^\w.\-]/g,'').slice(0,60),prices,rates,plans:P.slice(0,6),updated:Date.now()}));if($('#s-un'))$('#s-un').hidden=true;toast(T('Saved ✓ New prices are live','सेव हो गया ✓ नए दाम चालू'),4000)}catch(e){err(T('Could not save.','सेव नहीं हो सका।'))}
+  try{await withTimeout(db.doc('site/settings').set({phone:ph,wa,upi,upiName:v('s-upn'),rzpOn:!!$('#s-rzp')?.checked,aiOn:!!$('#s-ai')?.checked,freeChat:FREE(),playPay:site.playPay===true,freeMin:Math.min(60,Math.max(1,Math.round(+v('s-fm'))||5)),aiModel:v('s-aim').replace(/[^\w.\-]/g,'').slice(0,60),prices,rates,plans:P.slice(0,6),updated:Date.now()}));if($('#s-un'))$('#s-un').hidden=true;toast(T('Saved ✓ New prices are live','सेव हो गया ✓ नए दाम चालू'),4000)}catch(e){err(T('Could not save.','सेव नहीं हो सका।'))}
   btn.disabled=false;
 }
 
@@ -3347,7 +3363,7 @@ document.addEventListener('click',ev=>{
   {const pp=t.closest('[data-ppt]');if(pp){pptClick(pp.dataset.ppt);return}}
   {const st=t.closest('[data-st]');if(st){stClick(st.dataset.st);return}}
   if(t.closest('[data-sback]')){ev.preventDefault();location.hash=backHash||'';return}
-  const b=t.closest('button[data-lang],[data-more],[data-sfopen],[data-smini],[data-sfull],[data-ncat],[data-spk],[data-nlg],[data-install],[data-oldchat],[data-delchat],[data-aigo],[data-repnow],[data-vcall],[data-vopt],[data-xcall],[data-plus],[data-money],[data-cam],[data-goto],[data-vask],[data-bks],[data-pcall],[data-ccat],[data-vlink],[data-svideo],[data-sexp],[data-vend],[data-vmic],[data-vcam],[data-vjoin],[data-xgo],[data-xslot],[data-xslotx],[data-gcont],[data-book],[data-xfee],[data-tellus],[data-dept],[data-rs],[data-jf],[data-jedit],[data-ast],[data-aok],[data-sfile],[data-xconv],[data-xback],[data-xstart],[data-xend],[data-xlive],[data-assign],[data-hf],[data-callgo],[data-ccall],[data-uncons],[data-lreq],[data-lcancel],[data-lend],[data-tlend],[data-tlive],[data-topup],[data-gcat],[data-gtopic],[data-gkind],[data-gfree],[data-gplan],[data-pcat],[data-sclose],[data-sopen],[data-svc2],[data-unpref],[data-jitsi],[data-tchat],[data-tab],[data-conv],[data-convback],[data-cf],[data-cchat],[data-cedit],[data-cfield],[data-csave],[data-cdel],[data-cpdel],[data-gfil],[data-bcat],[data-bmed],[data-smore],[data-bopen],[data-plan],[data-copy],[data-rzp],[data-fpick],[data-clive],[data-fileed],[data-filecancel],[data-fdl],[data-pact],[data-prej],[data-delreq],[data-delcancel],[data-delwipe],[data-deldone],[data-subsre],[data-sset],[data-notify],[data-quick],[data-svc],[data-pick],[data-int],[data-print],[data-reload],[data-f],[data-open],[data-close],[data-save]');if(!b)return;
+  const b=t.closest('button[data-lang],[data-more],[data-sfopen],[data-smini],[data-sfull],[data-ncat],[data-spk],[data-nlg],[data-install],[data-paysw],[data-oldchat],[data-delchat],[data-aigo],[data-repnow],[data-vcall],[data-vopt],[data-xcall],[data-plus],[data-money],[data-cam],[data-goto],[data-vask],[data-bks],[data-pcall],[data-ccat],[data-vlink],[data-svideo],[data-sexp],[data-vend],[data-vmic],[data-vcam],[data-vjoin],[data-xgo],[data-xslot],[data-xslotx],[data-gcont],[data-book],[data-xfee],[data-tellus],[data-dept],[data-rs],[data-jf],[data-jedit],[data-ast],[data-aok],[data-sfile],[data-xconv],[data-xback],[data-xstart],[data-xend],[data-xlive],[data-assign],[data-hf],[data-callgo],[data-ccall],[data-uncons],[data-lreq],[data-lcancel],[data-lend],[data-tlend],[data-tlive],[data-topup],[data-gcat],[data-gtopic],[data-gkind],[data-gfree],[data-gplan],[data-pcat],[data-sclose],[data-sopen],[data-svc2],[data-unpref],[data-jitsi],[data-tchat],[data-tab],[data-conv],[data-convback],[data-cf],[data-cchat],[data-cedit],[data-cfield],[data-csave],[data-cdel],[data-cpdel],[data-gfil],[data-bcat],[data-bmed],[data-smore],[data-bopen],[data-plan],[data-copy],[data-rzp],[data-fpick],[data-clive],[data-fileed],[data-filecancel],[data-fdl],[data-pact],[data-prej],[data-delreq],[data-delcancel],[data-delwipe],[data-deldone],[data-subsre],[data-sset],[data-notify],[data-quick],[data-svc],[data-pick],[data-int],[data-print],[data-reload],[data-f],[data-open],[data-close],[data-save]');if(!b)return;
   const d=b.dataset,has=k=>k in d;
   if(has('lang')){tkForm();setLang(d.lang);return}
   if(has('nlg')){newsLg=d.nlg;render(true);return}
@@ -3457,6 +3473,7 @@ document.addEventListener('click',ev=>{
   if(has('deldone')){delDone(d.deldone);return}
   if(has('subsre')){drawSubs(true);return}
   if(has('sset')){saveSettings(b);return}
+  if(has('paysw')){paySwitch(d.paysw);return}
   if(has('notify')){askNotify();return}
   if(has('quick')){quickMsg();return}
   if(has('svc')){form.svc=d.svc;location.hash='enquiry';return}

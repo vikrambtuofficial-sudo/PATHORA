@@ -56,6 +56,6 @@
 - Shared with third parties: No (Google Firebase / Gemini, Razorpay "service providers" हैं)
 
 ## ध्यान दें
-- Payments: Play Store वाली app (`?source=play`) में wallet, दाम और payment नहीं दिखते; छात्र 1-to-1 की request भेजता है। Payment की बात app के बाहर (WhatsApp / फ़ोन) करें, app की chat में UPI या payment link न भेजें।
+- Payments: Play Store वाली app में wallet, दाम और payment अभी छिपे हैं। Team dashboard → Settings → "मुफ़्त या Paid" से चालू हो सकते हैं। Google का नियम (Play Console Help 10281818): दो लोगों के बीच 1:1 online paid service, जो रिकॉर्ड या दोबारा इस्तेमाल न हो सके, उसमें Google का billing system ज़रूरी नहीं। Chat का पुराना record app में दिखता है, इसलिए चालू करने से पहले Google support से पूछ लें।
 - App का नाम बाद में बदल सकते हैं, **Package ID नहीं**।
 - Website में कोई भी बदलाव अपने-आप app में भी आ जाता है — हर बार नया .aab नहीं बनाना पड़ता।
