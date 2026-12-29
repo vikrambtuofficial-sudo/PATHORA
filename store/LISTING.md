@@ -1,7 +1,7 @@
 # Play Store listing (copy–paste)
 
 ## App name (max 30)
-Pathora: Career Guidance
+Pathora: Gen Z Consultant
 
 ## Short description (max 80)
 Chat with career experts. First chat free. Govt jobs, NEET, JEE, UPSC & more.
