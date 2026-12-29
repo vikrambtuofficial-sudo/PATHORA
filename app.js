@@ -122,7 +122,7 @@ const rupee=n=>'₹'+Number(n||0).toLocaleString('en-IN');
 
 /* ---------- App की गड़बड़ी अपने-आप दर्ज (errs) ----------
    सिर्फ़ तकनीकी पता: file, line, गड़बड़ी का प्रकार, screen का नाम और version। नाम, uid, संदेश या error का text कभी नहीं */
-const APPV=108,errSeen=new Set();
+const APPV=109,errSeen=new Set();
 function errLog(e,kind){
   try{
     if(!db||!uid||!navigator.onLine||errSeen.size>=5)return;
@@ -2339,7 +2339,7 @@ async function pptSend(id,k){
   const side=route()==='xp'?'e':'t';
   if(side==='e'){const c=(xp.inbox||[]).find(x=>x.id===cid)||{};if(!isOpen(c)&&!c.live)return toast(T('This student has no open session. They need to start a paid session or live chat first.','इस छात्र का कोई सेशन चालू नहीं है। पहले उन्हें paid सेशन या Live Chat शुरू करना होगा।'))}
   pptBusy=true;if($('#pptq'))$('#tsendf').innerHTML='';toast(T('Sending…','भेज रहे हैं…'),9000);
-  try{await withTimeout(pushMsg(cid,side,'📊 '+L(g.t)+'\n'+T(k==='pdf'?'First 3 pages in Hindi, then the same 3 in English: data, checklist and parents\' questions.':'Slides in Hindi and English.',k==='pdf'?'पहले 3 पेज हिंदी में, फिर वही 3 English में: आँकड़े, checklist और parents के सवाल।':'स्लाइड हिंदी और English में।'),{n:L(g.t).slice(0,120),u:pptUrl(id,k)}));
+  try{await withTimeout(pushMsg(cid,side,'📊 '+L(g.t)+'\n'+T(k==='pdf'?'First 3 pages in Hindi, then the same 3 in English: data, checklist and answers to your questions.':'Slides in Hindi and English.',k==='pdf'?'पहले 3 पेज हिंदी में, फिर वही 3 English में: आँकड़े, checklist और आपके सवालों के जवाब।':'स्लाइड हिंदी और English में।'),{n:L(g.t).slice(0,120),u:pptUrl(id,k)}));
     toast(T('PPT sent ✓','PPT भेज दी ✓'))}
   catch(e){console.warn(e);toast(T('Not sent, try again','नहीं गया, फिर कोशिश करें'))}
   finally{pptBusy=false}
