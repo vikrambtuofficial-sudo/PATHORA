@@ -1,4 +1,4 @@
-# Pathora: Website + PWA (Firebase)
+# ConsultBaat: Website + PWA (Firebase)
 
 ## फ़ाइलें
 | फ़ाइल | काम |
@@ -15,7 +15,7 @@
 1. **Firebase project बनाएँ:** console.firebase.google.com → Add project → नाम `pathora` (Google Analytics बंद रख सकते हैं)।
 2. **Login चालू करें:** Build → Authentication → Get started → Sign-in method → **Google** → Enable → Save।
 3. **Database बनाएँ:** Build → Firestore Database → Create database → location **asia-south1 (Mumbai)** → Production mode।
-4. **Web app जोड़ें:** Project settings (⚙️) → Your apps → `</>` Web → नाम Pathora → जो `firebaseConfig` मिले, उसकी values **firebase-config.js** में चिपकाएँ।
+4. **Web app जोड़ें:** Project settings (⚙️) → Your apps → `</>` Web → नाम ConsultBaat → जो `firebaseConfig` मिले, उसकी values **firebase-config.js** में चिपकाएँ।
 5. **कंप्यूटर पर Firebase CLI:** Node.js इंस्टॉल करें, फिर terminal में:
    ```
    npm install -g firebase-tools
@@ -30,8 +30,8 @@
    - Firebase Console → Authentication → Users में अपना **User UID** कॉपी करें।
    - Firestore → Start collection → नाम `admins` → Document ID = आपका UID → कोई भी एक field (जैसे `name: "Vikram"`) → Save।
    - पेज refresh करें, "टीम डैशबोर्ड" दिखने लगेगा। टीम के हर सदस्य के लिए यही करें।
-7. **अपना domain जोड़ें:** Hosting → Add custom domain → `askpathora.com` → जो DNS records दिखें, उन्हें domain वाली कंपनी (GoDaddy/Hostinger आदि) में डालें। SSL (https) अपने-आप लग जाएगा।
-   - फिर Authentication → Settings → **Authorized domains** में `askpathora.com` जोड़ें, वरना Login नहीं चलेगा।
+7. **अपना domain जोड़ें:** Hosting → Add custom domain → `consultbaat.com` → जो DNS records दिखें, उन्हें domain वाली कंपनी (GoDaddy/Hostinger आदि) में डालें। SSL (https) अपने-आप लग जाएगा।
+   - फिर Authentication → Settings → **Authorized domains** में `consultbaat.com` जोड़ें, वरना Login नहीं चलेगा।
 
 ## PWA (मोबाइल app)
 - https वाली website खोलने पर Android Chrome में "📲 App इंस्टॉल करें" बटन या "Add to Home screen" आता है।
@@ -50,7 +50,7 @@ Firebase का free (Spark) plan शुरुआत के लिए काफ�
 
 ## App जैसा layout + English / हिंदी
 
-- ऊपर header में: ☰ (प्रोफ़ाइल), Pathora logo, **EN | हिं** बटन, 👛 wallet बैलेंस (+ दबाकर recharge), 💬 chat।
+- ऊपर header में: ☰ (प्रोफ़ाइल), ConsultBaat logo, **EN | हिं** बटन, 👛 wallet बैलेंस (+ दबाकर recharge), 💬 chat।
 - App खुलते ही **English** में रहता है। हिं दबाने पर पूरा app हिंदी में हो जाता है और यह पसंद फ़ोन में याद रहती है (Profile → Language में भी बदल सकते हैं)।
 - नीचे tab bar: **Home · Chat · Call · Services**।
 - Home: search, गोल shortcuts (Enquiry, Guidance, Experts, Report, Recharge), "पहली Chat मुफ़्त" banner, recharge banner, My sessions, top experts, field से खोजें।
@@ -88,10 +88,10 @@ Firebase का free (Spark) plan शुरुआत के लिए काफ�
 
 **ध्यान दें:** Razorpay हर payment पर लगभग 2% fee काटता है। Refund Razorpay Dashboard से करें और फिर Wallet ठीक करने के लिए Firestore में `wallet/<UID>` का `bal` हाथ से घटाएँ।
 
-## Pathora AI (टीम offline हो तो AI जवाब दे) + Online status
+## ConsultBaat AI (टीम offline हो तो AI जवाब दे) + Online status
 
 - आप Team dashboard खोलकर (PIN से unlock) रखते हैं तो छात्रों को **"● Online"** दिखता है। Dashboard बंद / lock हो तो "Offline"।
-- टीम offline हो और Settings में AI चालू हो, तो छात्र के हर संदेश पर **🤖 Pathora AI** (Google Gemini) तुरंत जवाब देता है। Team inbox में AI के जवाब भी दिखते हैं; आप कभी भी बीच में आकर जवाब दे सकते हैं।
+- टीम offline हो और Settings में AI चालू हो, तो छात्र के हर संदेश पर **🤖 ConsultBaat AI** (Google Gemini) तुरंत जवाब देता है। Team inbox में AI के जवाब भी दिखते हैं; आप कभी भी बीच में आकर जवाब दे सकते हैं।
 - AI सिर्फ़ चालू सेशन (पहली free chat / paid / plan) में जवाब देता है, Live (मिनट वाले) में नहीं।
 - AI सिर्फ़ **"Graduation के बाद"** और **"Professional"** वाले छात्रों को जवाब देता है (Google की शर्तें 18 साल से कम उम्र वालों के लिए सेवा की अनुमति नहीं देतीं)। 10वीं/12वीं वालों को टीम खुद जवाब देगी।
 - हर सेशन में AI **ज़्यादा से ज़्यादा 4 जवाब** देता है, और उन्हीं में छात्र से पूरी basic details पूछता है: नाम, कक्षा, शहर, **क्या करना चाहते हैं**, परीक्षा / कोर्स, **करियर का लक्ष्य**, **ज़िंदगी में क्या चाहते हैं**, पसंद का दिन-समय, Chat / Call / Video। फिर AI एक **Student File** (report) बना देता है।
@@ -102,7 +102,7 @@ Firebase का free (Spark) plan शुरुआत के लिए काफ�
 **चालू करने के steps (free, कोई card नहीं):**
 1. Firebase Console → बाएँ menu **AI Logic** (Build → AI Logic) → **Get started**।
 2. **Gemini Developer API** चुनें (free / Spark plan) → आगे बढ़ें → Enable। (अपनी तरफ़ से API key कहीं डालनी नहीं है, Firebase ख़ुद सँभालता है।)
-3. Team dashboard → ⚙️ Settings → **"टीम offline हो तो Pathora AI जवाब दे"** ✔ → Save। AI model ख़ाली छोड़ें (default `gemini-2.5-flash`)। अगर कभी Google यह model बंद करे तो वहाँ नया नाम लिखें (Firebase AI Logic के page पर दिखता है)।
+3. Team dashboard → ⚙️ Settings → **"टीम offline हो तो ConsultBaat AI जवाब दे"** ✔ → Save। AI model ख़ाली छोड़ें (default `gemini-2.5-flash`)। अगर कभी Google यह model बंद करे तो वहाँ नया नाम लिखें (Firebase AI Logic के page पर दिखता है)।
 4. Test: Dashboard बंद करके किसी दूसरे account से "Graduation के बाद" चुनकर free chat शुरू करें → कुछ सेकंड में AI का जवाब आना चाहिए।
 5. (सलाह) Firebase → **App Check** चालू करें ताकि कोई और आपकी AI limit इस्तेमाल न कर सके। **ध्यान:** App Check में AI Logic को *Enforce* करने से पहले नीचे वाला "App Check जोड़ें" ज़रूर करें, वरना AI बिल्कुल जवाब नहीं देगा ("App Check token is invalid")।
 
@@ -110,10 +110,10 @@ Firebase का free (Spark) plan शुरुआत के लिए काफ�
 - **तुरंत ठीक करें:** Firebase Console → **App Check** → **APIs** tab → **Firebase AI Logic** → **Unenforce**। कुछ मिनट में AI फिर चलने लगेगा।
 - **पक्का तरीक़ा (App Check चालू रखते हुए):**
   (पुराना "reCAPTCHA Classic / v3" अब Firebase में नहीं जुड़ता, इसलिए **Fraud Defense** (reCAPTCHA Enterprise) इस्तेमाल होता है।)
-  1. https://console.cloud.google.com/security/recaptcha?project=pathora-fac91 → **Keys** → **Create key** → type **Web** → domains: `vikrambtuofficial-sudo.github.io`, `localhost` (बाद में `askpathora.com`) → Create key → **Key ID** copy करें।
+  1. https://console.cloud.google.com/security/recaptcha?project=pathora-fac91 → **Keys** → **Create key** → type **Web** → domains: `vikrambtuofficial-sudo.github.io`, `localhost` (बाद में `consultbaat.com`) → Create key → **Key ID** copy करें।
   2. Firebase Console → App Check → **Apps** → PATHORA web app → **Fraud Defense** → वही key paste → Save (status *Registered*)।
   3. `firebase-config.js` में `appCheckKey` में वही key और `appCheckEnterprise: true` → deploy।
-  4. नया domain (जैसे `askpathora.com`) जोड़ें तो Fraud Defense key के Domain list में भी जोड़ें, वरना उस domain पर AI नहीं चलेगा।
+  4. नया domain (जैसे `consultbaat.com`) जोड़ें तो Fraud Defense key के Domain list में भी जोड़ें, वरना उस domain पर AI नहीं चलेगा।
   5. App Check → Metrics में "Verified requests" दिखने लगें, तभी Firebase AI Logic को **Enforce** करें।
 - Team account से login होने पर AI fail हो तो toast में असली वजह दिखती है (App Check / API बंद / limit / model)।
 - अगर Settings वाला model Google बंद कर दे, तो app अपने-आप `gemini-3.5-flash-lite` आज़माता है।
@@ -154,7 +154,7 @@ Firebase का free (Spark) plan शुरुआत के लिए काफ�
 - **Booked session कैसे चलता है:** pay होते ही chat उसी expert से जुड़ जाती है (7 दिन तक बात कर सकते हैं, समय तय करने के लिए)। Expert अपने dashboard में:
   - **🕒 Set time / meeting link:** सेशन की तारीख़-समय और (चाहें तो) Zoom / Google Meet / Teams link डालता है। यह सिर्फ़ pay करने वाले छात्र को chat के ऊपर दिखता है। WhatsApp या दूसरे link नहीं डल सकते।
   - **▶️ Start session now:** दबाते ही दोनों के लिए 30 (या जितने) मिनट का timer शुरू।
-  - **📹 Video call in app:** Pathora app के अंदर ही video call (कोई Zoom ज़रूरी नहीं)। छात्र या expert कोई भी call कर सकता है, दूसरे को "Join" आता है। कुछ mobile network पर app वाली video न जुड़े तो Zoom/Meet link काम आएगा।
+  - **📹 Video call in app:** ConsultBaat app के अंदर ही video call (कोई Zoom ज़रूरी नहीं)। छात्र या expert कोई भी call कर सकता है, दूसरे को "Join" आता है। कुछ mobile network पर app वाली video न जुड़े तो Zoom/Meet link काम आएगा।
 - **हिसाब:** Team → Experts → **💰 Session bookings**: किस expert के कितने session और कितने रुपये। इसी से expert को उसका हिस्सा दें। Expert अपने dashboard में अपनी bookings देखता है।
 - **AI:** अब team online हो तब भी AI जवाब देता है, जब तक student ने कोई ख़ास expert नहीं चुना। Expert Available/Busy हो, booked session चल रहा हो, या team/expert ने पिछले 15 मिनट में जवाब दिया हो तो AI चुप रहता है। AI की report और Enquiry के हिसाब से "आपके लिए Experts" सुझाए जाते हैं (chat में और "My request" page पर), वहीं से Choose या Book करें।
 - Rules बदले हैं: merge के बाद `firestore.rules` फिर से Publish करें।
@@ -164,14 +164,14 @@ Firebase का free (Spark) plan शुरुआत के लिए काफ�
 - **Chat अभी पूरी तरह free:** Team dashboard → Settings → "Chat is free" (✔ = free)। ✔ रहने पर कोई time limit नहीं, कोई दाम (₹/min) नहीं दिखता, wallet छिपा रहता है। बाद में paid करना हो तो ✔ हटा दें और Save करें: तब पहले 5 मिनट free, फिर expert के दाम पर।
 - **Home पर 2 रास्ते:** 👩‍🏫 *Expert चुनें* (Direct Consultation) और 📝 *अपनी समस्या बताएँ* (Managed Consultation: छात्र अपनी file भरता है, टीम Chat में expert assign करती है)।
 - **Categories:** Education & Career, Admission & Coaching, Govt Jobs & Civil Services, Love & Relationship, Wellness, Life & Personal Growth, Business और Agriculture (जल्द)। Category पर tap करने से उसी के experts दिखते हैं। नए experts जोड़ते समय सही Field चुनें (Love / Wellness भी)।
-- **Expert card (AstroTalk जैसा):** हर expert पर ⭐ rating, कितने सेशन हुए, और status दिखता है: 🟢 *Available* (expert ने Live किया), 🟠 *Busy* (expert अभी किसी छात्र को जवाब दे रहा है, 10 मिनट तक), ⚪ *Offline*। सेशन की गिनती अपने-आप बढ़ती है जब expert किसी नए छात्र को पहली बार जवाब देता है। Expert के पहले के सेशन जोड़ने हों तो Experts → Edit → "Pathora से पहले के सेशन" में नंबर भरें।
+- **Expert card (AstroTalk जैसा):** हर expert पर ⭐ rating, कितने सेशन हुए, और status दिखता है: 🟢 *Available* (expert ने Live किया), 🟠 *Busy* (expert अभी किसी छात्र को जवाब दे रहा है, 10 मिनट तक), ⚪ *Offline*। सेशन की गिनती अपने-आप बढ़ती है जब expert किसी नए छात्र को पहली बार जवाब देता है। Expert के पहले के सेशन जोड़ने हों तो Experts → Edit → "ConsultBaat से पहले के सेशन" में नंबर भरें।
 - **AI chat:** अब सभी छात्रों के लिए (Class 10/12 भी), जब टीम offline हो और expert Live न हो। एक chat में 10 जवाब; आख़िरी जवाब में "report तैयार है, हमारा expert संपर्क करेगा" और Enquiry form का link जाता है।
 - **Rating:** expert के जवाब के बाद छात्र Chat में ⭐ rating दे सकता है। Profile और cards पर ★ औसत दिखता है।
-- **Expert joining:** Home → "क्या आप expert हैं? अभी जुड़ें" (link: `…/PATHORA/#join`)। Expert Gmail से login करके form भरता है (मोबाइल, fields, अनुभव, documents link)।
+- **Expert joining:** Home → "क्या आप expert हैं? अभी जुड़ें" (link: `https://consultbaat.com/#join`)। Expert Gmail से login करके form भरता है (मोबाइल, fields, अनुभव, documents link)।
   Team dashboard → Experts → **📥 Expert applications** में: documents खोलें → *Interview* → *Probation* → **✅ Approve** (इससे expert बन जाता है और उसका Gmail login जुड़ जाता है; फिर उसका दाम भरें) या *Reject*। Applicant अपनी application का status ख़ुद देख सकता है।
 - Rules बदले हैं: merge के बाद `firestore.rules` फिर से Firebase में Publish करें।
 
-## Expert login (expert ख़ुद जवाब दे, पर सब Pathora के ज़रिए)
+## Expert login (expert ख़ुद जवाब दे, पर सब ConsultBaat के ज़रिए)
 **Expert जोड़ना (टीम):** Team dashboard → Experts → expert पर ✏️ Edit (या + Add expert) → **"Expert का Gmail"** में उनका Gmail लिखें → Save। उनका दाम (Chat ₹/मिनट, Video ₹/मिनट) भी ज़रूर भरें, नहीं तो वे Live शुरू नहीं कर पाएँगे।
 
 **Expert कैसे जवाब देगा:**
@@ -182,7 +182,7 @@ Firebase का free (Spark) plan शुरुआत के लिए काफ�
 5. छात्र पर tap → जवाब लिखें, **📎 PPT भेजें**, **▶️ Live Chat / 📹 Video Call शुरू करें** (उनके अपने दाम पर, छात्र के Wallet से कटेगा), **⏹ End**।
 
 **पैसा और नंबर सुरक्षित:**
-- छात्र हमेशा Pathora को pay करता है (Wallet / UPI / Razorpay)। Expert को पैसा आप देते हैं (जैसे हर हफ़्ते, उनका हिस्सा)।
+- छात्र हमेशा ConsultBaat को pay करता है (Wallet / UPI / Razorpay)। Expert को पैसा आप देते हैं (जैसे हर हफ़्ते, उनका हिस्सा)।
 - Expert छात्र का फ़ोन, email, wallet, enquiry या Student File नहीं देख सकता — सिर्फ़ पहला नाम और chat।
 - Chat में फ़ोन नंबर, WhatsApp, email, UPI ID, Instagram वगैरह भेजना **बंद** है (छात्र और expert दोनों के लिए; server rules से भी)। छात्र का "Call-back" नंबर सिर्फ़ टीम की Student File में जाता है।
 - Expert सिर्फ़ चालू (free 5 मिनट / paid / Live) सेशन में लिख सकता है, और Live तभी शुरू होता है जब छात्र के Wallet में पैसे हों।
@@ -229,7 +229,7 @@ Firebase का free (Spark) plan शुरुआत के लिए काफ�
 Play Store के लिए यही PWA, Bubblewrap/TWA से Android app बनेगा (Google Play Console: एक बार की फ़ीस)।
 
 ## Feedback (Help & support / Home)
-छात्र "Pathora को बेहतर बनाने में मदद करें" box से feedback भेजते हैं; टीम Team dashboard → **📣 Feedback** tab में देखती है।
+छात्र "ConsultBaat को बेहतर बनाने में मदद करें" box से feedback भेजते हैं; टीम Team dashboard → **📣 Feedback** tab में देखती है।
 इसके लिए एक बार नए rules deploy करें: `firebase deploy --only firestore:rules` (वरना feedback सेव नहीं होगा)।
 
 ## मुफ़्त Guide, टेस्ट और गड़बड़ी की रिपोर्ट (29 दिसंबर 2026)
