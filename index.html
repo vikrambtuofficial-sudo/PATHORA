@@ -273,6 +273,8 @@ header .logo{margin-left:-2px}
 .bnav a{position:relative}.bnav a.dot2:after{content:"";position:absolute;top:5px;right:calc(50% - 18px);width:10px;height:10px;border-radius:50%;background:var(--red);border:2px solid var(--card)}
 body{padding-bottom:84px}
 .bnav[hidden]{display:none!important}
+#vprobe{position:fixed;left:0;bottom:0;width:1px;height:1px;visibility:hidden;pointer-events:none}
+.vfix .bnav,.vfix body.onHome .hcta{transform:translate(-50%,var(--vgap))}.vfix .inst{transform:translateY(var(--vgap))}.vfix header{transform:translateY(var(--vtop))}
 .hcta{display:none}
 body.onHome .hcta{display:grid;grid-template-columns:1fr 1fr;gap:10px;position:fixed;left:50%;transform:translateX(-50%);bottom:96px;z-index:34;width:min(600px,calc(100% - 24px))}
 body.onHome .hcta .btn{box-shadow:0 8px 20px #0003;padding:12px 8px;font-size:15.5px;white-space:nowrap}
@@ -511,6 +513,6 @@ setTimeout(bad,15000);window.addEventListener('error',function(e){if(e.target&&e
 <div class="ed" id="ed"><div class="panel" id="edp"></div></div>
 <div class="toast" id="toast"></div>
 <button class="btn y inst" id="inst" hidden>📲 Install app</button>
-<script type="module" src="app.js?v=76"></script>
+<script type="module" src="app.js?v=77"></script>
 </body>
 </html>

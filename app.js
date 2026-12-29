@@ -122,7 +122,7 @@ const rupee=n=>'₹'+Number(n||0).toLocaleString('en-IN');
 
 /* ---------- App की गड़बड़ी अपने-आप दर्ज (errs) ----------
    सिर्फ़ तकनीकी पता: file, line, गड़बड़ी का प्रकार, screen का नाम और version। नाम, uid, संदेश या error का text कभी नहीं */
-const APPV=102,errSeen=new Set();
+const APPV=103,errSeen=new Set();
 function errLog(e,kind){
   try{
     if(!db||!uid||!navigator.onLine||errSeen.size>=5)return;
@@ -261,7 +261,7 @@ function render(soft,force){
   if(r==='ppt'||r==='guide')loadPpt().then(()=>{drawPptLib();drawGuidePpt()}).catch(()=>{const E=$('#pptlist');if(E)E.innerHTML=pptErr()});
   if($('#pin1'))$('#pin1').focus();
 }
-addEventListener('hashchange',()=>render());
+addEventListener('hashchange',()=>{if(typingNow())document.activeElement.blur();render()}); // पन्ना बदलने से पहले keyboard बंद
 if(history.state?.conv)history.replaceState(null,'');
 /* फ़ोन का back बटन: पहले खुला panel, फिर chat बंद हो; पेज न छूटे */
 const convPush=()=>{if(!history.state?.conv)history.pushState({conv:1},'')};
@@ -272,6 +272,14 @@ addEventListener('popstate',()=>{
 });
 /* keyboard खुलने पर chat बची हुई जगह में ही रहे */
 {const V=window.visualViewport,f=()=>{const d=document.documentElement.style;d.setProperty('--vvh',V.height+'px');d.setProperty('--vvt',V.offsetTop+'px');const M=$('.chat.full #msgs');if(M&&document.activeElement?.id==='cin')M.scrollTop=M.scrollHeight};if(V){V.addEventListener('resize',f);V.addEventListener('scroll',f);f()}}
+/* iPhone Safari कभी-कभी keyboard बंद होने के बाद या scroll पर नीचे की पट्टी को बीच में अटका देता है।
+   पट्टी जहाँ होनी चाहिए वहाँ से कितनी ऊपर है, यह नापकर उसे वापस नीचे रखते हैं। keyboard खुला हो तो कुछ नहीं करते */
+const typingNow=()=>{const e=document.activeElement;return !!e&&(e.isContentEditable||/^(INPUT|TEXTAREA|SELECT)$/.test(e.tagName)&&!/^(checkbox|radio|button|submit|range|file)$/.test(e.type))};
+{const V=window.visualViewport;if(V){const P=document.createElement('i');P.id='vprobe';P.setAttribute('aria-hidden','true');document.body.appendChild(P);let q=0,tm=0;
+  const fix=()=>{q=0;const gap=typingNow()||Math.abs(V.scale-1)>.02?0:Math.round(V.offsetTop+V.height-P.getBoundingClientRect().bottom),on=gap>40,d=document.documentElement;
+    d.classList.toggle('vfix',on);if(on){d.style.setProperty('--vgap',gap+'px');d.style.setProperty('--vtop',Math.round(V.offsetTop)+'px')}};
+  const go=()=>{if(!q)q=requestAnimationFrame(fix);clearTimeout(tm);tm=setTimeout(fix,350)};
+  V.addEventListener('resize',go);V.addEventListener('scroll',go);addEventListener('scroll',go,{passive:true});for(const e of ['focusout','focusin','hashchange','pageshow','orientationchange'])addEventListener(e,go)}}
 /* index.html के स्थिर हिस्से (footer, install बटन) की भाषा */
 function staticText(){
   $('#foot').innerHTML=`<div><b class="en">ConsultBaat</b><br>CAREER • CLARITY • DIRECTION<br>"When all paths are closed, then come here."</div>
