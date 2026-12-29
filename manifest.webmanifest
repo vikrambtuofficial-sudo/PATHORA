@@ -16,6 +16,12 @@
     "productivity"
   ],
   "prefer_related_applications": false,
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://vikrambtuofficial-sudo.github.io/PATHORA/manifest.webmanifest"
+    }
+  ],
   "icons": [
     {
       "src": "icon-192.png",

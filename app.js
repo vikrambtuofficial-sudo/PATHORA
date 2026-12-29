@@ -119,7 +119,7 @@ const rupee=n=>'₹'+Number(n||0).toLocaleString('en-IN');
 
 /* ---------- App की गड़बड़ी अपने-आप दर्ज (errs) ----------
    सिर्फ़ तकनीकी पता: file, line, गड़बड़ी का प्रकार, screen का नाम और version। नाम, uid, संदेश या error का text कभी नहीं */
-const APPV=89,errSeen=new Set();
+const APPV=90,errSeen=new Set();
 function errLog(e,kind){
   try{
     if(!db||!uid||!navigator.onLine||errSeen.size>=5)return;
@@ -300,7 +300,12 @@ const GIMG={stream10:'right-direction',nda:'goals',govt:'hiring',after12:'gradua
 const NIMG={story:'success',job:'hiring',result:'success',admit:'booking',exam:'exam-prep',edu:'education',career:'right-direction',love:'couple',well:'meditation',life:'personal-goals',biz:'startup-life',agri:'farm-girl',all:'newspaper'};
 const DIMG={edu:'education',adm:'exam-prep',gov:'job-hunt',love:'couple',well:'meditation',life:'personal-goals',biz:'startup-life',agri:'farm-girl'};
 /* ---------- App install: Android पर सीधा, iPhone पर तरीका बताओ; install होने पर छिप जाए ---------- */
-function isApp(){return matchMedia('(display-mode: standalone)').matches||navigator.standalone===true||localStorage.getItem('pInst')==='1'}
+const instSet=()=>{try{localStorage.setItem('pInst','1')}catch(e){}};
+const inApp=()=>['standalone','minimal-ui','fullscreen'].some(m=>matchMedia(`(display-mode: ${m})`).matches)||navigator.standalone===true||document.referrer.startsWith('android-app://');
+function isApp(){return inApp()||localStorage.getItem('pInst')==='1'}
+/* App एक बार खुली या phone में मिली, तो browser में भी "Get app" बटन न दिखे */
+if(inApp())instSet();
+else navigator.getInstalledRelatedApps?.().then(a=>{if(a.length&&!isApp()){instSet();$('#inst').hidden=true;render(true)}}).catch(()=>{});
 const isIOS=()=>/iphone|ipad|ipod/i.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
 async function doInstall(){
   if(window._defInst){const d=window._defInst;window._defInst=null;d.prompt();const r=await d.userChoice.catch(()=>null);if(r&&r.outcome==='accepted'){localStorage.setItem('pInst','1');render(true)}return}
