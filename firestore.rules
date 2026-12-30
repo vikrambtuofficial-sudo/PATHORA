@@ -595,6 +595,16 @@ service cloud.firestore {
         && !request.resource.data.diff(resource.data).affectedKeys().hasAny(['slotAt','slotMode','slotNote','status','slotBy']));
       allow delete: if isAdmin();
     }
+    // AI बातचीत का विश्लेषण: छात्र का app लिखता है; पढ़ें सिर्फ़ टीम और छात्र का चुना expert
+    match /aireps/{uid} {
+      allow read: if signedIn() && (isAdmin() || isExpertOf(chatCons(uid)));
+      allow create, update: if signedIn() && request.auth.uid == uid
+        && request.resource.data.keys().hasOnly(['r','at','p','x'])
+        && request.resource.data.r is string && request.resource.data.r.size() <= 1200 && request.resource.data.at is int
+        && request.resource.data.get('p', '') is string && request.resource.data.get('p', '').size() <= 300
+        && request.resource.data.get('x', '') is string && request.resource.data.get('x', '').size() <= 80;
+      allow delete: if isAdmin();
+    }
     // टीम सदस्य: Firebase Console से हाथ से जोड़ें
     match /admins/{uid} {
       allow read: if signedIn() && request.auth.uid == uid;
