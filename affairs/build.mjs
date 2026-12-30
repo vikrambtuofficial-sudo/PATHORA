@@ -45,7 +45,7 @@ const N = D.quiz.length, L = {
 const br = await chromium.launch();
 for (const [n, l] of ['hi', 'en'].entries()) {
   const T = L[l], F = (d, o) => new Date(d + 'T00:00:00Z').toLocaleDateString(l + '-IN', { timeZone: 'UTC', ...o }), full = { day: 'numeric', month: 'long', year: 'numeric' };
-  const date = one ? F(key, { ...full, weekday: 'long' }) : mode === 'month' ? F(key + '-01', { month: 'long', year: 'numeric' }) : F(add(key, -6), { day: 'numeric', month: 'long' }) + (l === 'hi' ? ' से ' : ' to ') + F(add(key, -1), full);
+  const date = one ? F(key, { ...full, weekday: 'long' }) : mode === 'month' ? F(key + '-01', { month: 'long', year: 'numeric' }) : F(days[0], { day: 'numeric', month: 'long' }) + (l === 'hi' ? ' से ' : ' to ') + F(days.at(-1), full);
   const logo = '../consultbaat/logo/logo-white.svg', B = x => esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'), ul = a => `<ul>${a.map(x => `<li>${B(x)}</li>`).join('')}</ul>`;
   const src = x => `<div class="s">${T.s}: <a href="${esc(x.u)}">${esc(x.s)}</a></div>`;
   const lon = n => { const X = d => 20 + (d - 68) / 29.4 * 320; return `<svg viewBox="0 0 360 112" width="100%"><path d="M20 60H340" stroke="#06194a" stroke-width="5"/>${[[68.1, n[0], '68°7′ E'], [82.5, n[1], '82°30′ E'], [97.4, n[2], '97°25′ E']].map(([d, a, b], i) => `<circle cx="${X(d)}" cy="60" r="${i == 1 ? 13 : 9}" fill="${i == 1 ? '#ffa312' : '#06194a'}"/><text x="${X(d)}" y="32" text-anchor="${['start', 'middle', 'end'][i]}" font-family="M" font-weight="800" font-size="19" fill="#06194a">${esc(a)}</text><text x="${X(d)}" y="100" text-anchor="${['start', 'middle', 'end'][i]}" font-family="M" font-size="17" fill="#33405f">${b}</text>`).join('')}</svg>`; };

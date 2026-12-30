@@ -1179,7 +1179,7 @@ function drawCa(){
   E.innerHTML=ms.map((m,i)=>{
     const M=caDay(m+'-01',{month:'long',year:'numeric'}),nx=add(m+'-28',4).slice(0,8)+'01';
     const li=[...ds.filter(d=>d.startsWith(m)).map(d=>[d,row('',caDay(d,{weekday:'long',day:'numeric',month:'long'}),esc((caI.d[d][LANG==='hi'?0:1]||[]).join(' · ')),d)]),
-      ...ws.filter(w=>w.startsWith(m)).map(w=>[w,row('wk',`📚 ${T('Weekly','साप्ताहिक')}: ${caDay(add(w,-6),{day:'numeric',month:'short'})} – ${caDay(add(w,-1),{day:'numeric',month:'short'})}`,T('Monday to Saturday in one PDF','सोमवार से शनिवार, एक ही PDF में'),'w-'+w)])].sort((a,b)=>a[0]<b[0]?1:-1).map(x=>x[1]).join('');
+      ...ws.filter(w=>w.startsWith(m)).map(w=>[w,row('wk',`📚 ${T('Weekly','साप्ताहिक')}: ${caDay(add(w,-6)<'2026-12-30'?'2026-12-30':add(w,-6),{day:'numeric',month:'short'})} – ${caDay(add(w,-1),{day:'numeric',month:'short'})}`,T('The whole week in one PDF','पूरा हफ़्ता, एक ही PDF में'),'w-'+w)])].sort((a,b)=>a[0]<b[0]?1:-1).map(x=>x[1]).join('');
     return `<details class="panel cam"${i?'':' open'}><summary><b>🗓️ ${M}</b></summary>${(caI.m||[]).includes(m)?row('mo',`📕 ${T('Full month','पूरा महीना')}: ${M}`,T('The whole month in one PDF','पूरे महीने का संकलन, एक ही PDF में'),'m-'+m):row('mo',`📕 ${T('Full month','पूरा महीना')}: ${M}`,T('This PDF will come on ','यह PDF इस दिन आएगी: ')+caDay(nx,{day:'numeric',month:'long'}))}${li}</details>`}).join('')||`<p class="m">${T('The first PDF is coming soon.','पहली PDF जल्द आएगी।')}</p>`;
 }
 const loadCa=()=>fetch('affairs/index.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(j=>{caI=j;drawCa()}).catch(()=>{const E=$('#cabox');if(E&&!caI)E.innerHTML=`<p class="m">${T('Could not load. Check your internet.','लोड नहीं हुआ। Internet देखें।')}</p>`});
