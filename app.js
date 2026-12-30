@@ -122,7 +122,7 @@ const rupee=n=>'₹'+Number(n||0).toLocaleString('en-IN');
 
 /* ---------- App की गड़बड़ी अपने-आप दर्ज (errs) ----------
    सिर्फ़ तकनीकी पता: file, line, गड़बड़ी का प्रकार, screen का नाम और version। नाम, uid, संदेश या error का text कभी नहीं */
-const APPV=114,errSeen=new Set();
+const APPV=115,errSeen=new Set();
 function errLog(e,kind){
   try{
     if(!db||!uid||!navigator.onLine||errSeen.size>=5)return;
@@ -148,7 +148,7 @@ if(configured){
   // सबके लिए खुली जानकारी: सेटिंग्स (फ़ोन, UPI, दाम) और Consultants
   db.collection('reviews').onSnapshot(q=>{const R={};q.docs.forEach(d=>{const x=d.data();(R[x.consId]=R[x.consId]||[]).push(x)});Object.values(R).forEach(a=>a.sort((x,y)=>(y.at||0)-(x.at||0)));reviews=R;if(['experts','call'].includes(route()))drawCons();if(route()==='expert')softRender();if(route()==='chat')drawRate()},()=>{});
   db.doc('presence/team').onSnapshot(s=>{teamAt=+(s.exists&&s.data().at)||0;updOnline()},()=>{});
-  db.doc('site/settings').onSnapshot(s=>{site=s.exists?s.data():{};setPlay();nav();if(['plans','chat','my','','experts','call'].includes(route()))softRender()},()=>{});
+  db.doc('site/settings').onSnapshot(s=>{site=s.exists?s.data():{};setPlay();nav();if(['plans','chat','my','','experts','call','expert'].includes(route()))softRender()},()=>{});
   db.collection('consultants').onSnapshot(q=>{cons=q.docs.map(d=>({id:d.id,...d.data()}));if(route()==='xp'){xStatDraw();if(xp.cid)drawXHead()}if(['experts','call'].includes(route()))drawCons();if(route()==='expert')softRender();if(route()==='chat'){drawFile();drawChatHead()}if(route()==='book')drawFile();if(route()==='')drawHomeCons();if(route()==='team'&&team.tab==='cons')teamBody()},()=>{cons=[]});
   onAuthStateChanged(auth,async u=>{
     subbed.forEach(f=>f());subbed=[];mine={enq:undefined,rep:undefined,chat:null,sub:null,pay:null,wallet:undefined};team.rows=null;stopChat();stopTeamChat();
@@ -238,7 +238,7 @@ function render(soft,force){
   if(r!=='chat'){leaveChat();chat.mini=false}
   if(r!=='team')stopTeamChat();
   if(r!=='xp')stopXp();
-  const v={free:vFree,enquiry:vEnquiry,my:vMy,team:vTeam,experts:vCons,call:vCons,expert:vExpert,chat:vChat,book:vBook,news:vNews,help:vHelp,guides:vGuides,guide:vGuide,n:vNewsItem,ppt:vPpt,stories:vStories,story:vStory,books:vBooks,ncert:vNcert,lg:vLive,ns:vNs,plans:vPlans,services:vServices,me:vMe,report:vReport,xp:vXp,join:vJoin,test:vTest,tests:vTests,t:vTake,delete:vDel}[r]||vHome;
+  const v={free:vFree,ca:vCa,enquiry:vEnquiry,my:vMy,team:vTeam,experts:vCons,call:vCons,expert:vExpert,chat:vChat,book:vBook,news:vNews,help:vHelp,guides:vGuides,guide:vGuide,n:vNewsItem,ppt:vPpt,stories:vStories,story:vStory,books:vBooks,ncert:vNcert,lg:vLive,ns:vNs,plans:vPlans,services:vServices,me:vMe,report:vReport,xp:vXp,join:vJoin,test:vTest,tests:vTests,t:vTake,delete:vDel}[r]||vHome;
   if(soft&&r==='team'&&!force)return;
   $('#app').innerHTML=(GATED.includes(r)&&configured&&!uid)?vGate(r):v();if(!soft)window.scrollTo(0,0);
   if(r==='team'&&teamOpen()){teamBody();payCount()}
@@ -255,6 +255,7 @@ function render(soft,force){
   if(['','guides','stories','story'].includes(r))drawWp();
   if(r==='story')drawStory();
   if(r==='ncert')drawNcert();
+  if(r==='ca'){drawCa();loadCa()}
   if(r==='xp')xpBody();
   if(r==='test')drawTest();
   if(r==='tests'||r==='t')loadTests().then(()=>{drawTests();drawTake()}).catch(()=>{const E=$('#tslist')||$('#tkbox');if(E)E.innerHTML=tsErr()});
@@ -301,7 +302,7 @@ function vBook(){
   const head=`<div class="pg"><div class="wrap" style="max-width:860px"><a class="back" href="#">← ${T('Home','होम')}</a><div class="phead"><div><h2>📅 ${T('Book a session','Session Booking')}</h2></div><img src="${UI('booking')}" alt=""></div>
    <p class="note" style="margin:0 0 14px">${T('Choose an expert, then pick a day and time. We confirm in chat.','Expert चुनें, फिर दिन और समय। टीम Chat में पक्का करेगी।')}</p><div id="bcons"></div>`;
   if(configured&&ready&&!uid)return head+loginBox(T('Please login to book a session.','Session book करने के लिए पहले Login करें।'))+`</div></div>`;
-  if(uid&&mine.intake!==undefined&&!mine.intake?.slotAt&&!mine.intake?.day)chat.fileEd=true;
+  if(uid&&mine.intake!==undefined&&!slotOk(mine.intake)&&!mine.intake?.day)chat.fileEd=true;
   return head+`<div id="cfile"></div></div></div>`;
 }
 /* ---------- तस्वीरें (img/u) ---------- */
@@ -1160,9 +1161,34 @@ async function drawReport(){
 }
 /* मुफ़्त चीज़ों का फ़ोल्डर: Enquiry, Guide और टेस्ट एक जगह */
 function vFree(){
-  const A=[['#tests','🧩',['Free Tests','मुफ़्त टेस्ट'],['Know your strength, get the result at once','अपनी ताक़त जानें, नतीजा तुरंत']],['#ppt','📊',['Free Guides','मुफ़्त Guide'],['PPT and PDF on exams, courses and jobs','परीक्षा, course और नौकरी की PPT और PDF']],['#enquiry','📝',['Free Enquiry','मुफ़्त Enquiry'],['Write your question, our team will reply','अपना सवाल लिखें, हमारी टीम जवाब देगी']]];
+  const A=[['#ca','📰',['Daily Current Affairs','डेली करंट अफेयर्स'],['Daily, weekly and monthly PDF for UPSC, PCS, SSC and more','रोज़, हफ़्ते और महीने की PDF: UPSC, PCS, SSC और बाकी परीक्षाएँ']],['#tests','🧩',['Free Tests','मुफ़्त टेस्ट'],['Know your strength, get the result at once','अपनी ताक़त जानें, नतीजा तुरंत']],['#ppt','📊',['Free Guides','मुफ़्त Guide'],['PPT and PDF on exams, courses and jobs','परीक्षा, course और नौकरी की PPT और PDF']],['#enquiry','📝',['Free Enquiry','मुफ़्त Enquiry'],['Write your question, our team will reply','अपना सवाल लिखें, हमारी टीम जवाब देगी']]];
   return `<div class="pg"><div class="wrap"><a class="back" href="#">← ${T('Home','होम')}</a><h2>🎁 ${T('Free Zone','फ्री ज़ोन')}</h2><p class="lead">${T('Everything here is free.','यहाँ सब कुछ मुफ़्त है।')}</p>
   <div class="fzone">${A.map(([h,i,t,d])=>`<a href="${h}"><i>${i}</i><span><b>${L(t)}</b><small>${L(d)}</small></span><em>→</em></a>`).join('')}</div></div></div>`;
+}
+/* ---------- Current Affairs: महीना → रविवार का संकलन और रोज़ की PDF (सूची: affairs/index.json, बनाता है affairs/build.mjs) ---------- */
+let caI=null;
+const caDay=(d,o)=>new Date(d+'T00:00:00Z').toLocaleDateString(LANG+'-IN',{timeZone:'UTC',...o});
+function vCa(){return `<div class="wrap pg" style="max-width:760px"><a class="back" href="#free">← ${T('Free Zone','फ्री ज़ोन')}</a><h2>📰 ${T('Daily Current Affairs','डेली करंट अफेयर्स')}</h2><p class="lead">${T('For UPSC, PCS, SSC, banking and railway exams. A new PDF from Monday to Saturday, the whole week on Sunday, and the whole month when it ends.','UPSC, PCS, SSC, Banking और Railway के लिए। सोमवार से शनिवार रोज़ नई PDF, रविवार को पूरे हफ़्ते की, और महीना पूरा होने पर पूरे महीने की।')}</p><div id="cabox"><p class="m">${T('Loading…','लोड हो रहा है…')}</p></div></div>`}
+function drawCa(){
+  const E=$('#cabox');if(!E)return;
+  if(!caI)return;
+  const btn=(f,n)=>`<span class="cab">${[['hi','हिंदी'],['en','English']].map(([l,t])=>`<a class="btn s ${l===LANG?'y':'o'}" href="affairs/pdf/${f}-${l}.pdf" target="_blank" rel="noopener noreferrer" aria-label="${esc(n)}, ${t} PDF">📄 ${t}</a>`).join('')}<button type="button" class="btn s o" data-cashare="${f}" aria-label="${T('Share','भेजें')}: ${esc(n)}">📤 ${T('Share','भेजें')}</button></span>`;
+  const row=(c,h,s,f)=>`<div class="car ${c}"><b>${h}</b><small>${s}</small>${f?btn(f,h):''}</div>`;
+  const ds=Object.keys(caI.d||{}).sort().reverse(),ws=[...(caI.w||[])].sort().reverse(),ms=[...new Set([...ds,...ws,...(caI.m||[])].map(x=>x.slice(0,7)))].sort().reverse();
+  const add=(d,n)=>new Date(Date.parse(d+'T00:00:00Z')+n*864e5).toISOString().slice(0,10);
+  E.innerHTML=ms.map((m,i)=>{
+    const M=caDay(m+'-01',{month:'long',year:'numeric'}),nx=add(m+'-28',4).slice(0,8)+'01';
+    const li=[...ds.filter(d=>d.startsWith(m)).map(d=>[d,row('',caDay(d,{weekday:'long',day:'numeric',month:'long'}),esc((caI.d[d][LANG==='hi'?0:1]||[]).join(' · ')),d)]),
+      ...ws.filter(w=>w.startsWith(m)).map(w=>[w,row('wk',`📚 ${T('Weekly','साप्ताहिक')}: ${caDay(add(w,-6)<'2026-12-30'?'2026-12-30':add(w,-6),{day:'numeric',month:'short'})} – ${caDay(add(w,-1),{day:'numeric',month:'short'})}`,T('The whole week in one PDF','पूरा हफ़्ता, एक ही PDF में'),'w-'+w)])].sort((a,b)=>a[0]<b[0]?1:-1).map(x=>x[1]).join('');
+    return `<details class="panel cam"${i?'':' open'}><summary><b>🗓️ ${M}</b></summary>${(caI.m||[]).includes(m)?row('mo',`📕 ${T('Full month','पूरा महीना')}: ${M}`,T('The whole month in one PDF','पूरे महीने का संकलन, एक ही PDF में'),'m-'+m):row('mo',`📕 ${T('Full month','पूरा महीना')}: ${M}`,T('This PDF will come on ','यह PDF इस दिन आएगी: ')+caDay(nx,{day:'numeric',month:'long'}))}${li}</details>`}).join('')||`<p class="m">${T('The first PDF is coming soon.','पहली PDF जल्द आएगी।')}</p>`;
+}
+const loadCa=()=>fetch('affairs/index.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(j=>{caI=j;drawCa()}).catch(()=>{const E=$('#cabox');if(E&&!caI)E.innerHTML=`<p class="m">${T('Could not load. Check your internet.','लोड नहीं हुआ। Internet देखें।')}</p>`});
+async function caShare(f){
+  const u=`affairs/pdf/${f}-${LANG}.pdf`,t='ConsultBaat '+T('Daily Current Affairs','डेली करंट अफेयर्स');
+  try{toast(T('Getting the PDF…','PDF ला रहे हैं…'));const r=await fetch(u);if(!r.ok)throw Error(r.status);const x=new File([await r.blob()],`ConsultBaat-current-affairs-${f}-${LANG}.pdf`,{type:'application/pdf'});
+    if(navigator.canShare&&navigator.canShare({files:[x]})){await navigator.share({files:[x],title:t});return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(x);a.download=x.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);toast(T('PDF saved ✓','PDF save हो गई ✓'))}
+  catch(e){if(e.name==='AbortError')return;window.open(u,'_blank','noopener')}
 }
 function vHome(){
   const circ=[['#free','📝📊🧩',['Free Zone','फ्री ज़ोन']],['#book','📅',['Book Session','Session Booking']],['#services','🧭',['Career Guidance','करियर मार्गदर्शन']],['#experts','🎯',['Personal Development & Life Growth','व्यक्तित्व विकास और जीवन'],'life'],['#experts','👩‍🏫',['Our Experts','हमारे Experts']],['#report','📄',['My Report','मेरी रिपोर्ट']]];
@@ -1172,7 +1198,7 @@ function vHome(){
   <button class="hero" data-tellus><span><small>${FREE()||!mine.chat?.freeUsed?T('FREE','मुफ़्त'):''}</small><b>${T('Tell us your problem','अपनी समस्या बताएँ')}</b><em>${T('We will find the right expert for you','हम आपके लिए सही expert ढूँढेंगे')} →</em></span><img src="${UI('questions')}" alt=""></button>
   <div id="hsess"></div>
   <a class="stban" href="#test"><img src="${UI('right-direction')}" alt=""><span><small>${T('FREE TEST','मुफ़्त TEST')}</small><b>${T('Which stream after Class 10?','10वीं के बाद कौन-सी स्ट्रीम?')}</b><em>${T('10 questions · result at once','10 सवाल · तुरंत नतीजा')} →</em></span></a>
-  <div class="shead"><h2>${T('Our experts','हमारे Experts')}</h2><a href="#experts">${T('View all','सभी देखें')}</a></div>
+  <div class="shead"><h2>${T('Our experts','हमारे Experts')} ${soonTag()}</h2><a href="#experts">${T('View all','सभी देखें')}</a></div>
   <div class="hscroll" id="hcons"></div>
   <div class="shead"><h2>${T('Categories','Categories')}</h2><a href="#experts">${T('All experts','सभी Experts')}</a></div>
   <div class="hcats">${DEPTS.filter(d=>d[4]).slice(0,4).map(d=>`<button class="hcat" data-dept="${d[0]}"><img src="${UI(DIMG[d[0]])}" alt="" loading="lazy"><b>${esc(L(d[2]))}</b>${d[0]==='life'?`<small>💞 ${T('Love & relationship','प्रेम और रिश्ते')} · 🧘 ${T('Wellness','सेहत')}</small>`:''}</button>`).join('')}</div>
@@ -1187,7 +1213,7 @@ function vHome(){
   <a class="jban" href="#join"><img src="${UI('teacher')}" alt=""><span><b>${T('Are you an expert?','क्या आप expert हैं?')}</b><small>${T('Teachers, counsellors, mentors: join ConsultBaat','शिक्षक, counsellor, mentor: ConsultBaat से जुड़ें')}</small></span><em>${T('Join','जुड़ें')} →</em></a>
   <div class="trust"><div><i>🔒</i>${T('Private & safe','निजी और सुरक्षित')}</div><div><i>✅</i>${T('Verified experts','Verified experts')}</div><div><i>🛡️</i>${PLAY?T('Trusted guidance','भरोसेमंद सलाह'):T('Safe payments','सुरक्षित payment')}</div></div>
   </div>
-  <div class="hcta"><a class="btn y" href="#experts">💬 ${T('Chat with expert','Expert से Chat')}</a><a class="btn y" href="#call">📞 ${T('Call with expert','Expert से Call')}</a></div>`;
+  <div class="hcta">${LVE()?`<a class="btn y" href="#experts">💬 ${T('Chat with expert','Expert से Chat')}</a><a class="btn y" href="#call">📞 ${T('Call with expert','Expert से Call')}</a>`:`<a class="btn y" href="#experts">👩‍🏫 ${T('Our experts','हमारे Experts')}</a><a class="btn y" href="#book">📅 ${T('Request a session','सेशन माँगें')}</a>`}</div>`;
 }
 function drawSessions(){
   const H=$('#hsess');if(!H)return;
@@ -1203,7 +1229,7 @@ function drawHomeCons(){
   const H=$('#hcons');if(!H)return;
   if(!cons){H.innerHTML=`<p class="m">${T('Loading…','लोड हो रहा है…')}</p>`;return}
   const L2=consActive().slice(0,10);
-  H.innerHTML=L2.length?L2.map(c=>`<div class="mini">${avatar(c)}<b>${esc(c.name)}</b><span class="m ell">${esc((c.fields||[]).map(FLN).join(', '))}</span><span class="rate">${rupee(consRate(c,'chat'))}${T('/min','/मिनट')} ${per5(consRate(c,'chat'))}</span><button class="btn s ok" data-cchat="${esc(c.id)}">${T('Chat','Chat')}</button></div>`).join('')
+  H.innerHTML=L2.length?L2.map(c=>`<div class="mini">${avatar(c)}<b>${esc(c.name)}</b><span class="m ell">${esc((c.fields||[]).map(FLN).join(', '))}</span><span class="rate">${rupee(consRate(c,'chat'))}${T('/min','/मिनट')} ${per5(consRate(c,'chat'))}</span>${LVE()?`<button class="btn s ok" data-cchat="${esc(c.id)}">${T('Chat','Chat')}</button>`:actBtns(c,'s')}</div>`).join('')
    :`<div class="panel empty" style="flex:1">${T('Our expert list is coming soon.','Experts की सूची जल्द आ रही है।')} <a href="#chat">${T('Chat with the ConsultBaat team →','ConsultBaat टीम से Chat करें →')}</a></div>`;
 }
 
@@ -1234,7 +1260,7 @@ function vMe(){
   ${meCard(false)}
   <div class="tiles"><a href="#report"><i>📋</i>${T('My report','मेरी रिपोर्ट')}</a><a href="#my"><i>📄</i>${T('My requests','मेरी Requests')}</a><a href="#plans"><i>👛</i>${T('Wallet','Wallet')}${uid?`<em>${rupee(mine.wallet?.bal||0)}</em>`:''}</a><a href="#chat"><i>🎧</i>${T('Support chat','Support Chat')}</a></div>
   <div class="sec">${T('EXPLORE','EXPLORE')}</div><div class="list2">
-   ${row('#experts','💬',T('Chat with experts','Experts से Chat'))}${row('#call','📞',T('Call with experts','Experts से Call'))}${row('#','🏠',T('Home','होम'))}
+   ${LVE()?row('#experts','💬',T('Chat with experts','Experts से Chat'))+row('#call','📞',T('Call with experts','Experts से Call')):row('#experts','👩‍🏫',T('Our experts','हमारे Experts'))}${row('#','🏠',T('Home','होम'))}
    ${row('#services','🧭',T('Free services','मुफ़्त सेवाएँ'))}${row('#book','📅',T('Book a session','Session Booking'))}${row('#enquiry','📝',T('Free enquiry','मुफ़्त Enquiry'))}
    ${row('#test','📝',T('Stream test (after 10th)','Stream Test (10वीं के बाद)'))}${row('#tests','🧩',T('All free tests','सारे मुफ़्त टेस्ट'))}${row('#ppt','📊',T('Free guides (PPT / PDF)','मुफ़्त Guide (PPT / PDF)'))}${row('#guides','📚',T('Career guides','Career Guides'))}${row('#news','📰',T('Latest news','ताज़ा खबरें'))}${row('#stories','✨',T('Inspiring stories','प्रेरक कहानियाँ'))}${row('#books','📖',T('Books to read','पढ़ने लायक किताबें'))}
    ${row('#plans','💳',T('Prices & wallet','दाम और Wallet'))}</div>
@@ -1544,7 +1570,20 @@ const FREE=()=>site.freeChat===true;
    sessionStorage इसलिए कि Chrome में खुली website पर असर न हो */
 const INPLAY=(()=>{try{const S=sessionStorage;if(new URLSearchParams(location.search).get('source')==='play'||document.referrer.startsWith('android-app://com.consultbaat.app'))S.setItem('cbPlay','1');return S.getItem('cbPlay')==='1'}catch(e){return false}})();
 let PLAY=INPLAY;
-function setPlay(){PLAY=INPLAY&&site.playPay!==true;document.documentElement.classList.toggle('playApp',PLAY)}
+/* Live consultant (मिनट वाली Chat / Video) अभी "Coming soon": टीम Settings से site.liveOn चालू करे तभी दिखे।
+   तब तक छात्र expert चुनकर सेशन माँगता है (#book), और टीम समय chat में देती है */
+const LVE=()=>site.liveOn===true;
+const soonTag=()=>LVE()?'':`<span class="lsoon">🔴 ${T('Live consultant: Coming soon','Live Consultant: Coming Soon')}</span>`;
+const reqBtn=(c,x='')=>`<button class="btn ok ${x}" data-sreq="${esc(c?.id||'')}">📅 ${T('Request a session','सेशन माँगें')}</button>`;
+/* Chat मुफ़्त हो तो expert को सीधे लिख सकते हैं (online हों तो तुरंत जवाब), और सेशन भी माँग सकते हैं */
+const actBtns=(c,x='')=>(FREE()?`<button class="btn ok ${x} ${consLive(c)?'livebtn':''}" data-cchat="${esc(c?.id||'')}">💬 ${consLive(c)?T('Chat now · Free','अभी Chat · मुफ़्त'):T('Chat · Free','Chat · मुफ़्त')}</button>`:'')+reqBtn(c,FREE()?x+' bookb':x);
+const soonBox=c=>`<div class="panel" style="margin-top:16px;text-align:center">${soonTag()}<h3 style="margin:10px 0 4px">📅 ${c?esc(c.name)+' '+T('· session','से सेशन'):T('Session with an expert','Expert से सेशन')}</h3><p class="m">${T('Write your question and the time that suits you. We will send you the session time here in chat. If the expert is online, you get the reply right away.','अपना सवाल और पसंद का समय लिखें। सेशन का समय हम यहीं chat में भेजेंगे। Expert online हुए तो जवाब तुरंत मिलेगा।')}</p>${reqBtn(c)}</div>`;
+/* मिला हुआ slot बीत गया और छात्र ने उसके बाद नई request भेजी, तो slot फिर देना है */
+const slotOk=f=>!!f?.slotAt&&!((+f.at||0)>new Date(f.slotAt).getTime());
+function askSess(id){const c=id?consById(id):null;chat.sel.cons=c?{id:c.id,name:c.name}:null;chat.fileEd=true;
+  if(c&&uid&&mine.intake&&mine.intake.consId!==c.id&&!bookedNow())pickCons(c.id);
+  if(location.hash==='#book')render();else location.hash='book'}
+function setPlay(){PLAY=INPLAY&&site.playPay!==true;document.documentElement.classList.toggle('playApp',PLAY);document.documentElement.classList.toggle('noLive',!LVE())}
 setPlay();
 const playReq=()=>`<div class="panel" style="margin-top:16px;text-align:center"><h3>📅 ${T('1-to-1 session with an expert','Expert के साथ 1-to-1 सेशन')}</h3><p>${T('Send a request with your day and time. Our team will contact you and arrange the session.','दिन और समय चुनकर request भेजें। हमारी टीम आपसे संपर्क करके सेशन तय करेगी।')}</p><a class="btn y" href="#book">${T('Send request →','Request भेजें →')}</a></div>`;
 const playGo=()=>{if($('#tsendf'))$('#tsendf').innerHTML='';location.hash='book'};
@@ -1575,9 +1614,9 @@ function jitsiLink(seed){const r=[...crypto.getRandomValues(new Uint8Array(4))].
 function vCons(){
   const call=route()==='call',c=mine.chat;
   return `<div class="wrap pg">
-  ${(!c?.freeUsed||FREE())&&!call?`<div class="ban ban-d" style="margin-top:0"><div><div class="bk">🎁 ${T('SPECIAL OFFER FOR NEW USERS','नए users के लिए ख़ास')}</div><h3 style="margin:4px 0 0">${(FREE()?T('Chat with experts FREE','Experts से Chat मुफ़्त'):T(`First ${FM()} min chat FREE`,`पहले ${FM()} मिनट की Chat मुफ़्त`))}</h3></div></div>`:''}
+  ${LVE()&&(!c?.freeUsed||FREE())&&!call?`<div class="ban ban-d" style="margin-top:0"><div><div class="bk">🎁 ${T('SPECIAL OFFER FOR NEW USERS','नए users के लिए ख़ास')}</div><h3 style="margin:4px 0 0">${(FREE()?T('Chat with experts FREE','Experts से Chat मुफ़्त'):T(`First ${FM()} min chat FREE`,`पहले ${FM()} मिनट की Chat मुफ़्त`))}</h3></div></div>`:''}
   ${c?`<a class="cont" href="#chat">💬 ${T('Continue your chat with ConsultBaat','ConsultBaat के साथ अपनी Chat जारी रखें')}${c.live?' · 🔴 Live':''} →</a>`:''}
-  <h2 style="margin-top:6px">${call?T('📞 Call with experts','📞 Experts से Call'):T('💬 Chat with experts','💬 Experts से Chat')}</h2>
+  <h2 style="margin-top:6px">${!LVE()?'👩‍🏫 '+T('Our experts','हमारे Experts'):call?T('📞 Call with experts','📞 Experts से Call'):T('💬 Chat with experts','💬 Experts से Chat')} ${soonTag()}</h2>${LVE()?'':`<p class="lead">${FREE()?T('Choose an expert, ask in free chat or request a session. We will send you the session time in chat.','Expert चुनें, मुफ़्त Chat में सवाल पूछें या सेशन माँगें। सेशन का समय हम chat में भेजेंगे।'):T('Choose an expert and send your question. We will send you the session time in chat.','Expert चुनें और अपना सवाल भेजें। सेशन का समय हम chat में भेजेंगे।')}</p>`}
   ${site.aiOn?'':'<!--'}<button class="aicard" data-aigo><span>🤖</span><div><b>ConsultBaat AI</b><small>${T('Ask anything, get an answer right away · free','कुछ भी पूछें, तुरंत जवाब · मुफ़्त')}</small></div><em>${T('Ask','पूछें')} →</em></button>${site.aiOn?'':'-->'}
   <input class="in" id="cq" type="search" placeholder="🔍 ${T('Search name, field, language or city…','नाम, field, भाषा या शहर से खोजें…')}" value="${esc(conQ.q)}">
   <div class="chips hs" id="cfl" style="margin-top:12px"></div>
@@ -1594,7 +1633,7 @@ function vExpert(){
   if(!c||c.active===false)return `<div class="wrap pg">${back}<div class="panel empty">${T('This expert is not available now. Chat with the ConsultBaat team instead.','यह expert अभी उपलब्ध नहीं हैं। ConsultBaat टीम से Chat करें।')}<br><a class="btn y" style="margin-top:12px" href="#chat">💬 Chat</a></div></div>`;
   return `<div class="wrap pg">${back}
   <div class="panel xprof" style="text-align:center"><div class="bigav">${avatar(c)}</div>
-   <h2 style="margin:10px 0 2px">${esc(c.name)} <i class="tick">✓</i></h2><div>${starTxt(c.id)}</div>${c.title?`<p class="m" style="margin:0">${esc(c.title)}</p>`:''}
+   ${soonTag()}<h2 style="margin:10px 0 2px">${esc(c.name)} <i class="tick">✓</i></h2><div>${starTxt(c.id)}</div>${c.title?`<p class="m" style="margin:0">${esc(c.title)}</p>`:''}
    <div style="margin:6px 0">${consStat(c)}${consBusy(c)?`<div class="m" style="font-size:13px">${T('In another chat. You can still send a message; they will reply soon.','अभी दूसरी Chat में हैं। आप message भेज सकते हैं; जल्द जवाब देंगे।')}</div>`:''}</div>
    <div class="chips" style="justify-content:center;margin-top:8px">${(c.fields||[]).map(f=>`<button class="chip" data-hf="${esc(f)}">${esc(FLN(f))}</button>`).join('')}</div>
    <div class="pstats">${sessOf(c)?`<div><b>${sessOf(c)}</b><span>${T('sessions','सेशन')}</span></div>`:''}${c.exp?`<div><b>${esc(c.exp)}</b><span>${T('years exp.','साल अनुभव')}</span></div>`:''}${c.langs?`<div><b>${esc(c.langs)}</b><span>${T('languages','भाषाएँ')}</span></div>`:''}${c.city?`<div><b>${esc(c.city)}</b><span>${T('city','शहर')}</span></div>`:''}</div>
@@ -1602,8 +1641,8 @@ function vExpert(){
    ${(reviews[c.id]||[]).length?`<div class="revs"><b>⭐ ${T('Reviews','Reviews')}</b>${(reviews[c.id]||[]).slice(0,5).map(r=>`<div class="rev"><span class="stars">${'★'.repeat(r.stars)}${'☆'.repeat(5-r.stars)}</span> <b>${esc(r.name||'')}</b>${r.text?`<p>${esc(r.text)}</p>`:''}</div>`).join('')}</div>`:''}
    <div class="prow paid"><span>⏱ Live Chat</span><b>${rupee(consRate(c,'chat'))}<small>${T('/min','/मिनट')}</small></b></div>
    <div class="prow paid"><span>📹 Live Video</span><b>${rupee(consRate(c,'video'))}<small>${T('/min','/मिनट')}</small></b></div>
-   ${canFree(c)?`<div class="offer" style="margin-top:10px">🎁 ${freeLbl(c)}</div>`:''}
-   <div class="acts2" style="justify-content:center;margin-top:16px"><button class="btn ok ${consLive(c)?'livebtn':''}" data-cchat="${esc(c.id)}">${consLive(c)?'⚡ '+T('Connect now','अभी जुड़ें'):'💬 '+T('Chat','Chat')}</button><button class="btn o" data-ccall="${esc(c.id)}">📞 ${T('Call','Call')}</button></div>${+c.sFee>0&&!FREE()&&!PLAY?`<div class="panel" style="margin-top:14px;text-align:left"><b>⭐ ${T('Special session','Special सेशन')}: ${rupee(+c.sFee)} · ${+c.sMin||30} ${T('minutes','मिनट')}</b><p class="m" style="margin:4px 0 10px">${T('Pay from your wallet and get connected to this expert directly: chat and video call inside the ConsultBaat app. Your expert fixes the time here.','Wallet से pay करें और सीधे इस expert से जुड़ें: ConsultBaat app के अंदर Chat और Video call। समय आपका expert यहीं तय करेगा।')}</p><button class="btn y" data-book="${esc(c.id)}">${T('Book & pay','Book करें और pay करें')} ${rupee(+c.sFee)}</button></div>`:''}</div></div>`;
+   ${LVE()&&canFree(c)?`<div class="offer" style="margin-top:10px">🎁 ${freeLbl(c)}</div>`:''}
+   <div class="acts2" style="justify-content:center;margin-top:16px">${LVE()?`<button class="btn ok ${consLive(c)?'livebtn':''}" data-cchat="${esc(c.id)}">${consLive(c)?'⚡ '+T('Connect now','अभी जुड़ें'):'💬 '+T('Chat','Chat')}</button><button class="btn o" data-ccall="${esc(c.id)}">📞 ${T('Call','Call')}</button>`:actBtns(c)}</div>${+c.sFee>0&&!FREE()&&!PLAY?`<div class="panel" style="margin-top:14px;text-align:left"><b>⭐ ${T('Special session','Special सेशन')}: ${rupee(+c.sFee)} · ${+c.sMin||30} ${T('minutes','मिनट')}</b><p class="m" style="margin:4px 0 10px">${T('Pay from your wallet and get connected to this expert directly: chat and video call inside the ConsultBaat app. Your expert fixes the time here.','Wallet से pay करें और सीधे इस expert से जुड़ें: ConsultBaat app के अंदर Chat और Video call। समय आपका expert यहीं तय करेगा।')}</p><button class="btn y" data-book="${esc(c.id)}">${T('Book & pay','Book करें और pay करें')} ${rupee(+c.sFee)}</button></div>`:''}</div></div>`;
 }
 const consSort=(a,b)=>(a.order??99)-(b.order??99)||String(a.name).localeCompare(String(b.name));
 const consActive=()=>(cons||[]).filter(c=>c.active!==false).sort((a,b)=>consLive(b)-consLive(a)||consSort(a,b));
@@ -1616,7 +1655,7 @@ function drawCons(){
   $('#cfl').innerHTML=`<button class="chip ${conQ.f==='all'?'on':''}" data-cf="all">▦ ${T('All','सभी')} (${all.length})</button>`+
     FIELDS.map(f=>`<button class="chip ${conQ.f===f[0]?'on':''}" data-cf="${f[0]}" ${cnt(f[0])?'':'style="opacity:.6"'}>${f[1]} ${esc(L(f[2]))} (${cnt(f[0])})</button>`).join('');
   const team1=`<div class="ec"><div class="el"><span class="av">C</span></div><div class="em"><b>${T('ConsultBaat team','ConsultBaat टीम')} <i class="tick">✓</i></b><div class="tonl">${onlineTag()}</div><div class="m">${T('All fields · career, education & life guidance','सभी field · करियर, शिक्षा और जीवन मार्गदर्शन')}</div><div class="m">English, हिंदी</div>
-    <div class="rate">${rupee(consRate(null,call?'video':'chat'))}${T('/min','/मिनट')} ${per5(consRate(null,call?'video':'chat'))}</div></div><button class="btn ok" data-${call?'ccall':'cchat'}="">${call?T('Call','Call'):T('Chat','Chat')}</button>${canFree(null)&&!call?`<div class="offer">🎁 ${freeLbl(null)}</div>`:''}</div>`;
+    <div class="rate">${rupee(consRate(null,call?'video':'chat'))}${T('/min','/मिनट')} ${per5(consRate(null,call?'video':'chat'))}</div></div>${LVE()?`<button class="btn ok" data-${call?'ccall':'cchat'}="">${call?T('Call','Call'):T('Chat','Chat')}</button>`:actBtns(null)}${LVE()&&canFree(null)&&!call?`<div class="offer">🎁 ${freeLbl(null)}</div>`:''}</div>`;
   const q=conQ.q.trim().toLowerCase(),qf=fieldFromQ(q);
   const show=all.filter(c=>inFilter(c,conQ.f)&&(!q||(qf&&(c.fields||[]).includes(qf))||[c.name,c.title,c.langs,c.about,c.city,...(c.fields||[]).map(FLN)].join(' ').toLowerCase().includes(q)));
   const dp=conQ.f.startsWith('d:')?deptOf(conQ.f.slice(2)):null;
@@ -1629,7 +1668,7 @@ function photoUrl(u){if(dataImg(u))return u;if(!httpsOk(u))return '';const m=u.m
 const consBusy=c=>!!c&&(+c.busyUntil||0)>Date.now();
 const sessOf=c=>(+c.done||0)+(+c.sessN||0);
 const sessTxt=c=>{const n=sessOf(c);return n?`<span class="sessn">${n} ${n===1?T('session','सेशन'):T('sessions','सेशन')}</span>`:''};
-const consStat=c=>consBusy(c)?`<span class="cst busy">● ${T('Busy','Busy')}</span>`:consLive(c)?`<span class="cst av1">● ${T('Available','उपलब्ध')}</span>`:`<span class="cst off">● ${T('Offline','Offline')}</span>`;
+const consStat=c=>consBusy(c)?`<span class="cst busy">● ${T('Busy','Busy')}</span>`:consLive(c)?`<span class="cst av1">● ${T('Available','उपलब्ध')}</span>`:!LVE()?`<span class="cst av1">📅 ${T('By session','सेशन से')}</span>`:`<span class="cst off">● ${T('Offline','Offline')}</span>`;
 const rStat=id=>{const a=reviews[id]||[];return a.length?{avg:a.reduce((x,y)=>x+y.stars,0)/a.length,n:a.length}:null};
 const starTxt=id=>{const r=rStat(id);return r?`<span class="stars">★ ${r.avg.toFixed(1)} <small>(${r.n})</small></span>`:`<span class="stars new">✨ ${T('New','नए')}</span>`};
 function drawRate(){
@@ -1657,11 +1696,11 @@ function avatar(c){
 }
 const consCard=(c,call)=>`<div class="ec"><a class="el" href="#expert/${esc(c.id)}" style="text-decoration:none;color:inherit">${avatar(c)}${starTxt(c.id)}${sessTxt(c)}</a>
  <div class="em"><a href="#expert/${esc(c.id)}" style="text-decoration:none;color:inherit"><b>${esc(c.name)} <i class="tick">✓</i></b></a><div>${consStat(c)}</div><div class="m">${esc((c.fields||[]).map(FLN).join(', '))}</div>${c.langs?`<div class="m">${esc(c.langs)}</div>`:''}
- ${c.exp?`<div class="m">${T('Exp','अनुभव')}: ${esc(c.exp)} ${T('years','साल')}</div>`:''}${c.title?`<div class="m">${esc(c.title)}</div>`:''}${c.city?`<div class="m">📍 ${esc(c.city)}</div>`:''}${FREE()?`<div class="freetag">FREE</div>`:''}
+ ${c.exp?`<div class="m">${T('Exp','अनुभव')}: ${esc(c.exp)} ${T('years','साल')}</div>`:''}${c.title?`<div class="m">${esc(c.title)}</div>`:''}${c.city?`<div class="m">📍 ${esc(c.city)}</div>`:''}${LVE()&&FREE()?`<div class="freetag">FREE</div>`:''}
  <div class="rate">${rupee(consRate(c,call?'video':'chat'))}${T('/min','/मिनट')} ${per5(consRate(c,call?'video':'chat'))}</div></div>
- <button class="btn ok ${consLive(c)?'livebtn':''}" data-${call?'ccall':'cchat'}="${esc(c.id)}">${consLive(c)?'⚡ '+T('Connect now','अभी जुड़ें'):call?T('Call','Call'):T('Chat','Chat')}</button>
+ ${LVE()?`<button class="btn ok ${consLive(c)?'livebtn':''}" data-${call?'ccall':'cchat'}="${esc(c.id)}">${consLive(c)?'⚡ '+T('Connect now','अभी जुड़ें'):call?T('Call','Call'):T('Chat','Chat')}</button>`:actBtns(c)}
  ${+c.sFee>0?`<button class="btn o bookb" data-book="${esc(c.id)}">📅 ${T('Book session','सेशन Book करें')} · ${rupee(+c.sFee)} / ${+c.sMin||30} ${T('min','मिनट')}</button>`:''}
- ${c.about?`<p class="m about">${esc(c.about)}</p>`:''}${canFree(c)&&!call?`<div class="offer">🎁 ${freeLbl(c)}</div>`:''}</div>`;
+ ${c.about?`<p class="m about">${esc(c.about)}</p>`:''}${LVE()&&canFree(c)&&!call?`<div class="offer">🎁 ${freeLbl(c)}</div>`:''}</div>`;
 
 /* टीम: Consultants जोड़ें / बदलें */
 let xmap=null;
@@ -1898,7 +1937,7 @@ function vChat(){
   if(!db||!uid)return head+'<div id="cexp"></div>'+(configured?loginBox(T((FREE()?'Login to chat. <b>Chat is free.</b>':`Login to chat. <b>Your first ${FM()} minutes are free.</b>`)+' Only you and the ConsultBaat team can see your conversation.',(FREE()?'Chat करने के लिए Login करें। <b>Chat मुफ़्त है।</b>':`Chat करने के लिए Login करें। <b>पहले ${FM()} मिनट मुफ़्त हैं।</b>`)+' आपकी बातचीत सिर्फ़ आप और ConsultBaat टीम देख सकेंगे।')):`<div class="panel empty">${T('The site is not connected to Firebase yet.','वेबसाइट अभी Firebase से जुड़ी नहीं है।')}</div>`)+'</div></div>';
   if(!chat.sel.cat)chat.sel.cat=mine.chat?.cat||guessCat();
   const mr=Math.min(...CATS.map(c=>rate(c[0],'chat')));
-  return head+`<p class="lead">${FREE()?T('Talk to an expert. Chat is free.','Expert से बात करें। Chat मुफ़्त है।'):T('ConsultBaat AI is free. Each expert shows their own free minutes and price.','ConsultBaat AI मुफ़्त है। हर expert के मुफ़्त मिनट और दाम उनके कार्ड पर लिखे हैं।')}</p><div id="chathead"></div>
+  return head+`<p class="lead">${FREE()?T('Talk to an expert. Chat is free.','Expert से बात करें। Chat मुफ़्त है।'):!LVE()?T('Ask here. For a session with an expert, choose one below.','यहाँ सवाल पूछें। Expert से सेशन के लिए नीचे से चुनें।'):T('ConsultBaat AI is free. Each expert shows their own free minutes and price.','ConsultBaat AI मुफ़्त है। हर expert के मुफ़्त मिनट और दाम उनके कार्ड पर लिखे हैं।')}${LVE()?'':' '+soonTag()}</p><div id="chathead"></div>
   <div id="cexp"></div>
   <div id="cfile"></div>
   <div id="cdocs"></div>
@@ -1921,8 +1960,8 @@ function drawFile(){
   const f=mine.intake;
   if(chat.fileEd){if(!E.querySelector('#filef'))E.innerHTML=fileForm(f||{});return}
   if(!f){E.innerHTML=`<div class="panel fcard" style="margin-bottom:14px"><div style="flex:1"><b>📋 ${T('Want a session slot?','Session का slot चाहिए?')}</b><div class="m">${T('Share a few details and the team will give you a time.','कुछ details भरें, टीम आपको समय देगी।')}</div></div><button class="btn s y" data-fileed>${T('Fill details','Details भरें')}</button></div>`;return}
-  const slot=f.slotAt?`<div class="slotok">📅 ${T('Your slot','आपका slot')}: <b>${fmtDT(f.slotAt)}</b>${f.slotMode?' · '+L(FMODE[f.slotMode]):''}${f.slotNote?`<div class="m">${esc(f.slotNote)}</div>`:''}</div>`:`<div class="m">⏳ ${T('The team will check your file and give you a slot soon.','टीम आपकी file देखकर जल्द slot देगी।')}</div>`;
-  E.innerHTML=`<details class="panel" style="margin-bottom:14px"><summary><b>📋 ${T('My file','मेरी File')}</b> ${f.src==='ai'?`<span class="m">· 🤖 ${T('made by AI','AI ने बनाई')}</span>`:''} ${f.slotAt?'· 📅 '+fmtDT(f.slotAt):''}</summary>
+  const slot=slotOk(f)?`<div class="slotok">📅 ${T('Your slot','आपका slot')}: <b>${fmtDT(f.slotAt)}</b>${f.slotMode?' · '+L(FMODE[f.slotMode]):''}${f.slotNote?`<div class="m">${esc(f.slotNote)}</div>`:''}</div>`:`<div class="m">⏳ ${T('The team will check your file and give you a slot soon.','टीम आपकी file देखकर जल्द slot देगी।')}</div>`;
+  E.innerHTML=`<details class="panel" style="margin-bottom:14px"${route()==='book'&&!slotOk(f)?' open':''}><summary><b>📋 ${T('My file','मेरी File')}</b> ${f.src==='ai'?`<span class="m">· 🤖 ${T('made by AI','AI ने बनाई')}</span>`:''} ${slotOk(f)?'· 📅 '+fmtDT(f.slotAt):''}</summary>
    ${slot}<dl class="fdl">${fileRows(f).map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
    <button class="btn s o" data-fileed>✏️ ${T('Edit / add details','Details बदलें / जोड़ें')}</button></details>${matchHtml(f)}`;
 }
@@ -1930,7 +1969,7 @@ function drawBookCons(){
   const E=$('#bcons');if(!E)return;
   const all=cons?consActive():[];
   if(!all.length){E.innerHTML='';return}
-  const ch=mine.intake?.consId||'';
+  const ch=mine.intake?.consId||chat.sel.cons?.id||'';
   const any=`<div class="panel bkc ${ch?'':'on'}"><span class="av">C</span><b>${T('Any expert','कोई भी Expert')}</b><span class="m">${T('ConsultBaat picks the right one','ConsultBaat सही expert चुनेगा')}</span>${ch?'':`<span class="badge b-report">✓ ${T('Selected','चुना')}</span>`}</div>`;
   E.innerHTML=`<div class="shead" style="margin-top:6px"><h2>1. ${T('Choose an expert','Expert चुनें')}</h2><a href="#experts">${T('View all','सभी देखें')}</a></div>
    <div class="hscroll">${any}${all.map(c=>`<div class="panel bkc ${ch===c.id?'on':''}"><a href="#expert/${esc(c.id)}" style="text-decoration:none;color:inherit;display:contents">${avatar(c)}<b>${esc(c.name)}</b></a><span class="m ell">${esc((c.fields||[]).map(FLN).join(', ')||c.title||'')}</span>
@@ -1952,7 +1991,7 @@ function matchHtml(f){
   return `<div class="panel" style="margin-bottom:14px"><b>👩‍🏫 ${matched?T('Experts for you','आपके लिए Experts'):T('Our experts','हमारे Experts')}</b>${matched?`<span class="m"> · ${[...want].slice(0,3).map(FLN).map(esc).join(', ')}</span>`:''}
    <p class="m" style="margin:4px 0 10px">${T('Choose who you want to talk to. The team will give you a slot with them.','चुनें आप किससे बात करना चाहते हैं। टीम आपको उन्हीं के साथ slot देगी।')}</p>
    <div class="mlist">${list.map(c=>`<div class="mrow ${ch===c.id?'on':''}">${avatar(c)}<div style="flex:1;min-width:0"><a href="#expert/${esc(c.id)}" style="color:inherit;text-decoration:none"><b>${esc(c.name)}</b></a> ${starTxt(c.id)} ${consStat(c)}<div class="m ell">${esc((c.fields||[]).map(FLN).join(', '))}${c.exp?' · '+esc(c.exp)+' '+T('yrs','साल'):''}</div></div>
-    <div class="mact">${ch===c.id?`<span class="badge b-report">✓ ${T('Chosen','चुना')}</span>${consLive(c)?`<button class="btn s ok livebtn" data-cchat="${esc(c.id)}">⚡ ${T('Connect','जुड़ें')}</button>`:''}`:`<button class="btn s ${consLive(c)?'ok livebtn':'o'}" data-fpick="${esc(c.id)}">${consLive(c)?'⚡ '+T('Choose & connect','चुनें और जुड़ें'):T('Choose','चुनें')}</button>`}${+c.sFee>0?`<button class="btn s y" data-book="${esc(c.id)}">📅 ${rupee(+c.sFee)}</button>`:''}</div></div>`).join('')}</div></div>`;
+    <div class="mact">${ch===c.id?`<span class="badge b-report">✓ ${T('Chosen','चुना')}</span>${LVE()&&consLive(c)?`<button class="btn s ok livebtn" data-cchat="${esc(c.id)}">⚡ ${T('Connect','जुड़ें')}</button>`:''}`:`<button class="btn s ${LVE()&&consLive(c)?'ok livebtn':'o'}" data-fpick="${esc(c.id)}">${LVE()&&consLive(c)?'⚡ '+T('Choose & connect','चुनें और जुड़ें'):T('Choose','चुनें')}</button>`}${+c.sFee>0?`<button class="btn s y" data-book="${esc(c.id)}">📅 ${rupee(+c.sFee)}</button>`:''}</div></div>`).join('')}</div></div>`;
 }
 async function pickCons(id){
   const c=consById(id);if(!c||!uid)return;
@@ -1964,7 +2003,7 @@ async function pickCons(id){
     if(m)await db.doc('chats/'+uid).set({cons:String(c.name).slice(0,80),consId:c.id},true).catch(()=>{});
     if(m&&(m.open||m.live))await pushMsg(uid,'s',T(`I have chosen ${c.name} as my expert.`,`मैंने ${c.name} को अपना expert चुना है।`)).catch(()=>{});
     toast(T(`${c.name} chosen ✓`,`${c.name} चुने गए ✓`));if(route()==='my')render(true);if(route()==='book'){mine.intake={...(mine.intake||{}),consId:c.id,consName:c.name};drawBookCons()}
-    if(consLive(c)&&!(m&&(m.open||m.live))){chat.sel.want='chat';drawChatHead();const g=$('#cgate');g&&g.scrollIntoView({behavior:'smooth',block:'start'})}
+    if(LVE()&&consLive(c)&&!(m&&(m.open||m.live))){chat.sel.want='chat';drawChatHead();const g=$('#cgate');g&&g.scrollIntoView({behavior:'smooth',block:'start'})}
   }catch(e){toast(T('Could not save, try again','सेव नहीं हो सका, फिर कोशिश करें'))}
 }
 function fileForm(f){
@@ -1991,7 +2030,8 @@ async function saveFile(){
   const v=id=>($('#'+id)?.value||'').trim(),err=t=>{$('#fi-err').textContent=t};
   const ph=v('fi-ph').replace(/\D/g,'');
   const d={name:v('fi-name').slice(0,80),cls:v('fi-cls').slice(0,40),goal:v('fi-goal').slice(0,120),want:v('fi-want').slice(0,200),career:v('fi-career').slice(0,200),life:v('fi-life').slice(0,200),city:v('fi-city').slice(0,60),phone:ph,day:v('fi-day').slice(0,10),time:v('fi-time').slice(0,40),
-    mode:($('input[name=fi-mode]:checked')?.value)||'',q:v('fi-q').slice(0,600),src:'form',at:mine.intake?.at||Date.now()};
+    mode:($('input[name=fi-mode]:checked')?.value)||'',q:v('fi-q').slice(0,600),src:'form',at:mine.intake?.slotAt&&new Date(mine.intake.slotAt)<new Date()?Date.now():mine.intake?.at||Date.now()};
+  if(!mine.intake?.consId&&chat.sel.cons){d.consId=chat.sel.cons.id;d.consName=String(chat.sel.cons.name).slice(0,80)}
   if(!d.name||!d.cls||!d.want)return err(T('Please fill name, class and what you want to do.','नाम, कक्षा और "क्या करना चाहते हैं" भरें।'));
   if(ph&&!/^[6-9]\d{9}$/.test(ph))return err(T('Phone must be 10 digits.','फ़ोन 10 अंकों का होना चाहिए।'));
   try{await withTimeout(db.doc('intake/'+uid).set(d,true));chat.fileEd=false;toast(T('File saved ✓ The team will give you a slot','File सेव ✓ टीम आपको slot देगी'));drawFile()}
@@ -2011,7 +2051,7 @@ function drawChatHead(){
   if(site.phone)b.push(`<a class="btn s d" href="tel:+91${esc(digits(site.phone))}">📞 ${T('Call ConsultBaat','ConsultBaat को Call करें')}</a>`);
   if(vidOk(c))b.push(`<button class="btn s o" data-quick="call">📞 ${T('Request a call-back','मुझे Call-back चाहिए')}</button>`);
   b.push(notifyBtn());
-  const aiNote=aiUsed()>=AI_SESS_MAX&&!mine.enq?`<div class="note" style="margin:0 0 12px">✅ ${T('Thank you! Our expert will contact you soon.','धन्यवाद! हमारा expert जल्द संपर्क करेगा।')}<br><a class="btn s y" href="#enquiry" style="margin-top:8px">📝 ${T('Fill the Enquiry form','Enquiry form भरें')}</a></div>`:isOpen(c)&&!c.live&&!aiQuiet(c)&&site.aiOn?(aiFor(c)&&aiUsed()<AI_SESS_MAX?`<p class="note" style="margin:0 0 12px">🤖 ${T('Our team is offline right now, so <b>ConsultBaat AI</b> will answer and ask a few details to make your file. The team will then give you a session slot. AI can make mistakes; check important things with the team.','अभी टीम offline है, इसलिए <b>ConsultBaat AI</b> जवाब देगा और आपकी file बनाने के लिए कुछ details पूछेगा। फिर टीम आपको session का slot देगी। AI से ग़लती हो सकती है; ज़रूरी बातें टीम से पक्की करें।')}</p>`:`<p class="note" style="margin:0 0 12px">⏳ ${T('Our team is offline right now and will reply as soon as possible.','अभी टीम offline है, जल्द से जल्द जवाब देगी।')}</p>`):'';
+  const aiNote=aiUsed()>=AI_SESS_MAX&&!mine.enq?`<div class="note" style="margin:0 0 12px">✅ ${T('Thank you! Our expert will contact you soon.','धन्यवाद! हमारा expert जल्द संपर्क करेगा।')}<br><a class="btn s y" href="#enquiry" style="margin-top:8px">📝 ${T('Fill the Enquiry form','Enquiry form भरें')}</a></div>`:isOpen(c)&&!c.live&&!aiQuiet(c)&&site.aiOn?(aiFor(c)&&aiUsed()<AI_SESS_MAX?c.consId?`<p class="note" style="margin:0 0 12px">👩‍🏫 ${T(`This chat is with <b>${esc(c.cons)}</b>: they can see your messages and will reply here. Until they come online, ConsultBaat AI will help, and its report also goes to them. AI can make mistakes.`,`यह chat <b>${esc(c.cons)}</b> के पास है: वे आपके संदेश देख सकते हैं और यहीं जवाब देंगे। उनके online आने तक ConsultBaat AI मदद करेगा, और उसकी report भी उन्हें मिलेगी। AI से ग़लती हो सकती है।`)}</p>`:`<p class="note" style="margin:0 0 12px">🤖 ${T('Our team is offline right now, so <b>ConsultBaat AI</b> will answer and ask a few details to make your file. The team will then give you a session slot. AI can make mistakes; check important things with the team.','अभी टीम offline है, इसलिए <b>ConsultBaat AI</b> जवाब देगा और आपकी file बनाने के लिए कुछ details पूछेगा। फिर टीम आपको session का slot देगी। AI से ग़लती हो सकती है; ज़रूरी बातें टीम से पक्की करें।')}</p>`:`<p class="note" style="margin:0 0 12px">⏳ ${T('Our team is offline right now and will reply as soon as possible.','अभी टीम offline है, जल्द से जल्द जवाब देगी।')}</p>`):'';
   H.innerHTML=liveBar(c,mine.wallet,'s')+`<div class="acts2" style="margin-bottom:12px">${b.join('')}</div>${bookCard(c)}${aiNote}${r.sessionAt?`<p class="note" style="margin:0 0 12px">📅 ${T('Your session','आपका सेशन')}: <b>${fmtDT(r.sessionAt)}</b>${httpsOk(r.meet)?T(' · press "Join video call" on time.',' · समय पर "Video Call join करें" दबाएँ।'):''}</p>`:''}`;
   drawGate();
 }
@@ -2043,11 +2083,11 @@ function drawGate(){
   const F=$('#cfoot'),G=$('#cgate');if(!F||!G)return;
   const c=mine.chat||{},open=!!(c.live||(isOpen(c)&&!wantNew(c))),st=open?'open'+(freeOver(c)?'f':''):'closed'+(freeOver(c)?'f':'');
   if(F.dataset.gs!==st||F.dataset.lg!==LANG){F.dataset.gs=st;F.dataset.lg=LANG;
-    F.innerHTML=open?chatInput(1)+stuBar():`<div class="lockline">🔒 ${FREE()&&c.freeUsed&&!open?T('This chat has ended. Start a new free chat below.','यह Chat पूरी हुई। नीचे से नई मुफ़्त Chat शुरू करें।'):freeOver(c)?T("Your free minutes are over. Continue below with live chat at your expert's rate.",'आपके मुफ़्त मिनट पूरे हुए। आगे बात करने के लिए नीचे से अपने expert के दाम पर Live Chat लें।'):c.freeUsed?T('This session has ended. Start a new one below to keep talking.','यह सेशन पूरा हो गया है। आगे बात करने के लिए नीचे से नया सेशन लें।'):(c.freeUsed?T('This chat has ended. Start a new free chat below.','यह Chat पूरी हुई। नीचे से नई मुफ़्त Chat शुरू करें।'):T('Choose two things below and start your free chat.','नीचे दो बातें चुनें और अपनी मुफ़्त Chat शुरू करें।'))}${c.freeUsed?`<div class="acts2" style="justify-content:center;margin-top:10px"><button class="btn s y" data-bks>📅 ${c.sessKind==='sess'?T('Book the next session','अगला सेशन Book करें'):T('Book a session','सेशन Book करें')}</button><button class="btn s o" data-goto="enquiry">📋 ${T('Enquiry form','Enquiry form')}</button></div>`:''}</div>`;
+    F.innerHTML=open?chatInput(1)+stuBar():`<div class="lockline">🔒 ${FREE()&&c.freeUsed&&!open?T('This chat has ended. Start a new free chat below.','यह Chat पूरी हुई। नीचे से नई मुफ़्त Chat शुरू करें।'):freeOver(c)?LVE()?T("Your free minutes are over. Continue below with live chat at your expert's rate.",'आपके मुफ़्त मिनट पूरे हुए। आगे बात करने के लिए नीचे से अपने expert के दाम पर Live Chat लें।'):T('Your free minutes are over. Request a session below.','आपके मुफ़्त मिनट पूरे हुए। नीचे से सेशन माँगें।'):c.freeUsed?T('This session has ended. Start a new one below to keep talking.','यह सेशन पूरा हो गया है। आगे बात करने के लिए नीचे से नया सेशन लें।'):(c.freeUsed?T('This chat has ended. Start a new free chat below.','यह Chat पूरी हुई। नीचे से नई मुफ़्त Chat शुरू करें।'):T('Choose two things below and start your free chat.','नीचे दो बातें चुनें और अपनी मुफ़्त Chat शुरू करें।'))}${c.freeUsed?`<div class="acts2" style="justify-content:center;margin-top:10px"><button class="btn s y" data-bks>📅 ${c.sessKind==='sess'?T('Book the next session','अगला सेशन Book करें'):T('Book a session','सेशन Book करें')}</button><button class="btn s o" data-goto="enquiry">📋 ${T('Enquiry form','Enquiry form')}</button></div>`:''}</div>`;
     const I=$('#cin');if(I&&chat.draft){I.value=chat.draft;chat.draft='';cinSync();I.focus()}}
   drawSHead(open);
   const s=chat.sel;
-  G.innerHTML=c.live?'':open?(!PLAY&&c.freeUsed&&c.sessKind!=='free'?`<details class="panel" style="margin-top:16px"><summary><b>👛 Wallet: ${rupee(mine.wallet?.bal||0)}</b> · ${T('Recharge / Live chat','Recharge / Live Chat')}</summary>${walletHtml()}<div id="paybox">${s.kind==='topup'&&s.amt?payBox(payItem=topItem()):''}</div></details>`:''):gateHtml(c);
+  G.innerHTML=c.live?'':open?(LVE()&&!PLAY&&c.freeUsed&&c.sessKind!=='free'?`<details class="panel" style="margin-top:16px"><summary><b>👛 Wallet: ${rupee(mine.wallet?.bal||0)}</b> · ${T('Recharge / Live chat','Recharge / Live Chat')}</summary>${walletHtml()}<div id="paybox">${s.kind==='topup'&&s.amt?payBox(payItem=topItem()):''}</div></details>`:''):gateHtml(c);
   const W=$('#chatwrap');if(W)W.hidden=!open&&!c.freeUsed&&!c.liveReq&&!(chat.msgs&&chat.msgs.length);
 }
 function selHtml(showPrice){
@@ -2058,14 +2098,16 @@ function selHtml(showPrice){
 function gateHtml(c){
   const s=chat.sel,p=mine.pay;
   const pc=consById(s.cons?.id)||(site.aiOn&&!c.consId?null:consById(c.consId)),fm=consFree(pc);
+  if(!LVE()&&pc&&!FREE()&&!c.liveReq&&!subActive(mine.sub))return soonBox(pc);
   if(canFree(pc)&&!(c.liveReq&&!FREE())&&!(PLAY&&pc&&!consLive(pc)&&!FREE())){
     if(!FREE()&&pc&&!consLive(pc))return offBox(pc);
     const un=FREE()||(!pc&&aiFree());
-    return `<div class="panel" style="margin-top:16px"><h3>🎁 ${un?T('Chat for free','मुफ़्त Chat करें'):T(`First ${fm} minutes free`,`पहले ${fm} मिनट मुफ़्त`)}</h3>${pc?`<p class="m">👩‍🏫 ${T('With','के साथ')}: <b>${esc(pc.name)}</b></p>`:''}${FREE()||pc||un?`<p class="m">${pc?T('One tap and your chat opens.','एक बार दबाएँ, chat खुल जाएगी।'):T('Talk to the ConsultBaat team. To talk to one expert, choose them above.','ConsultBaat टीम से बात करें। किसी एक expert से बात करनी हो तो ऊपर से चुनें।')}</p>`:selHtml(false)}
+    return `<div class="panel" style="margin-top:16px"><h3>🎁 ${un?T('Chat for free','मुफ़्त Chat करें'):T(`First ${fm} minutes free`,`पहले ${fm} मिनट मुफ़्त`)}</h3>${pc?`<p class="m">👩‍🏫 ${T('With','के साथ')}: <b>${esc(pc.name)}</b></p>`:''}${FREE()||pc||un?`<p class="m">${pc?T('Your message goes straight to this expert. If they are online, you get the reply right away.','आपका संदेश सीधे इसी expert के पास जाएगा। Online हुए तो जवाब तुरंत मिलेगा।'):T('Talk to the ConsultBaat team. To talk to one expert, choose them above.','ConsultBaat टीम से बात करें। किसी एक expert से बात करनी हो तो ऊपर से चुनें।')}</p>`:selHtml(false)}
    <button class="btn y" style="margin-top:16px" data-gfree>${un?T('Start free chat →','मुफ़्त Chat शुरू करें →'):T(`Start ${fm} min free chat →`,`${fm} मिनट की मुफ़्त Chat शुरू करें →`)}</button>
-   ${un||PLAY?'':`<p class="note" style="margin-top:12px">${T(`After that ${pc?rupee(consRate(pc,'chat'))+'/min from your wallet':'your expert\'s per-minute rate'}, only if you choose to continue. Nothing is deducted by itself.`,`उसके बाद ${pc?rupee(consRate(pc,'chat'))+'/मिनट Wallet से':'expert का प्रति मिनट दाम'}, और वह भी तभी जब आप आगे बढ़ें। अपने-आप कुछ नहीं कटेगा।`)}</p>`}</div>`}
+   ${un||PLAY||!LVE()?'':`<p class="note" style="margin-top:12px">${T(`After that ${pc?rupee(consRate(pc,'chat'))+'/min from your wallet':'your expert\'s per-minute rate'}, only if you choose to continue. Nothing is deducted by itself.`,`उसके बाद ${pc?rupee(consRate(pc,'chat'))+'/मिनट Wallet से':'expert का प्रति मिनट दाम'}, और वह भी तभी जब आप आगे बढ़ें। अपने-आप कुछ नहीं कटेगा।`)}</p>`}</div>`}
   if(c.liveReq&&!c.live)return `<div class="panel" style="margin-top:16px;text-align:center"><div style="font-size:36px">⏳</div><h3>${esc(L(LIVEN[c.liveReqKind])||'Live')} ${T('request sent','की request भेजी गई')}</h3>${c.cons?`<p>👩‍🏫 ${esc(c.cons)}</p>`:''}<p>${T('Time starts when the team joins.','टीम के जुड़ते ही समय शुरू होगा।')} <b>${T('Nothing has been deducted yet.','अभी कोई पैसा नहीं कटा।')}</b></p><p class="m">👛 Wallet: ${rupee(mine.wallet?.bal||0)}</p><button class="btn o" data-lcancel>${T('Cancel request','Request रद्द करें')}</button></div>`;
   if(PLAY&&!subActive(mine.sub))return playReq();
+  if(!LVE()&&!subActive(mine.sub))return soonBox(pc);
   let h='';
   if(subActive(mine.sub))h+=`<div class="panel" style="margin-top:16px;border:2px solid var(--ok)"><b style="color:var(--ok)">✅ ${T('Your plan is active','आपका Plan चालू है')} (${esc(mine.sub.plan)}, ${T('till','तक')} ${fmtD(mine.sub.until)})</b><br><button class="btn y" style="margin-top:10px" data-gplan>${T('Start a new chat session with your plan →','Plan से नया Chat सेशन शुरू करें →')}</button></div>`;
   const pend=p&&p.status!=='rejected';
@@ -2152,7 +2194,7 @@ function drawCexp(){
   E.innerHTML=`${site.aiOn&&!isOpen(mine.chat)&&!mine.chat?.live?`<button class="aicard" data-aigo><span>🤖</span><div><b>${T('Chat with ConsultBaat AI now','ConsultBaat AI से अभी बात करें')}</b><small>${T('No form · answers right away · free','कोई form नहीं · तुरंत जवाब · मुफ़्त')}</small></div></button>`:''}<div class="hscroll cxs">
    <button class="cx ai" data-aigo><span class="av">🤖</span><b>ConsultBaat AI</b><small>${site.aiOn?`<span class="onl on">● ${T('Always on','हमेशा चालू')}</span>`:`<span class="onl">${T('Off','बंद')}</span>`}</small></button>
    <button class="cx ${!sel?'on':''}" data-cchat=""><span class="av">C</span><b>${T('ConsultBaat team','ConsultBaat टीम')}</b><small>${teamOnline()?`<span class="onl on">● Online</span>`:`<span class="onl">${T('Offline','Offline')}</span>`}</small></button>
-   ${all.map(c=>`<button class="cx ${sel===c.id?'on':''}" data-cchat="${esc(c.id)}">${avatar(c)}<b>${esc(String(c.name).split(/\s+/).slice(0,2).join(' '))}</b><small>${consLive(c)&&!consBusy(c)?`<span class="onl on">● Online</span>`:consBusy(c)?`<span class="onl">${T('Busy','Busy')}</span>`:`<span class="onl">${T('Offline','Offline')}</span>`}</small></button>`).join('')}
+   ${all.map(c=>`<button class="cx ${sel===c.id?'on':''}" data-cchat="${esc(c.id)}">${avatar(c)}<b>${esc(String(c.name).split(/\s+/).slice(0,2).join(' '))}</b><small>${consLive(c)&&!consBusy(c)?`<span class="onl on">● Online</span>`:consBusy(c)?`<span class="onl">${T('Busy','Busy')}</span>`:`<span class="onl">${LVE()?T('Offline','Offline'):'📅 '+T('Session','सेशन')}</span>`}</small></button>`).join('')}
   </div>`;
 }
 function drawCbar(old){
@@ -2170,7 +2212,7 @@ function drawMsgs(side){
   const M=$('#msgs');if(!M)return;
   let arr=side==='s'?chat.msgs:side==='e'?xp.cmsgs:team.cmsgs;
   let oldN=0;
-  if(side==='s'&&arr){const c=mine.chat,del=chatDelAt(),from=chatActive(c)?(c.sessAt||0):Date.now()+1e12;const vis=arr.filter(m=>(m.at||0)>del),now=Date.now(),cur=m=>(m.at||0)>=from||(m.at||0)>now-30*60000;oldN=vis.filter(m=>!cur(m)).length;arr=chat.showOld?vis:vis.filter(cur);drawCbar(oldN)}
+  if(side==='s'&&arr){const c=mine.chat,del=chatDelAt(),from=chatActive(c)?(c.sessAt||0):Date.now()+1e12;const vis=arr.filter(m=>(m.at||0)>del),now=Date.now(),cur=m=>(m.at||0)>=from||(m.at||0)>now-(!LVE()&&m.by==='t'?7*86400000:30*60000);oldN=vis.filter(m=>!cur(m)).length;arr=chat.showOld?vis:vis.filter(cur);drawCbar(oldN)}
   if(!arr){M.innerHTML=`<p style="text-align:center;color:var(--mut)">${T('Loading…','लोड हो रहा है…')}</p>`;return}
   if(!arr.length){M.innerHTML=`<div class="empty" style="padding:30px 10px">${side==='s'?(site.aiOn&&!mine.chat?.consId?T('👋 Hello! I am ConsultBaat AI. Type your question below: studies, job, money, family or stress. We talk first, then you get the right PPT / PDF, test and books for you.','👋 नमस्ते! मैं ConsultBaat AI हूँ। नीचे अपना सवाल लिखें: पढ़ाई, नौकरी, पैसा, परिवार या तनाव। पहले हम बात करेंगे, फिर आपके काम की सही PPT / PDF, टेस्ट और किताबें मिलेंगी।'):T('👋 Hello! Type your question below.','👋 नमस्ते! नीचे अपना सवाल लिखें।')):T('No messages yet. Send the first one.','अभी कोई संदेश नहीं। पहला संदेश भेजें।')}</div>`;return}
   const near=!M._init||M.scrollHeight-M.scrollTop-M.clientHeight<120;let day='';
@@ -2567,9 +2609,9 @@ function callSheet(bk){
    <p>${FREE()?T('Chat is free. A call with an expert is paid.','Chat मुफ़्त है। Expert से call paid है।'):T('A call needs a paid session.','Call के लिए paid सेशन चाहिए।')} <a href="#plans">👛 Wallet: <b>${rupee(bal)}</b> · ${T('Recharge','Recharge करें')}</a></p>
    ${c.liveReq&&!c.live?`<div class="note">⏳ ${T('Your video request has gone. Nothing is deducted until the expert starts.','आपकी video request जा चुकी है। Expert के शुरू करने तक कुछ नहीं कटेगा।')}<br><button type="button" class="btn s o" style="margin-top:8px" data-lcancel>${T('Cancel request','Request रद्द करें')}</button></div>`:`
    ${ex.length?`<h3 class="subh">📅 ${T('Book a full session','पूरा सेशन Book करें')}</h3>${ex.map(x=>`<div class="mrow" style="margin-bottom:8px">${avatar(x)}<div style="flex:1;min-width:0"><b>${esc(x.name)}</b><div class="m">${+x.sMin||30} ${T('min · chat, voice and video','मिनट · chat, आवाज़ और video')}</div></div><button type="button" class="btn s y" data-book="${esc(x.id)}">${T('Book','Book करें')} ${rupee(+x.sFee)}</button></div>`).join('')}`:''}
-   <h3 class="subh">⏱ ${T('Or pay by the minute','या मिनट के हिसाब से')}</h3><p class="m">${T('Paid from your wallet only for the time you talk.','जितनी देर बात, उतना ही Wallet से कटेगा।')}</p>
+   ${LVE()?`   <h3 class="subh">⏱ ${T('Or pay by the minute','या मिनट के हिसाब से')}</h3><p class="m">${T('Paid from your wallet only for the time you talk.','जितनी देर बात, उतना ही Wallet से कटेगा।')}</p>
    <div class="chips">${CATS.map(([k,i,t])=>`<button type="button" class="chip ${cat===k?'on':''}" data-ccat="${k}">${i} ${L(t)} · ${rupee(rate(k,'video'))}${T('/min','/मिनट')}</button>`).join('')}</div>
-   ${cat?`<button type="button" class="btn ok vbig" data-lreq="video">📹 ${T('Ask for a video call','Video call माँगें')} · ${rupee(rate(cat,'video'))}${T('/min','/मिनट')}</button>`:`<p class="m">${T('Choose who you are to continue.','आगे के लिए चुनें, आप कौन हैं।')}</p>`}`}</div>`;
+   ${cat?`<button type="button" class="btn ok vbig" data-lreq="video">📹 ${T('Ask for a video call','Video call माँगें')} · ${rupee(rate(cat,'video'))}${T('/min','/मिनट')}</button>`:`<p class="m">${T('Choose who you are to continue.','आगे के लिए चुनें, आप कौन हैं।')}</p>`}`:soonBox()}`}</div>`;
   if(!phone()||!$('.chat.full'))E.scrollIntoView({block:'start',behavior:'smooth'});
 }
 /* छात्र: paid सेशन में सीधे call */
@@ -3205,8 +3247,8 @@ function drawInbox(){
   const B=$('#tbody');if(!B)return;const Lb=team.inbox;
   if(!Lb){B.innerHTML=`<p>${T('Loading…','लोड हो रहा है…')}</p>`;return}
   const rid=id=>{const r=(team.rows||[]).find(x=>x.id===id);return r?` <span class="m">· ${esc(r.e.rid)}</span>`:''};
-  const F=team.files||{},need=Object.entries(F).filter(([,f])=>!f.slotAt).sort((a,b)=>(a[1].at||0)-(b[1].at||0));
-  const fileTag=id=>{const f=F[id];return f?(f.consName?` <span class="tagf ok">👩‍🏫 ${esc(f.consName)}</span>`:'')+(f.slotAt?` <span class="tagf ok">📅 ${fmtDT(f.slotAt)}</span>`:` <span class="tagf">📋 ${T('File · needs slot','File · slot देना है')}</span>`):''};
+  const F=team.files||{},need=Object.entries(F).filter(([,f])=>!slotOk(f)).sort((a,b)=>(a[1].at||0)-(b[1].at||0));
+  const fileTag=id=>{const f=F[id];return f?(f.consName?` <span class="tagf ok">👩‍🏫 ${esc(f.consName)}</span>`:'')+(slotOk(f)?` <span class="tagf ok">📅 ${fmtDT(f.slotAt)}</span>`:` <span class="tagf">📋 ${T('File · needs slot','File · slot देना है')}</span>`):''};
   B.innerHTML=`<div class="acts2" style="margin:12px 0">${notifyBtn()}</div>`
    +(need.length?`<div class="panel" style="margin-bottom:14px"><b>📋 ${T('Files waiting for a slot','Slot का इंतज़ार कर रही files')} (${need.length})</b><div class="chips" style="margin-top:8px">${need.map(([id,f])=>`<button class="chip" data-conv="${esc(id)}">${esc(f.name||T('Student','छात्र'))}${f.goal||f.want?' · '+esc((f.goal||f.want).slice(0,30)):''}</button>`).join('')}</div></div>`:'')
    +(Lb.length?`<div class="list">${Lb.map(c=>`<button class="row" data-conv="${esc(c.id)}"><span class="id">${c.liveReq&&!c.live?'🔔':c.live?'⏱':tUnread(c)?'🔴':'💬'}</span>
@@ -3293,10 +3335,10 @@ function drawConvHead(){
    ${live}`)}`;
 }
 async function setSess(open){
-  const id=team.cid;if(!id)return;
+  const id=team.cid,f=(team.files||{})[id];if(!id)return;
   if(!open&&!confirm(T('End this session? The student will need a new (paid) session to continue.','यह सेशन पूरा करें? छात्र को आगे बात करने के लिए नया सेशन (Pay) लेना होगा।')))return;
   try{
-    await withTimeout(db.doc('chats/'+id).set(open?{open:true,sessKind:'gift',sessAt:Date.now()}:{open:false},true));
+    await withTimeout(db.doc('chats/'+id).set(open?{open:true,sessKind:'gift',sessAt:Date.now(),...(f?.consId?{consId:f.consId,cons:String(f.consName||'').slice(0,80)}:{})}:{open:false},true)); // छात्र का चुना expert भी इस chat से जुड़ जाए
     await pushMsg(id,'t',open?T('🔓 The team has opened your chat session. You can send messages now.','🔓 टीम ने आपका Chat सेशन खोल दिया है। अब आप संदेश भेज सकते हैं।'):T('🙏 This session has ended. Thank you for talking to ConsultBaat! To talk more, start a new session from the chat page.','🙏 यह सेशन पूरा हुआ। ConsultBaat से बात करने के लिए धन्यवाद! आगे बात करनी हो तो Chat पेज से नया सेशन लें।'));
     toast(open?T('Session opened ✓','सेशन खुला ✓'):T('Session ended ✓','सेशन पूरा ✓'));
   }catch(e){toast(T('Failed, try again','नहीं हो सका, फिर कोशिश करें'))}
@@ -3336,7 +3378,7 @@ const subActive=s=>!!s&&(s.until||0)>Date.now();
 function subLine(id){const s=team.subs&&team.subs[id];return subActive(s)?`<div class="m" style="color:var(--ok);font-weight:700">💳 ${esc(s.plan)} · ${T('till','तक')} ${fmtD(s.until)}</div>`:''}
 function vPlans(){
   if(PLAY)return `<div class="pg"><div class="wrap"><a class="back" href="#">← ${T('Home','होम')}</a>${playReq()}</div></div>`;
-  const head=`<div class="pg"><div class="wrap"><a class="back" href="#">← ${T('Home','होम')}</a><h2>👛 ${T('Wallet & prices','Wallet और दाम')}</h2><p class="lead">${FREE()?T('Chat is free. Voice and video calls with experts are paid from this wallet.','Chat मुफ़्त है। Expert से आवाज़ और video call का पैसा इसी Wallet से कटता है।'):`<b>${T(`First ${FM()} minutes free.`,`पहले ${FM()} मिनट मुफ़्त।`)}</b> ${T('After that, live chat / video by the minute from your wallet, or a full session at one price.','उसके बाद Wallet से मिनट के हिसाब से Live Chat / Video, या पूरा सेशन एक दाम में।')}`}</p>`;
+  const head=`<div class="pg"><div class="wrap"><a class="back" href="#">← ${T('Home','होम')}</a><h2>👛 ${T('Wallet & prices','Wallet और दाम')}</h2><p class="lead">${!LVE()?T('Expert sessions are paid from this wallet.','Expert के सेशन का पैसा इसी Wallet से कटता है।'):FREE()?T('Chat is free. Voice and video calls with experts are paid from this wallet.','Chat मुफ़्त है। Expert से आवाज़ और video call का पैसा इसी Wallet से कटता है।'):`<b>${T(`First ${FM()} minutes free.`,`पहले ${FM()} मिनट मुफ़्त।`)}</b> ${T('After that, live chat / video by the minute from your wallet, or a full session at one price.','उसके बाद Wallet से मिनट के हिसाब से Live Chat / Video, या पूरा सेशन एक दाम में।')}`}</p>`;
   if(!configured)return head+`<div class="panel empty">${T('The site is not connected to Firebase yet.','वेबसाइट अभी Firebase से जुड़ी नहीं है।')}</div></div></div>`;
   const P=plans(),S=chat.sel;let top='';
   if(uid){
@@ -3346,10 +3388,10 @@ function vPlans(){
       :`<div class="note" style="margin-bottom:16px">⏳ ${T('Your payment is being checked','आपका payment जाँच में है')}: <b>${esc(p.plan)}</b> · ${rupee(p.amt)} · UTR ${esc(p.utr)}</div>`;
   }
   const wal=uid?`<div class="panel wbox" style="margin-bottom:18px"><div style="display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;align-items:center"><h3 style="margin:0">👛 ${T('My wallet','मेरा Wallet')}</h3><span class="wbig">${rupee(mine.wallet?.bal||0)}</span></div>
-    <p class="note" style="margin-top:10px">${FREE()?T('Use this money for a call: book a full session, or pay by the minute.','इस पैसे से call होती है: पूरा सेशन Book करें, या मिनट के हिसाब से दें।'):T('Live chat and video calls are paid from your wallet by the minute: you pay only for the time you talk.','Wallet से मिनट के हिसाब से Live Chat / Video Call होती है: जितनी देर बात, उतना पैसा।')}</p>
+    <p class="note" style="margin-top:10px">${!LVE()?T('Use this money to book a full session with an expert.','इस पैसे से expert का पूरा सेशन Book होता है।'):FREE()?T('Use this money for a call: book a full session, or pay by the minute.','इस पैसे से call होती है: पूरा सेशन Book करें, या मिनट के हिसाब से दें।'):T('Live chat and video calls are paid from your wallet by the minute: you pay only for the time you talk.','Wallet से मिनट के हिसाब से Live Chat / Video Call होती है: जितनी देर बात, उतना पैसा।')}</p>
     ${mine.pay&&mine.pay.status!=='rejected'?'':`<label class="f" style="margin-top:12px">${T('Add money','पैसे जोड़ें')}</label><div class="chips">${TOPUPS.map(a=>`<button type="button" class="chip ${S.kind==='topup'&&S.amt===a?'on':''}" data-topup="${a}">+ ${rupee(a)}</button>`).join('')}<button type="button" class="chip" data-topup="0">${T('Other amount','दूसरी रक़म')}</button></div>`}</div>`
     :`<div class="note" style="margin-bottom:18px">👛 ${T('To see your wallet and recharge,','Wallet देखने और Recharge के लिए')} <button class="lg" style="color:var(--tx);border-color:var(--ln)" data-login>Login</button></div>`;
-  const table=`<h3>${T('Prices','दाम')}</h3><div class="ptab" style="margin-top:12px">${CATS.map(([k,i,t])=>`<div class="svc"><div class="n">${i}</div><h3>${L(t)}</h3>
+  const table=!LVE()?soonBox():`<h3>${T('Prices','दाम')}</h3><div class="ptab" style="margin-top:12px">${CATS.map(([k,i,t])=>`<div class="svc"><div class="n">${i}</div><h3>${L(t)}</h3>
     ${FREE()?`<div class="prow"><span>💬 Chat</span><b>${T('Free','मुफ़्त')}</b></div><div class="prow"><span>📹 ${T('Video / voice call','Video / आवाज़ call')}</span><b>${rupee(rate(k,'video'))}<small>${T('/min','/मिनट')}</small></b></div>
     <div class="acts2" style="margin-top:12px"><button class="btn s y" data-pcall="${k}">📅 ${T('Book a call','Call Book करें')}</button>`:`<div class="prow paid"><span>⏱ Live Chat</span><b>${rupee(rate(k,'chat'))}<small>${T('/min','/मिनट')}</small></b></div><div class="prow paid"><span>📹 Live Video</span><b>${rupee(rate(k,'video'))}<small>${T('/min','/मिनट')}</small></b></div>
     <div class="prow"><span>💬 ${T('Chat session','Chat सेशन')}</span><b>${rupee(price(k,'chat'))}</b></div><div class="prow"><span>📹 ${T('Video session','Video सेशन')}</span><b>${rupee(price(k,'video'))}</b></div>
@@ -3521,6 +3563,7 @@ function drawSettings(){
   const sw=(k,on,t,d,b)=>`<div class="paysw ${on?'on':''}"><div><b>${t}</b><p>${d}</p></div><button type="button" class="btn ${on?'o':'y'}" data-paysw="${k}">${b}</button></div>`,fr=FREE(),pp=site.playPay===true;
   const payCard=`<div class="panel" style="margin-top:12px"><h3>💰 ${T('Free or paid','मुफ़्त या Paid')}</h3>
    ${sw('chat',!fr,fr?'🎁 '+T('Live chat is FREE now','Live Chat अभी मुफ़्त है'):'💰 '+T('Live chat is PAID now','Live Chat अभी Paid है'),fr?T(`When you turn on paid: first ${FM()} minutes free, then the per-minute price from the wallet.`,`Paid चालू करने पर: पहले ${FM()} मिनट मुफ़्त, फिर मिनट के हिसाब से Wallet से पैसे।`):T('New students get free minutes first, then pay per minute.','नए छात्र को पहले मुफ़्त मिनट, फिर मिनट के हिसाब से पैसे।'),fr?T('Turn on paid','Paid चालू करें'):T('Make it free','मुफ़्त करें'))}
+   ${sw('live',LVE(),LVE()?'🔴 '+T('Live consultant is ON','Live Consultant चालू है'):'🔜 '+T('Live consultant: Coming soon','Live Consultant: Coming Soon'),LVE()?T('Students can connect live and pay by the minute.','छात्र सीधे Live जुड़ सकते हैं, मिनट के हिसाब से।'):T('Students request a session. You give the time in chat.','छात्र सेशन माँगते हैं। आप chat में समय देते हैं।'),LVE()?T('Turn off','बंद करें'):T('Turn on','चालू करें'))}
    ${sw('play',pp,'📱 '+(pp?T('Google Play app: payment is ON','Play Store वाली app: payment चालू'):T('Google Play app: payment is OFF','Play Store वाली app: payment बंद')),pp?T('Wallet and prices are shown there too.','वहाँ भी Wallet और दाम दिखते हैं।'):T('Wallet and prices are hidden there. Students send a request.','वहाँ Wallet और दाम छिपे हैं। छात्र request भेजते हैं।'),pp?T('Turn off','बंद करें'):T('Turn on','चालू करें'))}</div>`;
   B.innerHTML=`<div class="panel" style="margin-top:12px" id="uses"></div>`+payCard+`<div class="panel" style="margin-top:12px"><h3>⚙️ ${T('Settings','सेटिंग्स')}</h3><p class="note">${T('Students see this on the chat and wallet pages.','ये जानकारी छात्रों को Chat और Wallet पेज पर दिखती है।')}</p>
   <div class="form" style="margin-top:12px">
@@ -3547,6 +3590,7 @@ async function paySwitch(k){
     if(fr&&!site.upi&&!site.rzpOn)return toast(T('First add your UPI ID below and save it, so students can pay.','पहले नीचे अपनी UPI ID डालकर Save करें, ताकि छात्र पैसे दे सकें।'),5500);
     if(fr)try{await withTimeout(db.doc('bills/check').set({at:Date.now()}));await db.doc('bills/check').del()}catch(e){return toast(T('First publish the new Firestore rules, then turn on paid chat.','पहले Firebase में नई Rules publish करें, फिर Paid Chat चालू करें।'),6000)}
     v={freeChat:!fr};q=fr?T(`Turn on paid chat? Students get ${FM()} free minutes, then pay per minute. Free chats running longer than that will stop now.`,`Paid Chat चालू करें? छात्र को ${FM()} मिनट मुफ़्त, फिर मिनट के हिसाब से पैसे। इससे लंबी चल रही मुफ़्त Chat अभी रुक जाएँगी।`):T('Make chat free for everyone?','सबके लिए Chat मुफ़्त करें?')}
+  else if(k==='live'){v={liveOn:!LVE()};q=LVE()?T('Show "Coming soon" and take only session requests?','"Coming Soon" दिखाएँ और सिर्फ़ सेशन की request लें?'):T('Turn on live consultant for everyone? Experts must be online.','सबके लिए Live Consultant चालू करें? Experts को online रहना होगा।')}
   else{v={playPay:!pp};q=pp?T('Hide wallet and payment in the Google Play app?','Play Store वाली app में Wallet और payment छिपाएँ?'):T('Show wallet and payment in the Google Play app?','Play Store वाली app में Wallet और payment दिखाएँ?')}
   if(!confirm(q))return;
   try{await withTimeout(db.doc('site/settings').set({...v,updated:Date.now()},true));Object.assign(site,v);setPlay();drawSettings();toast(T('Changed ✓','बदल गया ✓'))}catch(e){toast(T('Could not change. Try again.','नहीं बदला। फिर कोशिश करें।'))}
@@ -3567,7 +3611,7 @@ async function saveSettings(btn){
   }
   if(new Set(P.map(p=>p.n)).size!==P.length)return err(T('Two plans cannot have the same name.','दो Plans का नाम एक जैसा नहीं हो सकता।'));
   btn.disabled=true;
-  try{await withTimeout(db.doc('site/settings').set({phone:ph,wa,upi,upiName:v('s-upn'),rzpOn:!!$('#s-rzp')?.checked,aiOn:!!$('#s-ai')?.checked,freeChat:FREE(),playPay:site.playPay===true,freeMin:Math.min(60,Math.max(1,Math.round(+v('s-fm'))||5)),aiModel:v('s-aim').replace(/[^\w.\-]/g,'').slice(0,60),prices,rates,plans:P.slice(0,6),updated:Date.now()}));if($('#s-un'))$('#s-un').hidden=true;toast(T('Saved ✓ New prices are live','सेव हो गया ✓ नए दाम चालू'),4000)}catch(e){err(T('Could not save.','सेव नहीं हो सका।'))}
+  try{await withTimeout(db.doc('site/settings').set({phone:ph,wa,upi,upiName:v('s-upn'),rzpOn:!!$('#s-rzp')?.checked,aiOn:!!$('#s-ai')?.checked,freeChat:FREE(),playPay:site.playPay===true,liveOn:LVE(),freeMin:Math.min(60,Math.max(1,Math.round(+v('s-fm'))||5)),aiModel:v('s-aim').replace(/[^\w.\-]/g,'').slice(0,60),prices,rates,plans:P.slice(0,6),updated:Date.now()}));if($('#s-un'))$('#s-un').hidden=true;toast(T('Saved ✓ New prices are live','सेव हो गया ✓ नए दाम चालू'),4000)}catch(e){err(T('Could not save.','सेव नहीं हो सका।'))}
   btn.disabled=false;
 }
 
@@ -3603,8 +3647,9 @@ document.addEventListener('click',ev=>{
   {const tt=t.closest('[data-tt]');if(tt){ttClick(tt.dataset.tt);return}}
   {const pp=t.closest('[data-ppt]');if(pp){pptClick(pp.dataset.ppt);return}}
   {const st=t.closest('[data-st]');if(st){stClick(st.dataset.st);return}}
+  if(t.closest('[data-cashare]')){caShare(t.closest('[data-cashare]').dataset.cashare);return}
   if(t.closest('[data-sback]')){ev.preventDefault();location.hash=backHash||'';return}
-  const b=t.closest('button[data-lang],[data-aiflag],[data-more],[data-sfopen],[data-smini],[data-sfull],[data-ncat],[data-spk],[data-nlg],[data-install],[data-paysw],[data-oldchat],[data-delchat],[data-cmpl],[data-rvok],[data-rvno],[data-ars],[data-arw],[data-aigo],[data-repnow],[data-vcall],[data-vopt],[data-xcall],[data-plus],[data-money],[data-cam],[data-goto],[data-vask],[data-bks],[data-pcall],[data-ccat],[data-vlink],[data-svideo],[data-sexp],[data-vend],[data-vmic],[data-vcam],[data-vjoin],[data-xgo],[data-xslot],[data-xslotx],[data-gcont],[data-book],[data-xfee],[data-tellus],[data-dept],[data-rs],[data-jf],[data-jedit],[data-ast],[data-aok],[data-sfile],[data-xconv],[data-xback],[data-xstart],[data-xend],[data-xlive],[data-assign],[data-hf],[data-callgo],[data-ccall],[data-uncons],[data-lreq],[data-lcancel],[data-lend],[data-tlend],[data-tlive],[data-topup],[data-gcat],[data-gtopic],[data-gkind],[data-gfree],[data-gplan],[data-pcat],[data-sclose],[data-sopen],[data-svc2],[data-unpref],[data-jitsi],[data-tchat],[data-tab],[data-conv],[data-convback],[data-cf],[data-cchat],[data-cedit],[data-cfield],[data-csave],[data-cdel],[data-cpdel],[data-gfil],[data-bcat],[data-bmed],[data-smore],[data-bopen],[data-plan],[data-copy],[data-rzp],[data-fpick],[data-clive],[data-fileed],[data-filecancel],[data-fdl],[data-pact],[data-prej],[data-delreq],[data-delcancel],[data-delwipe],[data-deldone],[data-subsre],[data-sset],[data-notify],[data-quick],[data-svc],[data-pick],[data-int],[data-print],[data-reload],[data-f],[data-open],[data-close],[data-save]');if(!b)return;
+  const b=t.closest('button[data-lang],[data-sreq],[data-aiflag],[data-more],[data-sfopen],[data-smini],[data-sfull],[data-ncat],[data-spk],[data-nlg],[data-install],[data-paysw],[data-oldchat],[data-delchat],[data-cmpl],[data-rvok],[data-rvno],[data-ars],[data-arw],[data-aigo],[data-repnow],[data-vcall],[data-vopt],[data-xcall],[data-plus],[data-money],[data-cam],[data-goto],[data-vask],[data-bks],[data-pcall],[data-ccat],[data-vlink],[data-svideo],[data-sexp],[data-vend],[data-vmic],[data-vcam],[data-vjoin],[data-xgo],[data-xslot],[data-xslotx],[data-gcont],[data-book],[data-xfee],[data-tellus],[data-dept],[data-rs],[data-jf],[data-jedit],[data-ast],[data-aok],[data-sfile],[data-xconv],[data-xback],[data-xstart],[data-xend],[data-xlive],[data-assign],[data-hf],[data-callgo],[data-ccall],[data-uncons],[data-lreq],[data-lcancel],[data-lend],[data-tlend],[data-tlive],[data-topup],[data-gcat],[data-gtopic],[data-gkind],[data-gfree],[data-gplan],[data-pcat],[data-sclose],[data-sopen],[data-svc2],[data-unpref],[data-jitsi],[data-tchat],[data-tab],[data-conv],[data-convback],[data-cf],[data-cchat],[data-cedit],[data-cfield],[data-csave],[data-cdel],[data-cpdel],[data-gfil],[data-bcat],[data-bmed],[data-smore],[data-bopen],[data-plan],[data-copy],[data-rzp],[data-fpick],[data-clive],[data-fileed],[data-filecancel],[data-fdl],[data-pact],[data-prej],[data-delreq],[data-delcancel],[data-delwipe],[data-deldone],[data-subsre],[data-sset],[data-notify],[data-quick],[data-svc],[data-pick],[data-int],[data-print],[data-reload],[data-f],[data-open],[data-close],[data-save]');if(!b)return;
   const d=b.dataset,has=k=>k in d;
   if(has('lang')){tkForm();setLang(d.lang);return}
   if(has('nlg')){newsLg=d.nlg;render(true);return}
@@ -3618,11 +3663,15 @@ document.addEventListener('click',ev=>{
   if(has('spk')){speak(b);return}
   if(has('aigo')){chat.sel.cons=null;chat.sel.want='';chat.ai=true;chat.mini=false;if(route()==='chat')tryAi();else location.hash='chat';return}
   if(has('hf')){conQ.f=d.hf;conQ.q='';location.hash='experts';return}
+  if(has('sreq')){askSess(d.sreq);return}
+  if(!LVE()&&((d.cchat&&!FREE())||d.ccall)&&!(isOpen(mine.chat)&&mine.chat.consId===(d.cchat||d.ccall))){askSess(d.cchat||d.ccall);return}
+  if(!LVE()&&(has('ccall')||has('pcall')||has('pcat')||has('lreq')||has('gcont')||has('gkind')||(has('callgo')&&!isOpen(mine.chat)))){askSess('');return}
   if(has('callgo')){chat.sel.want='video';location.hash='chat';return}
   if(has('cchat')||has('ccall')){
     const id=d.cchat??d.ccall,c=id?(cons||[]).find(x=>x.id===id):null;
     chat.sel.cons=c?{id:c.id,name:c.name}:null;chat.sel.want=has('ccall')?'video':'chat';
-    const m=mine.chat;if(c&&(m?.open||m?.live))chat.draft=T(`Hello, I would like to talk to ${c.name}. `,`नमस्ते, मैं ${c.name} से बात करना चाहता/चाहती हूँ। `);
+    const m=mine.chat;if(c&&uid&&FREE()&&has('cchat')&&isOpen(m)&&!m.live&&m.consId!==c.id&&!bookedNow())pickCons(c.id); // खुली (AI वाली) chat भी अब इसी expert के पास जाए
+    if(c&&(m?.open||m?.live))chat.draft=T(`Hello, I would like to talk to ${c.name}. `,`नमस्ते, मैं ${c.name} से बात करना चाहता/चाहती हूँ। `);
     chat.call=has('ccall')&&FREE();if(location.hash==='#chat')render();else location.hash='chat';return}
   if(has('uncons')){chat.sel.cons=null;drawChatHead();return}
   if(PLAY&&(has('bks')||has('lreq')||has('topup')||has('gkind')||has('gcont')||has('book')||has('plan')||has('pcat'))){playGo();return}
