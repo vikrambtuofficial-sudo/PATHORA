@@ -175,7 +175,7 @@ s शुरुआत~How to start
 v सच्ची बात~The honest view
 - मज़बूत रास्ता~A safer way | सिखाना + कार्यक्रम~Teaching + shows | डिग्री साथ रखें~Keep a degree
 - जोखिम भरा~Risky | सिर्फ़ रियलिटी शो पर भरोसा~Relying only on reality shows | क़र्ज़ लेकर एल्बम~An album on borrowed money
-R Pathora काउंसलर सलाह~Pathora counsellor advice
+R ConsultBaat काउंसलर सलाह~ConsultBaat counsellor advice
 # photographer car Camera
 T फ़ोटोग्राफ़र कैसे बनें~How to become a photographer
 S महँगे कैमरे से पहले रोशनी समझिए~Learn light before you buy a costly camera
@@ -198,7 +198,7 @@ k कमाई बढ़ाएँ~Earn more
 - पहले आधा पैसा~Take an advance | तारीख़ पक्की होने पर~When the date is fixed
 - लिखित समझौता~Written agreement | कितनी फ़ोटो, कब तक~How many photos, by when
 - बैकअप~Backup | दो जगह फ़ोटो रखें~Save photos in two places
-R Pathora काउंसलर सलाह~Pathora counsellor advice
+R ConsultBaat काउंसलर सलाह~ConsultBaat counsellor advice
 # writer-translator car PenNib
 T लेखक और अनुवादक कैसे बनें~How to become a writer or translator
 S हिंदी अच्छी है, तो यह कमज़ोरी नहीं, हुनर है~Good Hindi is a skill, not a weakness
@@ -219,7 +219,7 @@ s शुरुआत~How to start
 v AI के ज़माने में~In the age of AI
 - जो बचेगा~What lasts | अपनी आवाज़, अनुभव~Your own voice and experience | तथ्य जाँचना~Checking facts
 - जो घटेगा~What fades | नक़ल वाले लेख~Copied articles | शब्द-शब्द अनुवाद~Word-for-word translation
-R SSC, Pathora काउंसलर सलाह~SSC, Pathora counsellor advice
+R SSC, ConsultBaat काउंसलर सलाह~SSC, ConsultBaat counsellor advice
 # social-worker car HandHeart
 T समाज सेवा और NGO में करियर~A career in social work and NGOs
 S सेवा भी, सैलरी भी~Service, with a salary
@@ -306,7 +306,7 @@ s शुरुआत~How to start
 v नौकरी या अपना काम~Job or own business
 - कंपनी में~In a company | महीने की सैलरी~Monthly salary | बड़े इवेंट का अनुभव~Big-event experience
 - अपना काम~Own business | सीज़न में अच्छी कमाई~Good income in season | 50% पैसा पहले लें~Take 50% in advance | बाक़ी महीने बचत से~Save for lean months
-R Pathora काउंसलर सलाह~Pathora counsellor advice
+R ConsultBaat काउंसलर सलाह~ConsultBaat counsellor advice
 # digital-marketing car Megaphone
 T डिजिटल मार्केटिंग में करियर~A career in digital marketing
 S किसी भी डिग्री वाले, हिंदी मीडियम वाले भी~Open to any degree, Hindi medium too
@@ -330,7 +330,7 @@ k कोर्स लेने से पहले~Before paying for a course
 - डेमो क्लास~Demo class | पहले ज़रूर लें~Always take one first
 - पुराने छात्र~Past students | दो लोगों से बात~Talk to two of them
 - फ़ीस~Fees | किस्त में, रसीद के साथ~In parts, with receipts
-R Pathora काउंसलर सलाह~Pathora counsellor advice
+R ConsultBaat काउंसलर सलाह~ConsultBaat counsellor advice
 # hr-career car IdentificationCard
 T HR में करियर कैसे बनाएँ~How to build a career in HR
 S कंपनी में लोगों को चुनना, सिखाना और संभालना~Hiring, training and caring for people
@@ -351,7 +351,7 @@ s शुरुआत~How to start
 v आपके लिए है?~Is it for you?
 - हाँ, अगर~Yes, if | लोगों से बात पसंद~You like talking to people | राज़ रख सकते हैं~You can keep things private
 - नहीं, अगर~No, if | "नहीं" कहना मुश्किल~You cannot say "no" | काग़ज़ी काम से चिढ़~You hate paperwork
-R Pathora काउंसलर सलाह~Pathora counsellor advice
+R ConsultBaat काउंसलर सलाह~ConsultBaat counsellor advice
 # sales-marketing car Handshake
 T सेल्स में करियर: डर या मौक़ा~Sales: something to fear or a chance?
 S बोलने से ज़्यादा सुनना आना चाहिए~Listening matters more than talking
@@ -373,7 +373,7 @@ s सीखने का तरीका~How to learn it
 - जानें~Know | अपना सामान पूरा~Your product fully
 - सच~Honesty | झूठा वादा नहीं~No false promises
 - फिर मिलें~Follow up | ज़्यादातर बिक्री दूसरी बार~Most sales need a second visit
-R Pathora काउंसलर सलाह~Pathora counsellor advice
+R ConsultBaat काउंसलर सलाह~ConsultBaat counsellor advice
 # travel-tourism car MapTrifold
 T टूरिज़्म और टूर गाइड में करियर~A career in tourism and as a guide
 S घूमना, लोग और इतिहास पसंद है तो~If you love travel, people and history

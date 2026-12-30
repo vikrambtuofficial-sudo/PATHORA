@@ -113,7 +113,7 @@ k धोखे के निशान~Signs of fraud
 - नकली साइट~Fake sites | कंपनी की असली साइट से मिलाएँ~Compare with the real site
 - निजी खाता~Personal account | पैसे कंपनी के खाते में ही~Pay only the company account
 - पक्का मुनाफ़ा~Guaranteed profit | कोई ईमानदार कंपनी नहीं कहती~No honest company says so
-R Pathora काउंसलर सलाह~Pathora counsellor advice
+R ConsultBaat काउंसलर सलाह~ConsultBaat counsellor advice
 # startup biz RocketLaunch
 T स्टार्टअप कैसे शुरू करें~How to start a start-up
 S पैसा बाद में, पहले एक असली दिक़्क़त~Money comes later, a real problem comes first
@@ -266,7 +266,7 @@ s फिर भी न सुधरे~If it does not improve
 - माँगें~Ask | काम या टीम बदलने को~For a new role or team
 - समय~Give it time | 2-3 महीने~2-3 months
 - बदलें~Move | नई नौकरी ढूँढकर~After finding a new job
-R टेली-मानस, Pathora काउंसलर सलाह~Tele-MANAS, Pathora counsellor advice
+R टेली-मानस, ConsultBaat काउंसलर सलाह~Tele-MANAS, ConsultBaat counsellor advice
 # fresher-first-job work Backpack
 T पहली नौकरी के पहले 90 दिन~The first 90 days of your first job
 S सीखने की भूख दिखाइए, सब आता है यह नहीं~Show you want to learn, not that you know it all
@@ -287,7 +287,7 @@ k पहली सैलरी~Your first salary
 - बीमा~Insurance | कंपनी का स्वास्थ्य बीमा समझें~Know your health cover
 - PF | UAN नंबर लिख लें~Note your UAN
 - लोन~Loans | फ़ोन की EMI से बचें~Avoid phone EMIs
-R EPFO, Pathora काउंसलर सलाह~EPFO, Pathora counsellor advice
+R EPFO, ConsultBaat काउंसलर सलाह~EPFO, ConsultBaat counsellor advice
 # salary-not-paid work CurrencyInr
 T कंपनी सैलरी नहीं दे रही, क्या करूँ~My company is not paying my salary
 S यह आपका हक़ है, माँगना ग़लत नहीं~It is your right, asking is not wrong
@@ -374,7 +374,7 @@ s कैसे खोजें~How to find it
 - प्रोफ़ाइल~Profile | LinkedIn, Naukri
 - फ़िल्टर~Filter | "Remote" चुनें~Choose "Remote"
 - रोज़~Daily | 5 आवेदन~Five applications
-R Pathora काउंसलर सलाह~Pathora counsellor advice
+R ConsultBaat काउंसलर सलाह~ConsultBaat counsellor advice
 # promotion work TrendUp
 T प्रमोशन कैसे मिलेगा~How to earn a promotion
 S अगले पद का काम आज से दिखाइए~Start doing the next role today
@@ -395,7 +395,7 @@ s योजना~The plan
 v सरकारी और प्राइवेट~Government and private
 - सरकारी~Government | सेवा के साल~Years of service | विभागीय परीक्षा~Departmental exam | साफ़ रिकॉर्ड~A clean record
 - प्राइवेट~Private | नतीजे~Results | नई स्किल~New skills | न मिले तो बदलना भी ठीक~Moving is fine if it stalls
-R Pathora काउंसलर सलाह~Pathora counsellor advice
+R ConsultBaat काउंसलर सलाह~ConsultBaat counsellor advice
 # govt-job-unhappy work Buildings
 T सरकारी नौकरी मिल गई पर मन नहीं लगता~I got a government job but I am unhappy
 S यह महसूस करना ग़लत नहीं है~It is not wrong to feel this way
@@ -416,7 +416,7 @@ s साथ में नई तैयारी~Preparing alongside
 - सप्ताहांत~Weekend | मॉक, दोहराव~Mocks and revision
 - छुट्टी~Leave | परीक्षा से पहले बचाएँ~Save it for the exam
 - NOC | विभाग से समय पर~From the office, in time
-R सेवा नियम, Pathora काउंसलर सलाह~Service rules, Pathora counsellor advice
+R सेवा नियम, ConsultBaat काउंसलर सलाह~Service rules, ConsultBaat counsellor advice
 # pf-esi work PiggyBank
 T PF, ESI और ग्रेच्युटी: अपना हक़ जानें~PF, ESI and gratuity: know your rights
 S सैलरी से कटा पैसा कहाँ जाता है~Where the money cut from your salary goes

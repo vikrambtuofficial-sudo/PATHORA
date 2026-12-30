@@ -219,7 +219,7 @@ k ये ग़लतियाँ न करें~Avoid these mistakes
 - 5 भाषाएँ एक साथ~Five languages at once | एक पर पकड़ बनाएँ~Master one
 - नक़ल के प्रोजेक्ट~Copied projects | इंटरव्यू में पकड़े जाते हैं~They show in interviews
 - गणित से डरना~Fear of maths | ज़्यादातर काम में तर्क काफ़ी~Logic is enough for most work
-R Pathora काउंसलर सलाह~Pathora counsellor advice
+R ConsultBaat काउंसलर सलाह~ConsultBaat counsellor advice
 # data-analyst car ChartBar
 T डेटा एनालिस्ट कैसे बनें~How to become a data analyst
 S आर्ट्स या कॉमर्स वाले भी कर सकते हैं~Open to arts and commerce students too
@@ -242,7 +242,7 @@ k बिना अनुभव नौकरी कैसे~Getting hired withou
 - दिखाएँ~Show them | LinkedIn पर डैशबोर्ड डालें~Post dashboards on LinkedIn
 - इंटर्नशिप~Internship | 2-3 महीने, छोटी कंपनी भी~2-3 months, even a small firm
 - पहला पद~First role | MIS से शुरू करने में हर्ज नहीं~Starting in MIS is fine
-R Pathora काउंसलर सलाह~Pathora counsellor advice
+R ConsultBaat काउंसलर सलाह~ConsultBaat counsellor advice
 # cyber car LockKey
 T साइबर सिक्योरिटी में करियर~A career in cyber security
 S कंपनियों और सरकार को हैकिंग से बचाने का काम~Protecting companies and government from hackers
@@ -263,7 +263,7 @@ t पद और काम~Roles and work | पद~Role | काम~Work
 v किस पढ़ाई से~Which studies
 - सीधा रास्ता~Direct | BTech CS / Cyber | BCA, BSc IT
 - बाद में~Later | कोई भी डिग्री + सर्टिफ़िकेट~Any degree + certificate | IT सपोर्ट से शुरुआत~Start in IT support
-R CERT-In, Pathora काउंसलर सलाह~CERT-In, Pathora counsellor advice
+R CERT-In, ConsultBaat काउंसलर सलाह~CERT-In, ConsultBaat counsellor advice
 # graphic-design car PaintBrush
 T ग्राफ़िक डिज़ाइनर कैसे बनें~How to become a graphic designer
 S डिग्री से ज़्यादा आपका पोर्टफ़ोलियो बोलता है~Your portfolio speaks louder than a degree
@@ -348,7 +348,7 @@ s शुरुआत~Getting started
 v काम के दो तरीके~Two ways to work
 - नौकरी~Job | डिज़ाइन कंपनी, फ़र्नीचर ब्रांड~Design firm, furniture brand | पक्की सैलरी~Steady salary
 - अपना काम~Own work | कमाई प्रोजेक्ट पर~Earn per project | कारीगरों की टीम चाहिए~You need a team of workers
-R Pathora काउंसलर सलाह~Pathora counsellor advice
+R ConsultBaat काउंसलर सलाह~ConsultBaat counsellor advice
 # chef car CookingPot
 T शेफ़ और होटल मैनेजमेंट में करियर~A career as a chef or in hotels
 S खाना और मेहमान, दोनों से प्यार चाहिए~You need to love both food and guests

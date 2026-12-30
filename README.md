@@ -1,4 +1,4 @@
-# PATHORA
+# ConsultBaat
 **CAREER • CLARITY • DIRECTION**
 "When all paths are closed, then come here."
 

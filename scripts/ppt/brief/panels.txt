@@ -100,7 +100,7 @@ P day 24 घंटे ऐसे बाँट सकते हैं (सुझ�
 - खाना, सफ़र, घर~Meals, travel, home | 3.5 | 3.5
 - खेल, दोस्त, परिवार~Play, friends, family | 2 | 2
 ! नींद और खेल समय की बर्बादी नहीं हैं; इन्हीं से पढ़ा हुआ याद रहता है।~Sleep and play are not wasted time; they help you remember what you study.
-R Pathora काउंसलर की सलाह~Pathora counsellor advice
+R ConsultBaat काउंसलर की सलाह~ConsultBaat counsellor advice
 P emi ₹5 लाख के लोन की किस्त (10% ब्याज पर)~Monthly EMI on a ₹5 lakh loan (at 10%) | ₹
 - 5 साल~5 years | 10600 | 10,600
 - 7 साल~7 years | 8300 | 8,300

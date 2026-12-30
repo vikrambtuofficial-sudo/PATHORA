@@ -1,5 +1,5 @@
-// Pathora की पढ़ने वाली सामग्री: Career/Life guides, प्रेरक कहानियाँ (फ़ोटो Wikipedia से), किताबों की सूची।
-// Guides जानबूझकर छोटे हैं: सिर्फ़ झलक। पूरी, निजी जानकारी के लिए छात्र Pathora expert से बात करें ("x" वाली सूची)।
+// ConsultBaat की पढ़ने वाली सामग्री: Career/Life guides, प्रेरक कहानियाँ (फ़ोटो Wikipedia से), किताबों की सूची।
+// Guides जानबूझकर छोटे हैं: सिर्फ़ झलक। पूरी, निजी जानकारी के लिए छात्र ConsultBaat expert से बात करें ("x" वाली सूची)।
 // हर text: [English, हिंदी]
 
 /* ---------- Guide categories ---------- */
@@ -245,7 +245,7 @@ export const GUIDES_X = [
     [['Parents usually worry about security. Understand their fear first.', 'माता-पिता अक्सर भविष्य की सुरक्षा को लेकर चिंतित होते हैं। पहले उनका डर समझें।'],
      ['Come with facts: jobs, salary, colleges in your chosen field.', 'तथ्यों के साथ बात करें: आपकी पसंद के क्षेत्र में नौकरी, salary, college।'],
      ['A neutral counsellor in the conversation helps a lot.', 'बातचीत में एक निष्पक्ष counsellor बहुत मदद करता है।']],
-    [['A family session with a Pathora counsellor', 'Pathora counsellor के साथ परिवार का session'], ['A plan both sides can agree on', 'ऐसा plan जिस पर दोनों सहमत हों']]),
+    [['A family session with a ConsultBaat counsellor', 'ConsultBaat counsellor के साथ परिवार का session'], ['A plan both sides can agree on', 'ऐसा plan जिस पर दोनों सहमत हों']]),
   G('procrast', 'lf', '⏳', '#7c3aed,#ddd6fe', 'motivation|procrastinat|study tips|पढ़ाई में मन', ['No mood to study?', 'पढ़ाई में मन नहीं लगता?'], ['Beating laziness', 'आलस से कैसे निपटें'],
     [['Start with just 25 minutes, then a 5-minute break.', 'सिर्फ़ 25 मिनट से शुरू करें, फिर 5 मिनट का break।'],
      ['Keep the phone in another room while studying.', 'पढ़ते समय phone दूसरे कमरे में रखें।'],
@@ -264,7 +264,7 @@ export const GUIDES_X = [
   G('confuse', 'lf', '🤔', '#0e7490,#a5f3fc', 'career confusion|which career|कौन सा करियर', ['Confused about career?', 'करियर को लेकर उलझन?'], ['Finding what suits you', 'अपने लिए सही रास्ता कैसे पहचानें'],
     [['Write what you enjoy, what you are good at, and what pays. Look for overlap.', 'लिखें: आपको क्या पसंद है, आप किसमें अच्छे हैं, और किसमें कमाई है। जो तीनों में आए, वही देखें।'],
      ['Talk to people already in that job.', 'उस नौकरी में पहले से लगे लोगों से बात करें।'],
-     ['Take the free Pathora stream test if you are in Class 10.', '10वीं में हैं तो Pathora का मुफ़्त stream test दें।']],
+     ['Take the free ConsultBaat stream test if you are in Class 10.', '10वीं में हैं तो ConsultBaat का मुफ़्त stream test दें।']],
     [['A one-to-one career counselling session', 'One-to-one career counselling session'], ['Aptitude and interest check', 'रुचि और क्षमता की जाँच']]),
   G('dropyear', 'lf', '📅', '#9333ea,#e9d5ff', 'drop year|gap year|repeater', ['Should I take a drop year?', 'क्या drop year लूँ?'], ['Think before you decide', 'फ़ैसले से पहले सोचें'],
     [['A drop helps if you know exactly what went wrong last time.', 'Drop तब मदद करता है, जब आपको ठीक-ठीक पता हो कि पिछली बार क्या ग़लत हुआ।'],
@@ -280,7 +280,7 @@ export const GUIDES_X = [
     [['Talk to one person you trust, today.', 'आज ही किसी एक भरोसेमंद इंसान से बात करें।'],
      ['Sleep, sunlight and a short walk really help the mind.', 'नींद, धूप और थोड़ा टहलना मन को सच में मदद करते हैं।'],
      ['Free government mental health helpline Tele-MANAS: 14416 (24×7).', 'सरकार की मुफ़्त मानसिक स्वास्थ्य helpline Tele-MANAS: 14416 (24×7)।']],
-    [['Private talk with a Pathora wellness expert', 'Pathora wellness expert से निजी बातचीत']]),
+    [['Private talk with a ConsultBaat wellness expert', 'ConsultBaat wellness expert से निजी बातचीत']]),
   G('english', 'lf', '🗣️', '#1e40af,#c7d2fe', 'spoken english|english speaking|अंग्रेज़ी', ['Fear of English', 'अंग्रेज़ी से डर'], ['Improving bit by bit', 'थोड़ा-थोड़ा सुधार'],
     [['Read 1 page and learn 5 new words daily.', 'रोज़ 1 page पढ़ें और 5 नए शब्द सीखें।'],
      ['Speak to yourself in the mirror for 5 minutes.', 'शीशे के सामने 5 मिनट ख़ुद से बात करें।'],
@@ -747,6 +747,7 @@ export const BOOKS = [
   B('k12', 'NCERT textbooks (Class 11–12)', 'NCERT पाठ्यपुस्तकें (कक्षा 11–12)', 'NCERT', ['Most important for boards, NEET, JEE and CUET.', 'Board, NEET, JEE और CUET के लिए सबसे ज़रूरी।']),
   B('k12', 'Concepts of Physics', 'भौतिकी की समझ', 'H.C. Verma', ['Builds real understanding of physics for JEE / NEET.', 'JEE / NEET के लिए physics की असली समझ बनाती है।']),
   B('k12', 'Objective Biology', '', 'Trueman\u2019s (K.N. Bhatia)', ['Extra practice for NEET biology.', 'NEET biology की अतिरिक्त practice।']),
+  B('k12', 'Objective NCERT at your Fingertips: Biology', '', 'MTG Learning Media', ['NCERT-based questions, chapter by chapter, for NEET biology.', 'NEET biology के लिए NCERT पर आधारित सवाल, अध्याय के हिसाब से।']),
   B('k12', 'Mathematics (Class 11–12)', 'गणित (कक्षा 11–12)', 'R.D. Sharma', ['Lots of solved and practice questions.', 'बहुत से हल किए और practice वाले सवाल।']),
   B('k12', 'Double Entry Book Keeping', 'दोहरा लेखा प्रणाली', 'T.S. Grewal', ['The standard accountancy book for commerce students.', 'Commerce छात्रों की मानक accountancy किताब।']),
   B('k12', 'Word Power Made Easy', '', 'Norman Lewis', ['Builds vocabulary for any English exam.', 'किसी भी English परीक्षा के लिए शब्द-भंडार बढ़ाती है।']),

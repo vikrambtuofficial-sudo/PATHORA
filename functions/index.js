@@ -1,4 +1,4 @@
-// Pathora Cloud Functions: Razorpay online payment
+// ConsultBaat Cloud Functions: Razorpay online payment
 const { onCall, onRequest, HttpsError } = require('firebase-functions/v2/https');
 const { defineSecret } = require('firebase-functions/params');
 const { initializeApp } = require('firebase-admin/app');

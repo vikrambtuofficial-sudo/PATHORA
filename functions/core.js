@@ -53,7 +53,7 @@ const checkPaymentSig = (secret, orderId, paymentId, sig) => safeEq(hmac(secret,
 const checkWebhookSig = (secret, raw, sig) => safeEq(hmac(secret, raw), sig);
 
 function jitsiLink(seed) {
-  return 'https://meet.jit.si/Pathora-' + String(seed || 'call').replace(/[^\w-]/g, '').slice(0, 24) + '-' + crypto.randomBytes(4).toString('hex');
+  return 'https://meet.jit.si/ConsultBaat-' + String(seed || 'call').replace(/[^\w-]/g, '').slice(0, 24) + '-' + crypto.randomBytes(4).toString('hex');
 }
 const rupee = n => '₹' + Number(n).toLocaleString('en-IN');
 

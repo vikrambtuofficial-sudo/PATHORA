@@ -1,4 +1,4 @@
-# Pathora को Google Play Store पर लाना (step by step)
+# ConsultBaat को Google Play Store पर लाना (step by step)
 
 खर्च: Play Console **$25 (≈ ₹2,100) एक बार** + domain **≈ ₹800–1,000 / साल**। बाकी सब free।
 समय: लगभग 3–4 हफ़्ते (नए account पर 14 दिन की testing ज़रूरी है)।
@@ -7,7 +7,7 @@
 
 ## भाग 1 — Domain खरीदें (आप)
 1. GoDaddy / Hostinger / BigRock / Namecheap / Cloudflare में से किसी पर जाएँ।
-2. नाम search करें (जैसे `pathoracareer.com` या `pathora.in`) → खरीदें।
+2. नाम search करें (जैसे `consultbaat.com`) → खरीदें।
 3. DNS settings में ये records डालें (पुराने `A` / `CNAME` records जो "parked" हों, हटा दें):
 
    | Type | Name / Host | Value |
@@ -26,15 +26,11 @@
 1. https://play.google.com/console/signup → **Personal** account (या business हो तो Organization) चुनें।
 2. $25 pay करें, PAN / Aadhaar से identity verify करें, फ़ोन नंबर verify करें (1–3 दिन)।
 
-## भाग 3 — App file (.aab) बनाना
-1. https://www.pwabuilder.com खोलें → नया domain (या अभी वाला link) डालें → **Start**।
-2. **Package for stores → Android → Generate**।
-   - Package ID: `com.pathora.app` (यह बाद में कभी नहीं बदलता — सोच कर रखें)
-   - App name: Pathora: Gen Z Consultant (Short name: Pathora)
-3. Zip download होगी। उसमें `.aab` file (Play पर upload करने के लिए), `signing.keystore` और `signing-key-info.txt` होते हैं।
-   **keystore और key-info को सँभाल कर 2 जगह रखें (Google Drive + pen drive)।** यह खो गई तो app update नहीं कर पाएँगे।
-4. Zip में `assetlinks.json` भी होती है → Claude को उसका SHA-256 fingerprint बताएँ (यह secret नहीं है) → Claude उसे website पर डाल देगा (`/.well-known/assetlinks.json`), जिससे app में ऊपर browser bar नहीं दिखेगा।
-   Play Console → Setup → **App signing** में जो SHA-256 दिखे, वह भी Claude को दें।
+## भाग 3 — App file (.aab)
+बन चुकी है: `android/` फ़ोल्डर से (package `com.consultbaat.app`, Android 16 / API 36, version 1.0)।
+- `.aab`, keystore और password repo में **नहीं** हैं। वे मालिक के पास हैं; keystore और password 2 जगह सँभाल कर रखें।
+- दोबारा बनाना हो: `versionCode` बढ़ाएँ, फिर `CB_KEYSTORE` और `CB_PASSFILE` देकर `gradle bundleRelease`।
+- `/.well-known/assetlinks.json` में upload key का SHA-256 है। Play Console → **App signing** में दिखने वाला **दूसरा SHA-256** भी इसमें जोड़ना ज़रूरी है, वरना app में ऊपर browser bar दिखेगा।
 
 ## भाग 4 — Play Console में app बनाना
 1. **Create app** → नाम, भाषा English, App, Free → घोषणाएँ ✔।
@@ -60,6 +56,9 @@
 - Shared with third parties: No (Google Firebase / Gemini, Razorpay "service providers" हैं)
 
 ## ध्यान दें
-- Payments: expert से live बात जैसी services के लिए UPI / Razorpay आम तौर पर चल जाता है; Google review में पूछे तो बताएँ कि यह "real-time one-to-one consultation" है।
+- सरकारी जानकारी का नियम: विवरण में "सरकारी app नहीं है" वाली लाइन और आधिकारिक websites के link न हटाएँ।
+- AI का नियम: हर AI जवाब के नीचे "🚩 ग़लत जवाब? बताएँ" है; शिकायत Team dashboard के Feedback में आती है।
+- App के नाम, icon और feature graphic पर "Free", "Best", "No.1" जैसा न लिखें।
+- Payments: Play Store वाली app में wallet, दाम और payment अभी छिपे हैं। Team dashboard → Settings → "मुफ़्त या Paid" से चालू हो सकते हैं। Google का नियम (Play Console Help 10281818): दो लोगों के बीच 1:1 online paid service, जो रिकॉर्ड या दोबारा इस्तेमाल न हो सके, उसमें Google का billing system ज़रूरी नहीं। Chat का पुराना record app में दिखता है, इसलिए चालू करने से पहले Google support से पूछ लें।
 - App का नाम बाद में बदल सकते हैं, **Package ID नहीं**।
 - Website में कोई भी बदलाव अपने-आप app में भी आ जाता है — हर बार नया .aab नहीं बनाना पड़ता।

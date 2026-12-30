@@ -1,0 +1,28 @@
+// Privacy की जाँच: कोई दूसरे का डेटा न पढ़ सके। Firestore emulator port 8099 पर चलाकर: node scripts/rules/check.mjs (npm: @firebase/rules-unit-testing, firebase)
+import {initializeTestEnvironment as I,assertFails as F,assertSucceeds as S} from '@firebase/rules-unit-testing';
+import {doc,getDoc,setDoc,getDocs,collection,addDoc,query,limit,increment,where,collectionGroup} from 'firebase/firestore';import fs from 'fs';
+const e=await I({projectId:'demo-x',firestore:{host:'127.0.0.1',port:8099,rules:fs.readFileSync(new URL('../../firestore.rules',import.meta.url),'utf8')}});
+const now=Date.now();
+await e.withSecurityRulesDisabled(async c=>{const d=c.firestore(),w=(p,v)=>setDoc(doc(d,p),v);
+ await w('admins/adm',{});await w('experts/x1@gmail.com',{consId:'c1',name:'X'});await w('experts/x2@gmail.com',{consId:'c2',name:'Y'});
+ await w('site/settings',{freeChat:true});await w('chats/a',{open:true,sessKind:'free',freeUsed:true,sessAt:now,consId:'c1'});
+ await w('chats/a/msgs/m',{t:'secret',by:'s',at:now,from:'a'});await w('chats/a/files/f',{at:1,from:'x'});await w('apply/a',{status:'new'});
+ for(const k of ['enquiries','reports','notes','subs','payreq','delreq','wallet','intake','feedback'])await w(k+'/a',{bal:10,uid:'a',name:'A',status:'new'});
+ await w('book/a_1',{uid:'a',consId:'c1'});await w('sess/a_c1',{uid:'a',consId:'c1'});await w('calls/a',{at:1});await w('rzp/o',{uid:'a'});await w('utrs/U',{});await w('consultants/c1',{sFee:100})});
+const g=(u,m)=>u?e.authenticatedContext(u,{email:m||u+'@gmail.com',email_verified:true}).firestore():e.unauthenticatedContext().firestore();
+const A=g('a'),B=g('b'),N=g(),X1=g('u1','x1@gmail.com'),X2=g('u2','x2@gmail.com'),T=g('adm'),XF=e.authenticatedContext('zz',{email:'x1@gmail.com',email_verified:false}).firestore();
+let n=0,bad=0;const t=async(name,p)=>{n++;try{await p}catch(x){bad++;console.log('FAIL',name,String(x.message).slice(0,160))}};
+const priv=['enquiries/a','reports/a','notes/a','subs/a','payreq/a','delreq/a','wallet/a','intake/a','feedback/a','chats/a','chats/a/msgs/m','chats/a/files/f','apply/a','book/a_1','sess/a_c1','calls/a','rzp/o','utrs/U','admins/adm','experts/x1@gmail.com'];
+for(const p of priv)for(const [k,d] of [['anon',N],['otherStudent',B],['otherExpert',X2],['unverified',XF]])await t(k+' read '+p,F(getDoc(doc(d,p))));
+for(const p of ['enquiries','reports','notes','subs','payreq','wallet','intake','feedback','chats','book','sess','apply','calls','experts','admins','chats/a/msgs'])for(const [k,d] of [['anon',N],['otherStudent',B],['otherExpert',X2]])await t(k+' list '+p,F(getDocs(collection(d,p))));
+await t('group msgs',F(getDocs(collectionGroup(B,'msgs'))));
+for(const p of ['enquiries/a','reports/a','notes/a','wallet/a','payreq/a','feedback/a'])await t('expert read '+p,F(getDoc(doc(X1,p))));
+for(const p of ['enquiries/a','reports/a','wallet/a','intake/a','chats/a','chats/a/msgs/m','book/a_1'])await t('own read '+p,S(getDoc(doc(A,p))));
+await t('own expert reads chat',S(getDoc(doc(X1,'chats/a/msgs/m'))));await t('team reads',S(getDoc(doc(T,'chats/a/msgs/m'))));
+await t('b writes in a chat',F(addDoc(collection(B,'chats/a/msgs'),{t:'x',by:'ai',at:now,from:'b'})));
+await t('self admin',F(setDoc(doc(B,'admins/b'),{})));await t('wallet up',F(setDoc(doc(A,'wallet/a'),{bal:999,updated:now})));await t('own notes',F(getDoc(doc(A,'notes/a'))));
+await t('help msg',S(addDoc(collection(A,'chats/a/msgs'),{t:'📚 आपके सवाल से जुड़ी मुफ़्त Guide और टेस्ट\nऔर मदद चाहिए? हमारे expert के साथ 1-to-1 सेशन बुक करें।\n[help:after-12-pcm,jee-pattern|pcm12]',by:'ai',at:Date.now(),from:'a'})));
+const er={v:89,f:'app.js',l:1,c:2,k:'TypeError',code:'',r:'chat',at:Date.now()},id='89-app-1-2-TypeError-',w=(d,i,v)=>setDoc(doc(d,'errs/'+i),{...v,n:increment(1)},{merge:true});
+await t('err1',S(w(A,id,er)));await t('err2',S(w(B,id,er)));await t('err anon',F(w(N,id,er)));await t('err text',F(w(A,id,{...er,k:'my name is x'})));await t('err extra',F(w(A,id,{...er,uid:'a'})));await t('err id',F(w(A,'hello world',er)));await t('err n',F(setDoc(doc(A,'errs/'+id),{...er,n:99})));
+await t('err list',S(getDocs(query(collection(N,'errs'),limit(50)))));await t('err nolimit',F(getDocs(collection(N,'errs'))));
+console.log(n,'checks',bad,'bad');await e.cleanup();process.exit(bad?1:0);

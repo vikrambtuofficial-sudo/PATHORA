@@ -1,0 +1,19 @@
+plugins { id 'com.android.application' }
+// Signing: keystore और password repo में कभी नहीं रखते। build के समय बाहर से: CB_KEYSTORE, CB_PASSFILE
+def ks = System.getenv('CB_KEYSTORE'), pf = System.getenv('CB_PASSFILE')
+android {
+  namespace 'com.consultbaat.app'
+  compileSdk 36
+  buildToolsVersion '36.0.0'
+  defaultConfig {
+    applicationId 'com.consultbaat.app'
+    minSdk 24
+    targetSdk 36
+    versionCode 1
+    versionName '1.0'
+  }
+  signingConfigs { release { if (ks) { def p = new File(pf).text.trim(); storeFile new File(ks); storePassword p; keyAlias 'consultbaat'; keyPassword p } } }
+  buildTypes { release { minifyEnabled true; shrinkResources true; proguardFiles getDefaultProguardFile('proguard-android-optimize.txt'); if (ks) signingConfig signingConfigs.release } }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}
+dependencies { implementation 'com.google.androidbrowserhelper:androidbrowserhelper:2.7.4' }

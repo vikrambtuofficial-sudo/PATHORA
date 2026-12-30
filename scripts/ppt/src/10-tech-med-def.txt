@@ -83,7 +83,7 @@ s आज से~Start today
 - पूछना सीखें~Ask well | साफ़ और पूरा सवाल~Clear, complete questions
 - जाँचें~Check | हर तथ्य दूसरी जगह~Verify each fact elsewhere
 - न दें~Do not share | OTP, निजी काग़ज़~OTPs, private papers
-R Pathora काउंसलर सलाह~Pathora counsellor advice
+R ConsultBaat काउंसलर सलाह~ConsultBaat counsellor advice
 # gaming-career new GameController
 T गेम बनाने का करियर~A career in making games
 S गेम खेलना नहीं, गेम बनाना करियर है~Making games is the career, not only playing them
@@ -128,7 +128,7 @@ k कोर्स लेने से पहले~Before paying for a course
 - छात्रों का काम~Student work | संस्थान से माँगें~Ask the institute to show it
 - कंप्यूटर~Computer | अच्छा सिस्टम चाहिए~You need a good machine
 - फ़ीस~Fees | ₹ लाखों में हो तो दो बार सोचें~Think twice if it runs into lakhs
-R Pathora काउंसलर सलाह~Pathora counsellor advice
+R ConsultBaat काउंसलर सलाह~ConsultBaat counsellor advice
 # ev-solar new SolarPanel
 T सोलर और हरित ऊर्जा में नौकरी~Jobs in solar and green energy
 S 10वीं से BTech तक, सबके लिए काम~Work for class 10 pass to BTech

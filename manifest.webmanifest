@@ -1,21 +1,27 @@
 {
   "id": "./",
-  "name": "Pathora: Gen Z Consultant",
-  "short_name": "Pathora",
+  "name": "ConsultBaat – Career • Clarity • Direction",
+  "short_name": "ConsultBaat",
   "description": "Career, education and life guidance. Chat or call career experts – first chat free. करियर, शिक्षा और जीवन के फ़ैसलों में मार्गदर्शन।",
   "lang": "en",
   "dir": "ltr",
   "start_url": "./?source=pwa",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#262421",
-  "theme_color": "#262421",
+  "background_color": "#06194a",
+  "theme_color": "#06194a",
   "orientation": "portrait",
   "categories": [
     "education",
     "productivity"
   ],
   "prefer_related_applications": false,
+  "related_applications": [
+    {
+      "platform": "webapp",
+      "url": "https://consultbaat.com/manifest.webmanifest"
+    }
+  ],
   "icons": [
     {
       "src": "icon-192.png",
@@ -52,11 +58,11 @@
       "label": "Chat with experts"
     },
     {
-      "src": "store/screenshot-3-services.png",
+      "src": "store/screenshot-3-guides.png",
       "sizes": "1080x1920",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "Services"
+      "label": "Free guides"
     },
     {
       "src": "store/screenshot-4-chat.png",
@@ -66,11 +72,11 @@
       "label": "Chat"
     },
     {
-      "src": "store/screenshot-5-wallet.png",
+      "src": "store/screenshot-5-tests.png",
       "sizes": "1080x1920",
       "type": "image/png",
       "form_factor": "narrow",
-      "label": "Wallet & prices"
+      "label": "Free tests"
     }
   ],
   "shortcuts": [

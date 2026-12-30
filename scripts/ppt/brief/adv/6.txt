@@ -200,7 +200,7 @@ Q कब बदलें?~When to switch? | तारीख़ पहले ल�
 X प्लान B सिर्फ़ मन में रखना, काग़ज़ पर नहीं।~Keeping Plan B in the head, not on paper.
 # self-study
 L m | कोचिंग=₹30 हज़ार-2 लाख~Coaching=₹30 thousand-2 lakh | घर पर किताबें=₹2-5 हज़ार~Books at home=₹2-5 thousand | टेस्ट सीरीज़=₹300-2,000~Test series=₹300-2,000 | समय की बचत=रोज़ 2-3 घंटे सफ़र~Time saved=2-3 hours of travel daily
-Q शंका कौन दूर करे?~Who will clear doubts? | दिन भर की शंकाएँ एक कॉपी में, रविवार को शिक्षक, सीनियर या Pathora के एक्सपर्ट से।~Collect doubts in one notebook; on Sunday ask a teacher, a senior or a Pathora expert.
+Q शंका कौन दूर करे?~Who will clear doubts? | दिन भर की शंकाएँ एक कॉपी में, रविवार को शिक्षक, सीनियर या ConsultBaat के एक्सपर्ट से।~Collect doubts in one notebook; on Sunday ask a teacher, a senior or a ConsultBaat expert.
 Q घर पर अनुशासन?~Discipline at home? | पुस्तकालय जाएँ या परिवार से तय करें कि 6-9 बजे कोई नहीं बुलाएगा।~Go to a library, or agree that nobody calls you between 6 and 9.
 X एक साथ चार YouTube चैनल से एक ही विषय।~The same subject from four YouTube channels.
 # failure-comeback

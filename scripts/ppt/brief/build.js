@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-/* ऐप की PPT लाइब्रेरी की PDF: हर विषय पर 3 पेज हिंदी, फिर वही 3 पेज English (तुलना, आँकड़े, चार्ट, checklist, parents के सवाल, timeline)।
+/* ऐप की PPT लाइब्रेरी की PDF: हर विषय पर 3 पेज हिंदी, फिर वही 3 पेज English (तुलना, आँकड़े, चार्ट, checklist, आपके सवाल, timeline)।
    चलाना: node scripts/ppt/brief/build.js [id ...]   FONTS=<@fontsource/poppins/files>, OUT=<फ़ोल्डर> (न दें तो ppt/)
    जानकारी: data-hi.json, data-en.json (extract.py से), advice.txt, groups.txt, panels.txt, adv/*.txt */
 const fs=require('fs'),path=require('path'),H=__dirname,ROOT=path.resolve(H,'../../..');
@@ -28,7 +28,7 @@ const PANX={'education-loan':['emi','emp','ug'],'money-study':['emi','emp','ug']
 const esc=s=>String(s).replace(/&/g,'&amp;').replace(/</g,'&lt;');
 const EXTRA={psc:['pay','habit','hours'],def:['posts','habit','hours'],job:['habit','unemp','emp'],mind:['habit','hours'],farm:['mudra'],biz:['habit','emp'],prep:['emp','unemp'],med:['habit','emp','hours'],eng:['habit','hours','unemp']};
 const num=v=>Number.isInteger(+v)?(+v).toLocaleString('en-IN'):String(+v);
-const T={gd:['करियर गाइड','Career guide'],adv:['विशेषज्ञ की सलाह','Expert advice'],les:['सीख','Lesson'],chk:['पक्का करने की 5-पॉइंट चेकलिस्ट','5-point checklist before you decide'],ch:[['जाँचें','कहाँ देखें','क्यों ज़रूरी'],['Check','Where to look','Why it matters']],qa:['पेरेंट्स के सवाल, हमारे जवाब','Parents ask, we answer'],q:['प्रश्न','Question'],a:['उत्तर','Answer'],way:['कहाँ से रास्ता मिलेगा','Where to find your way'],src:['स्रोत','Source'],pg:['पेज','Page'],ft:['Pathora करियर मार्गदर्शन · दिसंबर 2026 · फ़ॉर्म भरने से पहले आधिकारिक सूचना ज़रूर देखें','Pathora career guidance · December 2026 · Always check the official notice before applying'],p2:['विकल्प, रास्ते और आँकड़े','options, routes and data'],p3:['पेरेंट्स के सवाल और चेकलिस्ट','parents\u2019 questions and checklist']};
+const T={gd:['करियर गाइड','Career guide'],adv:['विशेषज्ञ की सलाह','Expert advice'],les:['सीख','Lesson'],chk:['पक्का करने की 5-पॉइंट चेकलिस्ट','5-point checklist before you decide'],ch:[['जाँचें','कहाँ देखें','क्यों ज़रूरी'],['Check','Where to look','Why it matters']],qa:['आपके सवाल, हमारे जवाब','Your questions, our answers'],q:['प्रश्न','Question'],a:['उत्तर','Answer'],way:['कहाँ से रास्ता मिलेगा','Where to find your way'],src:['स्रोत','Source'],pg:['पेज','Page'],ft:['ConsultBaat करियर मार्गदर्शन · दिसंबर 2026 · फ़ॉर्म भरने से पहले आधिकारिक सूचना ज़रूर देखें','ConsultBaat career guidance · December 2026 · Always check the official notice before applying'],p2:['विकल्प, रास्ते और आँकड़े','options, routes and data'],p3:['आपके सवाल और चेकलिस्ट','your questions and checklist']};
 const OT={c:['कितनी कमाई, कौन-सा पद','Posts and pay'],p:['पक्का प्लान: कब क्या करें','Action plan: what to do when'],n:['ज़रूरी आँकड़े, एक नज़र में','Key numbers at a glance'],m:['पैसे का पूरा हिसाब','The money, worked out']},
  ON={c:['निजी नौकरी और अपने काम की कमाई मोटा अनुमान है, शहर और हुनर से बदलती है। "मूल" = मूल वेतन, भत्ते अलग।','Private and self-employed income is a rough estimate and varies by city and skill. "Basic" = basic pay, allowances extra.'],m:['रक़म मोटा अनुमान है; फ़ॉर्म या पैसा भरने से पहले ताज़ा दर ज़रूर पूछें।','Amounts are rough estimates; confirm the current rate before you apply or pay.'],n:['संख्याएँ लगभग हैं और हर साल बदलती हैं।','Figures are approximate and change every year.'],p:null},
  XT=['सबसे बड़ी ग़लती','The biggest mistake'];
@@ -72,7 +72,7 @@ function pages(i,l){
    <section>${h2(T.way[l])}${boxes(g.L.map(r=>r.map(c=>c[l])))}</section>${left.splice(0,rest.some(q=>q.k==='t'&&q.rows.length>5)?1:2).map(opt).join('')}</main>`);
   P.push(`<header><span>${esc(d.t)}: ${T.p3[l]}</span><em>${T.pg[l]} 3/3</em></header><main><section>${h2(T.qa[l])}${[...o.Q,...g.Q.slice(0,1)].map(r=>`<div class="qa"><b>${T.q[l]}: ${esc(r[0][l])}</b><p><b>${T.a[l]}:</b> ${esc(r[1][l])}</p></div>`).join('')}</section><div class="red"><b>${XT[l]}:</b> ${esc(o.X[l])}</div><section>${h2(T.chk[l])}${tbl(T.ch[l],g.C.map(r=>r.map(c=>c[l])))}</section>
    ${opt(pool[1])}${s?steps(s):opt(pool[2]||left[0])}</main>`);
-  return P.map(p=>`<div class="page" lang="${l?'en':'hi'}">${p}<footer><span>${T.ft[l]}</span><b>Pathora</b></footer></div>`);
+  return P.map(p=>`<div class="page" lang="${l?'en':'hi'}">${p}<footer><span>${T.ft[l]}</span><b>ConsultBaat</b></footer></div>`);
 }
 module.exports={pages,OWN,own4,sect,steps,chart,D,esc,bars,tbl,h2,boxes,PAN,GR,bi,T,panel,FIT:css.FIT};
 if(require.main===module)(async()=>{
@@ -82,7 +82,7 @@ if(require.main===module)(async()=>{
   const worker=async()=>{const p=await b.newPage({viewport:{width:794,height:1123},deviceScaleFactor:1});
     await p.setContent(css.html(''));
     while(k<ids.length){const i=ids[k++],id=D[0][i].id;
-      await p.evaluate(([h,t])=>{document.title=t;document.body.innerHTML=h},[pages(i,0).concat(pages(i,1)).join(''),'Pathora: '+D[1][i].t]);await p.evaluate(()=>document.fonts.ready);
+      await p.evaluate(([h,t])=>{document.title=t;document.body.innerHTML=h},[pages(i,0).concat(pages(i,1)).join(''),'ConsultBaat: '+D[1][i].t]);await p.evaluate(()=>document.fonts.ready);
       const r=await p.evaluate(css.FIT);r.forEach((x,j)=>{if(x.over||x.fs<11.2)bad.push(id+' p'+(j+1)+' '+JSON.stringify(x))});
       await p.pdf({path:`${OUT}/pdf/${id}.pdf`,width:'794px',height:'1123px',printBackground:true});
       const E=await p.$$('.page');for(let j=0;j<6;j++)await E[j].screenshot({path:`${tmp}/${id}-${j<3?'h':'e'}${j%3+1}.png`});
