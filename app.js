@@ -3333,10 +3333,10 @@ function drawConvHead(){
    ${live}`)}`;
 }
 async function setSess(open){
-  const id=team.cid;if(!id)return;
+  const id=team.cid,f=(team.files||{})[id];if(!id)return;
   if(!open&&!confirm(T('End this session? The student will need a new (paid) session to continue.','यह सेशन पूरा करें? छात्र को आगे बात करने के लिए नया सेशन (Pay) लेना होगा।')))return;
   try{
-    await withTimeout(db.doc('chats/'+id).set(open?{open:true,sessKind:'gift',sessAt:Date.now()}:{open:false},true));
+    await withTimeout(db.doc('chats/'+id).set(open?{open:true,sessKind:'gift',sessAt:Date.now(),...(f?.consId?{consId:f.consId,cons:String(f.consName||'').slice(0,80)}:{})}:{open:false},true)); // छात्र का चुना expert भी इस chat से जुड़ जाए
     await pushMsg(id,'t',open?T('🔓 The team has opened your chat session. You can send messages now.','🔓 टीम ने आपका Chat सेशन खोल दिया है। अब आप संदेश भेज सकते हैं।'):T('🙏 This session has ended. Thank you for talking to ConsultBaat! To talk more, start a new session from the chat page.','🙏 यह सेशन पूरा हुआ। ConsultBaat से बात करने के लिए धन्यवाद! आगे बात करनी हो तो Chat पेज से नया सेशन लें।'));
     toast(open?T('Session opened ✓','सेशन खुला ✓'):T('Session ended ✓','सेशन पूरा ✓'));
   }catch(e){toast(T('Failed, try again','नहीं हो सका, फिर कोशिश करें'))}
