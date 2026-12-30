@@ -42,7 +42,8 @@ export function pptFind(list,q){
       if(v)hit++;if(v>=2.4)st++;s+=v}
     if(hit&&after&&/ after | के बाद /.test(g._t))s+=2;
     if(hit&&g.c==='start'&&w.some(x=>x==='10th'||x==='12th'))s+=3;
-    if(g.top&&s>=4&&st===w.length)s*=1.4; // सबसे ज़रूरी 16 guide पहले
+    if(g.pg)s*=.97; // लंबी PDF: बराबरी पर विषय की छोटी guide पहले
+    if(g.top&&!g.pg&&s>=4&&st===w.length)s*=1.4; // सबसे ज़रूरी 16 guide पहले
     return {g,sc:s*(.4+.6*hit/w.length)}}).filter(x=>x.sc>1).sort((a,b)=>b.sc-a.sc);
   return res;
 }

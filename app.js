@@ -122,7 +122,7 @@ const rupee=n=>'₹'+Number(n||0).toLocaleString('en-IN');
 
 /* ---------- App की गड़बड़ी अपने-आप दर्ज (errs) ----------
    सिर्फ़ तकनीकी पता: file, line, गड़बड़ी का प्रकार, screen का नाम और version। नाम, uid, संदेश या error का text कभी नहीं */
-const APPV=115,errSeen=new Set();
+const APPV=116,errSeen=new Set();
 function errLog(e,kind){
   try{
     if(!db||!uid||!navigator.onLine||errSeen.size>=5)return;
@@ -2275,7 +2275,7 @@ const pptUrl=(id,k='pdf')=>pptBase()+k+'/'+id+'.'+k;
 const deckId=u=>{u=newB(u);const b=pptBase();if(!String(u).startsWith(b))return '';const m=String(u).slice(b.length).match(/^(?:pdf|pptx)\/([a-z0-9-]+)\.(?:pdf|pptx)$/);return m?m[1]:''};
 const deckImg=(id,l)=>`<img class="dkt" src="ppt/s/${id}-c${l}.webp" alt="" loading="lazy" width="320" height="180">`;
 const dLang=()=>LANG==='hi'?0:1;
-const deckCard=(id,f)=>`<div class="deck"><button type="button" data-ppt="view|${id}">${deckImg(id,dLang())}<b>${esc(nb(f.n))}</b><small>▶️ ${T('Tap to read all pages (Hindi & English)','पूरे पेज पढ़ने के लिए दबाएँ (हिंदी और English)')}</small></button>${canPpt()?`<a href="${esc(f.u)}" target="_blank" rel="noopener noreferrer">${/\.pptx$/.test(f.u)?'📊 PPT':'📄 PDF'} ${T('open / save','खोलें / save करें')} ↗</a>`:''}</div>`;
+const deckCard=(id,f)=>`<div class="deck"><button type="button" data-ppt="view|${id}">${deckImg(id,dLang())}<b>${esc(nb(f.n))}</b><small>▶️ ${((ppts||[]).find(g=>g.id===id)||{}).pg?T('Tap to read all pages (Hindi)','पूरे पेज पढ़ने के लिए दबाएँ (हिंदी)'):T('Tap to read all pages (Hindi & English)','पूरे पेज पढ़ने के लिए दबाएँ (हिंदी और English)')}</small></button>${canPpt()?`<a href="${esc(f.u)}" target="_blank" rel="noopener noreferrer">${/\.pptx$/.test(f.u)?'📊 PPT':'📄 PDF'} ${T('open / save','खोलें / save करें')} ↗</a>`:''}</div>`;
 const pptConv=()=>route()==='xp'?xp.cid:route()==='team'?team.cid:null;
 function vPpt(){
   const head=`<div class="pg"><div class="wrap"><a class="back" href="#">← ${T('Home','होम')}</a><h2>📊 ${canPpt()?T('PPT library','PPT लाइब्रेरी'):T('Free guides (PPT / PDF)','मुफ़्त Guide (PPT / PDF)')}</h2>`;
@@ -2289,9 +2289,9 @@ const pptPanel=()=>`<input class="in" id="pptq" type="search" autocomplete="off"
   <div class="chips hs" id="pptcats" style="margin:10px 0"></div><div id="pptlist"><p class="m">${T('Loading…','लोड हो रहा है…')}</p></div>`;
 function pptRow(g){
   const send=!!pptConv(),l=dLang();
-  return `<div class="pptr"><button type="button" class="pv" data-ppt="view|${g.id}" aria-label="${T('See pages','पेज देखें')}">${deckImg(g.id,l)}</button><div><b>${esc(L(g.t))}</b><div class="acts2">${send?`<button type="button" class="btn s y" data-ppt="send|${g.id}">📤 ${T('Send PDF','PDF भेजें')}</button><button type="button" class="btn s o" data-ppt="sendx|${g.id}">${T('Send PPT','PPT भेजें')}</button>`
+  return `<div class="pptr"><button type="button" class="pv" data-ppt="view|${g.id}" aria-label="${T('See pages','पेज देखें')}">${deckImg(g.id,l)}</button><div><b>${esc(L(g.t))}</b><div class="acts2">${send?`<button type="button" class="btn s y" data-ppt="send|${g.id}">📤 ${T('Send PDF','PDF भेजें')}</button>${g.pg?'':`<button type="button" class="btn s o" data-ppt="sendx|${g.id}">${T('Send PPT','PPT भेजें')}</button>`}`
    :!canPpt()?`<button type="button" class="btn s y" data-ppt="view|${g.id}">📖 ${T('Read','पढ़ें')}</button>`
-   :`<button type="button" class="btn s y" data-ppt="share|${g.id}">📤 ${T('Share PDF','PDF Share करें')}</button><a class="btn s o" href="${pptUrl(g.id,'pptx')}" download="ConsultBaat-${g.id}.pptx">⬇ PPT</a>`}</div></div></div>`;
+   :`<button type="button" class="btn s y" data-ppt="share|${g.id}">📤 ${T('Share PDF','PDF Share करें')}</button>${g.pg?'':`<a class="btn s o" href="${pptUrl(g.id,'pptx')}" download="ConsultBaat-${g.id}.pptx">⬇ PPT</a>`}`}</div></div></div>`;
 }
 function drawPptLib(){
   const E=$('#pptlist'),C=$('#pptcats');if(!E||!C||!ppts)return;E._run=null;
@@ -2408,7 +2408,7 @@ async function pptSend(id,k){
   const side=route()==='xp'?'e':'t';
   if(side==='e'){const c=(xp.inbox||[]).find(x=>x.id===cid)||{};if(!isOpen(c)&&!c.live)return toast(T('This student has no open session. They need to start a paid session or live chat first.','इस छात्र का कोई सेशन चालू नहीं है। पहले उन्हें paid सेशन या Live Chat शुरू करना होगा।'))}
   pptBusy=true;if($('#pptq'))$('#tsendf').innerHTML='';toast(T('Sending…','भेज रहे हैं…'),9000);
-  try{await withTimeout(pushMsg(cid,side,'📊 '+L(g.t)+'\n'+T(k==='pdf'?'First 3 pages in Hindi, then the same 3 in English: data, checklist and answers to your questions.':'Slides in Hindi and English.',k==='pdf'?'पहले 3 पेज हिंदी में, फिर वही 3 English में: आँकड़े, checklist और आपके सवालों के जवाब।':'स्लाइड हिंदी और English में।'),{n:L(g.t).slice(0,120),u:pptUrl(id,k)}));
+  try{await withTimeout(pushMsg(cid,side,'📊 '+L(g.t)+'\n'+(g.pg?T(g.pg[0]+' pages in Hindi.','हिंदी में '+g.pg[0]+' पेज।'):T(k==='pdf'?'First 3 pages in Hindi, then the same 3 in English: data, checklist and answers to your questions.':'Slides in Hindi and English.',k==='pdf'?'पहले 3 पेज हिंदी में, फिर वही 3 English में: आँकड़े, checklist और आपके सवालों के जवाब।':'स्लाइड हिंदी और English में।')),{n:L(g.t).slice(0,120),u:pptUrl(id,k)}));
     toast(T('PPT sent ✓','PPT भेज दी ✓'))}
   catch(e){console.warn(e);toast(T('Not sent, try again','नहीं गया, फिर कोशिश करें'))}
   finally{pptBusy=false}
@@ -2422,10 +2422,13 @@ async function pptShare(id){
   catch(e){if(e.name==='AbortError')return;window.open(u,'_blank','noopener')}
 }
 function closeDeck(){const D=$('#deckv');if(D){D.remove();document.body.style.overflow=''}}
+/* pg = [पेज, चौड़ाई, ऊँचाई]: सिर्फ़ हिंदी वाली लंबी PDF, जैसे job-market-2032 */
 function openDeck(id,l){
+  const pg=((ppts||[]).find(g=>g.id===id)||{}).pg,[pn,pw,ph]=pg||[3,794,1123];
+  if(!ppts)loadPpt().then(j=>{if($('#deckv')&&j.some(g=>g.id===id&&g.pg))openDeck(id,deckL)}).catch(()=>{});
   deckL=l;let D=$('#deckv');if(!D){D=document.createElement('div');D.id='deckv';D.setAttribute('role','dialog');D.setAttribute('aria-modal','true');document.body.appendChild(D);document.body.style.overflow='hidden'}
-  D.innerHTML=`<div class="dkh"><span class="lang inl">${[['हिंदी',0],['English',1]].map(([n,i])=>`<button type="button" data-ppt="lang|${id}|${i}" class="${l===i?'on':''}">${n}</button>`).join('')}</span>${canPpt()?`<a class="btn s y" href="${pptUrl(id)}" target="_blank" rel="noopener noreferrer">📄 PDF</a>`:''}<button type="button" class="btn s o" data-ppt="close" aria-label="${T('Close','बंद करें')}">✖</button></div>
-   <div class="dks">${[1,2,3].map(i=>`<img src="ppt/s/${id}-${l?'e':'h'}${i}.webp" alt="${T('Page','पेज')} ${i}" width="794" height="1123">`).join('')}</div>`;
+  D.innerHTML=`<div class="dkh"><span class="lang inl">${(pg?[['हिंदी · '+pn+' '+T('pages','पेज'),l]]:[['हिंदी',0],['English',1]]).map(([n,i])=>`<button type="button" data-ppt="lang|${id}|${i}" class="${l===i?'on':''}">${n}</button>`).join('')}</span>${canPpt()?`<a class="btn s y" href="${pptUrl(id)}" target="_blank" rel="noopener noreferrer">📄 PDF</a>`:''}<button type="button" class="btn s o" data-ppt="close" aria-label="${T('Close','बंद करें')}">✖</button></div>
+   <div class="dks">${Array.from({length:pn},(_,i)=>i+1).map(i=>`<img src="ppt/s/${id}-${l&&!pg?'e':'h'}${i}.webp" alt="${T('Page','पेज')} ${i}" width="${pw}" height="${ph}"${i>3?' loading="lazy"':''}>`).join('')}</div>`;
 }
 function drawGuidePpt(){
   const E=$('#gppt');if(!E||!ppts||!uid)return;
