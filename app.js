@@ -122,7 +122,7 @@ const rupee=n=>'₹'+Number(n||0).toLocaleString('en-IN');
 
 /* ---------- App की गड़बड़ी अपने-आप दर्ज (errs) ----------
    सिर्फ़ तकनीकी पता: file, line, गड़बड़ी का प्रकार, screen का नाम और version। नाम, uid, संदेश या error का text कभी नहीं */
-const APPV=114,errSeen=new Set();
+const APPV=115,errSeen=new Set();
 function errLog(e,kind){
   try{
     if(!db||!uid||!navigator.onLine||errSeen.size>=5)return;
@@ -238,7 +238,7 @@ function render(soft,force){
   if(r!=='chat'){leaveChat();chat.mini=false}
   if(r!=='team')stopTeamChat();
   if(r!=='xp')stopXp();
-  const v={free:vFree,enquiry:vEnquiry,my:vMy,team:vTeam,experts:vCons,call:vCons,expert:vExpert,chat:vChat,book:vBook,news:vNews,help:vHelp,guides:vGuides,guide:vGuide,n:vNewsItem,ppt:vPpt,stories:vStories,story:vStory,books:vBooks,ncert:vNcert,lg:vLive,ns:vNs,plans:vPlans,services:vServices,me:vMe,report:vReport,xp:vXp,join:vJoin,test:vTest,tests:vTests,t:vTake,delete:vDel}[r]||vHome;
+  const v={free:vFree,ca:vCa,enquiry:vEnquiry,my:vMy,team:vTeam,experts:vCons,call:vCons,expert:vExpert,chat:vChat,book:vBook,news:vNews,help:vHelp,guides:vGuides,guide:vGuide,n:vNewsItem,ppt:vPpt,stories:vStories,story:vStory,books:vBooks,ncert:vNcert,lg:vLive,ns:vNs,plans:vPlans,services:vServices,me:vMe,report:vReport,xp:vXp,join:vJoin,test:vTest,tests:vTests,t:vTake,delete:vDel}[r]||vHome;
   if(soft&&r==='team'&&!force)return;
   $('#app').innerHTML=(GATED.includes(r)&&configured&&!uid)?vGate(r):v();if(!soft)window.scrollTo(0,0);
   if(r==='team'&&teamOpen()){teamBody();payCount()}
@@ -255,6 +255,7 @@ function render(soft,force){
   if(['','guides','stories','story'].includes(r))drawWp();
   if(r==='story')drawStory();
   if(r==='ncert')drawNcert();
+  if(r==='ca'){drawCa();loadCa()}
   if(r==='xp')xpBody();
   if(r==='test')drawTest();
   if(r==='tests'||r==='t')loadTests().then(()=>{drawTests();drawTake()}).catch(()=>{const E=$('#tslist')||$('#tkbox');if(E)E.innerHTML=tsErr()});
@@ -1160,9 +1161,34 @@ async function drawReport(){
 }
 /* मुफ़्त चीज़ों का फ़ोल्डर: Enquiry, Guide और टेस्ट एक जगह */
 function vFree(){
-  const A=[['#tests','🧩',['Free Tests','मुफ़्त टेस्ट'],['Know your strength, get the result at once','अपनी ताक़त जानें, नतीजा तुरंत']],['#ppt','📊',['Free Guides','मुफ़्त Guide'],['PPT and PDF on exams, courses and jobs','परीक्षा, course और नौकरी की PPT और PDF']],['#enquiry','📝',['Free Enquiry','मुफ़्त Enquiry'],['Write your question, our team will reply','अपना सवाल लिखें, हमारी टीम जवाब देगी']]];
+  const A=[['#ca','📰',['Current Affairs','करेंट अफेयर्स'],['Daily, weekly and monthly PDF for UPSC, PCS, SSC and more','रोज़, हफ़्ते और महीने की PDF: UPSC, PCS, SSC और बाकी परीक्षाएँ']],['#tests','🧩',['Free Tests','मुफ़्त टेस्ट'],['Know your strength, get the result at once','अपनी ताक़त जानें, नतीजा तुरंत']],['#ppt','📊',['Free Guides','मुफ़्त Guide'],['PPT and PDF on exams, courses and jobs','परीक्षा, course और नौकरी की PPT और PDF']],['#enquiry','📝',['Free Enquiry','मुफ़्त Enquiry'],['Write your question, our team will reply','अपना सवाल लिखें, हमारी टीम जवाब देगी']]];
   return `<div class="pg"><div class="wrap"><a class="back" href="#">← ${T('Home','होम')}</a><h2>🎁 ${T('Free Zone','फ्री ज़ोन')}</h2><p class="lead">${T('Everything here is free.','यहाँ सब कुछ मुफ़्त है।')}</p>
   <div class="fzone">${A.map(([h,i,t,d])=>`<a href="${h}"><i>${i}</i><span><b>${L(t)}</b><small>${L(d)}</small></span><em>→</em></a>`).join('')}</div></div></div>`;
+}
+/* ---------- Current Affairs: महीना → रविवार का संकलन और रोज़ की PDF (सूची: affairs/index.json, बनाता है affairs/build.mjs) ---------- */
+let caI=null;
+const caDay=(d,o)=>new Date(d+'T00:00:00Z').toLocaleDateString(LANG+'-IN',{timeZone:'UTC',...o});
+function vCa(){return `<div class="wrap pg" style="max-width:760px"><a class="back" href="#free">← ${T('Free Zone','फ्री ज़ोन')}</a><h2>📰 ${T('Current Affairs','करेंट अफेयर्स')}</h2><p class="lead">${T('For UPSC, PCS, SSC, banking and railway exams. A new PDF from Monday to Saturday, the whole week on Sunday, and the whole month when it ends.','UPSC, PCS, SSC, Banking और Railway के लिए। सोमवार से शनिवार रोज़ नई PDF, रविवार को पूरे हफ़्ते की, और महीना पूरा होने पर पूरे महीने की।')}</p><div id="cabox"><p class="m">${T('Loading…','लोड हो रहा है…')}</p></div></div>`}
+function drawCa(){
+  const E=$('#cabox');if(!E)return;
+  if(!caI)return;
+  const btn=(f,n)=>`<span class="cab">${[['hi','हिंदी'],['en','English']].map(([l,t])=>`<a class="btn s ${l===LANG?'y':'o'}" href="affairs/pdf/${f}-${l}.pdf" target="_blank" rel="noopener noreferrer" aria-label="${esc(n)}, ${t} PDF">📄 ${t}</a>`).join('')}<button type="button" class="btn s o" data-cashare="${f}" aria-label="${T('Share','भेजें')}: ${esc(n)}">📤 ${T('Share','भेजें')}</button></span>`;
+  const row=(c,h,s,f)=>`<div class="car ${c}"><b>${h}</b><small>${s}</small>${f?btn(f,h):''}</div>`;
+  const ds=Object.keys(caI.d||{}).sort().reverse(),ws=[...(caI.w||[])].sort().reverse(),ms=[...new Set([...ds,...ws,...(caI.m||[])].map(x=>x.slice(0,7)))].sort().reverse();
+  const add=(d,n)=>new Date(Date.parse(d+'T00:00:00Z')+n*864e5).toISOString().slice(0,10);
+  E.innerHTML=ms.map((m,i)=>{
+    const M=caDay(m+'-01',{month:'long',year:'numeric'}),nx=add(m+'-28',4).slice(0,8)+'01';
+    const li=[...ds.filter(d=>d.startsWith(m)).map(d=>[d,row('',caDay(d,{weekday:'long',day:'numeric',month:'long'}),esc((caI.d[d][LANG==='hi'?0:1]||[]).join(' · ')),d)]),
+      ...ws.filter(w=>w.startsWith(m)).map(w=>[w,row('wk',`📚 ${T('Weekly','साप्ताहिक')}: ${caDay(add(w,-6),{day:'numeric',month:'short'})} – ${caDay(add(w,-1),{day:'numeric',month:'short'})}`,T('Monday to Saturday in one PDF','सोमवार से शनिवार, एक ही PDF में'),'w-'+w)])].sort((a,b)=>a[0]<b[0]?1:-1).map(x=>x[1]).join('');
+    return `<details class="panel cam"${i?'':' open'}><summary><b>🗓️ ${M}</b></summary>${(caI.m||[]).includes(m)?row('mo',`📕 ${T('Full month','पूरा महीना')}: ${M}`,T('The whole month in one PDF','पूरे महीने का संकलन, एक ही PDF में'),'m-'+m):row('mo',`📕 ${T('Full month','पूरा महीना')}: ${M}`,T('This PDF will come on ','यह PDF इस दिन आएगी: ')+caDay(nx,{day:'numeric',month:'long'}))}${li}</details>`}).join('')||`<p class="m">${T('The first PDF is coming soon.','पहली PDF जल्द आएगी।')}</p>`;
+}
+const loadCa=()=>fetch('affairs/index.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(j=>{caI=j;drawCa()}).catch(()=>{const E=$('#cabox');if(E&&!caI)E.innerHTML=`<p class="m">${T('Could not load. Check your internet.','लोड नहीं हुआ। Internet देखें।')}</p>`});
+async function caShare(f){
+  const u=`affairs/pdf/${f}-${LANG}.pdf`,t='ConsultBaat '+T('Current Affairs','करेंट अफेयर्स');
+  try{toast(T('Getting the PDF…','PDF ला रहे हैं…'));const r=await fetch(u);if(!r.ok)throw Error(r.status);const x=new File([await r.blob()],`ConsultBaat-current-affairs-${f}-${LANG}.pdf`,{type:'application/pdf'});
+    if(navigator.canShare&&navigator.canShare({files:[x]})){await navigator.share({files:[x],title:t});return}
+    const a=document.createElement('a');a.href=URL.createObjectURL(x);a.download=x.name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),60000);toast(T('PDF saved ✓','PDF save हो गई ✓'))}
+  catch(e){if(e.name==='AbortError')return;window.open(u,'_blank','noopener')}
 }
 function vHome(){
   const circ=[['#free','📝📊🧩',['Free Zone','फ्री ज़ोन']],['#book','📅',['Book Session','Session Booking']],['#services','🧭',['Career Guidance','करियर मार्गदर्शन']],['#experts','🎯',['Personal Development & Life Growth','व्यक्तित्व विकास और जीवन'],'life'],['#experts','👩‍🏫',['Our Experts','हमारे Experts']],['#report','📄',['My Report','मेरी रिपोर्ट']]];
@@ -3603,6 +3629,7 @@ document.addEventListener('click',ev=>{
   {const tt=t.closest('[data-tt]');if(tt){ttClick(tt.dataset.tt);return}}
   {const pp=t.closest('[data-ppt]');if(pp){pptClick(pp.dataset.ppt);return}}
   {const st=t.closest('[data-st]');if(st){stClick(st.dataset.st);return}}
+  if(t.closest('[data-cashare]')){caShare(t.closest('[data-cashare]').dataset.cashare);return}
   if(t.closest('[data-sback]')){ev.preventDefault();location.hash=backHash||'';return}
   const b=t.closest('button[data-lang],[data-aiflag],[data-more],[data-sfopen],[data-smini],[data-sfull],[data-ncat],[data-spk],[data-nlg],[data-install],[data-paysw],[data-oldchat],[data-delchat],[data-cmpl],[data-rvok],[data-rvno],[data-ars],[data-arw],[data-aigo],[data-repnow],[data-vcall],[data-vopt],[data-xcall],[data-plus],[data-money],[data-cam],[data-goto],[data-vask],[data-bks],[data-pcall],[data-ccat],[data-vlink],[data-svideo],[data-sexp],[data-vend],[data-vmic],[data-vcam],[data-vjoin],[data-xgo],[data-xslot],[data-xslotx],[data-gcont],[data-book],[data-xfee],[data-tellus],[data-dept],[data-rs],[data-jf],[data-jedit],[data-ast],[data-aok],[data-sfile],[data-xconv],[data-xback],[data-xstart],[data-xend],[data-xlive],[data-assign],[data-hf],[data-callgo],[data-ccall],[data-uncons],[data-lreq],[data-lcancel],[data-lend],[data-tlend],[data-tlive],[data-topup],[data-gcat],[data-gtopic],[data-gkind],[data-gfree],[data-gplan],[data-pcat],[data-sclose],[data-sopen],[data-svc2],[data-unpref],[data-jitsi],[data-tchat],[data-tab],[data-conv],[data-convback],[data-cf],[data-cchat],[data-cedit],[data-cfield],[data-csave],[data-cdel],[data-cpdel],[data-gfil],[data-bcat],[data-bmed],[data-smore],[data-bopen],[data-plan],[data-copy],[data-rzp],[data-fpick],[data-clive],[data-fileed],[data-filecancel],[data-fdl],[data-pact],[data-prej],[data-delreq],[data-delcancel],[data-delwipe],[data-deldone],[data-subsre],[data-sset],[data-notify],[data-quick],[data-svc],[data-pick],[data-int],[data-print],[data-reload],[data-f],[data-open],[data-close],[data-save]');if(!b)return;
   const d=b.dataset,has=k=>k in d;

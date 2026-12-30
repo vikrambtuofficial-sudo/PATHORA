@@ -1,8 +1,21 @@
-// Daily Current Affairs PDF: node affairs/build.mjs 2026-12-30  →  affairs/pdf/<date>-hi.pdf और -en.pdf
-import { readFileSync, writeFileSync, rmSync } from 'node:fs';
+// Current Affairs की PDF और app की सूची (affairs/index.json)
+//   node affairs/build.mjs day 2026-12-30    रोज़ की PDF            (सोमवार से शनिवार)
+//   node affairs/build.mjs week 2027-01-03   रविवार: सोमवार से शनिवार तक का संकलन
+//   node affairs/build.mjs month 2026-12     पूरे महीने का संकलन    (अगले महीने की 1 तारीख को)
+// ख़बरें affairs/data/<तारीख>.json में। Weekly और monthly उन्हीं से बनते हैं, इसलिए data की files कभी न हटाएँ।
+import { readFileSync, writeFileSync, rmSync, readdirSync, existsSync } from 'node:fs';
 import { createRequire } from 'node:module';
 const { chromium } = createRequire(import.meta.url)('playwright');
-const day = process.argv[2], dir = new URL('.', import.meta.url), D = JSON.parse(readFileSync(new URL(`data/${day}.json`, dir)));
+const [mode, key] = process.argv.slice(2), dir = new URL('.', import.meta.url), KEEP = 30;
+if (!({ day: /^\d{4}-\d\d-\d\d$/, week: /^\d{4}-\d\d-\d\d$/, month: /^\d{4}-\d\d$/ })[mode]?.test(key)) throw Error('day|week|month और तारीख दें');
+const add = (d, n) => new Date(Date.parse(d + 'T00:00:00Z') + n * 864e5).toISOString().slice(0, 10), wd = d => new Date(d + 'T00:00:00Z').getUTCDay();
+if (mode === 'week' && wd(key) !== 0) throw Error('week के लिए रविवार की तारीख दें');
+const all = readdirSync(new URL('data/', dir)).filter(f => /^\d{4}-\d\d-\d\d\.json$/.test(f)).map(f => f.slice(0, 10)).sort();
+const days = mode === 'day' ? [key] : all.filter(d => mode === 'week' ? d >= add(key, -6) && d < key : d.startsWith(key));
+if (!days.length) throw Error('इस समय की कोई ख़बर नहीं');
+const DS = days.map(d => ({ day: d, ...JSON.parse(readFileSync(new URL(`data/${d}.json`, dir))) }));
+for (const d of DS) for (const q of d.quiz) if (!(q.a >= 0 && q.a < 4) || q.hi[1].length !== 4 || q.en[1].length !== 4) throw Error('सवाल अधूरा: ' + d.day + ' ' + q.hi[0]);
+const id = (mode === 'day' ? '' : mode[0] + '-') + key, one = mode === 'day', D = { topics: DS.flatMap(d => d.topics.map((t, i) => ({ ...t, day: d.day, first: !i }))), quick: DS.flatMap(d => d.quick), jobs: one ? DS[0].jobs : [], mains: DS.map(d => d.mains).filter(Boolean), quiz: DS.flatMap(d => d.quiz) };
 const U = 'https://consultbaat.com/', esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 const css = `@font-face{font-family:M;src:url(fonts/Mukta-Regular.ttf)}@font-face{font-family:M;src:url(fonts/Mukta-SemiBold.ttf);font-weight:600}@font-face{font-family:M;src:url(fonts/Mukta-ExtraBold.ttf);font-weight:800}@font-face{font-family:O;src:url(fonts/Outfit.ttf);font-weight:100 900}
 @page{size:210mm 297mm;margin:0}*{box-sizing:border-box;margin:0;padding:0}body{font:400 12.2pt/1.42 M;color:#101a35;-webkit-print-color-adjust:exact}a{color:inherit;text-decoration:none}
@@ -25,27 +38,28 @@ table{width:100%;border-collapse:collapse}td,th{padding:1.2mm 2mm;border:.3mm so
 .ph{position:absolute;right:16mm;top:98mm;width:66mm;height:126mm;border:2mm solid #000a26;border-radius:9mm;overflow:hidden;transform:rotate(4deg)}.ph img{width:100%;height:100%;object-fit:cover;object-position:top}
 .cta{position:absolute;left:0;right:0;bottom:0;background:#ffa312;color:#06194a;padding:8mm 18mm 6mm}.cta .r{display:flex;gap:9mm;align-items:center}.qr{background:#fff;border-radius:4mm;padding:1.5mm;width:40mm;flex:none}.qr img{width:100%;display:block}.btn{display:inline-block;background:#06194a;color:#fff;font:800 19pt/1.2 O,M;padding:4mm 9mm;border-radius:20mm;margin:2.5mm 0}.sm{font-size:9.5pt;line-height:1.35;margin-top:4mm}`;
 const N = D.quiz.length, L = {
-  hi: { t: 'आज का करेंट अफेयर्स', k: 'याद रखें:', s: 'स्रोत', jobs: 'परीक्षा और नौकरी', jn: 'तारीखें ख़बरों से ली गई हैं। Form भरने से पहले आधिकारिक website पर ज़रूर देखें।', quiz: `Prelims के ${N} सवाल`, qs: 'पहले 3 सवाल UPSC और PCS के ढंग के हैं। बाकी SSC, Banking, Railway और राज्य परीक्षाओं के काम के।', ans: 'उत्तर', rd: 'मिनट में पूरा', why: 'ख़बर में क्यों', st: 'Static भाग', rv: 'दोहराने के लिए', qk: 'बाकी ख़बरें, संक्षेप में', mq: 'Mains उत्तर लेखन', sub: 'UPSC, PCS, SSC, Banking और Railway के लिए', app: 'App डाउनलोड करें', foot: 'उलझन है? बात करिए।',
+  hi: { t: { day: 'आज का करेंट अफेयर्स', week: 'साप्ताहिक करेंट अफेयर्स', month: 'मासिक करेंट अफेयर्स' }[mode], cnt: (a, b) => `${a} विषय, ${b} सवाल`, k: 'याद रखें:', s: 'स्रोत', jobs: 'परीक्षा और नौकरी', jn: 'तारीखें ख़बरों से ली गई हैं। Form भरने से पहले आधिकारिक website पर ज़रूर देखें।', quiz: `Prelims के ${N} सवाल`, ans: 'उत्तर', rd: 'मिनट में पूरा', why: 'ख़बर में क्यों', st: 'Static भाग', rv: 'दोहराने के लिए', qk: 'बाकी ख़बरें, संक्षेप में', mq: 'Mains उत्तर लेखन', sub: 'UPSC, PCS, SSC, Banking और Railway के लिए', app: 'App डाउनलोड करें', foot: 'उलझन है? बात करिए।',
     h: 'पढ़ाई हो रही है।<br><span>रास्ता साफ़ है?</span>', f: [['ConsultBaat AI से बात', 'पहले सुनता है, फिर रास्ता सुझाता है'], ['करियर Experts से Chat', 'अपने field का expert चुनें'], ['58 छोटे टेस्ट', 'नतीजा तुरंत'], ['300+ guides', 'हिंदी और English में'], ['परीक्षा और नौकरी की ख़बरें', 'स्रोत के link के साथ']], c: 'Scan करें या button दबाएँ। शुरुआत मुफ़्त है।', d: 'ConsultBaat एक निजी सेवा है, सरकारी app नहीं। ख़बरें PIB और सार्वजनिक समाचार स्रोतों से लेकर अपने शब्दों में लिखी गई हैं। कोई गलती दिखे तो app में बताएँ।' },
-  en: { t: 'Daily Current Affairs', k: 'Remember:', s: 'Source', jobs: 'Exams and jobs', jn: 'Dates are taken from news reports. Check the official website before you apply.', quiz: `${N} Prelims questions`, qs: 'The first 3 follow the UPSC and PCS pattern. The rest suit SSC, banking, railway and state exams.', ans: 'Answer', rd: 'minute read', why: 'Why in news', st: 'Static portion', rv: 'Quick revision', qk: 'More news in brief', mq: 'Mains answer writing', sub: 'For UPSC, PCS, SSC, banking and railway exams', app: 'Download the app', foot: 'Confused? Let’s talk.',
+  en: { t: { day: 'Daily Current Affairs', week: 'Weekly Current Affairs', month: 'Monthly Current Affairs' }[mode], cnt: (a, b) => `${a} topics, ${b} questions`, k: 'Remember:', s: 'Source', jobs: 'Exams and jobs', jn: 'Dates are taken from news reports. Check the official website before you apply.', quiz: `${N} Prelims questions`, ans: 'Answer', rd: 'minute read', why: 'Why in news', st: 'Static portion', rv: 'Quick revision', qk: 'More news in brief', mq: 'Mains answer writing', sub: 'For UPSC, PCS, SSC, banking and railway exams', app: 'Download the app', foot: 'Confused? Let’s talk.',
     h: 'You are studying.<br><span>Is your path clear?</span>', f: [['Talk to ConsultBaat AI', 'It listens first, then suggests a path'], ['Chat with career experts', 'Choose an expert in your field'], ['58 short tests', 'Get your result at once'], ['300+ guides', 'In Hindi and English'], ['Exam and job news', 'With a link to the source']], c: 'Scan the code or tap the button. Free to start.', d: 'ConsultBaat is a private service, not a government app. News is taken from PIB and public news sources and written in our own words. If you see a mistake, tell us in the app.' } };
 const br = await chromium.launch();
 for (const [n, l] of ['hi', 'en'].entries()) {
-  const T = L[l], date = new Date(day + 'T00:00:00Z').toLocaleDateString(l + '-IN', { day: 'numeric', month: 'long', year: 'numeric', weekday: 'long', timeZone: 'UTC' });
+  const T = L[l], F = (d, o) => new Date(d + 'T00:00:00Z').toLocaleDateString(l + '-IN', { timeZone: 'UTC', ...o }), full = { day: 'numeric', month: 'long', year: 'numeric' };
+  const date = one ? F(key, { ...full, weekday: 'long' }) : mode === 'month' ? F(key + '-01', { month: 'long', year: 'numeric' }) : F(add(key, -6), { day: 'numeric', month: 'long' }) + (l === 'hi' ? ' से ' : ' to ') + F(add(key, -1), full);
   const logo = '../consultbaat/logo/logo-white.svg', B = x => esc(x).replace(/\*\*(.+?)\*\*/g, '<b>$1</b>'), ul = a => `<ul>${a.map(x => `<li>${B(x)}</li>`).join('')}</ul>`;
   const src = x => `<div class="s">${T.s}: <a href="${esc(x.u)}">${esc(x.s)}</a></div>`;
   const lon = n => { const X = d => 20 + (d - 68) / 29.4 * 320; return `<svg viewBox="0 0 360 112" width="100%"><path d="M20 60H340" stroke="#06194a" stroke-width="5"/>${[[68.1, n[0], '68°7′ E'], [82.5, n[1], '82°30′ E'], [97.4, n[2], '97°25′ E']].map(([d, a, b], i) => `<circle cx="${X(d)}" cy="60" r="${i == 1 ? 13 : 9}" fill="${i == 1 ? '#ffa312' : '#06194a'}"/><text x="${X(d)}" y="32" text-anchor="${['start', 'middle', 'end'][i]}" font-family="M" font-weight="800" font-size="19" fill="#06194a">${esc(a)}</text><text x="${X(d)}" y="100" text-anchor="${['start', 'middle', 'end'][i]}" font-family="M" font-size="17" fill="#33405f">${b}</text>`).join('')}</svg>`; };
   const part = b => `<div class="g"><h3>${esc(b.h)}</h3>` + (b.ul ? ul(b.ul) : b.tb ? `<table>${b.tb.map((r, i) => `<tr>${r.map(c => i ? `<td>${esc(c)}</td>` : `<th>${esc(c)}</th>`).join('')}</tr>`).join('')}</table>` : b.flow ? `<div class="fl">${b.flow.map((f, i) => `<div class="${i === b.on ? 'on' : ''}"><b>${esc(f[0])}</b>${esc(f[1])}</div>`).join('')}</div>` : b.bar ? `<div class="br">${b.bar.map((r, i) => `<span>${esc(r[0])}</span><i class="${i === b.bar.length - 1 ? 'z' : ''}" style="--w:${r[1] / Math.max(...b.bar.map(z => z[1])) * 82}%">${r[1]}%</i>`).join('')}</div>` : lon(b.lon)) + '</div>';
-  const bl = [`<div class="mast"><a href="${U}"><img src="${logo}"></a><div><h1>${T.t}</h1><p>${date} · __MIN__ ${T.rd}</p><p>${T.sub}</p></div></div>`];
-  D.topics.forEach((x, i) => { const y = x[l]; bl.push(`<div class="tp"><small>${esc(y.tag)}</small><b>${i + 1}. ${esc(y.h)}</b></div><div class="why"><h3>${T.why}</h3>${y.why.map(w => `<p>${B(w)}</p>`).join('')}</div>` + part(y.b[0]), ...y.b.slice(1).map(part), `<div class="st"><h3>${T.st}</h3>${ul(y.st)}</div>`, `<div class="rv"><h3>${T.rv}</h3>${ul(y.rv)}</div><div class="end">${src(x)}</div>`); });
+  const bl = [`<div class="mast"><a href="${U}"><img src="${logo}"></a><div><h1>${T.t}</h1><p>${date}${one ? ` · __MIN__ ${T.rd}` : ''}</p><p>${one ? '' : T.cnt(D.topics.length, N) + ' · '}${T.sub}</p></div></div>`];
+  D.topics.forEach((x, i) => { const y = x[l]; bl.push(`${!one && x.first ? `<h2>${F(x.day, { ...full, weekday: 'long' })}</h2>` : ''}<div class="tp"><small>${esc(y.tag)}</small><b>${i + 1}. ${esc(y.h)}</b></div><div class="why"><h3>${T.why}</h3>${y.why.map(w => `<p>${B(w)}</p>`).join('')}</div>` + part(y.b[0]), ...y.b.slice(1).map(part), `<div class="st"><h3>${T.st}</h3>${ul(y.st)}</div>`, `<div class="rv"><h3>${T.rv}</h3>${ul(y.rv)}</div><div class="end">${src(x)}</div>`); });
   D.quick.forEach((x, i) => bl.push((i ? '' : `<h2>${T.qk}</h2>`) + `<div class="qk"><h3>${esc(x.h[n])}</h3><p>${esc(x.p[n])}</p><p class="sg">${T.st}: ${esc(x.st[n])}</p>${src(x)}</div>`));
   if (D.jobs?.length) bl.push(`<h2>${T.jobs}</h2><table>${D.jobs.map(j => `<tr><td style="width:31mm">${esc(j[n][0])}</td><td>${esc(j[n][1])}<br><small>${esc(j[n][2])}</small></td></tr>`).join('')}</table><div class="s" style="margin-bottom:6mm">${T.jn}</div>`);
-  const m = D.mains[l]; m.a.forEach((s, i) => bl.push((i ? '' : `<h2>${T.mq}</h2><div class="mq">${esc(m.q)}</div>`) + `<div class="g"><h3>${esc(s[0])}</h3>${s[1].length > 1 ? ul(s[1]) : `<p>${B(s[1][0])}</p>`}</div>`));
+  D.mains.forEach((M, k) => M[l].a.forEach((s, i) => bl.push((i ? '' : `${k ? '' : `<h2>${T.mq}</h2>`}<div class="mq">${esc(M[l].q)}</div>`) + `<div class="g"><h3>${esc(s[0])}</h3>${s[1].length > 1 ? ul(s[1]) : `<p>${B(s[1][0])}</p>`}</div>`)));
   D.quiz.forEach((q, i) => { const [q1, ...qr] = esc(q[l][0]).split('\n'); bl.push((i ? '' : `<h2>${T.quiz}</h2>`) + `<div class="q"><p><b>Q${i + 1}. ${q1}</b>${qr.map(x => '\n' + x).join('')}</p><div class="o">${q[l][1].map((o, j) => `<span>(${'abcd'[j]}) ${esc(o)}</span>`).join('')}</div><div class="e"><b>${T.ans}: (${'abcd'[q.a]})</b> ${esc(q[l][2])}</div></div>`); });
   // पढ़ने का समय: 120 शब्द प्रति मिनट (सवाल हल करने के साथ)
   const words = bl.join(' ').replace(/<[^>]+>/g, ' ').split(/\s+/).filter(Boolean).length, min = Math.round(words / 120); bl[0] = bl[0].replace('__MIN__', min); console.log(l, words, 'शब्द', min, 'मिनट');
-  const ad = `<div class="p ad"><img src="${logo}" style="height:21mm"><h1>${T.h}</h1><ul>${T.f.map(f => `<li>${f[0]}<small>${f[1]}</small></li>`).join('')}</ul><div class="ph"><img src="app-home-${l}.png"></div><div class="cta"><div class="r"><a class="qr" href="${U}"><img src="qr.svg"></a><div><div style="font:600 14pt/1.3 O,M">${T.c}</div><a class="btn" href="${U}">${T.app}</a><div style="font:700 15pt O">consultbaat.com</div></div></div><p class="sm">${T.d}</p></div></div>`;
-  const f = new URL(`.tmp-${l}.html`, dir); writeFileSync(f, `<!DOCTYPE html><html lang="${l}"><meta charset="utf-8"><title>ConsultBaat ${T.t} ${day}</title><style>${css}</style><body></body></html>`);
+  const ad = `<div class="p ad"><img src="${logo}" style="height:21mm"><h1>${T.h}</h1><ul>${T.f.map(f => `<li>${f[0]}<small>${f[1]}</small></li>`).join('')}</ul><div class="ph"><img src="app-home-${l}.jpg"></div><div class="cta"><div class="r"><a class="qr" href="${U}"><img src="qr.svg"></a><div><div style="font:600 14pt/1.3 O,M">${T.c}</div><a class="btn" href="${U}">${T.app}</a><div style="font:700 15pt O">consultbaat.com</div></div></div><p class="sm">${T.d}</p></div></div>`;
+  const f = new URL(`.tmp-${l}.html`, dir); writeFileSync(f, `<!DOCTYPE html><html lang="${l}"><meta charset="utf-8"><title>ConsultBaat ${T.t} ${key}</title><style>${css}</style><body></body></html>`);
   const p = await br.newPage(); await p.goto(f.href);
   await p.evaluate(async ({ bl, ad, T, U, logo, date }) => {
     await Promise.all([...document.fonts].map(x => x.load())); let b, cs, pg = 0;
@@ -54,7 +68,14 @@ for (const [n, l] of ['hi', 'en'].entries()) {
     const put = h => { const w = document.createElement('div'); w.innerHTML = h; b.append(w); return w; };
     add(); document.querySelector('.p').insertAdjacentHTML('afterbegin', bl.shift()); for (const h of bl) { const w = put(h); if (b.scrollHeight > b.clientHeight + 1 && b.children.length > 1) { w.remove(); next(); put(h); } }
     document.body.insertAdjacentHTML('beforeend', ad); await Promise.all([...document.images].map(i => i.decode()));
-  }, { bl, ad, T, U, logo, date });
-  await p.pdf({ path: new URL(`pdf/${day}-${l}.pdf`, dir).pathname, preferCSSPageSize: true, printBackground: true }); rmSync(f);
+  }, { bl, ad, T: { t: T.t, foot: T.foot }, U, logo, date });
+  await p.pdf({ path: new URL(`pdf/${id}-${l}.pdf`, dir).pathname, preferCSSPageSize: true, printBackground: true }); rmSync(f);
 }
 await br.close();
+// app की सूची: d = रोज़ (विषयों के नाम), w = रविवार, m = महीने
+const X = new URL('index.json', dir), I = existsSync(X) ? JSON.parse(readFileSync(X)) : { d: {}, w: [], m: [] };
+if (one) I.d[key] = ['hi', 'en'].map(l => D.topics.map(t => t[l].h)); else { const a = I[mode[0]]; if (!a.includes(key)) a.push(key); a.sort(); }
+// 30 दिन से पुरानी रोज़ की PDF हटती है, पर तभी जब उसका महीना बन चुका हो
+const last = Object.keys(I.d).sort().at(-1);
+for (const d of Object.keys(I.d)) if (d < add(last, -KEEP) && I.m.includes(d.slice(0, 7))) { delete I.d[d]; for (const l of ['hi', 'en']) rmSync(new URL(`pdf/${d}-${l}.pdf`, dir), { force: true }); }
+writeFileSync(X, JSON.stringify(I));

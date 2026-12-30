@@ -1,5 +1,5 @@
 // ConsultBaat service worker: app shell offline चलाने के लिए। Firebase/Google की requests cache नहीं होतीं।
-const CACHE = 'pathora-v114';
+const CACHE = 'pathora-v115';
 const LIB = 'pathora-lib-13.5.1';
 const LIBS = ['app', 'auth', 'firestore'].map(x => 'https://www.gstatic.com/firebasejs/13.5.1/firebase-' + x + '.js');
 const SHELL = ['./', 'index.html', 'app.js', 'content.js', 'ppt.js', 'tests.js', 'tests-data.js', 'tests-adv.js', 'stories-more.js', 'ncert.js', 'ppt/index.json', 'firebase-config.js', 'manifest.webmanifest', 'privacy.html', 'delete-account.html',
@@ -21,7 +21,7 @@ self.addEventListener('fetch', e => {
     return;
   }
   if (e.request.method !== 'GET' || u.origin !== location.origin) return; // बाहर की requests सीधे network पर
-  if (/\/(ppt\/(pdf|pptx)|books)\//.test(u.pathname)) return; // PPT/PDF फ़ाइलें बड़ी हैं: cache नहीं
+  if (/\/(ppt\/(pdf|pptx)|books|affairs\/pdf)\//.test(u.pathname)) return; // PPT/PDF फ़ाइलें बड़ी हैं: cache नहीं
   // PPT की सूची और छोटी तस्वीरें: cache में हों तो तुरंत, पीछे से ताज़ा कर लें
   if (/\/ppt\/(s\/|index\.json$)/.test(u.pathname)) {
     e.respondWith(caches.open(CACHE).then(cc => cc.match(e.request).then(m => {
