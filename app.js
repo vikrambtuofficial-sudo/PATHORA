@@ -122,7 +122,7 @@ const rupee=n=>'₹'+Number(n||0).toLocaleString('en-IN');
 
 /* ---------- App की गड़बड़ी अपने-आप दर्ज (errs) ----------
    सिर्फ़ तकनीकी पता: file, line, गड़बड़ी का प्रकार, screen का नाम और version। नाम, uid, संदेश या error का text कभी नहीं */
-const APPV=112,errSeen=new Set();
+const APPV=113,errSeen=new Set();
 function errLog(e,kind){
   try{
     if(!db||!uid||!navigator.onLine||errSeen.size>=5)return;
@@ -238,11 +238,12 @@ function render(soft,force){
   if(r!=='chat'){leaveChat();chat.mini=false}
   if(r!=='team')stopTeamChat();
   if(r!=='xp')stopXp();
-  const v={free:vFree,enquiry:vEnquiry,my:vMy,team:vTeam,experts:vCons,call:vCons,expert:vExpert,chat:vChat,book:vBook,news:vNews,help:vHelp,guides:vGuides,guide:vGuide,n:vNewsItem,ppt:vPpt,stories:vStories,story:vStory,books:vBooks,ncert:vNcert,lg:vLive,ns:vNs,plans:vPlans,services:vServices,me:vMe,xp:vXp,join:vJoin,test:vTest,tests:vTests,t:vTake,delete:vDel}[r]||vHome;
+  const v={free:vFree,enquiry:vEnquiry,my:vMy,team:vTeam,experts:vCons,call:vCons,expert:vExpert,chat:vChat,book:vBook,news:vNews,help:vHelp,guides:vGuides,guide:vGuide,n:vNewsItem,ppt:vPpt,stories:vStories,story:vStory,books:vBooks,ncert:vNcert,lg:vLive,ns:vNs,plans:vPlans,services:vServices,me:vMe,report:vReport,xp:vXp,join:vJoin,test:vTest,tests:vTests,t:vTake,delete:vDel}[r]||vHome;
   if(soft&&r==='team'&&!force)return;
   $('#app').innerHTML=(GATED.includes(r)&&configured&&!uid)?vGate(r):v();if(!soft)window.scrollTo(0,0);
   if(r==='team'&&teamOpen()){teamBody();payCount()}
   if(r==='experts'||r==='call')drawCons();
+  if(r==='report')drawReport();
   if(r==='')drawHomeCons();
   if(r==='')loadNews();
   document.body.classList.toggle('onHome',r==='');document.body.classList.toggle('callPg',r==='call');document.body.classList.toggle('noInst',r!==''&&r!=='me');document.body.classList.toggle('work',['team','xp','t','test'].includes(r));
@@ -491,7 +492,7 @@ function vHelp(){
   const row=(h,i,t)=>`<a class="li" href="${h}"><i>${i}</i><span>${t}</span><b>›</b></a>`;
   return `<div class="sbar"><a class="sback" href="#" data-sback aria-label="${T('Back','वापस')}">‹</a><h1>${T('Help & support','मदद और Support')}</h1></div><div class="wrap pg sheetpg" style="max-width:720px">
   ${meCard(true)}
-  <div class="tiles"><a href="#my"><i>📄</i>${T('My requests','मेरी Requests')}</a><a href="#plans"><i>👛</i>${T('My wallet','मेरा Wallet')}</a><a href="#chat"><i>🤖</i>${T('ConsultBaat AI assistant','ConsultBaat AI सहायक')}</a></div>
+  <div class="tiles"><a href="#report"><i>📋</i>${T('My report','मेरी रिपोर्ट')}</a><a href="#my"><i>📄</i>${T('My requests','मेरी Requests')}</a><a href="#plans"><i>👛</i>${T('My wallet','मेरा Wallet')}</a><a href="#chat"><i>🤖</i>${T('ConsultBaat AI assistant','ConsultBaat AI सहायक')}</a></div>
   <a class="panel csup" href="#chat"><i>🎧</i><b>${T('Customer support','Customer Support')}</b><span>›</span></a>
   <div class="sec">${T('ACCOUNT & SETTINGS','ACCOUNT और SETTINGS')}</div><div class="list2">
    ${row('#experts','❤️',T('Our experts','हमारे Experts'))}${row('#me','⚙️',T('Settings','Settings'))}${row('privacy.html','🔒',T('Manage my privacy','मेरी Privacy'))}</div>
@@ -1131,6 +1132,32 @@ function ttClick(v){
   drawTake();scrollTo(0,0);
 }
 
+/* मेरी रिपोर्ट: छात्र के सवाल + टेस्ट + AI से बातचीत के आधार पर अपने-आप */
+function vReport(){
+  const head=`<div class="pg"><div class="wrap" style="max-width:760px"><a class="back noprint" href="#me">← ${T('Back','वापस')}</a><h2>📋 ${T('My report','मेरी रिपोर्ट')}</h2>`;
+  if(!ready)return head+`<p>${T('Loading…','लोड हो रहा है…')}</p></div></div>`;
+  if(!db||!uid)return head+loginBox(T('Login to see your report.','अपनी रिपोर्ट देखने के लिए Login करें।'))+'</div></div>';
+  return head+`<div id="myrep"><p class="m">${T('Loading…','लोड हो रहा है…')}</p></div></div></div>`;
+}
+async function drawReport(){
+  if(!uid||!db||!$('#myrep'))return;const u=uid;let M=[];
+  try{const [m]=await withTimeout(Promise.all([getMsgs(),loadTests(),loadPpt().catch(()=>{})]),15000);M=m.filter(x=>(x.at||0)>chatDelAt())}
+  catch(e){const E=$('#myrep');if(E)E.innerHTML=`<div class="panel empty">${T('Could not load. Check the internet and open this again.','नहीं खुली। Internet देखें और दोबारा खोलें।')}</div>`;return}
+  const E=$('#myrep');if(!E||uid!==u)return;
+  const own=M.filter(isMine).pop()||M.filter(m=>m.by==='ai'&&String(m.t).startsWith('📋')).pop(),hm=M.filter(m=>m.by==='ai'&&parseHelp(m.t)).pop(),h=hm&&parseHelp(hm.t);
+  const tr={};for(const m of M){const g=m.by==='s'&&parseTag(m.t);if(g&&g.k==='result'&&tById(g.id)&&okAns(tById(g.id),g.a))tr[g.id]={a:g.a,f:readForm(g.t),at:m.at}}
+  const sv=tkSaved();for(const id in sv){const t=tById(id);if(t&&okAns(t,sv[id].a)&&(sv[id].at||0)>=(tr[id]?.at||0))tr[id]={a:sv[id].a,f:sv[id].f||{},at:sv[id].at}}
+  const Ts=Object.entries(tr).sort((a,b)=>b[1].at-a[1].at).slice(0,8),Qs=M.filter(m=>m.by==='s'&&!parseTag(m.t)&&!m.file&&!RISK.test(m.t)&&String(m.t).trim().split(/\s+/).length>2).slice(-8);
+  if(!own&&!Ts.length&&!Qs.length){E.innerHTML=`<div class="panel empty"><div style="font-size:40px">📋</div><p>${T('Your report is made by itself from your questions and your tests.','आपकी रिपोर्ट आपके सवालों और टेस्ट से अपने-आप बनती है।')}</p><a class="btn y" href="#chat">🤖 ${T('Talk to ConsultBaat AI','ConsultBaat AI से बात करें')}</a> <a class="btn o" href="#tests">🧩 ${T('Take a free test','मुफ़्त टेस्ट दें')}</a></div>`;return}
+  const li=a=>`<ul>${a.map(x=>`<li>${x}</li>`).join('')}</ul>`,ow=own&&String(own.t).replace(MYTAG,'').split('\n').slice(1).join('\n').split('✅')[0].trim();
+  E.innerHTML=`<div class="rep"><div class="hd">${MK}<div style="flex:1"><b class="en" style="letter-spacing:.12em">ConsultBaat</b><div style="font-size:14px;opacity:.8">${esc(meName())}</div></div><div style="font-size:14px">${fmtD(Math.max(own?.at||0,Ts[0]?.[1].at||0,Qs.at(-1)?.at||0))}</div></div><div class="bd">
+   ${ow?`<h4>${T('About you','आपके बारे में')}</h4>${li(ow.split('\n').map(x=>x.replace(/^•\s*/,'').trim()).filter(Boolean).map(x=>esc(x).replace(/^([^:]{2,40}):/,'<b>$1:</b>')))}`:`<p class="note" style="margin-top:14px">${T('Talk a little more with ConsultBaat AI and your full report will be written here.','ConsultBaat AI से थोड़ी और बात करें, आपकी पूरी रिपोर्ट यहीं लिखी जाएगी।')} <a href="#chat">🤖 Chat</a></p>`}
+   ${Ts.length?`<h4>${T('What your tests say','आपके टेस्ट क्या कहते हैं')}</h4>`+Ts.map(([id,v])=>{const t=tById(id),r=report(t,v.a,v.f,L),F=full(t,v.a,v.f,L,TADV),x=F.areas[0];return `<div style="margin:0 0 18px"><b>${t.e} ${esc(L(t.t))}</b> <small class="m">${fmtD(v.at)}</small><p style="margin:4px 0 8px">${esc(r.gist[0])}</p>${ttBars(t,r)}${r.alert.length?`<p>🤝 ${esc(L(HELP))}</p>`:x?`<p>👉 ${esc(x.tip)}</p>`:''}<button type="button" class="btn s o noprint" data-tt="res|${id}">📄 ${T('Full test report and 30-day plan','टेस्ट की पूरी रिपोर्ट और 30 दिन का प्लान')}</button></div>`}).join(''):''}
+   ${Qs.length?`<h4>${T('What you asked','आपने जो पूछा')}</h4>${li(Qs.map(m=>esc(String(m.t).slice(0,160))))}`:''}
+   <p style="margin-top:18px;font-size:14px;color:var(--mut)">${T('Made automatically from your chat and tests, for guidance only. AI can be wrong: check official dates, fees and rules, and talk to your family and an expert before deciding.','यह आपकी बातचीत और टेस्ट से अपने-आप बनी है, सिर्फ़ मार्गदर्शन के लिए। AI से ग़लती हो सकती है: तारीख़, फीस और नियम आधिकारिक जगह जाँचें, और फ़ैसले से पहले परिवार और expert से बात करें।')}</p></div></div>
+   ${h&&(h.p.length||h.x.length||h.b.length)?`<div class="panel noprint" style="margin-top:14px"><b>🎯 ${T('Chosen for you','आपके लिए चुना गया')}</b>${helpBub({...h,t:'',r:false},'s')}</div>`:''}
+   <div class="noprint" style="margin-top:14px"><button class="btn d" data-print>${T('Print / save as PDF','प्रिंट / PDF करें')}</button></div>`;
+}
 /* मुफ़्त चीज़ों का फ़ोल्डर: Enquiry, Guide और टेस्ट एक जगह */
 function vFree(){
   const A=[['#tests','🧩',['Free Tests','मुफ़्त टेस्ट'],['Know your strength, get the result at once','अपनी ताक़त जानें, नतीजा तुरंत']],['#ppt','📊',['Free Guides','मुफ़्त Guide'],['PPT and PDF on exams, courses and jobs','परीक्षा, course और नौकरी की PPT और PDF']],['#enquiry','📝',['Free Enquiry','मुफ़्त Enquiry'],['Write your question, our team will reply','अपना सवाल लिखें, हमारी टीम जवाब देगी']]];
@@ -1205,7 +1232,7 @@ function vMe(){
   const btn=(d,i,t,x='')=>`<button class="li" ${d}><i>${i}</i><span>${t}</span>${x}<b>›</b></button>`;
   return `<div class="sbar"><a class="sback" href="#" data-sback aria-label="${T('Back','वापस')}">‹</a><h1>${T('Profile & Settings','Profile और Settings')}</h1></div><div class="wrap pg sheetpg" style="max-width:720px">
   ${meCard(false)}
-  <div class="tiles"><a href="#my"><i>📄</i>${T('My requests','मेरी Requests')}</a><a href="#plans"><i>👛</i>${T('Wallet','Wallet')}${uid?`<em>${rupee(mine.wallet?.bal||0)}</em>`:''}</a><a href="#chat"><i>🎧</i>${T('Support chat','Support Chat')}</a></div>
+  <div class="tiles"><a href="#report"><i>📋</i>${T('My report','मेरी रिपोर्ट')}</a><a href="#my"><i>📄</i>${T('My requests','मेरी Requests')}</a><a href="#plans"><i>👛</i>${T('Wallet','Wallet')}${uid?`<em>${rupee(mine.wallet?.bal||0)}</em>`:''}</a><a href="#chat"><i>🎧</i>${T('Support chat','Support Chat')}</a></div>
   <div class="sec">${T('EXPLORE','EXPLORE')}</div><div class="list2">
    ${row('#experts','💬',T('Chat with experts','Experts से Chat'))}${row('#call','📞',T('Call with experts','Experts से Call'))}${row('#','🏠',T('Home','होम'))}
    ${row('#services','🧭',T('Free services','मुफ़्त सेवाएँ'))}${row('#book','📅',T('Book a session','Session Booking'))}${row('#enquiry','📝',T('Free enquiry','मुफ़्त Enquiry'))}
@@ -2148,7 +2175,7 @@ function drawMsgs(side){
   if(!arr.length){M.innerHTML=`<div class="empty" style="padding:30px 10px">${side==='s'?(site.aiOn&&!mine.chat?.consId?T('👋 Hello! I am ConsultBaat AI. Type your question below: studies, job, money, family or stress. We talk first, then you get the right PPT / PDF, test and books for you.','👋 नमस्ते! मैं ConsultBaat AI हूँ। नीचे अपना सवाल लिखें: पढ़ाई, नौकरी, पैसा, परिवार या तनाव। पहले हम बात करेंगे, फिर आपके काम की सही PPT / PDF, टेस्ट और किताबें मिलेंगी।'):T('👋 Hello! Type your question below.','👋 नमस्ते! नीचे अपना सवाल लिखें।')):T('No messages yet. Send the first one.','अभी कोई संदेश नहीं। पहला संदेश भेजें।')}</div>`;return}
   const near=!M._init||M.scrollHeight-M.scrollTop-M.clientHeight<120;let day='';
   M.innerHTML=arr.map(m=>{
-    const dt=new Date(m.at||0),d=dt.toLocaleDateString(LOC(),{day:'numeric',month:'short'}),dh=d!==day?(day=d,`<div class="day">${d}</div>`):'',my=m.by===side,tg=parseTag(m.t),hp=m.by==='ai'&&parseHelp(m.t);
+    const dt=new Date(m.at||0),d=dt.toLocaleDateString(LOC(),{day:'numeric',month:'short'}),dh=d!==day?(day=d,`<div class="day">${d}</div>`):'',my=m.by===side,tg=parseTag(m.t),hp=m.by==='ai'&&parseHelp(m.t);if(isMine(m))m={...m,t:'👤 '+T('Shown to the student in "My report"','छात्र को "मेरी रिपोर्ट" में यह दिखता है')+'\n'+String(m.t).slice(0,-MYTAG.length).trim()};
     return dh+`<div class="bub ${my?'me':'them'}${m.by==='ai'?' aib':''}${tg&&tg.k==='result'&&side!=='s'?' rpb':''}">${whoLbl(m,my,side)}${hp?helpBub(hp,side):m.file&&okUrl(m.file.u)?fileCard(m.file)+(m.t.includes('\n')?`<div style="margin-top:6px">${linkify(m.t.slice(m.t.indexOf('\n')+1))}</div>`:''):tg?ttBub(tg,m,side):side==='s'&&typN(m)>=0&&typN(m)<m.t.length?`<span id="aityp">${typCut(m.t,typN(m))}</span>`:linkify(m.t)}${side==='s'&&(m.by==='t'||m.by==='e')&&String(m.t).startsWith(ST_INV)?`<button class="btn y stinv" data-st="inv">📝 ${T('Start the test','टेस्ट शुरू करें')}</button>`:''}${side==='s'&&m.by!=='s'?invBtn(m):''}<small>${dt.toLocaleTimeString(LOC(),{hour:'numeric',minute:'2-digit'})}</small></div>`}).join('');
   if(side==='s'&&aiBusy)M.innerHTML+=`<div class="bub them aib"><b class="who2">🤖 ConsultBaat AI</b><span class="dots" aria-label="${T('typing','लिख रहा है')}"><i></i><i></i><i></i></span></div>`;
   if(near||aiBusy){const e=M.lastElementChild;M.scrollTop=e?.classList.contains('rpb')?e.offsetTop-M.offsetTop-8:M.scrollHeight;M._init=1}
@@ -2381,7 +2408,7 @@ const PAIDK=['sess','paid','plan'];
 const paySid=c=>!c?0:isOpen(c)&&PAIDK.includes(c.sessKind)?(c.sessAt||0):c.live&&Date.now()<(c.liveAt||0)+(c.paidMin||0)*60000+90000?(c.liveAt||0):0;
 const pw={s:{},e:{},t:{}};
 const pwOf=k=>k==='s'?[uid,mine.chat]:k==='e'?[xp.cid,(xp.inbox||[]).find(x=>x.id===xp.cid)]:[team.cid,(team.inbox||[]).find(x=>x.id===team.cid)];
-function pMix(k,base){const w=pw[k];if(base)w.base=base;return [...(w.base||[]),...(w.m||[]).map(m=>({...m,p:1}))].sort((a,b)=>(a.at||0)-(b.at||0))}
+function pMix(k,base){const w=pw[k];if(base)w.base=k==='s'?base.filter(m=>!isMine(m)):base;return [...(w.base||[]),...(w.m||[]).map(m=>({...m,p:1}))].sort((a,b)=>(a.at||0)-(b.at||0))}
 function pStop(k){const w=pw[k];w.un&&w.un();pw[k]={}}
 function pShow(k){
   if(!pw[k].base)return;
@@ -2639,7 +2666,7 @@ ${aiLast()?'This is your LAST reply. Do not ask any question. Close warmly in on
 Student: ${who||'unknown'}. Topic: ${c.topic||'general guidance'}.${c.cons?' They asked for the expert '+c.cons+'.':''}
 ${aiLast()?'':`If they asked a direct question, answer it briefly first, then ask your one counter question. Do not offer guides, tests or books yourself: the app sends the right ones after the conversation.
 ${newN()<2?'You do not know enough yet: ask your counter question.':`When you are satisfied that you clearly know who they are, what they want and what is stopping them (usually after 3 to 6 of their answers), do NOT ask another question: write one or two warm sentences saying you have understood them and are now choosing the right guides and test for them, and put [ready] alone on the last line. If something important is still unclear, ask one more counter question and do not write [ready].${newN()>=6?' You have asked enough now: finish with [ready] in this reply.':''}`}
-Never write a report, summary or analysis of the student in the chat: the team and their expert keep that. If they ask for one, say their expert will explain everything to them in a 1-to-1 session.`} Never write links or file names yourself.
+Never write a report, summary or analysis of the student in the chat. If they ask for one, say it is made by itself after this conversation and opens in "My report" in their profile.`} Never write links or file names yourself.
 Reply in ${LANG==='hi'?'simple Hindi (Devanagari; English words for exam and course names are fine)':'simple English'}, unless the student writes in another language; then use theirs (Hinglish is fine).
 Be warm, practical and short (under 60 words while you are still asking questions): when you advise, keep it suited to India (for career: exams, eligibility, coaching vs self-study, colleges, timelines, free resources; for relationships, wellness or life: kind, balanced, practical suggestions). Ask one question if you need details.
 Write plain text only: no markdown, no ** or # symbols; use simple lines or • bullets.
@@ -2654,6 +2681,7 @@ const aiSessMsgs=()=>(chat.msgs||[]).filter(m=>!m.p&&(m.at||0)>=(mine.chat?.sess
 const RISK=/suicid|self.?harm|kill myself|hurt myself|marna chah|mar ja(?:u|na)|jaan de|आत्महत्या|ख़ुदकुशी|खुदकुशी|मरना चाह|मर जा|जान दे|जीना नहीं|abuse|मारपीट|छेड़/i;
 // report वाला जवाब: 12वाँ जवाब, छात्र ख़ुद माँगे, या 2-3 सवाल के बाद ही chat छोड़ दे (autoRep)। जल्दी वाली report के बाद भी बातचीत चलती रहती है
 let repNow=false,repT=0;const repTried=new Set();
+const MYTAG='[myrep]',isMine=m=>m.by==='ai'&&String(m.t).endsWith(MYTAG); // छात्र की "मेरी रिपोर्ट": chat में नहीं, #report पर दिखती है
 const isRep=m=>m.by==='ai'&&(!!parseHelp(m.t)?.r||String(m.t).startsWith('📋'));
 const repDone=()=>aiSessMsgs().some(isRep);
 const stuN=()=>aiSessMsgs().filter(m=>m.by==='s'&&!parseTag(m.t)).length;
@@ -2754,30 +2782,40 @@ const oneLn=(x,n)=>aiClean(String(x||'').replace(/\*\*|__/g,'').replace(/\[[^\]]
 function repTest(t,R){
   const I=mine.intake||{},old=String(I.summary||''),ln=`• 📊 टेस्ट "${t.t[1]}": ${report(t,R.a0,{},x=>x[1]||x[0]).gist[0]}`;
   const b=(old.startsWith('•')&&(I.aiAt||0)>=(mine.chat?.sessAt||0)?old.split('\n').filter(x=>!x.startsWith(`• 📊 टेस्ट "${t.t[1]}"`)).join('\n').slice(0,1190-ln.length)+'\n':'')+ln;
-  return saveRep(b,{p:[],x:[t.id]}).catch(()=>{});
+  return saveRep(b,{p:[],x:[t.id]}).then(()=>report(t,R.a0,{},L).alert.length?0:repAgain(ln)).catch(e=>console.warn('rep',e));
+}
+const cutLn=(t,n)=>{t=aiClean(String(t||'').replace(/\*\*|__/g,'').replace(/\[[^\]]*\]?/g,'')).trim();return t.length<=n?t:t.slice(0,n).replace(/\n[^\n]*$/,'')};
+async function saveMine(t){t=cutLn(t,900);if(t.length>40)await aiSay('📋 '+T('My report','मेरी रिपोर्ट')+'\n'+t+'\n'+MYTAG)}
+// टेस्ट के बाद दोनों report दोबारा बनें, अब टेस्ट के नतीजे के साथ
+const getMsgs=()=>new Promise((ok,no)=>{let un;un=db.collection('chats/'+uid+'/msgs').last('at',300,q=>{ok(q.docs.map(d=>d.data()).sort((a,b)=>(a.at||0)-(b.at||0)));setTimeout(()=>un&&un(),0)},no)});
+async function repAgain(ln){
+  const c=mine.chat;if(!site.aiOn||!uid||!c||!isOpen(c)||c.live||aiQuiet(c)||aiCount()>=AI_DAY_MAX)return;
+  const u=uid,M=(await withTimeout(getMsgs())).filter(m=>(m.at||0)>=(c.sessAt||0)),S=M.filter(m=>m.by==='s'&&!parseTag(m.t));if(!S.length||S.some(m=>RISK.test(m.t))||uid!==u)return;
+  const rv=await recReview(null,M);aiCount(1);if(uid!==u)return;await saveMine(rv.mine);await saveRep(cutLn(rv.report,1190-ln.length)+'\n'+ln,{p:[],x:[]});if(route()==='report')drawReport();
 }
 async function saveRep(t,o){
   const r=aiClean(String(t||'').replace(/\*\*|__/g,'')).trim().slice(0,1200);if(r.length<20)return;const at=Date.now(),I=mine.intake||{};
   await Promise.all([db.doc('aireps/'+uid).set({r,at,p:o.p.join(',').slice(0,300),x:o.x.join(',').slice(0,80)}).catch(e=>console.warn('aireps',e)),
     db.doc('intake/'+uid).set({summary:r,aiAt:at,src:I.src||'ai',at:I.at||at},true).catch(e=>console.warn('intake',e))]);
 }
-async function recReview(C){
-  const conv=aiSessMsgs().filter(m=>!parseHelp(m.t)).slice(-30).map(m=>(m.by==='s'?'Student: ':'Counsellor: ')+String(m.t||'').replace(TAG,'')).join('\n').slice(-7000),ls=(A,f)=>A.map(g=>g.id+' = '+f(g)).join('; ')||'none';
+async function recReview(C,M=aiSessMsgs()){
+  const conv=M.filter(m=>!isMine(m)).filter(m=>!parseHelp(m.t)).slice(-30).map(m=>(m.by==='s'?'Student: ':'Counsellor: ')+String(m.t||'').replace(TAG,'')).join('\n').slice(-7000),ls=(A,f)=>A.map(g=>g.id+' = '+f(g)).join('; ')||'none';
   const prompt=`You are a senior counsellor. Study this chat and do three things in order.
-1) "report": a private analysis for the ConsultBaat team and the expert who will talk to this student next. The student will not see it. Write in simple Hindi (Devanagari; course and exam names in English), 60 to 150 words, one short line each starting with "• ": who they are (name, class / degree, city if told); their real problem; what they are interested in; their goal; what they have tried and their limits (marks, money, family); the direction that seems to fit and why; what the expert should ask or check first. Use only what the student said, leave out a line if they told nothing about it, never guess, stay respectful, and do not label their health or character.
+1) "report": a private analysis for the ConsultBaat team and the expert who will talk to this student next. The student will not see this one. Write in simple Hindi (Devanagari; course and exam names in English), 60 to 150 words, one short line each starting with "• ": who they are (name, class / degree, city if told); their real problem; what they are interested in; their goal; what they have tried and their limits (marks, money, family); the direction that seems to fit and why; what the expert should ask or check first. Use only what the student said, leave out a line if they told nothing about it, never guess, stay respectful, and do not label their health or character.
 2) Re-check every line of the report against the chat and correct anything the student did not say.
 3) From that analysis choose only items this student truly needs for THEIR class, interest and goal. If one is enough choose one; if more are really needed choose more: guides 1 to 5, tests 1 to 2, books 0 to 3, best first. Ignore items that only share a word. Follow what they finally want, not options they rejected.
 Books must be for the exact exam or subject they are preparing for. Never choose a general-knowledge or government-exam book for a NEET, JEE, nursing, pharmacy or science student unless they said they want a government exam. If no book on the list truly fits, choose none.
 If the chat tells you nothing about them, choose no guides and only a general test.
+"mine": the student's own report, shown to them on the "My report" page of the app. Write to them directly and warmly in ${LANG==='hi'?'simple Hindi in Devanagari (exam and course names in English)':'simple English'}, 70 to 130 words, one short line each starting with "• " and a short label with a colon: their situation; what they asked; what they like and what is strong in them; what their test says (only if a "Test result" is in the chat); the direction that seems to fit and why; their next 3 steps; one thing to check first. Base it only on their questions, answers and test. Leave out a line you know nothing about, never guess, never criticise or label them, promise nothing, and if they are in school encourage talking to their parents. Never mention the private analysis.
 "say": one or two warm sentences to the student (under 35 words, in ${LANG==='hi'?'simple Hindi in Devanagari':'simple English'} unless they write in another language, then in theirs) saying why you are sending these, for example to start with which one. Never mention a report or analysis in it.
-Return JSON: {"report": string, "say": string, "guides": [ids], "tests": [ids], "books": [ids]}. Use only ids from these lists.
-Guides: ${ls(C.p,g=>g.t[0])}
-Tests: ${ls(C.x,g=>g.T.t[0])}
-Books: ${ls(C.b,g=>(g.t[0]||g.t[1])+' ('+(g.s[0]||'')+')')}
+Return JSON: {"report": string, "mine": string, "say": string, "guides": [ids], "tests": [ids], "books": [ids]}. Use only ids from these lists.
+Guides: ${ls(C?.p||[],g=>g.t[0])}
+Tests: ${ls(C?.x||[],g=>g.T.t[0])}
+Books: ${ls(C?.b||[],g=>(g.t[0]||g.t[1])+' ('+(g.s[0]||'')+')')}
 
 Chat:
 ${conv}`;
-  const res=await withTimeout(aiGen({generationConfig:{responseMimeType:'application/json',maxOutputTokens:1600,temperature:0.2}},prompt),30000);
+  const res=await withTimeout(aiGen({generationConfig:{responseMimeType:'application/json',maxOutputTokens:2600,temperature:0.2}},prompt),30000);
   return JSON.parse(String(res.response.text()).replace(/^```(json)?|```$/g,'').trim());
 }
 /* j = जाँच का जवाब (सिर्फ़ सूची वाली id मानी जाती है); न मिले तो बातचीत से सबसे मिलती कुछ ही चीज़ें */
@@ -2823,7 +2861,7 @@ function helpBub(h,side){
    +(X.length?H('🧩 '+T('Test','टेस्ट'))+X.map(x=>side==='s'?`<button type="button" class="btn y stinv" style="margin-bottom:6px" data-tt="${tkSaved()[x.id]?.sent?'res':'inv'}|${x.id}">${tkSaved()[x.id]?.sent?'✅':'📝'} ${esc(L(x.t))}</button>`:`<div>${esc(L(x.t))}</div>`).join(''):'')
    +(h.p.length?H('📊 '+T('Guides (PPT / PDF)','Guide (PPT / PDF)')):'')+(h.p.length>1?`<small class="m">${h.p.length} ${T('guides · swipe to see all →','Guide · सब देखने के लिए खिसकाएँ →')}</small><div class="dkrow">`:'')+h.p.map(id=>{const g=(ppts||[]).find(z=>z.id===id);return deckCard(id,{n:g?L(g.t):T('Guide','Guide'),u:pptUrl(id)})}).join('')+(h.p.length>1?'</div>':'')
    +(B.length?H('📖 '+T('Books to read','पढ़ने लायक किताबें'))+B.map(bCard).join(''):'')
-   +(side==='s'?`<div style="margin-top:10px">${linkify(b.join('\n'))}</div><a class="btn d stinv" href="#book">📅 ${T('Book a 1-to-1 session','1-to-1 सेशन बुक करें')}</a>`:'');
+   +(side==='s'?`<div style="margin-top:10px">${linkify(b.join('\n'))}</div>${h.r?`<a class="btn o stinv" style="margin-bottom:8px" href="#report">📋 ${T('See my report','मेरी रिपोर्ट देखें')}</a>`:''}<a class="btn d stinv" href="#book">📅 ${T('Book a 1-to-1 session','1-to-1 सेशन बुक करें')}</a>`:'');
 }
 const aiSay=t=>db.collection('chats/'+uid+'/msgs').add({t:t.slice(0,1000),by:'ai',at:Date.now(),from:uid});
 /* टेस्ट के बाद chat में: क्या निकला और "कैसे करना है" के लिए expert */
@@ -2870,7 +2908,7 @@ async function maybeAI(quiet){
     if(last&&C){ // बातचीत पूरी: विश्लेषण (टीम और expert के लिए), छात्र को सिर्फ़ सही guide, टेस्ट और किताब
       const rv=await recReview(C).catch(e=>{console.warn('review',e);if(aiGone(e)||/quota|429|app.?check/i.test(e))errLog({name:'AI',code:'ai/'+(/app.?check/i.test(e)?'app-check':aiGone(e)?'model-gone':'limit')});return null}),o=safe(()=>recPick(rv,C))||{p:[],x:[],b:[]};aiCount(1);
       [...o.p,...o.x.map(x=>'t:'+x),...o.b].forEach(k=>helpSent.add((c.sessAt||0)+k));
-      if(rv)saveRep(rv.report,o);await aiSay(recMsg(o,1,rv?.say));
+      if(rv){saveRep(rv.report,o);await saveMine(rv.mine).catch(e=>console.warn('mine',e))}await aiSay(recMsg(o,1,rv?.say));
       aiBusy=false;drawMsgs('s');setTimeout(()=>{if(chat.msgs)aiFile().catch(e=>console.warn('AI file',e))},900);return 'report';
     }
     const res=await aiGen({systemInstruction:aiSystem(),generationConfig:{maxOutputTokens:700,temperature:0.6}},{contents:h});
@@ -3192,7 +3230,7 @@ function drawTFileIn(E){
   const now=new Date(Date.now()+330*60000).toISOString().slice(0,16);
   E.innerHTML=`<details class="panel" ${f.slotAt?'':'open'}><summary><b>📋 ${T('Student file','Student File')}</b> · ${f.src==='ai'?'🤖 AI':'📝 '+T('Form','Form')} · ${fmtDT(f.aiAt||f.at)} ${f.slotAt?'· 📅 '+fmtDT(f.slotAt):`· <b style="color:var(--red)">${T('needs slot','slot देना है')}</b>`}</summary>
    ${f.consName?`<p style="margin:10px 0 0">👩‍🏫 ${T('Student chose','छात्र ने चुना')}: <b>${esc(f.consName)}</b> ${consLive(consById(f.consId))?'<span class="onl on">● Live</span>':''}</p>`:''}
-   ${f.summary?`<p class="note" style="margin:10px 0;white-space:pre-line"><b>🧠 ${T('AI analysis (the student cannot see this in the app)','AI का विश्लेषण (छात्र को app में नहीं दिखता)')}</b>\n${esc(f.summary)}</p>`:''}
+   ${f.summary?`<p class="note" style="margin:10px 0;white-space:pre-line"><b>🧠 ${T('AI analysis (only for the team and the expert)','AI का विश्लेषण (सिर्फ़ टीम और expert के लिए)')}</b>\n${esc(f.summary)}</p>`:''}
    <dl class="fdl">${fileRows(f).map(([k,v])=>`<dt>${k}</dt><dd>${esc(v)}</dd>`).join('')}</dl>
    <button class="btn s o" data-fdl>⬇ ${T('Download file','File download करें')}</button>
    <form id="slotf" class="slotf"><b>📅 ${f.slotAt?T('Change slot','Slot बदलें'):T('Give a slot','Slot दें')}</b>

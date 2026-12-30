@@ -419,6 +419,7 @@ body.incall{overflow:hidden}.vring{position:fixed;left:12px;right:12px;top:12px;
 @media(max-width:420px){.ec{grid-template-columns:auto 1fr}.ec>.btn{grid-column:2;justify-self:end;padding:9px 28px;border-radius:12px}.ec .av{width:66px;height:66px}}
 .pcard{display:flex;gap:14px;align-items:center}.pcard .av{width:64px;height:64px;font-size:22px}
 .tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:14px 0}
+.tiles:has(a:nth-child(4)){grid-template-columns:repeat(2,1fr)}
 .tiles a{background:var(--card);border:1px solid var(--ln);border-radius:18px;padding:14px;text-decoration:none;font-weight:700;display:flex;flex-direction:column;gap:8px;position:relative;font-size:15px}
 .tiles i{font-style:normal;width:44px;height:44px;border-radius:50%;background:var(--soft);display:grid;place-items:center;font-size:20px}
 .tiles em{position:absolute;top:10px;right:10px;font-style:normal;background:#1d7a4622;color:var(--ok);border-radius:8px;padding:1px 8px;font-size:13.5px}
@@ -518,6 +519,6 @@ setTimeout(bad,15000);window.addEventListener('error',function(e){if(e.target&&e
 <div class="ed" id="ed"><div class="panel" id="edp"></div></div>
 <div class="toast" id="toast"></div>
 <button class="btn y inst" id="inst" hidden>📲 Install app</button>
-<script type="module" src="app.js?v=86"></script>
+<script type="module" src="app.js?v=87"></script>
 </body>
 </html>
