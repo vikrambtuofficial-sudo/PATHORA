@@ -56,6 +56,9 @@
 - Shared with third parties: No (Google Firebase / Gemini, Razorpay "service providers" हैं)
 
 ## ध्यान दें
+- सरकारी जानकारी का नियम: विवरण में "सरकारी app नहीं है" वाली लाइन और आधिकारिक websites के link न हटाएँ।
+- AI का नियम: हर AI जवाब के नीचे "🚩 ग़लत जवाब? बताएँ" है; शिकायत Team dashboard के Feedback में आती है।
+- App के नाम, icon और feature graphic पर "Free", "Best", "No.1" जैसा न लिखें।
 - Payments: Play Store वाली app में wallet, दाम और payment अभी छिपे हैं। Team dashboard → Settings → "मुफ़्त या Paid" से चालू हो सकते हैं। Google का नियम (Play Console Help 10281818): दो लोगों के बीच 1:1 online paid service, जो रिकॉर्ड या दोबारा इस्तेमाल न हो सके, उसमें Google का billing system ज़रूरी नहीं। Chat का पुराना record app में दिखता है, इसलिए चालू करने से पहले Google support से पूछ लें।
 - App का नाम बाद में बदल सकते हैं, **Package ID नहीं**।
 - Website में कोई भी बदलाव अपने-आप app में भी आ जाता है — हर बार नया .aab नहीं बनाना पड़ता।

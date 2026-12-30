@@ -122,7 +122,7 @@ const rupee=n=>'₹'+Number(n||0).toLocaleString('en-IN');
 
 /* ---------- App की गड़बड़ी अपने-आप दर्ज (errs) ----------
    सिर्फ़ तकनीकी पता: file, line, गड़बड़ी का प्रकार, screen का नाम और version। नाम, uid, संदेश या error का text कभी नहीं */
-const APPV=113,errSeen=new Set();
+const APPV=114,errSeen=new Set();
 function errLog(e,kind){
   try{
     if(!db||!uid||!navigator.onLine||errSeen.size>=5)return;
@@ -284,7 +284,7 @@ const typingNow=()=>{const e=document.activeElement;return !!e&&(e.isContentEdit
 /* index.html के स्थिर हिस्से (footer, install बटन) की भाषा */
 function staticText(){
   $('#foot').innerHTML=`<div><b class="en">ConsultBaat</b><br>CAREER • CLARITY • DIRECTION<br>"When all paths are closed, then come here."</div>
-  <div style="max-width:520px">${T('ConsultBaat offers guidance and information; the final decision is always the student\'s and the family\'s. Your details are seen only by the ConsultBaat team and used only to contact you.','ConsultBaat मार्गदर्शन और जानकारी देता है; अंतिम निर्णय छात्र और परिवार का होता है। आपकी जानकारी सिर्फ़ ConsultBaat टीम देखती है और सिर्फ़ आपसे संपर्क करने के लिए इस्तेमाल होती है।')} <a href="privacy.html">Privacy Policy</a><br>${T('Contact','संपर्क')}: <a href="mailto:indiavikram2000@gmail.com">indiavikram2000@gmail.com</a> · ${T('Delhi','दिल्ली')}</div>`;
+  <div style="max-width:520px">${T('ConsultBaat offers guidance and information; the final decision is always the student\'s and the family\'s. Your details are seen only by the ConsultBaat team and used only to contact you. ConsultBaat is a private service. It is not a government app and does not represent any government body. Exam and job information comes from official websites and news; always check it on the official website.','ConsultBaat मार्गदर्शन और जानकारी देता है; अंतिम निर्णय छात्र और परिवार का होता है। आपकी जानकारी सिर्फ़ ConsultBaat टीम देखती है और सिर्फ़ आपसे संपर्क करने के लिए इस्तेमाल होती है। ConsultBaat एक निजी सेवा है। यह सरकारी app नहीं है और किसी सरकारी संस्था से जुड़ा नहीं है। परीक्षा और नौकरी की जानकारी आधिकारिक website और ख़बरों से आती है; उसे आधिकारिक website पर ज़रूर जाँचें।')} <a href="privacy.html">Privacy Policy</a><br>${T('Contact','संपर्क')}: <a href="mailto:indiavikram2000@gmail.com">indiavikram2000@gmail.com</a> · ${T('Delhi','दिल्ली')}</div>`;
   $('#inst').textContent=T('📲 Get app','📲 App डाउनलोड');$('#inst').hidden=isApp();
   $('#wchip').title=T('Wallet','Wallet');$('#hav').title=T('My profile','मेरी Profile');$('#hhelp').title=T('Help & support','मदद और Support');
 }
@@ -1137,7 +1137,7 @@ function vReport(){
   const head=`<div class="pg"><div class="wrap" style="max-width:760px"><a class="back noprint" href="#me">← ${T('Back','वापस')}</a><h2>📋 ${T('My report','मेरी रिपोर्ट')}</h2>`;
   if(!ready)return head+`<p>${T('Loading…','लोड हो रहा है…')}</p></div></div>`;
   if(!db||!uid)return head+loginBox(T('Login to see your report.','अपनी रिपोर्ट देखने के लिए Login करें।'))+'</div></div>';
-  return head+`<div id="myrep"><p class="m">${T('Loading…','लोड हो रहा है…')}</p></div></div></div>`;
+  return head+`<div id="myrep"><p class="m">${T('Loading…','लोड हो रहा है…')}</p></div><p class="noprint" style="margin-top:16px"><a href="#my">📄 ${T('Reports and requests from the ConsultBaat team →','ConsultBaat टीम की Report और मेरी Requests →')}</a></p></div></div>`;
 }
 async function drawReport(){
   if(!uid||!db||!$('#myrep'))return;const u=uid;let M=[];
@@ -1165,7 +1165,7 @@ function vFree(){
   <div class="fzone">${A.map(([h,i,t,d])=>`<a href="${h}"><i>${i}</i><span><b>${L(t)}</b><small>${L(d)}</small></span><em>→</em></a>`).join('')}</div></div></div>`;
 }
 function vHome(){
-  const circ=[['#free','📝📊🧩',['Free Zone','फ्री ज़ोन']],['#book','📅',['Book Session','Session Booking']],['#services','🧭',['Career Guidance','करियर मार्गदर्शन']],['#experts','🎯',['Personal Development & Life Growth','व्यक्तित्व विकास और जीवन'],'life'],['#experts','👩‍🏫',['Our Experts','हमारे Experts']],['#my','📄',['My Report','मेरी रिपोर्ट']]];
+  const circ=[['#free','📝📊🧩',['Free Zone','फ्री ज़ोन']],['#book','📅',['Book Session','Session Booking']],['#services','🧭',['Career Guidance','करियर मार्गदर्शन']],['#experts','🎯',['Personal Development & Life Growth','व्यक्तित्व विकास और जीवन'],'life'],['#experts','👩‍🏫',['Our Experts','हमारे Experts']],['#report','📄',['My Report','मेरी रिपोर्ट']]];
   return `<div class="wrap home">
   <form class="hsearch" id="hsf" role="search"><input class="in" id="hq" type="search" placeholder="${T('Search experts, fields, exams…','Experts, field या exam खोजें…')}"><button type="submit" aria-label="${T('Search','खोजें')}">🔍</button></form>
   <div class="circles">${circ.map(([h,i,t,dp])=>`<a href="${h}" class="circ"${dp?` data-dept="${dp}"`:''}><i${h==='#free'?` class="fold"><u>${[...i].join('</u><u>')}</u>`:`>${i}`}</i><span>${L(t)}</span></a>`).join('')}</div>
@@ -2176,7 +2176,7 @@ function drawMsgs(side){
   const near=!M._init||M.scrollHeight-M.scrollTop-M.clientHeight<120;let day='';
   M.innerHTML=arr.map(m=>{
     const dt=new Date(m.at||0),d=dt.toLocaleDateString(LOC(),{day:'numeric',month:'short'}),dh=d!==day?(day=d,`<div class="day">${d}</div>`):'',my=m.by===side,tg=parseTag(m.t),hp=m.by==='ai'&&parseHelp(m.t);if(isMine(m))m={...m,t:'👤 '+T('Shown to the student in "My report"','छात्र को "मेरी रिपोर्ट" में यह दिखता है')+'\n'+String(m.t).slice(0,-MYTAG.length).trim()};
-    return dh+`<div class="bub ${my?'me':'them'}${m.by==='ai'?' aib':''}${tg&&tg.k==='result'&&side!=='s'?' rpb':''}">${whoLbl(m,my,side)}${hp?helpBub(hp,side):m.file&&okUrl(m.file.u)?fileCard(m.file)+(m.t.includes('\n')?`<div style="margin-top:6px">${linkify(m.t.slice(m.t.indexOf('\n')+1))}</div>`:''):tg?ttBub(tg,m,side):side==='s'&&typN(m)>=0&&typN(m)<m.t.length?`<span id="aityp">${typCut(m.t,typN(m))}</span>`:linkify(m.t)}${side==='s'&&(m.by==='t'||m.by==='e')&&String(m.t).startsWith(ST_INV)?`<button class="btn y stinv" data-st="inv">📝 ${T('Start the test','टेस्ट शुरू करें')}</button>`:''}${side==='s'&&m.by!=='s'?invBtn(m):''}<small>${dt.toLocaleTimeString(LOC(),{hour:'numeric',minute:'2-digit'})}</small></div>`}).join('');
+    return dh+`<div class="bub ${my?'me':'them'}${m.by==='ai'?' aib':''}${tg&&tg.k==='result'&&side!=='s'?' rpb':''}">${whoLbl(m,my,side)}${hp?helpBub(hp,side):m.file&&okUrl(m.file.u)?fileCard(m.file)+(m.t.includes('\n')?`<div style="margin-top:6px">${linkify(m.t.slice(m.t.indexOf('\n')+1))}</div>`:''):tg?ttBub(tg,m,side):side==='s'&&typN(m)>=0&&typN(m)<m.t.length?`<span id="aityp">${typCut(m.t,typN(m))}</span>`:linkify(m.t)}${side==='s'&&(m.by==='t'||m.by==='e')&&String(m.t).startsWith(ST_INV)?`<button class="btn y stinv" data-st="inv">📝 ${T('Start the test','टेस्ट शुरू करें')}</button>`:''}${side==='s'&&m.by!=='s'?invBtn(m):''}${side==='s'&&m.by==='ai'?`<button type="button" class="aiflag" data-aiflag="${m.at||0}">🚩 ${T('Report this answer','ग़लत जवाब? बताएँ')}</button>`:''}<small>${dt.toLocaleTimeString(LOC(),{hour:'numeric',minute:'2-digit'})}</small></div>`}).join('');
   if(side==='s'&&aiBusy)M.innerHTML+=`<div class="bub them aib"><b class="who2">🤖 ConsultBaat AI</b><span class="dots" aria-label="${T('typing','लिख रहा है')}"><i></i><i></i><i></i></span></div>`;
   if(near||aiBusy){const e=M.lastElementChild;M.scrollTop=e?.classList.contains('rpb')?e.offsetTop-M.offsetTop-8:M.scrollHeight;M._init=1}
   if(side!=='s')drawReg(arr);
@@ -2444,6 +2444,14 @@ async function putMsg(cid,side,m){
     if(n&&n!==s){await paid(n);return n}
     if(n===s&&s){await free();return 0} // नई rules publish होने से पहले
     throw e}
+}
+// AI का ग़लत या बुरा जवाब: app के अंदर से टीम को बताएँ (Google Play का नियम)
+async function aiFlag(at){
+  const m=(chat.msgs||[]).find(x=>x.by==='ai'&&x.at===at);if(!m||!uid)return;
+  const x=prompt(T('What is wrong with this AI answer? (wrong, harmful or offensive) This answer and what you write go to the ConsultBaat team.','AI के इस जवाब में क्या ग़लत है? (ग़लत, नुक़सानदेह या बुरा) यह जवाब और आप जो लिखेंगे, ConsultBaat टीम को जाएगा।'));
+  if(x===null)return;const now=Date.now(),v={t:(`🚩 AI जवाब की शिकायत\n${x.trim().slice(0,300)||'(कुछ नहीं लिखा)'}\n\nAI: ${String(m.t).replace(HTAG,'').trim()}`).slice(0,1000),name:meName().slice(0,80),at:now};
+  try{await withTimeout(db.doc('feedback/'+uid+'_'+now).set(v));toast(T('Thank you. The team will check this answer ✓','धन्यवाद। टीम यह जवाब जाँचेगी ✓'))}
+  catch(e){toast(T('Could not send, try again','भेजा नहीं जा सका, फिर कोशिश करें'))}
 }
 async function complain(){
   const c=mine.chat||{},x=String(prompt(T('What went wrong? The ConsultBaat team will read this. (Your chat text is not sent, only what you write here.)','क्या दिक़्क़त हुई? ConsultBaat टीम इसे पढ़ेगी। (आपकी chat नहीं जाती, सिर्फ़ जो यहाँ लिखेंगे।)'))||'').trim();
@@ -3596,7 +3604,7 @@ document.addEventListener('click',ev=>{
   {const pp=t.closest('[data-ppt]');if(pp){pptClick(pp.dataset.ppt);return}}
   {const st=t.closest('[data-st]');if(st){stClick(st.dataset.st);return}}
   if(t.closest('[data-sback]')){ev.preventDefault();location.hash=backHash||'';return}
-  const b=t.closest('button[data-lang],[data-more],[data-sfopen],[data-smini],[data-sfull],[data-ncat],[data-spk],[data-nlg],[data-install],[data-paysw],[data-oldchat],[data-delchat],[data-cmpl],[data-rvok],[data-rvno],[data-ars],[data-arw],[data-aigo],[data-repnow],[data-vcall],[data-vopt],[data-xcall],[data-plus],[data-money],[data-cam],[data-goto],[data-vask],[data-bks],[data-pcall],[data-ccat],[data-vlink],[data-svideo],[data-sexp],[data-vend],[data-vmic],[data-vcam],[data-vjoin],[data-xgo],[data-xslot],[data-xslotx],[data-gcont],[data-book],[data-xfee],[data-tellus],[data-dept],[data-rs],[data-jf],[data-jedit],[data-ast],[data-aok],[data-sfile],[data-xconv],[data-xback],[data-xstart],[data-xend],[data-xlive],[data-assign],[data-hf],[data-callgo],[data-ccall],[data-uncons],[data-lreq],[data-lcancel],[data-lend],[data-tlend],[data-tlive],[data-topup],[data-gcat],[data-gtopic],[data-gkind],[data-gfree],[data-gplan],[data-pcat],[data-sclose],[data-sopen],[data-svc2],[data-unpref],[data-jitsi],[data-tchat],[data-tab],[data-conv],[data-convback],[data-cf],[data-cchat],[data-cedit],[data-cfield],[data-csave],[data-cdel],[data-cpdel],[data-gfil],[data-bcat],[data-bmed],[data-smore],[data-bopen],[data-plan],[data-copy],[data-rzp],[data-fpick],[data-clive],[data-fileed],[data-filecancel],[data-fdl],[data-pact],[data-prej],[data-delreq],[data-delcancel],[data-delwipe],[data-deldone],[data-subsre],[data-sset],[data-notify],[data-quick],[data-svc],[data-pick],[data-int],[data-print],[data-reload],[data-f],[data-open],[data-close],[data-save]');if(!b)return;
+  const b=t.closest('button[data-lang],[data-aiflag],[data-more],[data-sfopen],[data-smini],[data-sfull],[data-ncat],[data-spk],[data-nlg],[data-install],[data-paysw],[data-oldchat],[data-delchat],[data-cmpl],[data-rvok],[data-rvno],[data-ars],[data-arw],[data-aigo],[data-repnow],[data-vcall],[data-vopt],[data-xcall],[data-plus],[data-money],[data-cam],[data-goto],[data-vask],[data-bks],[data-pcall],[data-ccat],[data-vlink],[data-svideo],[data-sexp],[data-vend],[data-vmic],[data-vcam],[data-vjoin],[data-xgo],[data-xslot],[data-xslotx],[data-gcont],[data-book],[data-xfee],[data-tellus],[data-dept],[data-rs],[data-jf],[data-jedit],[data-ast],[data-aok],[data-sfile],[data-xconv],[data-xback],[data-xstart],[data-xend],[data-xlive],[data-assign],[data-hf],[data-callgo],[data-ccall],[data-uncons],[data-lreq],[data-lcancel],[data-lend],[data-tlend],[data-tlive],[data-topup],[data-gcat],[data-gtopic],[data-gkind],[data-gfree],[data-gplan],[data-pcat],[data-sclose],[data-sopen],[data-svc2],[data-unpref],[data-jitsi],[data-tchat],[data-tab],[data-conv],[data-convback],[data-cf],[data-cchat],[data-cedit],[data-cfield],[data-csave],[data-cdel],[data-cpdel],[data-gfil],[data-bcat],[data-bmed],[data-smore],[data-bopen],[data-plan],[data-copy],[data-rzp],[data-fpick],[data-clive],[data-fileed],[data-filecancel],[data-fdl],[data-pact],[data-prej],[data-delreq],[data-delcancel],[data-delwipe],[data-deldone],[data-subsre],[data-sset],[data-notify],[data-quick],[data-svc],[data-pick],[data-int],[data-print],[data-reload],[data-f],[data-open],[data-close],[data-save]');if(!b)return;
   const d=b.dataset,has=k=>k in d;
   if(has('lang')){tkForm();setLang(d.lang);return}
   if(has('nlg')){newsLg=d.nlg;render(true);return}
@@ -3701,6 +3709,7 @@ document.addEventListener('click',ev=>{
   if(has('filecancel')){chat.fileEd=false;if(route()==='book'&&!mine.intake){location.hash='';return}drawFile();return}
   if(has('fdl')){downloadFile();return}
   if(has('rzp')){rzpPay();return}
+  if(has('aiflag')){aiFlag(+d.aiflag);return}
   if(has('copy')){navigator.clipboard?.writeText(d.copy).then(()=>toast(T('Copied ✓','Copy हो गया ✓')),()=>toast(d.copy));return}
   if(has('pact')){payAct(d.pact);return}
   if(has('prej')){payRej(d.prej);return}
