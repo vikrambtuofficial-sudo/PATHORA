@@ -519,7 +519,7 @@ a.stinv{text-decoration:none!important;text-align:center}
 <main id="app"><div id="boot" style="min-height:70vh;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;text-align:center;padding:24px"><img src="icon-192.png" alt="" width="84" height="84" style="border-radius:22px"><b id="bootT" style="font-size:18px">खुल रहा है… / Opening…</b><button type="button" id="bootB" class="btn y" hidden onclick="location.reload()">↻ फिर कोशिश करें / Try again</button></div></main>
 <script>(function(){function bad(){var t=document.getElementById('bootT');if(!t)return;t.innerHTML='Internet कमज़ोर है या बंद है।<br><span style="font-weight:400;font-size:15px">Check your internet and try again.</span>';document.getElementById('bootB').hidden=false}
 setTimeout(bad,15000);window.addEventListener('error',function(e){if(e.target&&e.target.tagName==='SCRIPT'&&e.target.type==='module')bad()},true);window.addEventListener('online',function(){if(document.getElementById('bootB')&&!document.getElementById('bootB').hidden)location.reload()})})()</script>
-<footer><div class="wrap" id="foot"></div><div class="wrap" style="margin-top:16px;font-size:14px">ConsultBaat · Consult Baat · कंसल्ट बात</div></footer>
+<footer><div class="wrap" style="margin-bottom:10px;font-size:14px">ConsultBaat · Consult Baat · कंसल्ट बात</div><div class="wrap" id="foot"></div></footer>
 <nav class="bnav" id="bnav" aria-label="Main"></nav>
 <div class="ed" id="ed"><div class="panel" id="edp"></div></div>
 <div class="toast" id="toast"></div>
