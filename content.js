@@ -747,6 +747,7 @@ export const BOOKS = [
   B('k12', 'NCERT textbooks (Class 11–12)', 'NCERT पाठ्यपुस्तकें (कक्षा 11–12)', 'NCERT', ['Most important for boards, NEET, JEE and CUET.', 'Board, NEET, JEE और CUET के लिए सबसे ज़रूरी।']),
   B('k12', 'Concepts of Physics', 'भौतिकी की समझ', 'H.C. Verma', ['Builds real understanding of physics for JEE / NEET.', 'JEE / NEET के लिए physics की असली समझ बनाती है।']),
   B('k12', 'Objective Biology', '', 'Trueman\u2019s (K.N. Bhatia)', ['Extra practice for NEET biology.', 'NEET biology की अतिरिक्त practice।']),
+  B('k12', 'Objective NCERT at your Fingertips: Biology', '', 'MTG Learning Media', ['NCERT-based questions, chapter by chapter, for NEET biology.', 'NEET biology के लिए NCERT पर आधारित सवाल, अध्याय के हिसाब से।']),
   B('k12', 'Mathematics (Class 11–12)', 'गणित (कक्षा 11–12)', 'R.D. Sharma', ['Lots of solved and practice questions.', 'बहुत से हल किए और practice वाले सवाल।']),
   B('k12', 'Double Entry Book Keeping', 'दोहरा लेखा प्रणाली', 'T.S. Grewal', ['The standard accountancy book for commerce students.', 'Commerce छात्रों की मानक accountancy किताब।']),
   B('k12', 'Word Power Made Easy', '', 'Norman Lewis', ['Builds vocabulary for any English exam.', 'किसी भी English परीक्षा के लिए शब्द-भंडार बढ़ाती है।']),
