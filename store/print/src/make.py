@@ -2,7 +2,7 @@ import segno
 segno.make('https://consultbaat.com/',error='m').save('qr.svg',scale=10,border=2,dark='#06194a',light='#fff')
 U='https://consultbaat.com/'
 CCD,TAG='CAREER • CLARITY • DIRECTION','Can’t see the way? Aao, baat karein.'
-R='करियर, पढ़ाई और ज़िंदगी के फ़ैसलों के लिए research और data पर आधारित मार्गदर्शन।'
+R='करियर, पढ़ाई और ज़िंदगी के फ़ैसलों के लिए Research और Data पर आधारित मार्गदर्शन।'
 # पैम्फलेट में लोगो के दाईं ओर टैगलाइन: c = ऊपर की पंक्ति का रंग
 top=lambda c:f'<div style="position:absolute;right:10mm;top:14mm;width:68mm;text-align:right"><p style="font:700 8.5pt/1.3 O;letter-spacing:.2mm;color:{c}">{CCD}</p><p style="font:800 11.5pt/1.35 O;margin:.6mm 0;white-space:nowrap">{TAG}</p><p style="font-size:8.5pt;line-height:1.3;font-weight:600">{R}</p></div>'
 css='''
