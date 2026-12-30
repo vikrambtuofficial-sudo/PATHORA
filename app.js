@@ -1229,7 +1229,7 @@ function drawHomeCons(){
   const H=$('#hcons');if(!H)return;
   if(!cons){H.innerHTML=`<p class="m">${T('Loading…','लोड हो रहा है…')}</p>`;return}
   const L2=consActive().slice(0,10);
-  H.innerHTML=L2.length?L2.map(c=>`<div class="mini">${avatar(c)}<b>${esc(c.name)}</b><span class="m ell">${esc((c.fields||[]).map(FLN).join(', '))}</span><span class="rate">${rupee(consRate(c,'chat'))}${T('/min','/मिनट')} ${per5(consRate(c,'chat'))}</span>${LVE()?`<button class="btn s ok" data-cchat="${esc(c.id)}">${T('Chat','Chat')}</button>`:reqBtn(c,'s')}</div>`).join('')
+  H.innerHTML=L2.length?L2.map(c=>`<div class="mini">${avatar(c)}<b>${esc(c.name)}</b><span class="m ell">${esc((c.fields||[]).map(FLN).join(', '))}</span><span class="rate">${rupee(consRate(c,'chat'))}${T('/min','/मिनट')} ${per5(consRate(c,'chat'))}</span>${LVE()?`<button class="btn s ok" data-cchat="${esc(c.id)}">${T('Chat','Chat')}</button>`:actBtns(c,'s')}</div>`).join('')
    :`<div class="panel empty" style="flex:1">${T('Our expert list is coming soon.','Experts की सूची जल्द आ रही है।')} <a href="#chat">${T('Chat with the ConsultBaat team →','ConsultBaat टीम से Chat करें →')}</a></div>`;
 }
 
@@ -1575,6 +1575,8 @@ let PLAY=INPLAY;
 const LVE=()=>site.liveOn===true;
 const soonTag=()=>LVE()?'':`<span class="lsoon">🔴 ${T('Live consultant: Coming soon','Live Consultant: Coming Soon')}</span>`;
 const reqBtn=(c,x='')=>`<button class="btn ok ${x}" data-sreq="${esc(c?.id||'')}">📅 ${T('Request a session','सेशन माँगें')}</button>`;
+/* Chat मुफ़्त हो तो expert को सीधे लिख सकते हैं (online हों तो तुरंत जवाब), और सेशन भी माँग सकते हैं */
+const actBtns=(c,x='')=>(FREE()?`<button class="btn ok ${x} ${consLive(c)?'livebtn':''}" data-cchat="${esc(c?.id||'')}">💬 ${consLive(c)?T('Chat now · Free','अभी Chat · मुफ़्त'):T('Chat · Free','Chat · मुफ़्त')}</button>`:'')+reqBtn(c,FREE()?x+' bookb':x);
 const soonBox=c=>`<div class="panel" style="margin-top:16px;text-align:center">${soonTag()}<h3 style="margin:10px 0 4px">📅 ${c?esc(c.name)+' '+T('· session','से सेशन'):T('Session with an expert','Expert से सेशन')}</h3><p class="m">${T('Write your question and the time that suits you. We will send you the session time here in chat. If the expert is online, you get the reply right away.','अपना सवाल और पसंद का समय लिखें। सेशन का समय हम यहीं chat में भेजेंगे। Expert online हुए तो जवाब तुरंत मिलेगा।')}</p>${reqBtn(c)}</div>`;
 /* मिला हुआ slot बीत गया और छात्र ने उसके बाद नई request भेजी, तो slot फिर देना है */
 const slotOk=f=>!!f?.slotAt&&!((+f.at||0)>new Date(f.slotAt).getTime());
@@ -1614,7 +1616,7 @@ function vCons(){
   return `<div class="wrap pg">
   ${LVE()&&(!c?.freeUsed||FREE())&&!call?`<div class="ban ban-d" style="margin-top:0"><div><div class="bk">🎁 ${T('SPECIAL OFFER FOR NEW USERS','नए users के लिए ख़ास')}</div><h3 style="margin:4px 0 0">${(FREE()?T('Chat with experts FREE','Experts से Chat मुफ़्त'):T(`First ${FM()} min chat FREE`,`पहले ${FM()} मिनट की Chat मुफ़्त`))}</h3></div></div>`:''}
   ${c?`<a class="cont" href="#chat">💬 ${T('Continue your chat with ConsultBaat','ConsultBaat के साथ अपनी Chat जारी रखें')}${c.live?' · 🔴 Live':''} →</a>`:''}
-  <h2 style="margin-top:6px">${!LVE()?'👩‍🏫 '+T('Our experts','हमारे Experts'):call?T('📞 Call with experts','📞 Experts से Call'):T('💬 Chat with experts','💬 Experts से Chat')} ${soonTag()}</h2>${LVE()?'':`<p class="lead">${T('Choose an expert and send your question. We will send you the session time in chat.','Expert चुनें और अपना सवाल भेजें। सेशन का समय हम chat में भेजेंगे।')}</p>`}
+  <h2 style="margin-top:6px">${!LVE()?'👩‍🏫 '+T('Our experts','हमारे Experts'):call?T('📞 Call with experts','📞 Experts से Call'):T('💬 Chat with experts','💬 Experts से Chat')} ${soonTag()}</h2>${LVE()?'':`<p class="lead">${FREE()?T('Choose an expert, ask in free chat or request a session. We will send you the session time in chat.','Expert चुनें, मुफ़्त Chat में सवाल पूछें या सेशन माँगें। सेशन का समय हम chat में भेजेंगे।'):T('Choose an expert and send your question. We will send you the session time in chat.','Expert चुनें और अपना सवाल भेजें। सेशन का समय हम chat में भेजेंगे।')}</p>`}
   ${site.aiOn?'':'<!--'}<button class="aicard" data-aigo><span>🤖</span><div><b>ConsultBaat AI</b><small>${T('Ask anything, get an answer right away · free','कुछ भी पूछें, तुरंत जवाब · मुफ़्त')}</small></div><em>${T('Ask','पूछें')} →</em></button>${site.aiOn?'':'-->'}
   <input class="in" id="cq" type="search" placeholder="🔍 ${T('Search name, field, language or city…','नाम, field, भाषा या शहर से खोजें…')}" value="${esc(conQ.q)}">
   <div class="chips hs" id="cfl" style="margin-top:12px"></div>
@@ -1640,7 +1642,7 @@ function vExpert(){
    <div class="prow paid"><span>⏱ Live Chat</span><b>${rupee(consRate(c,'chat'))}<small>${T('/min','/मिनट')}</small></b></div>
    <div class="prow paid"><span>📹 Live Video</span><b>${rupee(consRate(c,'video'))}<small>${T('/min','/मिनट')}</small></b></div>
    ${LVE()&&canFree(c)?`<div class="offer" style="margin-top:10px">🎁 ${freeLbl(c)}</div>`:''}
-   <div class="acts2" style="justify-content:center;margin-top:16px">${LVE()?`<button class="btn ok ${consLive(c)?'livebtn':''}" data-cchat="${esc(c.id)}">${consLive(c)?'⚡ '+T('Connect now','अभी जुड़ें'):'💬 '+T('Chat','Chat')}</button><button class="btn o" data-ccall="${esc(c.id)}">📞 ${T('Call','Call')}</button>`:reqBtn(c)}</div>${+c.sFee>0&&!FREE()&&!PLAY?`<div class="panel" style="margin-top:14px;text-align:left"><b>⭐ ${T('Special session','Special सेशन')}: ${rupee(+c.sFee)} · ${+c.sMin||30} ${T('minutes','मिनट')}</b><p class="m" style="margin:4px 0 10px">${T('Pay from your wallet and get connected to this expert directly: chat and video call inside the ConsultBaat app. Your expert fixes the time here.','Wallet से pay करें और सीधे इस expert से जुड़ें: ConsultBaat app के अंदर Chat और Video call। समय आपका expert यहीं तय करेगा।')}</p><button class="btn y" data-book="${esc(c.id)}">${T('Book & pay','Book करें और pay करें')} ${rupee(+c.sFee)}</button></div>`:''}</div></div>`;
+   <div class="acts2" style="justify-content:center;margin-top:16px">${LVE()?`<button class="btn ok ${consLive(c)?'livebtn':''}" data-cchat="${esc(c.id)}">${consLive(c)?'⚡ '+T('Connect now','अभी जुड़ें'):'💬 '+T('Chat','Chat')}</button><button class="btn o" data-ccall="${esc(c.id)}">📞 ${T('Call','Call')}</button>`:actBtns(c)}</div>${+c.sFee>0&&!FREE()&&!PLAY?`<div class="panel" style="margin-top:14px;text-align:left"><b>⭐ ${T('Special session','Special सेशन')}: ${rupee(+c.sFee)} · ${+c.sMin||30} ${T('minutes','मिनट')}</b><p class="m" style="margin:4px 0 10px">${T('Pay from your wallet and get connected to this expert directly: chat and video call inside the ConsultBaat app. Your expert fixes the time here.','Wallet से pay करें और सीधे इस expert से जुड़ें: ConsultBaat app के अंदर Chat और Video call। समय आपका expert यहीं तय करेगा।')}</p><button class="btn y" data-book="${esc(c.id)}">${T('Book & pay','Book करें और pay करें')} ${rupee(+c.sFee)}</button></div>`:''}</div></div>`;
 }
 const consSort=(a,b)=>(a.order??99)-(b.order??99)||String(a.name).localeCompare(String(b.name));
 const consActive=()=>(cons||[]).filter(c=>c.active!==false).sort((a,b)=>consLive(b)-consLive(a)||consSort(a,b));
@@ -1653,7 +1655,7 @@ function drawCons(){
   $('#cfl').innerHTML=`<button class="chip ${conQ.f==='all'?'on':''}" data-cf="all">▦ ${T('All','सभी')} (${all.length})</button>`+
     FIELDS.map(f=>`<button class="chip ${conQ.f===f[0]?'on':''}" data-cf="${f[0]}" ${cnt(f[0])?'':'style="opacity:.6"'}>${f[1]} ${esc(L(f[2]))} (${cnt(f[0])})</button>`).join('');
   const team1=`<div class="ec"><div class="el"><span class="av">C</span></div><div class="em"><b>${T('ConsultBaat team','ConsultBaat टीम')} <i class="tick">✓</i></b><div class="tonl">${onlineTag()}</div><div class="m">${T('All fields · career, education & life guidance','सभी field · करियर, शिक्षा और जीवन मार्गदर्शन')}</div><div class="m">English, हिंदी</div>
-    <div class="rate">${rupee(consRate(null,call?'video':'chat'))}${T('/min','/मिनट')} ${per5(consRate(null,call?'video':'chat'))}</div></div>${LVE()?`<button class="btn ok" data-${call?'ccall':'cchat'}="">${call?T('Call','Call'):T('Chat','Chat')}</button>`:reqBtn()}${LVE()&&canFree(null)&&!call?`<div class="offer">🎁 ${freeLbl(null)}</div>`:''}</div>`;
+    <div class="rate">${rupee(consRate(null,call?'video':'chat'))}${T('/min','/मिनट')} ${per5(consRate(null,call?'video':'chat'))}</div></div>${LVE()?`<button class="btn ok" data-${call?'ccall':'cchat'}="">${call?T('Call','Call'):T('Chat','Chat')}</button>`:actBtns(null)}${LVE()&&canFree(null)&&!call?`<div class="offer">🎁 ${freeLbl(null)}</div>`:''}</div>`;
   const q=conQ.q.trim().toLowerCase(),qf=fieldFromQ(q);
   const show=all.filter(c=>inFilter(c,conQ.f)&&(!q||(qf&&(c.fields||[]).includes(qf))||[c.name,c.title,c.langs,c.about,c.city,...(c.fields||[]).map(FLN)].join(' ').toLowerCase().includes(q)));
   const dp=conQ.f.startsWith('d:')?deptOf(conQ.f.slice(2)):null;
@@ -1696,7 +1698,7 @@ const consCard=(c,call)=>`<div class="ec"><a class="el" href="#expert/${esc(c.id
  <div class="em"><a href="#expert/${esc(c.id)}" style="text-decoration:none;color:inherit"><b>${esc(c.name)} <i class="tick">✓</i></b></a><div>${consStat(c)}</div><div class="m">${esc((c.fields||[]).map(FLN).join(', '))}</div>${c.langs?`<div class="m">${esc(c.langs)}</div>`:''}
  ${c.exp?`<div class="m">${T('Exp','अनुभव')}: ${esc(c.exp)} ${T('years','साल')}</div>`:''}${c.title?`<div class="m">${esc(c.title)}</div>`:''}${c.city?`<div class="m">📍 ${esc(c.city)}</div>`:''}${LVE()&&FREE()?`<div class="freetag">FREE</div>`:''}
  <div class="rate">${rupee(consRate(c,call?'video':'chat'))}${T('/min','/मिनट')} ${per5(consRate(c,call?'video':'chat'))}</div></div>
- ${LVE()?`<button class="btn ok ${consLive(c)?'livebtn':''}" data-${call?'ccall':'cchat'}="${esc(c.id)}">${consLive(c)?'⚡ '+T('Connect now','अभी जुड़ें'):call?T('Call','Call'):T('Chat','Chat')}</button>`:reqBtn(c)}
+ ${LVE()?`<button class="btn ok ${consLive(c)?'livebtn':''}" data-${call?'ccall':'cchat'}="${esc(c.id)}">${consLive(c)?'⚡ '+T('Connect now','अभी जुड़ें'):call?T('Call','Call'):T('Chat','Chat')}</button>`:actBtns(c)}
  ${+c.sFee>0?`<button class="btn o bookb" data-book="${esc(c.id)}">📅 ${T('Book session','सेशन Book करें')} · ${rupee(+c.sFee)} / ${+c.sMin||30} ${T('min','मिनट')}</button>`:''}
  ${c.about?`<p class="m about">${esc(c.about)}</p>`:''}${LVE()&&canFree(c)&&!call?`<div class="offer">🎁 ${freeLbl(c)}</div>`:''}</div>`;
 
@@ -2049,7 +2051,7 @@ function drawChatHead(){
   if(site.phone)b.push(`<a class="btn s d" href="tel:+91${esc(digits(site.phone))}">📞 ${T('Call ConsultBaat','ConsultBaat को Call करें')}</a>`);
   if(vidOk(c))b.push(`<button class="btn s o" data-quick="call">📞 ${T('Request a call-back','मुझे Call-back चाहिए')}</button>`);
   b.push(notifyBtn());
-  const aiNote=aiUsed()>=AI_SESS_MAX&&!mine.enq?`<div class="note" style="margin:0 0 12px">✅ ${T('Thank you! Our expert will contact you soon.','धन्यवाद! हमारा expert जल्द संपर्क करेगा।')}<br><a class="btn s y" href="#enquiry" style="margin-top:8px">📝 ${T('Fill the Enquiry form','Enquiry form भरें')}</a></div>`:isOpen(c)&&!c.live&&!aiQuiet(c)&&site.aiOn?(aiFor(c)&&aiUsed()<AI_SESS_MAX?`<p class="note" style="margin:0 0 12px">🤖 ${T('Our team is offline right now, so <b>ConsultBaat AI</b> will answer and ask a few details to make your file. The team will then give you a session slot. AI can make mistakes; check important things with the team.','अभी टीम offline है, इसलिए <b>ConsultBaat AI</b> जवाब देगा और आपकी file बनाने के लिए कुछ details पूछेगा। फिर टीम आपको session का slot देगी। AI से ग़लती हो सकती है; ज़रूरी बातें टीम से पक्की करें।')}</p>`:`<p class="note" style="margin:0 0 12px">⏳ ${T('Our team is offline right now and will reply as soon as possible.','अभी टीम offline है, जल्द से जल्द जवाब देगी।')}</p>`):'';
+  const aiNote=aiUsed()>=AI_SESS_MAX&&!mine.enq?`<div class="note" style="margin:0 0 12px">✅ ${T('Thank you! Our expert will contact you soon.','धन्यवाद! हमारा expert जल्द संपर्क करेगा।')}<br><a class="btn s y" href="#enquiry" style="margin-top:8px">📝 ${T('Fill the Enquiry form','Enquiry form भरें')}</a></div>`:isOpen(c)&&!c.live&&!aiQuiet(c)&&site.aiOn?(aiFor(c)&&aiUsed()<AI_SESS_MAX?c.consId?`<p class="note" style="margin:0 0 12px">👩‍🏫 ${T(`This chat is with <b>${esc(c.cons)}</b>: they can see your messages and will reply here. Until they come online, ConsultBaat AI will help, and its report also goes to them. AI can make mistakes.`,`यह chat <b>${esc(c.cons)}</b> के पास है: वे आपके संदेश देख सकते हैं और यहीं जवाब देंगे। उनके online आने तक ConsultBaat AI मदद करेगा, और उसकी report भी उन्हें मिलेगी। AI से ग़लती हो सकती है।`)}</p>`:`<p class="note" style="margin:0 0 12px">🤖 ${T('Our team is offline right now, so <b>ConsultBaat AI</b> will answer and ask a few details to make your file. The team will then give you a session slot. AI can make mistakes; check important things with the team.','अभी टीम offline है, इसलिए <b>ConsultBaat AI</b> जवाब देगा और आपकी file बनाने के लिए कुछ details पूछेगा। फिर टीम आपको session का slot देगी। AI से ग़लती हो सकती है; ज़रूरी बातें टीम से पक्की करें।')}</p>`:`<p class="note" style="margin:0 0 12px">⏳ ${T('Our team is offline right now and will reply as soon as possible.','अभी टीम offline है, जल्द से जल्द जवाब देगी।')}</p>`):'';
   H.innerHTML=liveBar(c,mine.wallet,'s')+`<div class="acts2" style="margin-bottom:12px">${b.join('')}</div>${bookCard(c)}${aiNote}${r.sessionAt?`<p class="note" style="margin:0 0 12px">📅 ${T('Your session','आपका सेशन')}: <b>${fmtDT(r.sessionAt)}</b>${httpsOk(r.meet)?T(' · press "Join video call" on time.',' · समय पर "Video Call join करें" दबाएँ।'):''}</p>`:''}`;
   drawGate();
 }
@@ -2096,11 +2098,11 @@ function selHtml(showPrice){
 function gateHtml(c){
   const s=chat.sel,p=mine.pay;
   const pc=consById(s.cons?.id)||(site.aiOn&&!c.consId?null:consById(c.consId)),fm=consFree(pc);
-  if(!LVE()&&pc&&!c.liveReq&&!subActive(mine.sub))return soonBox(pc);
+  if(!LVE()&&pc&&!FREE()&&!c.liveReq&&!subActive(mine.sub))return soonBox(pc);
   if(canFree(pc)&&!(c.liveReq&&!FREE())&&!(PLAY&&pc&&!consLive(pc)&&!FREE())){
     if(!FREE()&&pc&&!consLive(pc))return offBox(pc);
     const un=FREE()||(!pc&&aiFree());
-    return `<div class="panel" style="margin-top:16px"><h3>🎁 ${un?T('Chat for free','मुफ़्त Chat करें'):T(`First ${fm} minutes free`,`पहले ${fm} मिनट मुफ़्त`)}</h3>${pc?`<p class="m">👩‍🏫 ${T('With','के साथ')}: <b>${esc(pc.name)}</b></p>`:''}${FREE()||pc||un?`<p class="m">${pc?T('One tap and your chat opens.','एक बार दबाएँ, chat खुल जाएगी।'):T('Talk to the ConsultBaat team. To talk to one expert, choose them above.','ConsultBaat टीम से बात करें। किसी एक expert से बात करनी हो तो ऊपर से चुनें।')}</p>`:selHtml(false)}
+    return `<div class="panel" style="margin-top:16px"><h3>🎁 ${un?T('Chat for free','मुफ़्त Chat करें'):T(`First ${fm} minutes free`,`पहले ${fm} मिनट मुफ़्त`)}</h3>${pc?`<p class="m">👩‍🏫 ${T('With','के साथ')}: <b>${esc(pc.name)}</b></p>`:''}${FREE()||pc||un?`<p class="m">${pc?T('Your message goes straight to this expert. If they are online, you get the reply right away.','आपका संदेश सीधे इसी expert के पास जाएगा। Online हुए तो जवाब तुरंत मिलेगा।'):T('Talk to the ConsultBaat team. To talk to one expert, choose them above.','ConsultBaat टीम से बात करें। किसी एक expert से बात करनी हो तो ऊपर से चुनें।')}</p>`:selHtml(false)}
    <button class="btn y" style="margin-top:16px" data-gfree>${un?T('Start free chat →','मुफ़्त Chat शुरू करें →'):T(`Start ${fm} min free chat →`,`${fm} मिनट की मुफ़्त Chat शुरू करें →`)}</button>
    ${un||PLAY||!LVE()?'':`<p class="note" style="margin-top:12px">${T(`After that ${pc?rupee(consRate(pc,'chat'))+'/min from your wallet':'your expert\'s per-minute rate'}, only if you choose to continue. Nothing is deducted by itself.`,`उसके बाद ${pc?rupee(consRate(pc,'chat'))+'/मिनट Wallet से':'expert का प्रति मिनट दाम'}, और वह भी तभी जब आप आगे बढ़ें। अपने-आप कुछ नहीं कटेगा।`)}</p>`}</div>`}
   if(c.liveReq&&!c.live)return `<div class="panel" style="margin-top:16px;text-align:center"><div style="font-size:36px">⏳</div><h3>${esc(L(LIVEN[c.liveReqKind])||'Live')} ${T('request sent','की request भेजी गई')}</h3>${c.cons?`<p>👩‍🏫 ${esc(c.cons)}</p>`:''}<p>${T('Time starts when the team joins.','टीम के जुड़ते ही समय शुरू होगा।')} <b>${T('Nothing has been deducted yet.','अभी कोई पैसा नहीं कटा।')}</b></p><p class="m">👛 Wallet: ${rupee(mine.wallet?.bal||0)}</p><button class="btn o" data-lcancel>${T('Cancel request','Request रद्द करें')}</button></div>`;
@@ -3662,13 +3664,14 @@ document.addEventListener('click',ev=>{
   if(has('aigo')){chat.sel.cons=null;chat.sel.want='';chat.ai=true;chat.mini=false;if(route()==='chat')tryAi();else location.hash='chat';return}
   if(has('hf')){conQ.f=d.hf;conQ.q='';location.hash='experts';return}
   if(has('sreq')){askSess(d.sreq);return}
-  if(!LVE()&&(d.cchat||d.ccall)&&!(isOpen(mine.chat)&&mine.chat.consId===(d.cchat||d.ccall))){askSess(d.cchat||d.ccall);return}
+  if(!LVE()&&((d.cchat&&!FREE())||d.ccall)&&!(isOpen(mine.chat)&&mine.chat.consId===(d.cchat||d.ccall))){askSess(d.cchat||d.ccall);return}
   if(!LVE()&&(has('ccall')||has('pcall')||has('pcat')||has('lreq')||has('gcont')||has('gkind')||(has('callgo')&&!isOpen(mine.chat)))){askSess('');return}
   if(has('callgo')){chat.sel.want='video';location.hash='chat';return}
   if(has('cchat')||has('ccall')){
     const id=d.cchat??d.ccall,c=id?(cons||[]).find(x=>x.id===id):null;
     chat.sel.cons=c?{id:c.id,name:c.name}:null;chat.sel.want=has('ccall')?'video':'chat';
-    const m=mine.chat;if(c&&(m?.open||m?.live))chat.draft=T(`Hello, I would like to talk to ${c.name}. `,`नमस्ते, मैं ${c.name} से बात करना चाहता/चाहती हूँ। `);
+    const m=mine.chat;if(c&&uid&&FREE()&&has('cchat')&&isOpen(m)&&!m.live&&m.consId!==c.id&&!bookedNow())pickCons(c.id); // खुली (AI वाली) chat भी अब इसी expert के पास जाए
+    if(c&&(m?.open||m?.live))chat.draft=T(`Hello, I would like to talk to ${c.name}. `,`नमस्ते, मैं ${c.name} से बात करना चाहता/चाहती हूँ। `);
     chat.call=has('ccall')&&FREE();if(location.hash==='#chat')render();else location.hash='chat';return}
   if(has('uncons')){chat.sel.cons=null;drawChatHead();return}
   if(PLAY&&(has('bks')||has('lreq')||has('topup')||has('gkind')||has('gcont')||has('book')||has('plan')||has('pcat'))){playGo();return}
