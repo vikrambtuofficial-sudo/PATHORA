@@ -18,7 +18,7 @@ for (const d of DS) for (const q of d.quiz) if (!(q.a >= 0 && q.a < 4) || q.hi[1
 const id = (mode === 'day' ? '' : mode[0] + '-') + key, one = mode === 'day', D = { topics: DS.flatMap(d => d.topics.map((t, i) => ({ ...t, day: d.day, first: !i }))), quick: DS.flatMap(d => d.quick), jobs: one ? DS[0].jobs : [], mains: DS.map(d => d.mains).filter(Boolean), quiz: DS.flatMap(d => d.quiz) };
 const U = 'https://consultbaat.com/', esc = s => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 // पूरी टैगलाइन: पहले पेज की ऊपरी पट्टी और आख़िरी पेज की QR वाली पट्टी में
-const CCD = 'CAREER • CLARITY • DIRECTION', TAG = 'Can’t see the way? Aao, baat karein.', RES = { hi: 'करियर, पढ़ाई और ज़िंदगी के फ़ैसलों के लिए<br>research और data पर आधारित मार्गदर्शन।', en: 'Research and data-based guidance for<br>career, education and life decisions.' };
+const CCD = 'CAREER • CLARITY • DIRECTION', TAG = 'Can’t see the way? Aao, baat karein.', RES = { hi: 'करियर, पढ़ाई और ज़िंदगी के फ़ैसलों के लिए<br>Research और Data पर आधारित मार्गदर्शन।', en: 'Research and Data-based guidance for<br>career, education and life decisions.' };
 const css = `@font-face{font-family:M;src:url(fonts/Mukta-Regular.ttf)}@font-face{font-family:M;src:url(fonts/Mukta-SemiBold.ttf);font-weight:600}@font-face{font-family:M;src:url(fonts/Mukta-ExtraBold.ttf);font-weight:800}@font-face{font-family:O;src:url(fonts/Outfit.ttf);font-weight:100 900}
 @page{size:210mm 297mm;margin:0}*{box-sizing:border-box;margin:0;padding:0}body{font:400 12.2pt/1.42 M;color:#101a35;-webkit-print-color-adjust:exact}a{color:inherit;text-decoration:none}
 .p{width:210mm;height:297mm;position:relative;overflow:hidden;break-after:page;background:#fff}.p:last-child{break-after:auto}
