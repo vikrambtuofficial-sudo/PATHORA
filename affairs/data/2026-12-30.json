@@ -744,8 +744,8 @@
         "1.2%"
        ],
        [
-        "जमा और क़र्ज़ की बढ़त",
-        "जमा 11.6%, क़र्ज़ 15.4%"
+        "Return on assets / equity",
+        "1.4% / 13.2%"
        ]
       ]
      },
@@ -819,8 +819,8 @@
         "1.2%"
        ],
        [
-        "Growth in deposits and loans",
-        "Deposits 11.6%, loans 15.4%"
+        "Return on assets / equity",
+        "1.4% / 13.2%"
        ]
       ]
      },
@@ -992,7 +992,7 @@
     [
      "बची हुई चुनौतियाँ",
      [
-      "जमा (11.6%) से तेज़ क़र्ज़ (15.4%) बढ़ रहा है।",
+      "जमा से तेज़ क़र्ज़ बढ़ रहा है।",
       "साइबर हमले, धोखाधड़ी और quantum computing के नए ख़तरे।",
       "बट्टे खाते में डालने से NPA घटता दिखता है, पर वसूली अलग बात है।",
       "IBC के मामलों में देरी।"
@@ -1034,7 +1034,7 @@
     [
      "Challenges that remain",
      [
-      "Loans (15.4%) are growing faster than deposits (11.6%).",
+      "Loans are growing faster than deposits.",
       "New risks from cyber attacks, fraud and quantum computing.",
       "Write-offs lower the NPA ratio, but recovery is a separate matter.",
       "Delays in IBC cases."
