@@ -2,7 +2,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebas
 import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { getFirestore, doc as fdoc, collection as fcol, getDoc, getDocs, setDoc, deleteDoc, addDoc, onSnapshot, query, where, orderBy, limitToLast, writeBatch, increment, arrayUnion, Bytes } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
-import { GCAT, GOLD, GUIDES_X, STORIES_X, BOOKCAT, BOOKS, FBOOKS, FAU, SCAT, EXAMS } from "./content.js?v=9";
+import { GCAT, GOLD, GUIDES_X, STORIES_X, BOOKCAT, BOOKS, FBOOKS, FAU, SCAT, EXAMS } from "./content.js?v=10";
 import { PCAT, GUIDE_PPT, prepare, pptFind, pptSuggest, norm, words } from "./ppt.js";
 import { TCAT, SCALE, HELP, LV, okAns, enc, cut, order, score, level, report, full, TAG, parseTag, packForm, readForm } from "./tests.js?v=3";
 
@@ -122,7 +122,7 @@ const rupee=n=>'₹'+Number(n||0).toLocaleString('en-IN');
 
 /* ---------- App की गड़बड़ी अपने-आप दर्ज (errs) ----------
    सिर्फ़ तकनीकी पता: file, line, गड़बड़ी का प्रकार, screen का नाम और version। नाम, uid, संदेश या error का text कभी नहीं */
-const APPV=123,errSeen=new Set();
+const APPV=124,errSeen=new Set();
 function errLog(e,kind){
   try{
     if(!db||!uid||!navigator.onLine||errSeen.size>=5)return;
@@ -691,7 +691,9 @@ function bookSec(){
    <div id="bnew"></div></section>`;
 }
 /* मुफ़्त किताबें: इनका copyright ख़त्म हो चुका है, इसलिए पूरी PDF app में ही है (books/) */
-const fbCard=b=>`<a class="panel bcard fb" href="books/${b.f}.pdf" target="_blank" rel="noopener"><span class="bk">📗</span><div><b>${esc(b.t)}</b><span class="au">✍️ ${esc(b.a)}</span><span class="m">${esc(L(b.w))}</span><span class="badge">${b.g==='hi'?'हिंदी':'English'} · ${b.n} ${T('pages','पेज')} · ${b.mb} MB</span><span class="bgo">📖 ${T('Read now','अभी पढ़ें')}</span></div></a>`;
+/* हिंदी न हो तो card पर "सिर्फ़ English"; जिनका हिंदी अनुवाद app में है, वे यहाँ */
+const EN_HI={'on-liberty':'स्वाधीनता'};
+const fbCard=b=>`<a class="panel bcard fb" href="books/${b.f}.pdf" target="_blank" rel="noopener"><span class="bk">📗</span><div>${b.g==='en'?`<span class="badge" style="margin:0 0 3px;background:#fff0d6;color:#7a3e00;font-weight:700">🔤 ${EN_HI[b.f]?T('English (Hindi also here: ','English (हिंदी में भी है: ')+esc(EN_HI[b.f])+')':T('Only English','सिर्फ़ English')}</span>`:''}<b>${esc(b.t)}</b><span class="au">✍️ ${esc(b.a)}</span><span class="m">${esc(L(b.w))}</span><span class="badge">${b.g==='hi'?'हिंदी':'English'} · ${b.n} ${T('pages','पेज')} · ${b.mb} MB</span><span class="bgo">📖 ${T('Read now','अभी पढ़ें')}</span></div></a>`;
 const FBK=[['life','🧭',['Career and life','करियर और जीवन']],['bio','🌟',['Life stories','जीवनियाँ']],['lit','📖',['Stories and literature','कहानियाँ और साहित्य']]];
 const fbSec=()=>{const fs=FBOOKS.filter(b=>bMed==='all'||b.g===bMed).sort((x,y)=>LANG==='hi'?(y.g==='hi')-(x.g==='hi'):(y.g==='en')-(x.g==='en'));return `<h3 class="subh">🆓 ${T('Free: read the whole book here','मुफ़्त: पूरी किताब यहीं पढ़ें')} <small class="m">(${fs.length} PDF)</small></h3>${FBK.map(([k,i,t])=>{const x=fs.filter(b=>b.k===k);return x.length?`<h4 class="subh" style="font-size:17px">${i} ${L(t)}</h4><div class="blist">${x.slice(0,8).map(fbCard).join('')}</div>`:''}).join('')}<a class="btn o" style="width:100%;margin-top:10px" href="#freebooks">📚 ${T('See all '+FBOOKS.length+' free books','सभी '+FBOOKS.length+' मुफ़्त किताबें देखें')} →</a>${fxSec()}`};
 /* Free Zone → मुफ़्त किताबें: सारी किताबें सीधे, लेखक के क्रम से। बाहर के links यहाँ नहीं, सिर्फ़ #books में (fxSec) */
