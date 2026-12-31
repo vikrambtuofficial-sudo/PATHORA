@@ -1134,6 +1134,7 @@ export const FBOOKS = [
 const MEA='https://www.mea.gov.in/images/CPV/';
 export const FAU = [
  {k:'gandhi',i:'🕊️',t:['Mahatma Gandhi','महात्मा गांधी'],x:[[['An Autobiography (My Experiments with Truth), Part 1','आत्मकथा (सत्य के प्रयोग), भाग 1'],'https://archive.org/details/gandhisautobiogr01gand','en'],[['An Autobiography, Part 2','आत्मकथा, भाग 2'],'https://archive.org/details/gandhisautobiogr02gand','en'],[['More books by Gandhiji','गांधी जी की और किताबें'],'https://www.mkgandhi.org/','']]},
+ {k:'biz',i:'💼',t:['Business, money and founders','Business, पैसा और founders']},
  {k:'nehru',i:'🌹',t:['Jawaharlal Nehru','जवाहरलाल नेहरू'],x:[[['Letters from a Father to His Daughter, Hindi translation by Premchand','पिता के पत्र पुत्री के नाम (अनुवाद: प्रेमचंद)'],'https://archive.org/details/in.ernet.dli.2015.346698','hi'],[['Letters from a Father to His Daughter','Letters from a Father to His Daughter'],'https://archive.org/details/in.ernet.dli.2015.220076','en'],[['The Discovery of India','The Discovery of India (भारत की खोज)'],'https://archive.org/details/in.ernet.dli.2015.98835','en'],[['Glimpses of World History','Glimpses of World History (विश्व इतिहास की झलक)'],'https://archive.org/details/in.ernet.dli.2015.108462','en'],[['An Autobiography','An Autobiography (मेरी कहानी)'],'https://archive.org/details/in.ernet.dli.2015.98834','en']]},
  {k:'ambedkar',i:'📘',t:['Dr. B. R. Ambedkar','डॉ. भीमराव अंबेडकर'],x:[[['Volume 1 in Hindi: Castes in India, Annihilation of Caste and more','खंड 1: भारत में जातिप्रथा, जातिप्रथा-उन्मूलन और अन्य'],MEA+'VolumeH1.pdf','hi'],[['Who Were the Shudras? (Hindi)','शूद्र कौन थे?'],MEA+'VolumeH13.pdf','hi'],[['The Untouchables (Hindi)','अछूत कौन थे और वे अछूत कैसे बने?'],MEA+'VolumeH14.pdf','hi'],[['Pakistan or the Partition of India (Hindi)','पाकिस्तान अथवा भारत का विभाजन'],MEA+'VolumeH15.pdf','hi'],[['The Buddha and His Dhamma (Hindi)','बुद्ध और उनका धम्म'],MEA+'VolumeH22.pdf','hi'],[['Annihilation of Caste and more (Volume 1)','Annihilation of Caste और अन्य (Volume 1)'],MEA+'Volume1.pdf','en'],[['Pakistan or the Partition of India (Volume 8)','Pakistan or the Partition of India (Volume 8)'],MEA+'Volume8.pdf','en'],[['The Buddha and His Dhamma (Volume 11)','The Buddha and His Dhamma (Volume 11)'],MEA+'Volume11.pdf','en'],[['All volumes, Hindi and English','सभी खंड, हिंदी और English'],'https://www.mea.gov.in/books-writings-of-ambedkar.htm','']]},
  {k:'vivekananda',i:'🧘',t:['Swami Vivekananda','स्वामी विवेकानंद']},
@@ -1142,23 +1143,21 @@ export const FAU = [
  {k:'premchand',i:'🖋️',t:['Munshi Premchand','मुंशी प्रेमचंद']},
  {k:'career',i:'🧭',t:['Career, study and habits','करियर, पढ़ाई और अच्छी आदतें']},
  {k:'prasad',i:'🎭',t:['Jaishankar Prasad','जयशंकर प्रसाद']},
- {k:'biz',i:'💼',t:['Business, money and founders','Business, पैसा और founders']},
- {k:'khatri',i:'🗝️',t:['Devkinandan Khatri','देवकीनंदन खत्री']},
  {k:'thought',i:'🏛️',t:['Ethics, politics and economics (UPSC)','Ethics, राजनीति और अर्थशास्त्र (UPSC)']},
+ {k:'khatri',i:'🗝️',t:['Devkinandan Khatri','देवकीनंदन खत्री']},
+ {k:'bio',i:'🌟',t:['True life stories','सच्ची जीवनियाँ']},
  {k:'shukla',i:'📜',t:['Ramchandra Shukla','आचार्य रामचंद्र शुक्ल'],x:[[['History of Hindi Literature','हिंदी साहित्य का इतिहास'],'https://hi.wikisource.org/wiki/%E0%A4%B5%E0%A4%BF%E0%A4%B7%E0%A4%AF%E0%A4%B8%E0%A5%82%E0%A4%9A%E0%A5%80%3A%E0%A4%B9%E0%A4%BF%E0%A4%82%E0%A4%A6%E0%A5%80%20%E0%A4%B8%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%A4%E0%A5%8D%E0%A4%AF%20%E0%A4%95%E0%A4%BE%20%E0%A4%87%E0%A4%A4%E0%A4%BF%E0%A4%B9%E0%A4%BE%E0%A4%B8-%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%9A%E0%A4%82%E0%A4%A6%E0%A5%8D%E0%A4%B0%20%E0%A4%B6%E0%A5%81%E0%A4%95%E0%A5%8D%E0%A4%B2.pdf','hi']]},
  {k:'dwivedi',i:'✒️',t:['Mahavir Prasad Dwivedi','महावीरप्रसाद द्विवेदी']},
- {k:'bio',i:'🌟',t:['True life stories','सच्ची जीवनियाँ']},
- {k:'hindi',i:'📚',t:['More Hindi writers','हिंदी के और लेखक'],x:[[['Billesur Bakariha, by Nirala','बिल्लेसुर बकरिहा (निराला)'],'https://hi.wikisource.org/wiki/%E0%A4%B5%E0%A4%BF%E0%A4%B7%E0%A4%AF%E0%A4%B8%E0%A5%82%E0%A4%9A%E0%A5%80%3A%E0%A4%AC%E0%A4%BF%E0%A4%B2%E0%A5%8D%E0%A4%B2%E0%A5%87%E0%A4%B8%E0%A5%81%E0%A4%B0%20%E0%A4%AC%E0%A4%95%E0%A4%B0%E0%A4%BF%E0%A4%B9%E0%A4%BE.djvu','hi'],[['Bikhre Moti, by Subhadra Kumari Chauhan','बिखरे मोती (सुभद्रा कुमारी चौहान)'],'https://hi.wikisource.org/wiki/%E0%A4%B5%E0%A4%BF%E0%A4%B7%E0%A4%AF%E0%A4%B8%E0%A5%82%E0%A4%9A%E0%A5%80%3A%E0%A4%AC%E0%A4%BF%E0%A4%96%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%8B%E0%A4%A4%E0%A5%80.pdf','hi']]},
  {k:'lajpat',i:'🦁',t:['Lala Lajpat Rai','लाला लाजपत राय']},
+ {k:'hindi',i:'📚',t:['More Hindi writers','हिंदी के और लेखक'],x:[[['Billesur Bakariha, by Nirala','बिल्लेसुर बकरिहा (निराला)'],'https://hi.wikisource.org/wiki/%E0%A4%B5%E0%A4%BF%E0%A4%B7%E0%A4%AF%E0%A4%B8%E0%A5%82%E0%A4%9A%E0%A5%80%3A%E0%A4%AC%E0%A4%BF%E0%A4%B2%E0%A5%8D%E0%A4%B2%E0%A5%87%E0%A4%B8%E0%A5%81%E0%A4%B0%20%E0%A4%AC%E0%A4%95%E0%A4%B0%E0%A4%BF%E0%A4%B9%E0%A4%BE.djvu','hi'],[['Bikhre Moti, by Subhadra Kumari Chauhan','बिखरे मोती (सुभद्रा कुमारी चौहान)'],'https://hi.wikisource.org/wiki/%E0%A4%B5%E0%A4%BF%E0%A4%B7%E0%A4%AF%E0%A4%B8%E0%A5%82%E0%A4%9A%E0%A5%80%3A%E0%A4%AC%E0%A4%BF%E0%A4%96%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%8B%E0%A4%A4%E0%A5%80.pdf','hi']]},
  {k:'eng',i:'🔤',t:['Easy English stories','आसान English कहानियाँ']}
 ];
 /* लेखकों के बीच-बीच में मशहूर English किताबें: '' = सबसे ऊपर, बाकी उस लेखक के बाद */
 export const FMIX = {
  '':['public-speaking'],
- gandhi:['self-help','as-a-man-thinketh'],
- ambedkar:['24-hours','carnegie'],
- vivekananda:['henry-ford','concentration','memory'],
- tagore:['sherlock-holmes','money-getting'],
+ ambedkar:['self-help','as-a-man-thinketh'],
+ vivekananda:['24-hours','concentration','memory'],
+ tagore:['sherlock-holmes','iron-will'],
  dharma:['franklin','elements-of-style','pushing-to-the-front']
 };
 /* प्रेरक कहानियाँ: किस हिस्से में कौन (id) */
