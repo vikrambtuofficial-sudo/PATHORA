@@ -1141,17 +1141,26 @@ export const FAU = [
  {k:'dharma',i:'🪷',t:['Gita, Upanishads and Buddha','गीता, उपनिषद और बुद्ध']},
  {k:'premchand',i:'🖋️',t:['Munshi Premchand','मुंशी प्रेमचंद']},
  {k:'career',i:'🧭',t:['Career, study and habits','करियर, पढ़ाई और अच्छी आदतें']},
- {k:'biz',i:'💼',t:['Business, money and founders','Business, पैसा और founders']},
- {k:'thought',i:'🏛️',t:['Ethics, politics and economics (UPSC)','Ethics, राजनीति और अर्थशास्त्र (UPSC)']},
- {k:'bio',i:'🌟',t:['True life stories','सच्ची जीवनियाँ']},
- {k:'lajpat',i:'🦁',t:['Lala Lajpat Rai','लाला लाजपत राय']},
  {k:'prasad',i:'🎭',t:['Jaishankar Prasad','जयशंकर प्रसाद']},
+ {k:'biz',i:'💼',t:['Business, money and founders','Business, पैसा और founders']},
  {k:'khatri',i:'🗝️',t:['Devkinandan Khatri','देवकीनंदन खत्री']},
+ {k:'thought',i:'🏛️',t:['Ethics, politics and economics (UPSC)','Ethics, राजनीति और अर्थशास्त्र (UPSC)']},
  {k:'shukla',i:'📜',t:['Ramchandra Shukla','आचार्य रामचंद्र शुक्ल'],x:[[['History of Hindi Literature','हिंदी साहित्य का इतिहास'],'https://hi.wikisource.org/wiki/%E0%A4%B5%E0%A4%BF%E0%A4%B7%E0%A4%AF%E0%A4%B8%E0%A5%82%E0%A4%9A%E0%A5%80%3A%E0%A4%B9%E0%A4%BF%E0%A4%82%E0%A4%A6%E0%A5%80%20%E0%A4%B8%E0%A4%BE%E0%A4%B9%E0%A4%BF%E0%A4%A4%E0%A5%8D%E0%A4%AF%20%E0%A4%95%E0%A4%BE%20%E0%A4%87%E0%A4%A4%E0%A4%BF%E0%A4%B9%E0%A4%BE%E0%A4%B8-%E0%A4%B0%E0%A4%BE%E0%A4%AE%E0%A4%9A%E0%A4%82%E0%A4%A6%E0%A5%8D%E0%A4%B0%20%E0%A4%B6%E0%A5%81%E0%A4%95%E0%A5%8D%E0%A4%B2.pdf','hi']]},
  {k:'dwivedi',i:'✒️',t:['Mahavir Prasad Dwivedi','महावीरप्रसाद द्विवेदी']},
+ {k:'bio',i:'🌟',t:['True life stories','सच्ची जीवनियाँ']},
  {k:'hindi',i:'📚',t:['More Hindi writers','हिंदी के और लेखक'],x:[[['Billesur Bakariha, by Nirala','बिल्लेसुर बकरिहा (निराला)'],'https://hi.wikisource.org/wiki/%E0%A4%B5%E0%A4%BF%E0%A4%B7%E0%A4%AF%E0%A4%B8%E0%A5%82%E0%A4%9A%E0%A5%80%3A%E0%A4%AC%E0%A4%BF%E0%A4%B2%E0%A5%8D%E0%A4%B2%E0%A5%87%E0%A4%B8%E0%A5%81%E0%A4%B0%20%E0%A4%AC%E0%A4%95%E0%A4%B0%E0%A4%BF%E0%A4%B9%E0%A4%BE.djvu','hi'],[['Bikhre Moti, by Subhadra Kumari Chauhan','बिखरे मोती (सुभद्रा कुमारी चौहान)'],'https://hi.wikisource.org/wiki/%E0%A4%B5%E0%A4%BF%E0%A4%B7%E0%A4%AF%E0%A4%B8%E0%A5%82%E0%A4%9A%E0%A5%80%3A%E0%A4%AC%E0%A4%BF%E0%A4%96%E0%A4%B0%E0%A5%87%20%E0%A4%AE%E0%A5%8B%E0%A4%A4%E0%A5%80.pdf','hi']]},
+ {k:'lajpat',i:'🦁',t:['Lala Lajpat Rai','लाला लाजपत राय']},
  {k:'eng',i:'🔤',t:['Easy English stories','आसान English कहानियाँ']}
 ];
+/* लेखकों के बीच-बीच में मशहूर English किताबें: '' = सबसे ऊपर, बाकी उस लेखक के बाद */
+export const FMIX = {
+ '':['public-speaking'],
+ gandhi:['self-help','as-a-man-thinketh'],
+ ambedkar:['24-hours','carnegie'],
+ vivekananda:['henry-ford','concentration','memory'],
+ tagore:['sherlock-holmes','money-getting'],
+ dharma:['franklin','elements-of-style','pushing-to-the-front']
+};
 /* प्रेरक कहानियाँ: किस हिस्से में कौन (id) */
 export const SCAT = {
  desh:['🇮🇳',['Freedom, nation and kings','आज़ादी, देश और राजा'],'gandhi nehru ambedkar sardarpatel bhagatsingh bose lakshmibai pratap shivaji prithviraj birsa savitribai rammohan shastri ahilyabai chandragupta ashoka rajaraja krishnadeva lincoln mandela'],

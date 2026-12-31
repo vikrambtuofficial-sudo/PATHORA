@@ -2,7 +2,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebas
 import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { getFirestore, doc as fdoc, collection as fcol, getDoc, getDocs, setDoc, deleteDoc, addDoc, onSnapshot, query, where, orderBy, limitToLast, writeBatch, increment, arrayUnion, Bytes } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
-import { GCAT, GOLD, GUIDES_X, STORIES_X, BOOKCAT, BOOKS, FBOOKS, FAU, SCAT, EXAMS } from "./content.js?v=10";
+import { GCAT, GOLD, GUIDES_X, STORIES_X, BOOKCAT, BOOKS, FBOOKS, FAU, FMIX, SCAT, EXAMS } from "./content.js?v=11";
 import { PCAT, GUIDE_PPT, prepare, pptFind, pptSuggest, norm, words } from "./ppt.js";
 import { TCAT, SCALE, HELP, LV, okAns, enc, cut, order, score, level, report, full, TAG, parseTag, packForm, readForm } from "./tests.js?v=3";
 
@@ -122,7 +122,7 @@ const rupee=n=>'₹'+Number(n||0).toLocaleString('en-IN');
 
 /* ---------- App की गड़बड़ी अपने-आप दर्ज (errs) ----------
    सिर्फ़ तकनीकी पता: file, line, गड़बड़ी का प्रकार, screen का नाम और version। नाम, uid, संदेश या error का text कभी नहीं */
-const APPV=124,errSeen=new Set();
+const APPV=125,errSeen=new Set();
 function errLog(e,kind){
   try{
     if(!db||!uid||!navigator.onLine||errSeen.size>=5)return;
@@ -703,7 +703,9 @@ const fbOrd=xs=>[...xs].sort((x,y)=>LANG==='hi'?(y.g==='hi')-(x.g==='hi'):0);
 let fbQ='';
 function fbAll(){
   const W=fbQ.toLowerCase().split(/\s+/).filter(Boolean);
-  return FAU.map(a=>{const xs=fbOrd(FBOOKS.filter(b=>{if(b.s!==a.k)return false;const s=[b.t,b.a,...b.w,...a.t].join(' ').toLowerCase();return W.every(w=>s.includes(w))}));return xs.length?`<h3 class="subh" style="scroll-margin-top:80px" id="au-${a.k}">${a.i} ${esc(L(a.t))} <small class="m">(${xs.length})</small></h3><div class="blist">${xs.map(fbCard).join('')}</div>`:''}).join('')||`<p class="m">${T('No book found. Try another word.','कोई किताब नहीं मिली। दूसरा शब्द लिखें।')}</p>`;
+  /* खोज न हो तो English की कुछ किताबें लेखकों के बीच में; वे अपने हिस्से में दोबारा नहीं आतीं */
+  const mx=W.length?{}:FMIX,used=Object.values(mx).flat(),mix=k=>mx[k]?`<h3 class="subh">⭐ ${T('Popular in English','English की मशहूर किताबें')}</h3><div class="blist">${mx[k].map(f=>fbCard(FBOOKS.find(b=>b.f===f))).join('')}</div>`:'';
+  return mix('')+FAU.map(a=>{const xs=fbOrd(FBOOKS.filter(b=>{if(b.s!==a.k||used.includes(b.f))return false;const s=[b.t,b.a,...b.w,...a.t].join(' ').toLowerCase();return W.every(w=>s.includes(w))}));return xs.length?`<h3 class="subh" style="scroll-margin-top:80px" id="au-${a.k}">${a.i} ${esc(L(a.t))} <small class="m">(${xs.length})</small></h3><div class="blist">${xs.map(fbCard).join('')}</div>${mix(a.k)}`:''}).join('')||`<p class="m">${T('No book found. Try another word.','कोई किताब नहीं मिली। दूसरा शब्द लिखें।')}</p>`;
 }
 const vFbooks=()=>`<div class="wrap pg" style="max-width:980px"><a class="back" href="#free">← ${T('Free Zone','फ्री ज़ोन')}</a><h2>📚 ${T('Free Books','मुफ़्त किताबें')}</h2><p class="lead">${T(FBOOKS.length+' full books, one after another by author. They open right here as PDF, free of cost.',FBOOKS.length+' पूरी किताबें, लेखक के क्रम से। यहीं PDF में खुलती हैं, बिल्कुल मुफ़्त।')}</p>
    <input class="in" id="fbq" type="search" autocomplete="off" value="${esc(fbQ)}" placeholder="🔍 ${T('Search: Gandhi, Premchand, Gita…','खोजें: गांधी, प्रेमचंद, गोदान, गीता…')}"><div id="fbl">${fbAll()}</div></div>`;
