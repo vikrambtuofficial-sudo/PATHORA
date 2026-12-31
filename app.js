@@ -1285,7 +1285,6 @@ function vHome(){
   <div class="shead"><h2>${T('Categories','Categories')}</h2><a href="#experts">${T('All experts','सभी Experts')}</a></div>
   <div class="hcats">${DEPTS.filter(d=>d[4]).slice(0,4).map(d=>`<button class="hcat" data-dept="${d[0]}"><img src="${UI(DIMG[d[0]])}" alt="" loading="lazy"><b>${esc(L(d[2]))}</b>${d[0]==='life'?`<small>💞 ${T('Love & relationship','प्रेम और रिश्ते')} · 🧘 ${T('Wellness','सेहत')}</small>`:''}</button>`).join('')}</div>
   <div id="hnews"></div>
-  <div id="hrev"></div>
   <div class="shead"><h2>📚 ${T('Career & life guide','करियर और जीवन गाइड')}</h2><a href="#guides">${T('View all','सभी देखें')} (${GUIDES.length})</a></div>
   <div class="hscroll"><span id="hlive" class="hsub"></span>${GUIDES.slice(0,12).map(g=>gCard(g)).join('')}</div>
   <div class="shead"><h2>✨ ${T('Inspiring stories','प्रेरक कहानियाँ')}</h2><a href="#stories">${T('View all','सभी देखें')}</a></div>
@@ -1294,6 +1293,7 @@ function vHome(){
   <div class="hscroll">${Object.entries(BOOKCAT).map(([k,[ic,t]])=>`<button class="panel bccard" data-bopen="${k}"><i>${ic}</i><b>${esc(L(t))}</b><span class="m">${BOOKS.filter(b=>b.c===k).length} ${T('books','किताबें')}</span></button>`).join('')}</div>
   <a class="jban" href="#join"><img src="${UI('teacher')}" alt=""><span><b>${T('Are you an expert?','क्या आप expert हैं?')}</b><small>${T('Teachers, counsellors, mentors: join ConsultBaat','शिक्षक, counsellor, mentor: ConsultBaat से जुड़ें')}</small></span><em>${T('Join','जुड़ें')} →</em></a>
   <div class="trust"><div><i>🔒</i>${T('Private & safe','निजी और सुरक्षित')}</div><div><i>✅</i>${T('Verified experts','Verified experts')}</div><div><i>🛡️</i>${PLAY?T('Trusted guidance','भरोसेमंद सलाह'):T('Safe payments','सुरक्षित payment')}</div></div>
+  <div id="hrev"></div>
   </div>
   <div class="hcta">${LVE()?`<a class="btn y" href="#experts">💬 ${T('Chat with expert','Expert से Chat')}</a><a class="btn y" href="#call">📞 ${T('Call with expert','Expert से Call')}</a>`:`<a class="btn y" href="#experts">👩‍🏫 ${T('Our experts','हमारे Experts')}</a><a class="btn y" href="#book">📅 ${T('Request a session','सेशन माँगें')}</a>`}</div>`;
 }
