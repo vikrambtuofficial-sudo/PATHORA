@@ -1209,5 +1209,98 @@
     ]
    ]
   }
+ },
+ "ed": {
+  "s": [
+   "The Hindu, संपादकीय “Coming of age”, 30 दिसंबर 2026",
+   "The Hindu, editorial “Coming of age”, 30 December 2026"
+  ],
+  "u": "https://www.thehindu.com/opinion/editorial/",
+  "hi": {
+   "tag": "GS2 और GS3 · कर व्यवस्था, संघवाद",
+   "h": "GST में डर से भरोसे की ओर",
+   "idea": "GST के तीनों संशोधन विधेयक कर की दर नहीं बदलते, अधिकारियों के काम करने का तरीका बदलते हैं। संपादकीय इसे व्यवस्था के परिपक्व होने का संकेत मानता है: कारोबारी पर पहले भरोसा, सख़्ती सिर्फ़ बड़ी चोरी पर। पर फ़ायदा तभी होगा जब राज्य भी अपने क़ानून और काम का तरीका बदलें।",
+   "b": [
+    [
+     "क्या बदलेगा",
+     [
+      "CGST क़ानून से अधिकारियों की **गिरफ़्तारी की ताक़त** हटेगी।",
+      "मुक़दमा सिर्फ़ बड़ी चोरी पर: सीमा **₹5 करोड़**।",
+      "**₹10,000** से कम कर के लिए नोटिस नहीं।"
+     ]
+    ],
+    [
+     "पक्ष में तर्क",
+     [
+      "छोटी ग़लती और जानबूझकर की गई चोरी में फ़र्क़ होगा।",
+      "छोटे कारोबारी का डर और ख़र्च घटेगा।"
+     ]
+    ],
+    [
+     "चिंताएँ",
+     [
+      "राज्यों के GST क़ानून न बदले तो एक ही कारोबारी से दो तरह का व्यवहार होगा।",
+      "फ़र्ज़ी बिल और नक़ली ITC के गिरोह ढील का फ़ायदा उठा सकते हैं।",
+      "गिरफ़्तारी हटने का मतलब जाँच से छूट नहीं है।"
+     ]
+    ],
+    [
+     "आगे की राह",
+     [
+      "राज्य जल्दी अपने क़ानून मिलाएँ, GST Council इसकी निगरानी करे।",
+      "जोखिम वाले मामले data से चुने जाएँ।"
+     ]
+    ]
+   ],
+   "facts": [
+    "GST लागू: 1 जुलाई 2017, **101वाँ संविधान संशोधन**।",
+    "GST Council: **अनुच्छेद 279A**; मत में केंद्र का भार एक-तिहाई, राज्यों का दो-तिहाई; फ़ैसला तीन-चौथाई से।",
+    "तीनों **धन विधेयक** थे (अनुच्छेद 110): राज्यसभा सिर्फ़ सिफ़ारिश कर सकती है। लोकसभा 24 दिसंबर, राज्यसभा 28 दिसंबर 2026।"
+   ],
+   "q": "“GST में प्रक्रिया के सुधार उतने ही ज़रूरी हैं जितने दर के सुधार।” चर्चा कीजिए। (150 शब्द, 10 अंक)"
+  },
+  "en": {
+   "tag": "GS2 and GS3 · Taxation, federalism",
+   "h": "GST moves from fear to trust",
+   "idea": "The three GST amendment Bills do not touch tax rates. They change how officers work. The editorial reads this as a system growing up: trust the taxpayer first and keep strict action for big evasion. But the gain will come only if the States also change their laws and habits.",
+   "b": [
+    [
+     "What changes",
+     [
+      "Officers lose the **power of arrest** under the CGST law.",
+      "Prosecution only for big evasion: the limit is **₹5 crore**.",
+      "No notice for tax below **₹10,000**."
+     ]
+    ],
+    [
+     "In favour",
+     [
+      "It separates a small mistake from planned evasion.",
+      "Small traders face less fear and lower costs."
+     ]
+    ],
+    [
+     "Concerns",
+     [
+      "If State GST laws do not change, the same trader will face two kinds of treatment.",
+      "Fake-invoice and false ITC gangs may misuse the softer rules.",
+      "No arrest power does not mean no investigation."
+     ]
+    ],
+    [
+     "Way forward",
+     [
+      "States should align their laws soon, with the GST Council watching progress.",
+      "Use data to pick risky cases."
+     ]
+    ]
+   ],
+   "facts": [
+    "GST began on 1 July 2017 through the **101st Constitutional Amendment**.",
+    "GST Council: **Article 279A**; the Centre has one-third of the vote weight, the States two-thirds; decisions need three-fourths.",
+    "All three were **Money Bills** (Article 110): the Rajya Sabha can only recommend. Lok Sabha 24 December, Rajya Sabha 28 December 2026."
+   ],
+   "q": "“Process reforms in GST matter as much as rate reforms.” Discuss. (150 words, 10 marks)"
+  }
  }
 }
