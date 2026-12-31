@@ -4,9 +4,10 @@ App: Free Zone → Daily Current Affairs (`#ca`)। सब कुछ `affairs/da
 
 | दिन (भारत का समय) | क्या चलाएँ |
 |---|---|
-| सोमवार से शनिवार | नई data file लिखें, फिर `node affairs/build.mjs day YYYY-MM-DD` |
+| सोमवार से शनिवार | दो नई data file: `data/<तारीख>.json` → `node affairs/build.mjs day YYYY-MM-DD`, और `data/raj/<तारीख>.json` → `node affairs/build.mjs raj YYYY-MM-DD` |
 | रविवार | `node affairs/build.mjs week YYYY-MM-DD` (नई data file नहीं) |
-| महीने की 1 तारीख | ऊपर वाले के साथ `node affairs/build.mjs month YYYY-MM` (पिछला महीना) |
+| महीने की 1 तारीख | `node affairs/build.mjs month YYYY-MM` (पिछला महीना), और उस महीने की raj file हों तो `node affairs/build.mjs raj YYYY-MM` |
+| जिस दिन PIB PRiSM का नया अंक आए | `data/prism/YYYY-MM.json` लिखें, फिर `node affairs/build.mjs prism YYYY-MM` |
 
 पहले `export NODE_PATH=$(npm root -g)`। PDF, सूची (`index.json`) और 30 दिन से पुरानी रोज़ की PDF हटाना build ख़ुद करता है। `data/` की files, weekly और monthly कभी न हटाएँ।
 
@@ -17,7 +18,20 @@ App: Free Zone → Daily Current Affairs (`#ca`)। सब कुछ `affairs/da
 - पढ़ने का समय 15 से 20 मिनट: build "मिनट" छापता है। ज़्यादा हो तो काटें।
 - हिंदी और English दोनों, सरल भाषा, अपने शब्दों में।
 
+- **पहले `affairs/pyq.md` पढ़ें**: विषय और सवाल UPSC और RAS के पुराने पेपरों के हिसाब से।
+- Static भाग अपने शब्दों में, हमेशा की तरह। PDF में "NCERT से" या किताब का नाम न लिखें (user ने 31 दिसंबर 2026 को मना किया)। जाँचने के लिए NCERT खोल सकते हैं: `python3 affairs/ncert.py keps2 5 शब्द`।
+
+## राजस्थान (RAS) की अलग PDF
+- format वही: `{date, topics, quick, quiz}`; 2 छोटे मुख्य विषय, 5–6 छोटी ख़बरें, 5 सवाल; करीब 5–7 मिनट। सिर्फ़ राजस्थान; देश की ख़बर रोज़ वाली PDF में।
+- स्रोत: PIB (राजस्थान/जयपुर), दो अख़बार, और सुजस (DIPR की पत्रिका)। `dipr.rajasthan.gov.in` और RPSC हमारे server से नहीं खुलतीं; `rajasthanexams.net/sujas-dainik-bulletin/` पर नया अंक हो तो मिलाएँ, पर वह अक्सर पुराना होता है। user सुजस की PDF भेजे तो वही पहला स्रोत।
+- उस दिन राजस्थान की 4 पक्की ख़बरें न मिलें तो PDF न बनाएँ, और यह बताएँ।
+
+## PRiSM फ़ैक्ट्स: महीने वाली के पास एक अलग PDF
+- Monthly 1 तारीख को ही बनती है। PRiSM वाली PDF अलग है और तभी बनती है जब उसी महीने का अंक `www.pib.gov.in/ViewAllEbooklet.aspx?reg=3&lang=1` पर हो। रोज़ देखें; अक्सर अगले महीने में आता है। दिसंबर 2026 से शुरू।
+- `data/prism/YYYY-MM.json`: `{"prism":"YYYY-MM","topics":[…],"quick":[…],"quiz":[…]}`। उस अंक के पर्यावरण, विज्ञान-तकनीक और IR के सारे विषय, अपने शब्दों में, `pyq.md` के हिसाब से; बाकी काम के लेख `quick` में।
+
 ## ख़बर कहाँ से, और सच की जाँच
+- **मंत्रालय रोज़ देखें**: MEA `www.mea.gov.in/press-releases?51/Press_Releases` (browser से), MoEFCC `moef.gov.in`, DST `www.dst.gov.in/cms/wp-json/wp/v2/whats_new`। MoES की site हमें रोकती है: उसकी ख़बरें PIB से।
 - PIB पहला स्रोत: `news.json` का `gov`, `news-full.json`, और `www.pib.gov.in` (`scripts/pib.mjs` का `parsePage`, `NODE_USE_ENV_PROXY=1`)। बाकी `news.json` का `items` और web search।
 - पिछले दिन की ख़बरें लें। सोमवार को शनिवार और रविवार की। पुरानी data files देखकर दोहराव से बचें।
 - हर तारीख, आँकड़ा, नाम और धारा स्रोत में देखकर ही लिखें। PIB पर न मिले तो दो अलग स्रोत मिलाएँ। पक्का न हो तो छोड़ दें, अंदाज़ा न लिखें।

@@ -122,7 +122,7 @@ const rupee=n=>'₹'+Number(n||0).toLocaleString('en-IN');
 
 /* ---------- App की गड़बड़ी अपने-आप दर्ज (errs) ----------
    सिर्फ़ तकनीकी पता: file, line, गड़बड़ी का प्रकार, screen का नाम और version। नाम, uid, संदेश या error का text कभी नहीं */
-const APPV=119,errSeen=new Set();
+const APPV=120,errSeen=new Set();
 function errLog(e,kind){
   try{
     if(!db||!uid||!navigator.onLine||errSeen.size>=5)return;
@@ -238,7 +238,7 @@ function render(soft,force){
   if(r!=='chat'){leaveChat();chat.mini=false}
   if(r!=='team')stopTeamChat();
   if(r!=='xp')stopXp();
-  const v={free:vFree,ca:vCa,enquiry:vEnquiry,my:vMy,team:vTeam,experts:vCons,call:vCons,expert:vExpert,chat:vChat,book:vBook,news:vNews,help:vHelp,guides:vGuides,guide:vGuide,n:vNewsItem,ppt:vPpt,stories:vStories,story:vStory,books:vBooks,ncert:vNcert,lg:vLive,ns:vNs,plans:vPlans,services:vServices,me:vMe,report:vReport,xp:vXp,join:vJoin,test:vTest,tests:vTests,t:vTake,delete:vDel}[r]||vHome;
+  const v={free:vFree,ca:vCa,papers:vPapers,enquiry:vEnquiry,my:vMy,team:vTeam,experts:vCons,call:vCons,expert:vExpert,chat:vChat,book:vBook,news:vNews,help:vHelp,guides:vGuides,guide:vGuide,n:vNewsItem,ppt:vPpt,stories:vStories,story:vStory,books:vBooks,ncert:vNcert,lg:vLive,ns:vNs,plans:vPlans,services:vServices,me:vMe,report:vReport,xp:vXp,join:vJoin,test:vTest,tests:vTests,t:vTake,delete:vDel}[r]||vHome;
   if(soft&&r==='team'&&!force)return;
   $('#app').innerHTML=(GATED.includes(r)&&configured&&!uid)?vGate(r):v();if(!soft)window.scrollTo(0,0);
   if(r==='team'&&teamOpen()){teamBody();payCount()}
@@ -256,6 +256,7 @@ function render(soft,force){
   if(r==='story')drawStory();
   if(r==='books')bChip();
   if(r==='ncert')drawNcert();
+  if(r==='papers')drawPapers();
   if(r==='ca'){drawCa();loadCa()}
   if(r==='xp')xpBody();
   if(r==='test')drawTest();
@@ -1165,28 +1166,60 @@ async function drawReport(){
 }
 /* मुफ़्त चीज़ों का फ़ोल्डर: Enquiry, Guide और टेस्ट एक जगह */
 function vFree(){
-  const A=[['#ca','📰',['Daily Current Affairs','डेली करंट अफेयर्स'],['Daily, weekly and monthly PDF for UPSC, PCS, SSC and more','रोज़, हफ़्ते और महीने की PDF: UPSC, PCS, SSC और बाकी परीक्षाएँ']],['#tests','🧩',['Free Tests','मुफ़्त टेस्ट'],['Know your strength, get the result at once','अपनी ताक़त जानें, नतीजा तुरंत']],['#ppt','📊',['Free Guides','मुफ़्त Guide'],['PPT and PDF on exams, courses and jobs','परीक्षा, course और नौकरी की PPT और PDF']],['#enquiry','📝',['Free Enquiry','मुफ़्त Enquiry'],['Write your question, our team will reply','अपना सवाल लिखें, हमारी टीम जवाब देगी']]];
+  const A=[['#ca','📰',['Daily Current Affairs','डेली करंट अफेयर्स'],['Daily, weekly and monthly PDF for UPSC, PCS, SSC and more','रोज़, हफ़्ते और महीने की PDF: UPSC, PCS, SSC और बाकी परीक्षाएँ']],['#papers','🗂️',['Previous Year Papers','पुराने साल के पेपर'],['UPSC, RAS, other PCS and more, year by year','UPSC, RAS, बाकी PCS और अन्य परीक्षाएँ, साल के हिसाब से']],['#tests','🧩',['Free Tests','मुफ़्त टेस्ट'],['Know your strength, get the result at once','अपनी ताक़त जानें, नतीजा तुरंत']],['#ppt','📊',['Free Guides','मुफ़्त Guide'],['PPT and PDF on exams, courses and jobs','परीक्षा, course और नौकरी की PPT और PDF']],['#enquiry','📝',['Free Enquiry','मुफ़्त Enquiry'],['Write your question, our team will reply','अपना सवाल लिखें, हमारी टीम जवाब देगी']]];
   return `<div class="pg"><div class="wrap"><a class="back" href="#">← ${T('Home','होम')}</a><h2>🎁 ${T('Free Zone','फ्री ज़ोन')}</h2><p class="lead">${T('Everything here is free.','यहाँ सब कुछ मुफ़्त है।')}</p>
   <div class="fzone">${A.map(([h,i,t,d])=>`<a href="${h}"><i>${i}</i><span><b>${L(t)}</b><small>${L(d)}</small></span><em>→</em></a>`).join('')}</div></div></div>`;
+}
+/* ---------- पुराने पेपर: फ़ोल्डर → Prelims/Mains → साल। PDF आयोग की अपनी site से खुलती है (UPSC की सूची: papers.js) ---------- */
+let ppM=null;
+const RR='https://rajras.in/wp-content/uploads/',RP='https://rpsc.rajasthan.gov.in/Static/PreviousQuestionPaper/';
+const PPF=[['upsc','🇮🇳',['UPSC Civil Services','UPSC सिविल सेवा'],['Prelims GS, CSAT and Mains, 2016 to 2026','Prelims GS, CSAT और Mains, 2016 से 2026']],['ras','🏜️',['RAS (Rajasthan)','RAS (राजस्थान)'],['Prelims and Mains','Prelims और Mains']],
+ ['uppsc','🏛️',['UPPSC (Uttar Pradesh)','UPPSC (उत्तर प्रदेश)'],['Official website of the commission','आयोग की आधिकारिक website']],['bpsc','🏛️',['BPSC (Bihar)','BPSC (बिहार)'],['Question booklets on the commission’s website','आयोग की website पर Question Booklets']],['mppsc','🏛️',['MPPSC (Madhya Pradesh)','MPPSC (मध्य प्रदेश)'],['Official website of the commission','आयोग की आधिकारिक website']],
+ ['other','📁',['Other exams','अन्य परीक्षाएँ'],['NDA, CDS, CAPF, Engineering, Medical, Forest and SSC','NDA, CDS, CAPF, Engineering, Medical, Forest और SSC']]];
+const PPO=[['nda','NDA'],['cds','CDS'],['capf','CAPF'],['ese','Engineering (ESE)'],['cms','Medical (CMS)'],['ifs','Forest (IFoS)'],['ies','IES / ISS'],['geo','Geo-Scientist'],['ssc','SSC']];
+function vPapers(){const f=PPF.find(x=>x[0]===location.hash.split('/')[1]);
+  return `<div class="wrap pg" style="max-width:760px"><a class="back" href="${f?'#papers':'#free'}">← ${f?T('All exams','सभी परीक्षाएँ'):T('Free Zone','फ्री ज़ोन')}</a><h2>${f?f[1]+' '+L(f[2]):'🗂️ '+T('Previous Year Papers','पुराने साल के पेपर')}</h2><div id="ppbox"><p class="m">${T('Loading…','लोड हो रहा है…')}</p></div></div>`}
+function drawPapers(){
+  const E=$('#ppbox');if(!E)return;const [,f,s0]=location.hash.split('/');
+  if(!PPF.some(x=>x[0]===f)){E.innerHTML=`<p class="lead">${T('Real papers of UPSC, PCS and other exams, year by year. Free.','UPSC, PCS और अन्य परीक्षाओं के असली पेपर, साल के हिसाब से। मुफ़्त।')}</p><div class="fzone">${PPF.map(([k,i,t,d])=>`<a href="#papers/${k}"><i>${i}</i><span><b>${L(t)}</b><small>${L(d)}</small></span><em>→</em></a>`).join('')}</div>`;return}
+  const A=(u,t,k='')=>`<a class="btn s o ${k}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">📄 ${esc(t)}</a>`,chips=(ls,s)=>`<div class="chips" style="margin-bottom:12px">${ls.map(([k,t])=>`<a class="chip ${k===s?'on':''}" href="#papers/${f}/${k}">${t}</a>`).join('')}</div>`;
+  const row=(h,b,m='')=>`<div class="panel" style="padding:13px 16px;margin:0 0 8px"><b style="font-size:17px">${h}</b>${m?`<span class="m" style="display:block">${m}</span>`:''}<span class="cab">${b}</span></div>`,note=t=>`<p class="note" style="margin-top:16px">${t}</p>`;
+  const site=(t,u,b)=>row(t[0],A(u,b),t[1]),UN=note(T('Source: Union Public Service Commission (upsc.gov.in). The PDFs open from UPSC’s own website, free. Some are large scans, so they may take a little time.','स्रोत: संघ लोक सेवा आयोग (upsc.gov.in)। PDF UPSC की अपनी website से मुफ़्त खुलती हैं। कुछ बड़ी scan files हैं, खुलने में थोड़ा समय लग सकता है।'));
+  const go=T('Open official website','आधिकारिक website खोलें'),old=T('Look for “Question Paper” or “Answer Key” on the website.','Website पर “Question Paper” या “Answer Key” देखें।');
+  if(f==='uppsc'){E.innerHTML=site(['UPPSC',old],'https://uppsc.up.nic.in/',go);return}
+  if(f==='mppsc'){E.innerHTML=site(['MPPSC',old],'https://mppsc.mp.gov.in/',go);return}
+  if(f==='bpsc'){E.innerHTML=site([T('BPSC Question Booklets','BPSC Question Booklets'),T('Choose your exam from the list on that page.','उस पन्ने की सूची में अपनी परीक्षा चुनें।')],'https://bpsc.bihar.gov.in/question-booklets/',T('Open the papers','पेपर खोलें'));return}
+  if(f==='ras'){const s=s0==='mains'?s0:'pre',q=T('Question paper','प्रश्न पत्र'),k=T('Answer key','उत्तर कुंजी');
+    E.innerHTML=chips([['pre','Prelims'],['mains','Mains']],s)+(s==='pre'?[['2024',A(RR+'2025/10/RAS-Pre-Paper-2024.pdf',q)+A(RR+'2025/10/Answer-key-2024.pdf',k)],['2023',A(RR+'2025/10/RAS-Pre-paper-2023.pdf',q)+A(RR+'2025/10/Answer-key-2023.pdf',k)],['2021',A(RR+'2025/10/RAS-Pre-paper-2021.pdf',q)+A(RR+'2025/10/Answer-key-2021.pdf',k)],['2018',A(RR+'2021/07/B81186DB-3B11-4395-8030-0C62471E536C.pdf',q)+A(RP+'07D74FF6-9031-43AE-B6E4-0E7331CB68EC.pdf',q+' (TSP)')],['2016',A(RP+'A16BABD8-A7E5-485C-A43B-002792C42EFA.pdf',q)],['2015',A(RR+'2025/10/RAS-Pre-Paper-2015.pdf',q)],['2013',A(RR+'2025/10/pre-2013-Re-examination-on-some-centers.pdf',q+T(' (re-exam)',' (दोबारा परीक्षा)'))]].map(([y,b])=>row('RAS Prelims '+y,b)).join('')
+      :row(T('Mains papers, on the RPSC website','Mains के पेपर, RPSC की website पर'),A('https://rpsc.rajasthan.gov.in/previousquestionpapers.aspx',T('Open RPSC papers','RPSC के पेपर खोलें')),T('Look for “Raj. State and Sub. Services Comb. Comp. (Mains) Exam”, Paper I to IV.','वहाँ “Raj. State and Sub. Services Comb. Comp. (Mains) Exam” में Paper I से IV देखें।'))+row(T('Mains questions, topic by topic','Mains के सवाल, विषय के हिसाब से'),A('https://rajras.in/ras-mains-pyqs/',T('Open','खोलें')),T('On rajras.in, a private website','rajras.in पर, यह एक निजी website है')))
+      +note(T('RAS papers are set by RPSC. Some PDFs open from RPSC’s website and some from rajras.in, a private website. We are not connected with it.','RAS के पेपर RPSC के हैं। कुछ PDF RPSC की website से और कुछ rajras.in नाम की निजी website से खुलती हैं। उससे हमारा कोई संबंध नहीं है।'));return}
+  if(f==='other'&&s0==='ssc'){E.innerHTML=chips(PPO,'ssc')+site(['SSC (CGL, CHSL, MTS, GD)',T('SSC shows the question paper and answer key to its own candidates after login, for a limited time.','SSC प्रश्न पत्र और उत्तर कुंजी अपने उम्मीदवारों को login के बाद, सीमित समय के लिए दिखाता है।')],'https://ssc.gov.in/',go);return}
+  if(!ppM){import('./papers.js').then(m=>{ppM=m;if(route()==='papers')drawPapers()}).catch(()=>{const E=$('#ppbox');if(E)E.innerHTML=`<p class="m">${T('Could not load. Check your internet.','लोड नहीं हुआ। Internet देखें।')}</p>`});return}
+  const B=x=>A(ppM.UPB+x[2],`${x[0]} · ${x[1]} MB`),D=(t,xs)=>xs.length?`<details class="panel ncb"><summary><span class="bk">📁</span><span><b>${t}</b><span class="m">${xs.length} PDF</span></span></summary><div class="cab" style="padding:0 12px 14px">${xs.map(B).join('')}</div></details>`:'';
+  if(f==='upsc'){const s=['csat','mains'].includes(s0)?s0:'gs',M=ppM.UP.main,yr=M.find(x=>x[0]===location.hash.split('/')[3])||M[0];
+    E.innerHTML=chips([['gs','Prelims: GS'],['csat','Prelims: CSAT'],['mains','Mains']],s)+(s==='mains'?`<div class="chips" style="margin-bottom:12px">${M.map(([y])=>`<a class="chip ${y===yr[0]?'on':''}" href="#papers/upsc/mains/${y}">${y}</a>`).join('')}</div>`+row('Mains '+yr[0],yr[2].filter(x=>x[3]==='g').map(B).join(''))+D(T('Optional subjects','Optional विषय'),yr[2].filter(x=>x[3]==='o'))+D(T('Other Indian languages (compulsory paper)','बाकी भारतीय भाषाएँ (अनिवार्य पेपर)'),yr[2].filter(x=>x[3]==='l'))
+      :ppM.UP.pre.map(([y,,r])=>row(`Prelims ${y}`,r.filter(x=>x[0].startsWith('CSAT')===(s==='csat')).map(B).join(''))).join(''))+UN;return}
+  const s=PPO.some(x=>x[0]===s0)?s0:'nda',big=['ifs','ese','ies','geo'].includes(s);
+  E.innerHTML=chips(PPO,s)+ppM.UP[s].map(([y,p,r])=>big?D(`${y}${p?' · '+p:''}`,r):row(`${y}${p?' ('+p+')':''}`,r.map(B).join(''))).join('')+UN;
 }
 /* ---------- Current Affairs: महीना → रविवार का संकलन और रोज़ की PDF (सूची: affairs/index.json, बनाता है affairs/build.mjs) ---------- */
 let caI=null;
 const caDay=(d,o)=>new Date(d+'T00:00:00Z').toLocaleDateString(LANG+'-IN',{timeZone:'UTC',...o});
-function vCa(){return `<div class="wrap pg" style="max-width:760px"><a class="back" href="#free">← ${T('Free Zone','फ्री ज़ोन')}</a><h2>📰 ${T('Daily Current Affairs','डेली करंट अफेयर्स')}</h2><p class="lead">${T('For UPSC, PCS, SSC, banking and railway exams. A new PDF from Monday to Saturday, the whole week on Sunday, and the whole month after it ends. A separate Rajasthan PDF for RAS.','UPSC, PCS, SSC, Banking और Railway के लिए। सोमवार से शनिवार रोज़ नई PDF, रविवार को पूरे हफ़्ते की, और महीना पूरा होने के बाद पूरे महीने की। RAS के लिए राजस्थान की अलग PDF।')}</p><div id="cabox"><p class="m">${T('Loading…','लोड हो रहा है…')}</p></div></div>`}
+function vCa(){return `<div class="wrap pg" style="max-width:760px"><a class="back" href="#free">← ${T('Free Zone','फ्री ज़ोन')}</a><h2>📰 ${T('Daily Current Affairs','डेली करंट अफेयर्स')}</h2><p class="lead">${T('For UPSC, PCS, SSC, banking and railway exams. A new PDF from Monday to Saturday, the whole week on Sunday, and the whole month when it ends. A separate Rajasthan PDF for RAS.','UPSC, PCS, SSC, Banking और Railway के लिए। सोमवार से शनिवार रोज़ नई PDF, रविवार को पूरे हफ़्ते की, और महीना पूरा होने पर पूरे महीने की। RAS के लिए राजस्थान की अलग PDF।')}</p><div id="cabox"><p class="m">${T('Loading…','लोड हो रहा है…')}</p></div></div>`}
 function drawCa(){
   const E=$('#cabox');if(!E)return;
   if(!caI)return;
   const btn=(f,n)=>`<span class="cab">${[['hi','हिंदी'],['en','English']].map(([l,t])=>`<a class="btn s ${l===LANG?'y':'o'}" href="affairs/pdf/${f}-${l}.pdf" target="_blank" rel="noopener noreferrer" aria-label="${esc(n)}, ${t} PDF">📄 ${t}</a>`).join('')}<button type="button" class="btn s o" data-cashare="${f}" aria-label="${T('Share','भेजें')}: ${esc(n)}">📤 ${T('Share','भेजें')}</button></span>`;
   const row=(c,h,s,f)=>`<div class="car ${c}"><b>${h}</b><small>${s}</small>${f?btn(f,h):''}</div>`;
-  // राजस्थान (RAS) की अलग PDF, उसी दिन या महीने के नीचे
+  // राजस्थान (RAS) की अलग PDF, उसी दिन या महीने के नीचे; PIB PRiSM वाली महीने की PDF के पास
   const raj=(k,x)=>x?row('rj',`🏜️ ${T('Rajasthan (RAS)','राजस्थान (RAS)')}`,Array.isArray(x)?esc((x[LANG==='hi'?0:1]||[]).join(' · ')):T('The whole month in one PDF','पूरा महीना, एक ही PDF में'),'raj-'+k):'';
-  const ds=Object.keys(caI.d||{}).sort().reverse(),ws=[...(caI.w||[])].sort().reverse(),ms=[...new Set([...ds,...ws,...(caI.m||[])].map(x=>x.slice(0,7)))].sort().reverse();
+  const ds=Object.keys(caI.d||{}).sort().reverse(),ws=[...(caI.w||[])].sort().reverse(),ms=[...new Set([...ds,...ws,...(caI.m||[]),...(caI.pm||[])].map(x=>x.slice(0,7)))].sort().reverse();
   const add=(d,n)=>new Date(Date.parse(d+'T00:00:00Z')+n*864e5).toISOString().slice(0,10);
   E.innerHTML=ms.map((m,i)=>{
     const M=caDay(m+'-01',{month:'long',year:'numeric'});
     const li=[...ds.filter(d=>d.startsWith(m)).map(d=>[d,row('',caDay(d,{weekday:'long',day:'numeric',month:'long'}),esc((caI.d[d][LANG==='hi'?0:1]||[]).join(' · ')),d)+raj(d,(caI.r||{})[d])]),
       ...ws.filter(w=>w.startsWith(m)).map(w=>[w,row('wk',`📚 ${T('Weekly','साप्ताहिक')}: ${caDay(add(w,-6)<'2026-12-30'?'2026-12-30':add(w,-6),{day:'numeric',month:'short'})} – ${caDay(add(w,-1),{day:'numeric',month:'short'})}`,T('The whole week in one PDF','पूरा हफ़्ता, एक ही PDF में'),'w-'+w)])].sort((a,b)=>a[0]<b[0]?1:-1).map(x=>x[1]).join('');
-    return `<details class="panel cam"${i?'':' open'}><summary><b>🗓️ ${M}</b></summary>${(caI.m||[]).includes(m)?row('mo',`📕 ${T('Full month','पूरा महीना')}: ${M}`,T('The whole month in one PDF','पूरे महीने का संकलन, एक ही PDF में'),'m-'+m):row('mo',`📕 ${T('Full month','पूरा महीना')}: ${M}`,T('This PDF will come after the month ends, once the government’s PIB PRiSM magazine for the month is out.','महीना पूरा होने पर, सरकार की PIB PRiSM पत्रिका का उस महीने का अंक आते ही यह PDF आएगी।'))}${raj(m,(caI.rm||[]).includes(m))}${li}</details>`}).join('')||`<p class="m">${T('The first PDF is coming soon.','पहली PDF जल्द आएगी।')}</p>`;
+    return `<details class="panel cam"${i?'':' open'}><summary><b>🗓️ ${M}</b></summary>${(caI.m||[]).includes(m)?row('mo',`📕 ${T('Full month','पूरा महीना')}: ${M}`,T('The whole month in one PDF','पूरे महीने का संकलन, एक ही PDF में'),'m-'+m):row('mo',`📕 ${T('Full month','पूरा महीना')}: ${M}`,T('This PDF will come on ','यह PDF इस दिन आएगी: ')+caDay(add(m+'-28',4).slice(0,8)+'01',{day:'numeric',month:'long'}))}${row('mo',`🔬 ${T('PRiSM facts','PRiSM फ़ैक्ट्स')}: ${M}`,(caI.pm||[]).includes(m)?T('Monthly current affairs based on the government’s PIB PRiSM magazine: environment, science and tech, IR','सरकार की PIB PRiSM पत्रिका पर आधारित महीने का करंट अफेयर्स: पर्यावरण, विज्ञान और तकनीक, IR'):T('A separate PDF based on the government’s PIB PRiSM magazine. It will come once this month’s issue is out.','सरकार की PIB PRiSM पत्रिका पर आधारित अलग PDF। इस महीने का अंक आते ही आएगी।'),(caI.pm||[]).includes(m)?'prism-'+m:'')}${raj(m,(caI.rm||[]).includes(m))}${li}</details>`}).join('')||`<p class="m">${T('The first PDF is coming soon.','पहली PDF जल्द आएगी।')}</p>`;
 }
 const loadCa=()=>fetch('affairs/index.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(j=>{caI=j;drawCa()}).catch(()=>{const E=$('#cabox');if(E&&!caI)E.innerHTML=`<p class="m">${T('Could not load. Check your internet.','लोड नहीं हुआ। Internet देखें।')}</p>`});
 async function caShare(f){
@@ -3826,7 +3859,7 @@ function openLink(){
   return keep||(nav==='navigate'&&location.hash!==last);
 }
 // पहली बार खुलने पर Home (browser पिछला page, जैसे किसी expert की profile, फिर से खोल देता है)
-if(['expert','experts','call','services','me','news','book','help','guides','guide','stories','story','books','ncert','lg','ns','n'].includes(route())){
+if(['expert','experts','call','services','me','news','book','help','guides','guide','stories','story','books','ncert','papers','lg','ns','n'].includes(route())){
   if(!openLink())history.replaceState(null,'',location.pathname+location.search);
 }
 staticText();
