@@ -1,0 +1,1213 @@
+{
+ "date": "2026-12-31",
+ "jobs": [
+  [
+   [
+    "JEE Main 2027",
+    "City slip जारी, परीक्षा 20 जनवरी से",
+    "jeemain.nta.nic.in"
+   ],
+   [
+    "JEE Main 2027",
+    "City slip out, exam from 20 January",
+    "jeemain.nta.nic.in"
+   ]
+  ],
+  [
+   [
+    "UPSSSC PET 2026",
+    "Result 30 दिसंबर को जारी",
+    "upsssc.gov.in"
+   ],
+   [
+    "UPSSSC PET 2026",
+    "Result out on 30 December",
+    "upsssc.gov.in"
+   ]
+  ],
+  [
+   [
+    "UPSC CDS I 2026",
+    "OTA का final result, 360 चयनित",
+    "upsc.gov.in"
+   ],
+   [
+    "UPSC CDS I 2026",
+    "OTA final result, 360 selected",
+    "upsc.gov.in"
+   ]
+  ],
+  [
+   [
+    "DSSSB 07/2026",
+    "1,994 पद, आवेदन 7 जनवरी से 5 फ़रवरी",
+    "dsssbonline.nic.in"
+   ],
+   [
+    "DSSSB 07/2026",
+    "1,994 posts, apply 7 January to 5 February",
+    "dsssbonline.nic.in"
+   ]
+  ],
+  [
+   [
+    "PSTCL पंजाब",
+    "637 पद, आवेदन 5 जनवरी से 4 फ़रवरी",
+    "pstcl.org"
+   ],
+   [
+    "PSTCL Punjab",
+    "637 posts, apply 5 January to 4 February",
+    "pstcl.org"
+   ]
+  ]
+ ],
+ "quiz": [
+  {
+   "a": 2,
+   "hi": [
+    "संसद के सत्र के बारे में कौन-सा कथन सही है?",
+    [
+     "सत्र लोकसभा अध्यक्ष बुलाते हैं",
+     "Sine die स्थगन राष्ट्रपति करते हैं",
+     "दो सत्रों के बीच 6 महीने से ज़्यादा का अंतर नहीं हो सकता",
+     "साल में 4 सत्र ज़रूरी हैं"
+    ],
+    "अनुच्छेद 85। सत्र राष्ट्रपति बुलाते हैं; sine die स्थगन पीठासीन अधिकारी करते हैं।"
+   ],
+   "en": [
+    "Which statement about sessions of Parliament is correct?",
+    [
+     "The Speaker summons a session",
+     "The President adjourns the House sine die",
+     "The gap between two sessions cannot exceed 6 months",
+     "Four sessions a year are compulsory"
+    ],
+    "Article 85. The President summons a session; the presiding officer adjourns it sine die."
+   ]
+  },
+  {
+   "a": 1,
+   "hi": [
+    "धन विधेयक के बारे में विचार कीजिए:\n1. यह सिर्फ़ लोकसभा में पेश होता है।\n2. राज्यसभा को इसे 14 दिन में लौटाना होता है।\n3. राज्यसभा इसे अस्वीकार कर सकती है।\nकितने कथन सही हैं?",
+    [
+     "केवल एक",
+     "केवल दो",
+     "तीनों",
+     "कोई नहीं"
+    ],
+    "कथन 1 और 2 सही। राज्यसभा सिर्फ़ सुझाव दे सकती है (अनुच्छेद 109)।"
+   ],
+   "en": [
+    "Consider these statements on a Money Bill:\n1. It is introduced only in the Lok Sabha.\n2. The Rajya Sabha must return it within 14 days.\n3. The Rajya Sabha can reject it.\nHow many are correct?",
+    [
+     "Only one",
+     "Only two",
+     "All three",
+     "None"
+    ],
+    "1 and 2 are correct. The Rajya Sabha can only make suggestions (Article 109)."
+   ]
+  },
+  {
+   "a": 0,
+   "hi": [
+    "भारत का विधि आयोग कैसी संस्था है?",
+    [
+     "सरकार के आदेश से बनी",
+     "संवैधानिक",
+     "संसद के कानून से बनी",
+     "सुप्रीम कोर्ट के अधीन"
+    ],
+    "यह सरकार के आदेश से बनता है और इसकी सिफ़ारिशें बाध्यकारी नहीं होतीं।"
+   ],
+   "en": [
+    "What kind of body is the Law Commission of India?",
+    [
+     "Set up by government order",
+     "Constitutional",
+     "Set up by an Act of Parliament",
+     "Under the Supreme Court"
+    ],
+    "It is set up by government order, and its recommendations are not binding."
+   ]
+  },
+  {
+   "a": 3,
+   "hi": [
+    "BNS 2023 में सज़ा के रूप में नया क्या जोड़ा गया?",
+    [
+     "जुर्माना",
+     "संपत्ति की ज़ब्ती",
+     "कठोर कारावास",
+     "सामुदायिक सेवा"
+    ],
+    "धारा 4 में 6 तरह की सज़ा हैं। बाकी तीन IPC में पहले से थीं।"
+   ],
+   "en": [
+    "Which punishment did the BNS, 2023 newly add?",
+    [
+     "Fine",
+     "Forfeiture of property",
+     "Rigorous imprisonment",
+     "Community service"
+    ],
+    "Section 4 lists six punishments. The other three were already in the IPC."
+   ]
+  },
+  {
+   "a": 1,
+   "hi": [
+    "“Rarest of rare” का सिद्धांत किस केस से जुड़ा है?",
+    [
+     "केशवानंद भारती",
+     "बचन सिंह",
+     "मेनका गांधी",
+     "एस.आर. बोम्मई"
+    ],
+    "बचन सिंह बनाम पंजाब राज्य (1980): मृत्युदंड सिर्फ़ बहुत विरले मामलों में।"
+   ],
+   "en": [
+    "The “rarest of rare” doctrine comes from which case?",
+    [
+     "Kesavananda Bharati",
+     "Bachan Singh",
+     "Maneka Gandhi",
+     "S.R. Bommai"
+    ],
+    "Bachan Singh v. State of Punjab (1980): death penalty only in very exceptional cases."
+   ]
+  },
+  {
+   "a": 2,
+   "hi": [
+    "न्यूनतम समर्थन मूल्य (MSP) की सिफ़ारिश कौन करता है?",
+    [
+     "नीति आयोग",
+     "FCI",
+     "CACP",
+     "NABARD"
+    ],
+    "CACP सिफ़ारिश करता है; मंज़ूरी CCEA देती है। FCI ख़रीद करता है।"
+   ],
+   "en": [
+    "Who recommends the Minimum Support Price (MSP)?",
+    [
+     "NITI Aayog",
+     "FCI",
+     "CACP",
+     "NABARD"
+    ],
+    "The CACP recommends it and the CCEA approves it. The FCI buys the grain."
+   ]
+  },
+  {
+   "a": 0,
+   "hi": [
+    "PMFBY में रबी की खाद्य फ़सलों के लिए किसान का premium कितना है?",
+    [
+     "1.5%",
+     "2%",
+     "5%",
+     "10%"
+    ],
+    "रबी 1.5%, ख़रीफ़ 2%, नकदी और बाग़वानी फ़सल 5%।"
+   ],
+   "en": [
+    "Under PMFBY, what premium does a farmer pay for rabi food crops?",
+    [
+     "1.5%",
+     "2%",
+     "5%",
+     "10%"
+    ],
+    "Rabi 1.5%, kharif 2%, commercial and horticulture crops 5%."
+   ]
+  },
+  {
+   "a": 1,
+   "hi": [
+    "Rare earth तत्वों के बारे में विचार कीजिए:\n1. इनकी संख्या 17 है।\n2. Lithium इनमें से एक है।\n3. Monazite इनका एक स्रोत है।\nकितने कथन सही हैं?",
+    [
+     "केवल एक",
+     "केवल दो",
+     "तीनों",
+     "कोई नहीं"
+    ],
+    "कथन 1 और 3 सही। Lithium एक क्षार धातु है, rare earth नहीं।"
+   ],
+   "en": [
+    "Consider these statements on rare earth elements:\n1. There are 17 of them.\n2. Lithium is one of them.\n3. Monazite is one source.\nHow many are correct?",
+    [
+     "Only one",
+     "Only two",
+     "All three",
+     "None"
+    ],
+    "1 and 3 are correct. Lithium is an alkali metal, not a rare earth."
+   ]
+  },
+  {
+   "a": 3,
+   "hi": [
+    "अटल पेंशन योजना का संचालन कौन करता है?",
+    [
+     "LIC",
+     "EPFO",
+     "RBI",
+     "PFRDA"
+    ],
+    "PFRDA। योजना 9 मई 2015 को शुरू हुई; जुड़ने की उम्र 18 से 40 साल।"
+   ],
+   "en": [
+    "Who runs the Atal Pension Yojana?",
+    [
+     "LIC",
+     "EPFO",
+     "RBI",
+     "PFRDA"
+    ],
+    "PFRDA. The scheme began on 9 May 2015; the entry age is 18 to 40."
+   ]
+  },
+  {
+   "a": 0,
+   "hi": [
+    "राष्ट्रीय जैव विविधता प्राधिकरण का मुख्यालय कहाँ है?",
+    [
+     "चेन्नई",
+     "देहरादून",
+     "नई दिल्ली",
+     "भोपाल"
+    ],
+    "चेन्नई। यह जैव विविधता अधिनियम 2002 के तहत बना।"
+   ],
+   "en": [
+    "Where is the headquarters of the National Biodiversity Authority?",
+    [
+     "Chennai",
+     "Dehradun",
+     "New Delhi",
+     "Bhopal"
+    ],
+    "Chennai. It was set up under the Biological Diversity Act, 2002."
+   ]
+  }
+ ],
+ "quick": [
+  {
+   "h": [
+    "Hydrogen train अब दिल्ली तक चलेगी",
+    "Hydrogen train to run up to Delhi"
+   ],
+   "p": [
+    "“NaMo Green Rail” की सोनीपत-दिल्ली हिस्से पर जाँच पूरी हुई। रेलवे सुरक्षा आयुक्त की मंज़ूरी के बाद यह दिल्ली-जींद चलेगी। 10 डिब्बे, 2,400 kW; धुएँ की जगह सिर्फ़ भाप।",
+    "Testing of “NaMo Green Rail” on the Sonipat-Delhi section is complete. It will run Delhi-Jind once the Commissioner of Railway Safety clears it. 10 coaches, 2,400 kW; it gives out only water vapour."
+   ],
+   "st": [
+    "National Green Hydrogen Mission: जनवरी 2023, ₹19,744 करोड़, 2030 तक सालाना 50 लाख टन का लक्ष्य।",
+    "National Green Hydrogen Mission: January 2023, ₹19,744 crore, target of 5 million tonnes a year by 2030."
+   ],
+   "s": "PIB",
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2357079"
+  },
+  {
+   "h": [
+    "Pinaka के लंबी दूरी वाले rocket का सफल परीक्षण",
+    "Long-range Pinaka rocket tested"
+   ],
+   "p": [
+    "DRDO ने 29 दिसंबर को ओडिशा के चाँदीपुर से Pinaka Long Range Guided Rocket का उन्नत रूप दागा। यह सेना के मौजूदा launcher से ही चला।",
+    "On 29 December, DRDO fired an advanced version of the Pinaka Long Range Guided Rocket from Chandipur, Odisha. It used the Army’s in-service launcher."
+   ],
+   "st": [
+    "DRDO की स्थापना: 1958। यह रक्षा मंत्रालय के अधीन है।",
+    "DRDO was set up in 1958. It is under the Defence Ministry."
+   ],
+   "s": "PIB",
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2356769"
+  },
+  {
+   "h": [
+    "तटरक्षक बल के दो नए जहाज़: पराक्रम और प्रशस्त",
+    "Two new Coast Guard ships: Parakram and Prashast"
+   ],
+   "p": [
+    "मुंबई के Mazagon Dock ने 29 दिसंबर को 14 Fast Patrol Vessels में से पहले दो पानी में उतारे। इनमें मशीन की ख़राबी पहले बताने वाला AI system है।",
+    "Mazagon Dock, Mumbai launched the first two of 14 Fast Patrol Vessels on 29 December. An AI system on board will warn of machine faults early."
+   ],
+   "st": [
+    "भारतीय तटरक्षक दिवस: 1 फ़रवरी। EEZ तट से 200 समुद्री मील तक।",
+    "Indian Coast Guard Day: 1 February. The EEZ goes up to 200 nautical miles from the coast."
+   ],
+   "s": "PIB",
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2356832"
+  },
+  {
+   "h": [
+    "अटल पेंशन योजना: 10 करोड़ से ज़्यादा नामांकन",
+    "Atal Pension Yojana crosses 10 crore enrolments"
+   ],
+   "p": [
+    "यह संख्या 16 दिसंबर 2026 तक की है। 2026-27 में नए जुड़ने वालों में 55.35% महिलाएँ हैं।",
+    "The figure is as on 16 December 2026. Women are 55.35% of those who joined in 2026-27."
+   ],
+   "st": [
+    "शुरुआत 9 मई 2015, उम्र 18 से 40 साल, 60 के बाद ₹1,000 से ₹5,000 महीना। संचालन PFRDA करता है।",
+    "Started 9 May 2015, entry age 18 to 40, pension of ₹1,000 to ₹5,000 a month after 60. Run by PFRDA."
+   ],
+   "s": "PIB",
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2356715"
+  },
+  {
+   "h": [
+    "जैव विविधता से लाभ बाँटने में ₹250 करोड़ पार",
+    "Biodiversity benefit-sharing crosses ₹250 crore"
+   ],
+   "p": [
+    "राष्ट्रीय जैव विविधता प्राधिकरण ने ₹6 करोड़ और बाँटे, कुल ₹250.08 करोड़। सबसे ज़्यादा रकम लाल चंदन से आई।",
+    "The National Biodiversity Authority gave out ₹6 crore more, making ₹250.08 crore in all. Red Sanders brought in the most money."
+   ],
+   "st": [
+    "जैव विविधता अधिनियम 2002। NBA का मुख्यालय: चेन्नई। लाभ बाँटने का अंतरराष्ट्रीय नियम: Nagoya Protocol (2010)।",
+    "Biological Diversity Act, 2002. NBA headquarters: Chennai. Global rule on benefit-sharing: Nagoya Protocol (2010)."
+   ],
+   "s": "PIB",
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2357371"
+  },
+  {
+   "h": [
+    "बदरपुर toll पर अब गाड़ी रोकनी नहीं होगी",
+    "No stopping at Badarpur toll plaza"
+   ],
+   "p": [
+    "NHAI ने NH-44 पर बिना barrier वाला toll (MLFF) शुरू किया। यह देश का 10वाँ ऐसा toll plaza है। कैमरा number plate पढ़ता है और FASTag से पैसा कटता है।",
+    "NHAI began barrier-free tolling (MLFF) here on NH-44. It is the 10th such plaza in India. A camera reads the number plate and FASTag pays the toll."
+   ],
+   "st": [
+    "NH-44 देश का सबसे लंबा राष्ट्रीय राजमार्ग है: श्रीनगर से कन्याकुमारी।",
+    "NH-44 is India’s longest national highway: Srinagar to Kanyakumari."
+   ],
+   "s": "PIB",
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2357236"
+  },
+  {
+   "h": [
+    "द्रास के पास हिमस्खलन: वायुसेना ने 195 लोगों को निकाला",
+    "Avalanche near Dras: Air Force moves 195 people to safety"
+   ],
+   "p": [
+    "26 दिसंबर को मिनामर्ग में हिमस्खलन आया था। सेना, वायुसेना और NDRF राहत में लगे हैं। सेना ने 6 शव मिलने की जानकारी दी है।",
+    "The avalanche hit Minamarg on 26 December. The Army, Air Force and NDRF are on relief work. The Army says six bodies have been found."
+   ],
+   "st": [
+    "आपदा प्रबंधन अधिनियम 2005। NDMA के अध्यक्ष प्रधानमंत्री होते हैं।",
+    "Disaster Management Act, 2005. The Prime Minister chairs the NDMA."
+   ],
+   "s": "PIB",
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2357412"
+  },
+  {
+   "h": [
+    "Carlsen ने 10वीं बार World Blitz जीता",
+    "Carlsen wins World Blitz for the 10th time"
+   ],
+   "p": [
+    "30 दिसंबर को इस्तांबुल में Magnus Carlsen (नॉर्वे) ने तुर्किये के Ediz Gurel को हराया। महिलाओं में चीन की Zhu Jiner जीतीं; 11 साल की Bodhana Sivanandan (इंग्लैंड) दूसरे स्थान पर रहीं।",
+    "On 30 December in Istanbul, Magnus Carlsen (Norway) beat Ediz Gurel of Türkiye. Zhu Jiner of China won the women’s title; Bodhana Sivanandan (England), aged 11, was second."
+   ],
+   "st": [
+    "FIDE: 1924 में पेरिस में बनी, मुख्यालय लुसान (स्विट्ज़रलैंड)।",
+    "FIDE: founded in Paris in 1924, headquarters in Lausanne, Switzerland."
+   ],
+   "s": "FIDE, Chess.com",
+   "u": "https://www.fide.com/fide-world-blitz-championship-2026-magnus-carlsen-makes-it-ten-as-bodhana-sivanandan-reaches-the-womens-world-blitz-final-at-just-11/"
+  }
+ ],
+ "topics": [
+  {
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2357125",
+   "s": "PIB",
+   "hi": {
+    "tag": "GS 2: संसद",
+    "h": "संसद का शीतकालीन सत्र 2026 पूरा",
+    "why": [
+     "दोनों सदन 30 दिसंबर 2026 को अनिश्चितकाल के लिए स्थगित (sine die) हुए। सत्र 21 दिसंबर को शुरू हुआ था और 10 दिन में 7 बैठकें हुईं।"
+    ],
+    "b": [
+     {
+      "h": "सत्र एक नज़र में",
+      "tb": [
+       [
+        "बात",
+        "लोकसभा",
+        "राज्यसभा"
+       ],
+       [
+        "सत्र",
+        "18वीं लोकसभा का 9वाँ",
+        "272वाँ"
+       ],
+       [
+        "Productivity",
+        "करीब 141%",
+        "करीब 119%"
+       ],
+       [
+        "पेश हुए विधेयक",
+        "8",
+        "6"
+       ],
+       [
+        "पास या लौटाए",
+        "7",
+        "8"
+       ]
+      ]
+     },
+     {
+      "h": "दोनों सदनों से पास 7 विधेयक",
+      "ul": [
+       "**GST के तीन विधेयक:** CGST, IGST और UTGST में संशोधन। Refund और अनुपालन आसान, कुछ अपराध अब आपराधिक नहीं।",
+       "**दिल्ली विशेष उपबंध कानून:** अनधिकृत कॉलोनियों और झुग्गियों को तोड़फोड़ और sealing से मिली राहत 31 दिसंबर 2030 तक बढ़ी।",
+       "**Anti-Doping और रेलवे** संशोधन विधेयक।",
+       "**विनियोग (संख्या 4) विधेयक:** 2026-27 की अनुपूरक माँगों की पहली खेप के लिए।"
+      ]
+     },
+     {
+      "h": "और क्या हुआ",
+      "ul": [
+       "लोकसभा में 24 दिसंबर को **154 निजी विधेयक** पेश हुए। अध्यक्ष ओम बिरला के अनुसार एक दिन में यह अब तक सबसे ज़्यादा है।",
+       "आदिवासी विकास पर लोकसभा में **12 घंटे 36 मिनट** चर्चा हुई (नियम 193)।",
+       "Banking Corporate Governance Reforms विधेयक स्थायी समिति को भेजा गया।"
+      ]
+     }
+    ],
+    "st": [
+     "**अनुच्छेद 85:** राष्ट्रपति सत्र बुलाते और सत्रावसान (prorogue) करते हैं। दो सत्रों के बीच 6 महीने से ज़्यादा का अंतर नहीं हो सकता।",
+     "Sine die स्थगन **पीठासीन अधिकारी** करते हैं, राष्ट्रपति नहीं।",
+     "**अनुच्छेद 114:** विनियोग विधेयक। **अनुच्छेद 115:** अनुपूरक अनुदान।",
+     "धन विधेयक राज्यसभा **14 दिन** में लौटाती है। वह उसे रोक या बदल नहीं सकती (अनुच्छेद 109)।",
+     "निजी विधेयक वह सांसद लाता है जो मंत्री न हो। अब तक **14** ही कानून बने, आख़िरी 1970 में।"
+    ],
+    "rv": [
+     "Quorum: सदन की कुल सदस्य संख्या का दसवाँ हिस्सा (अनुच्छेद 100)",
+     "नियम 193: बिना मतदान की छोटी चर्चा",
+     "सभापति राज्यसभा: सी.पी. राधाकृष्णन"
+    ]
+   },
+   "en": {
+    "tag": "GS 2: Parliament",
+    "h": "Winter Session of Parliament 2026 ends",
+    "why": [
+     "Both Houses were adjourned sine die on 30 December 2026. The session began on 21 December and had 7 sittings over 10 days."
+    ],
+    "b": [
+     {
+      "h": "The session at a glance",
+      "tb": [
+       [
+        "Point",
+        "Lok Sabha",
+        "Rajya Sabha"
+       ],
+       [
+        "Session",
+        "9th of the 18th Lok Sabha",
+        "272nd"
+       ],
+       [
+        "Productivity",
+        "About 141%",
+        "About 119%"
+       ],
+       [
+        "Bills introduced",
+        "8",
+        "6"
+       ],
+       [
+        "Passed or returned",
+        "7",
+        "8"
+       ]
+      ]
+     },
+     {
+      "h": "The 7 Bills passed by both Houses",
+      "ul": [
+       "**Three GST Bills:** changes to the CGST, IGST and UTGST laws. Easier refunds and compliance; some offences are no longer criminal.",
+       "**Delhi special provisions law:** protection of unauthorised colonies and slums from demolition and sealing extended to 31 December 2030.",
+       "**Anti-Doping and Railways** amendment Bills.",
+       "**Appropriation (No. 4) Bill:** for the first batch of supplementary demands for 2026-27."
+      ]
+     },
+     {
+      "h": "What else happened",
+      "ul": [
+       "**154 private members’ Bills** were introduced in the Lok Sabha on 24 December. Speaker Om Birla said this is the most ever in one day.",
+       "The Lok Sabha debated tribal development for **12 hours 36 minutes** (Rule 193).",
+       "The Banking Corporate Governance Reforms Bill went to a standing committee."
+      ]
+     }
+    ],
+    "st": [
+     "**Article 85:** the President summons and prorogues Parliament. The gap between two sessions cannot be more than 6 months.",
+     "Adjournment sine die is done by the **presiding officer**, not the President.",
+     "**Article 114:** Appropriation Bill. **Article 115:** supplementary grants.",
+     "The Rajya Sabha must return a Money Bill within **14 days**. It cannot reject or amend it (Article 109).",
+     "A private member’s Bill is brought by an MP who is not a minister. Only **14** have become law, the last in 1970."
+    ],
+    "rv": [
+     "Quorum: one-tenth of the total members of the House (Article 100)",
+     "Rule 193: short discussion without voting",
+     "Chairman of the Rajya Sabha: C.P. Radhakrishnan"
+    ]
+   }
+  },
+  {
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2357275",
+   "s": "PIB, ThePrint",
+   "hi": {
+    "tag": "GS 2: न्यायपालिका",
+    "h": "सज़ा तय करने की नीति पर विधि आयोग की 290वीं रिपोर्ट",
+    "why": [
+     "23वें विधि आयोग ने 30 दिसंबर 2026 को सरकार को रिपोर्ट दी: “Sentencing Policy in India: Principles, Guidelines and Institutional Reforms”।"
+    ],
+    "b": [
+     {
+      "h": "समस्या क्या है",
+      "ul": [
+       "एक जैसे अपराध में अलग-अलग अदालतें बहुत अलग सज़ा दे देती हैं।",
+       "कानून अक्सर सिर्फ़ न्यूनतम और अधिकतम सज़ा बताता है। बीच का फ़ैसला न्यायाधीश के विवेक पर रहता है।"
+      ]
+     },
+     {
+      "h": "आयोग की दो बड़ी सिफ़ारिशें",
+      "tb": [
+       [
+        "सिफ़ारिश",
+        "इसमें क्या है"
+       ],
+       [
+        "सज़ा का ढाँचा",
+        "35 दिशानिर्देश, 10 चरणों का तरीका, सज़ा बढ़ाने और घटाने वाली परिस्थितियों की सूची, आदेश की checklist"
+       ],
+       [
+        "National Sentencing Council",
+        "कानून से बने, शोध और तालमेल करे; न्यायपालिका की स्वतंत्रता में दखल नहीं"
+       ]
+      ]
+     },
+     {
+      "h": "सज़ा तक का रास्ता",
+      "flow": [
+       [
+        "दोषसिद्धि",
+        "अदालत दोषी मानती है"
+       ],
+       [
+        "सुनवाई",
+        "सज़ा पर दोनों पक्ष"
+       ],
+       [
+        "तौलना",
+        "बढ़ाने और घटाने वाली बातें"
+       ],
+       [
+        "सज़ा",
+        "कारण के साथ आदेश"
+       ]
+      ],
+      "on": 2
+     },
+     {
+      "h": "अभी पूरा कानून क्यों नहीं",
+      "ul": [
+       "आयोग के अनुसार पूरी नीति को अभी कानून में बाँधना व्यावहारिक नहीं है। आगे के लिए रास्ता खुला रखा गया है।",
+       "ढाँचा सक्षम न्यायिक संस्थाओं के विचार के लिए है, सरकार का आदेश नहीं।"
+      ]
+     }
+    ],
+    "st": [
+     "विधि आयोग **संवैधानिक या वैधानिक संस्था नहीं** है। सरकार इसे आदेश से बनाती है, और इसकी सिफ़ारिशें बाध्यकारी नहीं हैं।",
+     "आज़ाद भारत का पहला विधि आयोग: **1955**, अध्यक्ष एम.सी. सीतलवाड़।",
+     "**BNSS 2023, धारा 258:** दोषी ठहराने के बाद सज़ा पर सुनवाई।",
+     "**BNS 2023, धारा 4:** 6 तरह की सज़ा। **सामुदायिक सेवा** नई जुड़ी है।",
+     "**बचन सिंह केस (1980):** मृत्युदंड सिर्फ़ “rarest of rare” मामलों में।"
+    ],
+    "rv": [
+     "23वें आयोग के अध्यक्ष: न्यायमूर्ति दिनेश माहेश्वरी (सेवानिवृत्त)",
+     "माफ़ी का अधिकार: राष्ट्रपति अनुच्छेद 72, राज्यपाल अनुच्छेद 161",
+     "BNS, BNSS और BSA 1 जुलाई 2024 से लागू"
+    ]
+   },
+   "en": {
+    "tag": "GS 2: Judiciary",
+    "h": "Law Commission’s 290th report on sentencing policy",
+    "why": [
+     "The 23rd Law Commission gave the government its report on 30 December 2026: “Sentencing Policy in India: Principles, Guidelines and Institutional Reforms”."
+    ],
+    "b": [
+     {
+      "h": "What is the problem",
+      "ul": [
+       "Different courts give very different punishments for similar crimes.",
+       "The law often gives only a minimum and a maximum. The choice in between is left to the judge."
+      ]
+     },
+     {
+      "h": "Two main recommendations",
+      "tb": [
+       [
+        "Recommendation",
+        "What it has"
+       ],
+       [
+        "Sentencing framework",
+        "35 guidelines, a 10-stage method, a list of aggravating and mitigating factors, a checklist for orders"
+       ],
+       [
+        "National Sentencing Council",
+        "Set up by law for research and coordination, without touching judicial independence"
+       ]
+      ]
+     },
+     {
+      "h": "The road to a sentence",
+      "flow": [
+       [
+        "Conviction",
+        "Court finds the person guilty"
+       ],
+       [
+        "Hearing",
+        "Both sides on the sentence"
+       ],
+       [
+        "Weighing",
+        "Aggravating and mitigating factors"
+       ],
+       [
+        "Sentence",
+        "Order with reasons"
+       ]
+      ],
+      "on": 2
+     },
+     {
+      "h": "Why not a full law now",
+      "ul": [
+       "The Commission says it is not feasible to put the whole policy into law at present. It leaves the door open for later.",
+       "The framework is for judicial authorities to consider. It is not a government order."
+      ]
+     }
+    ],
+    "st": [
+     "The Law Commission is **neither a constitutional nor a statutory body**. The government sets it up by order, and its advice is not binding.",
+     "First Law Commission of independent India: **1955**, chaired by M.C. Setalvad.",
+     "**BNSS 2023, Section 258:** hearing on the sentence after conviction.",
+     "**BNS 2023, Section 4:** six kinds of punishment. **Community service** is the new one.",
+     "**Bachan Singh case (1980):** death penalty only in the “rarest of rare” cases."
+    ],
+    "rv": [
+     "Chairman of the 23rd Commission: Justice Dinesh Maheshwari (retired)",
+     "Power to pardon: President, Article 72; Governor, Article 161",
+     "BNS, BNSS and BSA came into force on 1 July 2024"
+    ]
+   }
+  },
+  {
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2357080",
+   "s": "PIB",
+   "hi": {
+    "tag": "GS 3: कृषि",
+    "h": "अनाज उत्पादन 37.85 करोड़ टन, अब तक का रिकॉर्ड",
+    "why": [
+     "कृषि मंत्री शिवराज सिंह चौहान ने 30 दिसंबर 2026 को मंत्रालय का साल भर का हिसाब और 2027 की प्राथमिकताएँ रखीं।"
+    ],
+    "b": [
+     {
+      "h": "मुख्य आँकड़े, 2025-26",
+      "tb": [
+       [
+        "चीज़",
+        "उत्पादन"
+       ],
+       [
+        "कुल अनाज",
+        "378.54 मिलियन टन"
+       ],
+       [
+        "मक्का",
+        "55.03 मिलियन टन (रिकॉर्ड)"
+       ],
+       [
+        "दालें",
+        "272.4 लाख टन (लक्ष्य 266)"
+       ],
+       [
+        "तिलहन",
+        "432.6 लाख टन (लक्ष्य 427)"
+       ],
+       [
+        "कृषि ऋण",
+        "₹30.03 लाख करोड़"
+       ]
+      ]
+     },
+     {
+      "h": "अनाज में हर साल की औसत बढ़त",
+      "tb": [
+       [
+        "दौर",
+        "मिलियन टन"
+       ],
+       [
+        "1967 से 1995 (हरित क्रांति)",
+        "4.1"
+       ],
+       [
+        "1995 से 2014",
+        "3.9"
+       ],
+       [
+        "2014 के बाद",
+        "8.4"
+       ]
+      ]
+     },
+     {
+      "h": "सरकार ने और क्या बताया",
+      "ul": [
+       "मंत्रालय के अनुसार भारत **चावल** उत्पादन में चीन से आगे निकलकर पहले स्थान पर है।",
+       "**PM-KISAN:** 24 किस्तों में ₹4.66 लाख करोड़ सीधे खातों में।",
+       "**किसान ID:** 12 करोड़ बन गईं, लक्ष्य से 5 महीने पहले।",
+       "**Bharat VISTAAR:** AI से खेती की सलाह, helpline 155261।"
+      ]
+     },
+     {
+      "h": "आगे की चुनौती",
+      "ul": [
+       "दालों में **2031** तक आत्मनिर्भरता का लक्ष्य।",
+       "2027 में ज़ोर बाज़ार के हिसाब से खेती, export की गुणवत्ता और किसान की आय पर।"
+      ]
+     }
+    ],
+    "st": [
+     "**MSP** की सिफ़ारिश CACP करता है और मंज़ूरी CCEA देती है। गन्ने के लिए **FRP** होता है।",
+     "**PM-KISAN:** साल में ₹6,000, तीन किस्तों में। शुरुआत फ़रवरी 2019।",
+     "**PMFBY (2016) में किसान का हिस्सा:** ख़रीफ़ 2%, रबी 1.5%, बाग़वानी और नकदी फ़सल 5%।",
+     "कृषि **राज्य सूची** का विषय है (सातवीं अनुसूची)।",
+     "हरित क्रांति: दुनिया में नॉर्मन बोरलॉग, भारत में एम.एस. स्वामीनाथन।"
+    ],
+    "rv": [
+     "गेहूँ, कपास, मूँगफली, गन्ना, फल और सब्ज़ी में भारत दूसरे स्थान पर (मंत्रालय)",
+     "बाग़वानी उत्पादन: 386.91 मिलियन टन",
+     "Agriculture Infrastructure Fund अब ₹2 लाख करोड़"
+    ]
+   },
+   "en": {
+    "tag": "GS 3: Agriculture",
+    "h": "Record foodgrain output of 378.54 million tonnes",
+    "why": [
+     "On 30 December 2026, Agriculture Minister Shivraj Singh Chouhan presented the ministry’s work and its priorities for 2027."
+    ],
+    "b": [
+     {
+      "h": "Main figures, 2025-26",
+      "tb": [
+       [
+        "Item",
+        "Output"
+       ],
+       [
+        "Total foodgrain",
+        "378.54 million tonnes"
+       ],
+       [
+        "Maize",
+        "55.03 million tonnes (record)"
+       ],
+       [
+        "Pulses",
+        "272.4 lakh tonnes (target 266)"
+       ],
+       [
+        "Oilseeds",
+        "432.6 lakh tonnes (target 427)"
+       ],
+       [
+        "Farm credit",
+        "₹30.03 lakh crore"
+       ]
+      ]
+     },
+     {
+      "h": "Average yearly rise in foodgrain",
+      "tb": [
+       [
+        "Period",
+        "Million tonnes"
+       ],
+       [
+        "1967 to 1995 (Green Revolution)",
+        "4.1"
+       ],
+       [
+        "1995 to 2014",
+        "3.9"
+       ],
+       [
+        "Since 2014",
+        "8.4"
+       ]
+      ]
+     },
+     {
+      "h": "What else the government said",
+      "ul": [
+       "The ministry says India has passed China to become the largest producer of **rice**.",
+       "**PM-KISAN:** ₹4.66 lakh crore paid straight into accounts in 24 instalments.",
+       "**Farmer IDs:** 12 crore made, 5 months ahead of target.",
+       "**Bharat VISTAAR:** farm advice through AI, helpline 155261."
+      ]
+     },
+     {
+      "h": "The road ahead",
+      "ul": [
+       "Target of self-reliance in pulses by **2031**.",
+       "Focus for 2027: market-oriented farming, export quality and farmers’ income."
+      ]
+     }
+    ],
+    "st": [
+     "**MSP** is recommended by the CACP and approved by the CCEA. Sugarcane has an **FRP**.",
+     "**PM-KISAN:** ₹6,000 a year in three instalments. Started in February 2019.",
+     "**Farmer’s share in PMFBY (2016):** kharif 2%, rabi 1.5%, horticulture and commercial crops 5%.",
+     "Agriculture is a **State List** subject (Seventh Schedule).",
+     "Green Revolution: Norman Borlaug in the world, M.S. Swaminathan in India."
+    ],
+    "rv": [
+     "India is second in wheat, cotton, groundnut, sugarcane, fruits and vegetables (ministry)",
+     "Horticulture output: 386.91 million tonnes",
+     "Agriculture Infrastructure Fund is now ₹2 lakh crore"
+    ]
+   }
+  },
+  {
+   "u": "https://www.businessworld.in/article/five-firms-get-nod-to-build-rare-earth-magnet-plants-with-5-400-tpa-capacity-640484",
+   "s": "BW Businessworld, PIB",
+   "hi": {
+    "tag": "GS 3: उद्योग और तकनीक",
+    "h": "Rare earth चुंबक: 5 कंपनियों को मंज़ूरी पत्र",
+    "why": [
+     "सरकार ने लोकसभा को बताया कि Rare Earth Permanent Magnet योजना में 5 कंपनियों को Letter of Intent दिए गए हैं। कुल क्षमता 5,400 टन सालाना होगी। ख़बर 29 दिसंबर की है।"
+    ],
+    "b": [
+     {
+      "h": "योजना एक नज़र में",
+      "tb": [
+       [
+        "बात",
+        "ब्योरा"
+       ],
+       [
+        "मंज़ूरी",
+        "कैबिनेट, 26 नवंबर 2025"
+       ],
+       [
+        "कुल ख़र्च",
+        "₹7,280 करोड़"
+       ],
+       [
+        "बिक्री पर प्रोत्साहन",
+        "₹6,450 करोड़"
+       ],
+       [
+        "पूँजी सब्सिडी",
+        "₹750 करोड़"
+       ],
+       [
+        "लक्ष्य",
+        "6,000 टन सालाना"
+       ],
+       [
+        "Plant बनाने का समय",
+        "2 साल"
+       ]
+      ]
+     },
+     {
+      "h": "2030 में भारत की अनुमानित माँग",
+      "tb": [
+       [
+        "क्षेत्र",
+        "टन सालाना"
+       ],
+       [
+        "इलेक्ट्रिक गाड़ियाँ",
+        "3,250"
+       ],
+       [
+        "पवन चक्की",
+        "1,800"
+       ],
+       [
+        "BLDC पंखे",
+        "980"
+       ],
+       [
+        "बाकी सब",
+        "2,190"
+       ],
+       [
+        "कुल",
+        "8,220"
+       ]
+      ]
+     },
+     {
+      "h": "खनिज से चुंबक तक",
+      "flow": [
+       [
+        "Oxide",
+        "खनन और सफ़ाई"
+       ],
+       [
+        "धातु",
+        "Oxide से"
+       ],
+       [
+        "मिश्र धातु",
+        "NdFeB"
+       ],
+       [
+        "चुंबक",
+        "मोटर, turbine में"
+       ]
+      ],
+      "on": 9
+     },
+     {
+      "h": "यह क्यों ज़रूरी है",
+      "ul": [
+       "भारत के पास खनन और oxide बनाने की क्षमता है। उसके आगे के तीन कदम बड़े पैमाने पर नहीं होते।",
+       "इसलिए sintered NdFeB चुंबक की **पूरी** ज़रूरत अभी import से पूरी होती है।"
+      ]
+     }
+    ],
+    "st": [
+     "Rare earth **17 तत्व** हैं: 15 lanthanides, scandium और yttrium।",
+     "**NdFeB** = neodymium, iron, boron।",
+     "भारत में मुख्य स्रोत **monazite** है, जो समुद्र तट की रेत में मिलता है। इसमें thorium भी होता है।",
+     "**IREL (India) Limited** परमाणु ऊर्जा विभाग की सरकारी कंपनी है।",
+     "**National Critical Mineral Mission** जनवरी 2025 में शुरू हुआ।"
+    ],
+    "rv": [
+     "योजना का मंत्रालय: भारी उद्योग मंत्रालय",
+     "माँग का आकलन: IREL, DMRL और BARC",
+     "GSI ने 2015 से अब तक 767 मिलियन टन rare earth अयस्क भंडार आँका"
+    ]
+   },
+   "en": {
+    "tag": "GS 3: Industry and technology",
+    "h": "Rare earth magnets: five firms get letters of intent",
+    "why": [
+     "The government told the Lok Sabha that five companies have received Letters of Intent under the Rare Earth Permanent Magnet scheme. Their total capacity will be 5,400 tonnes a year. This was reported on 29 December."
+    ],
+    "b": [
+     {
+      "h": "The scheme at a glance",
+      "tb": [
+       [
+        "Point",
+        "Detail"
+       ],
+       [
+        "Approved",
+        "Cabinet, 26 November 2025"
+       ],
+       [
+        "Total outlay",
+        "₹7,280 crore"
+       ],
+       [
+        "Sales-linked incentive",
+        "₹6,450 crore"
+       ],
+       [
+        "Capital subsidy",
+        "₹750 crore"
+       ],
+       [
+        "Target",
+        "6,000 tonnes a year"
+       ],
+       [
+        "Time to build plants",
+        "2 years"
+       ]
+      ]
+     },
+     {
+      "h": "India’s estimated demand in 2030",
+      "tb": [
+       [
+        "Sector",
+        "Tonnes a year"
+       ],
+       [
+        "Electric vehicles",
+        "3,250"
+       ],
+       [
+        "Wind turbines",
+        "1,800"
+       ],
+       [
+        "BLDC fans",
+        "980"
+       ],
+       [
+        "All others",
+        "2,190"
+       ],
+       [
+        "Total",
+        "8,220"
+       ]
+      ]
+     },
+     {
+      "h": "From mineral to magnet",
+      "flow": [
+       [
+        "Oxide",
+        "Mining and refining"
+       ],
+       [
+        "Metal",
+        "From oxide"
+       ],
+       [
+        "Alloy",
+        "NdFeB"
+       ],
+       [
+        "Magnet",
+        "In motors, turbines"
+       ]
+      ],
+      "on": 9
+     },
+     {
+      "h": "Why it matters",
+      "ul": [
+       "India can mine and make the oxide. The three steps after that are not done on a large scale.",
+       "So India now imports **all** the sintered NdFeB magnets it needs."
+      ]
+     }
+    ],
+    "st": [
+     "Rare earths are **17 elements**: 15 lanthanides, scandium and yttrium.",
+     "**NdFeB** = neodymium, iron, boron.",
+     "The main source in India is **monazite**, found in beach sand. It also has thorium.",
+     "**IREL (India) Limited** is a public company under the Department of Atomic Energy.",
+     "The **National Critical Mineral Mission** began in January 2025."
+    ],
+    "rv": [
+     "Ministry for the scheme: Heavy Industries",
+     "Demand was assessed by IREL, DMRL and BARC",
+     "GSI has added 767 million tonnes of rare earth ore resources since 2015"
+    ]
+   }
+  }
+ ],
+ "mains": {
+  "hi": {
+   "q": "“एक जैसे अपराध पर अलग-अलग सज़ा न्याय में भरोसा घटाती है।” इस संदर्भ में भारत में सज़ा तय करने की नीति की ज़रूरत और उसकी चुनौतियों पर चर्चा कीजिए। (250 शब्द, 15 अंक)",
+   "a": [
+    [
+     "परिचय",
+     [
+      "विधि आयोग की 290वीं रिपोर्ट (दिसंबर 2026) ने 35 दिशानिर्देश और एक National Sentencing Council की सिफ़ारिश की है।"
+     ]
+    ],
+    [
+     "ज़रूरत क्यों",
+     [
+      "**समानता:** एक जैसे मामलों में एक जैसा व्यवहार, अनुच्छेद 14 की भावना।",
+      "**पारदर्शिता:** कारण लिखे होंगे तो आदेश समझना और अपील करना आसान।",
+      "**अनुपात:** सज़ा अपराध की गंभीरता के हिसाब से।"
+     ]
+    ],
+    [
+     "चुनौतियाँ",
+     [
+      "न्यायाधीश का विवेक ज़रूरी है, क्योंकि हर मामला अलग होता है।",
+      "सज़ा से जुड़े आँकड़े कम हैं।",
+      "अलग-अलग कानूनों में सज़ा के अलग पैमाने हैं।",
+      "सरकार दिशानिर्देश दे तो शक्तियों के बँटवारे पर सवाल उठ सकता है।"
+     ]
+    ],
+    [
+     "आगे की राह",
+     [
+      "दिशानिर्देश न्यायपालिका के ज़रिए अपनाए जाएँ।",
+      "आँकड़ों का संग्रह और न्यायाधीशों का प्रशिक्षण हो।",
+      "सामुदायिक सेवा जैसे सुधार वाले विकल्प बढ़ें।"
+     ]
+    ],
+    [
+     "निष्कर्ष",
+     [
+      "लक्ष्य हर मामले में एक सी सज़ा नहीं, बल्कि एक सा तरीका है, ताकि विवेक भी रहे और भरोसा भी।"
+     ]
+    ]
+   ]
+  },
+  "en": {
+   "q": "“Different sentences for similar crimes weaken trust in justice.” In this light, discuss the need for a sentencing policy in India and its challenges. (250 words, 15 marks)",
+   "a": [
+    [
+     "Introduction",
+     [
+      "The Law Commission’s 290th report (December 2026) recommends 35 guidelines and a National Sentencing Council."
+     ]
+    ],
+    [
+     "Why it is needed",
+     [
+      "**Equality:** similar cases treated alike, in the spirit of Article 14.",
+      "**Transparency:** written reasons make orders easier to understand and to appeal.",
+      "**Proportion:** punishment should match how serious the crime is."
+     ]
+    ],
+    [
+     "Challenges",
+     [
+      "Judges need discretion, because every case is different.",
+      "There is little data on sentencing.",
+      "Different laws use different scales of punishment.",
+      "Guidelines from the government could raise a separation of powers question."
+     ]
+    ],
+    [
+     "Way forward",
+     [
+      "Adopt the guidelines through the judiciary.",
+      "Collect data and train judges.",
+      "Use more reform-based options such as community service."
+     ]
+    ],
+    [
+     "Conclusion",
+     [
+      "The aim is not the same sentence in every case but the same method, so that both discretion and trust survive."
+     ]
+    ]
+   ]
+  }
+ }
+}

@@ -122,7 +122,7 @@ const rupee=n=>'₹'+Number(n||0).toLocaleString('en-IN');
 
 /* ---------- App की गड़बड़ी अपने-आप दर्ज (errs) ----------
    सिर्फ़ तकनीकी पता: file, line, गड़बड़ी का प्रकार, screen का नाम और version। नाम, uid, संदेश या error का text कभी नहीं */
-const APPV=117,errSeen=new Set();
+const APPV=119,errSeen=new Set();
 function errLog(e,kind){
   try{
     if(!db||!uid||!navigator.onLine||errSeen.size>=5)return;
@@ -254,6 +254,7 @@ function render(soft,force){
   if(r==='news'||r==='n'||['guides','guide','stories','story','books','lg','ns'].includes(r))loadNews();
   if(['','guides','stories','story'].includes(r))drawWp();
   if(r==='story')drawStory();
+  if(r==='books')bChip();
   if(r==='ncert')drawNcert();
   if(r==='ca'){drawCa();loadCa()}
   if(r==='xp')xpBody();
@@ -284,7 +285,7 @@ const typingNow=()=>{const e=document.activeElement;return !!e&&(e.isContentEdit
   V.addEventListener('resize',go);V.addEventListener('scroll',go);addEventListener('scroll',go,{passive:true});for(const e of ['focusout','focusin','hashchange','pageshow','orientationchange'])addEventListener(e,go)}}
 /* index.html के स्थिर हिस्से (footer, install बटन) की भाषा */
 function staticText(){
-  $('#foot').innerHTML=`<div><b class="en">ConsultBaat</b><br>CAREER • CLARITY • DIRECTION<br>"When all paths are closed, then come here."</div>
+  $('#foot').innerHTML=`<div><b class="en">ConsultBaat</b><br>CAREER • CLARITY • DIRECTION<br><b>Can't see the way? Aao, baat karein.</b><br>Research and Data-based guidance for career, education and life decisions.</div>
   <div style="max-width:520px">${T('ConsultBaat offers guidance and information; the final decision is always the student\'s and the family\'s. Your details are seen only by the ConsultBaat team and used only to contact you. ConsultBaat is a private service. It is not a government app and does not represent any government body. Exam and job information comes from official websites and news; always check it on the official website.','ConsultBaat मार्गदर्शन और जानकारी देता है; अंतिम निर्णय छात्र और परिवार का होता है। आपकी जानकारी सिर्फ़ ConsultBaat टीम देखती है और सिर्फ़ आपसे संपर्क करने के लिए इस्तेमाल होती है। ConsultBaat एक निजी सेवा है। यह सरकारी app नहीं है और किसी सरकारी संस्था से जुड़ा नहीं है। परीक्षा और नौकरी की जानकारी आधिकारिक website और ख़बरों से आती है; उसे आधिकारिक website पर ज़रूर जाँचें।')} <a href="privacy.html">Privacy Policy</a><br>${T('Contact','संपर्क')}: <a href="mailto:indiavikram2000@gmail.com">indiavikram2000@gmail.com</a> · ${T('Delhi','दिल्ली')}</div>`;
   $('#inst').textContent=T('📲 Get app','📲 App डाउनलोड');$('#inst').hidden=isApp();
   $('#wchip').title=T('Wallet','Wallet');$('#hav').title=T('My profile','मेरी Profile');$('#hhelp').title=T('Help & support','मदद और Support');
@@ -622,7 +623,7 @@ const gCover=(g,big)=>GIMG[g.id]?`<div class="gcov pic${big?' big':''}" style="b
 const gCard=(g,k='guide')=>`<a class="panel gcard" href="#${k}/${g.id}">${gCover(g)}<div class="gtx"><b>${esc(L(g.t))}</b><span class="m">${k==='story'?'✨ '+T('Inspiring story','प्रेरक कहानी')+' · ':'📚 '+T('Guide','गाइड')+' · '}${esc(L(g.s))}</span></div></a>`;
 GUIDES.forEach(g=>{const o=GOLD[g.id];if(o){g.c=o[0];g.k=o[1]}});GUIDES.push(...GUIDES_X);
 const GX={stream10:[['Subject combination for your goal','आपके लक्ष्य के लिए विषयों का सही combination'],['Free stream test and a talk with an expert','मुफ़्त stream test और expert से बात']],nda:[['Personal SSB and fitness plan','SSB और fitness का निजी plan'],['Form filling and documents','फ़ॉर्म भरना और documents']],govt:[['Which exam suits your qualification','आपकी योग्यता के हिसाब से कौन-सी परीक्षा'],['A study plan that fits your day','आपकी दिनचर्या के हिसाब से study plan']],after12:[['Best course for your marks and budget','आपके marks और बजट के हिसाब से सबसे अच्छा course'],['College and entrance choices','College और entrance का चुनाव']],stress:[['Private talk with a wellness expert','Wellness expert से निजी बातचीत']],rel:[['Private talk with a relationship expert','Relationship expert से निजी बातचीत']],biz:[['Help with your business plan and loan','Business plan और loan में मदद']],agri:[['Schemes and subsidy for your farm','आपके खेत के लिए योजनाएँ और subsidy']]};
-let gFil='all',bCat='all',bMed='all',sAll=false;
+let gFil='all',bCat='*',bMed='all',sAll=false;
 const gRow=g=>`<a class="panel scard" href="#guide/${g.id}"><span class="sic" style="background:linear-gradient(135deg,${GIMG[g.id]?pastel(g.bg):g.bg})">${GIMG[g.id]?`<img src="${UI(GIMG[g.id])}" alt="" loading="lazy">`:g.ic}</span><div><b>${esc(L(g.t))}</b><span class="m">${esc(L(g.s))}</span></div></a>`;
 function guideSec(){
   const list=GUIDES.filter(g=>gFil==='all'||g.c===gFil);
@@ -662,16 +663,19 @@ function drawNs(){
    ${nx?`<a class="panel scard" style="margin-top:14px" href="${nx.n?'#ns/'+nid(nx.n):'#story/'+nx.p.id}">${nx.n?`<span class="ph" style="background:#fde68a"><img class="ill" src="${UI('success')}" alt=""></span>`:pPhoto(nx.p)}<div><span class="m">${T('Next story','अगली कहानी')} →</span><b>${esc(nx.n?nx.n.t:L(nx.p.s))}</b></div></a>`:''}`;
   drawWp();drawText();
 }
+/* चुना हुआ बटन पट्टी में दिखता रहे */
+const bChip=()=>{const c=$('#bsec .hs .on');if(c)c.parentNode.scrollLeft=c.offsetLeft-c.parentNode.offsetLeft-16};
 function bookSec(){
   const ok=b=>bMed==='all'||(bMed==='hi'?b.m!=='en':b.m!=='hi');
-  const cats=Object.entries(BOOKCAT).filter(([k])=>bCat==='all'||bCat===k);
+  /* '*' = सभी; 'all' = "सबके लिए" वाली श्रेणी। कोई परीक्षा/पड़ाव चुना हो तो पहले उसी की किताबें, उपन्यास नहीं */
+  const one=bCat!=='*',school=/^k1[02]$/.test(bCat),cats=Object.entries(BOOKCAT).filter(([k])=>!one||bCat===k);
+  const list=cats.map(([k,[ic,t]])=>{const bs=BOOKS.filter(b=>b.c===k&&ok(b));return bs.length?`<h3 class="subh">${ic} ${esc(L(t))}${one?` <small class="m">(${bs.length} ${T('books','किताबें')})</small>`:''}</h3><div class="blist">${bs.map(bCard).join('')}</div>`:''}).join('');
+  const ncBox=`<a class="panel bcard fb" href="#ncert" style="margin:14px 0"><span class="bk">📘</span><div><b>${T('All NCERT books: Class 1 to 12','NCERT की सभी किताबें: कक्षा 1 से 12')}</b><span class="m">${T('Free PDF of every chapter, in Hindi and English','हर अध्याय की मुफ़्त PDF, हिंदी और English में')}</span><span class="bgo">📖 ${T('Choose your class','अपनी कक्षा चुनें')} →</span></div></a>`;
   return `<section id="bsec"><div class="shead"><h2>📖 ${T('Books to read','पढ़ने लायक किताबें')}</h2><span class="m">${BOOKS.length} ${T('books','किताबें')}</span></div>
    <p class="m" style="margin:-4px 0 10px">${T('Hand-picked books for each stage of life, with the author\u2019s name. Ask a ConsultBaat expert which one to start with.','ज़िंदगी के हर पड़ाव के लिए चुनी हुई किताबें, लेखक के नाम के साथ। कौन-सी पहले पढ़ें, ConsultBaat expert से पूछें।')}</p>
    <div class="chips" style="margin-bottom:8px">${[['all',T('Hindi + English','हिंदी + English')],['hi',T('Hindi medium','हिंदी माध्यम')],['en',T('English medium','English माध्यम')]].map(([k,t])=>`<button class="chip ${bMed===k?'on':''}" data-bmed="${k}">${t}</button>`).join('')}</div>
-   <div class="chips hs" style="margin-bottom:12px">${[['all',['📚',['All','सभी']]],...Object.entries(BOOKCAT)].map(([k,[ic,t]])=>`<button class="chip ${bCat===k?'on':''}" data-bcat="${k}">${ic} ${esc(L(t))}</button>`).join('')}</div>
-   <a class="panel bcard fb" href="#ncert" style="margin:0 0 14px"><span class="bk">📘</span><div><b>${T('All NCERT books: Class 1 to 12','NCERT की सभी किताबें: कक्षा 1 से 12')}</b><span class="m">${T('Free PDF of every chapter, in Hindi and English','हर अध्याय की मुफ़्त PDF, हिंदी और English में')}</span><span class="bgo">📖 ${T('Choose your class','अपनी कक्षा चुनें')} →</span></div></a>
-   ${fbSec()}
-   ${cats.map(([k,[ic,t]])=>{const bs=BOOKS.filter(b=>b.c===k&&ok(b));return bs.length?`<h3 class="subh">${ic} ${esc(L(t))}</h3><div class="blist">${bs.map(bCard).join('')}</div>`:''}).join('')}
+   <div class="chips hs" style="margin-bottom:12px">${[['*',['📚',['All','सभी']]],...Object.entries(BOOKCAT)].map(([k,[ic,t]])=>`<button class="chip ${bCat===k?'on':''}" data-bcat="${k}">${ic} ${esc(L(t))}</button>`).join('')}</div>
+   ${!one?ncBox+fbSec()+list:school?ncBox+list:bCat==='all'?list+fbSec():list+ncBox}
    <div id="bnew"></div></section>`;
 }
 /* मुफ़्त किताबें: इनका copyright ख़त्म हो चुका है, इसलिए पूरी PDF app में ही है (books/) */
@@ -2705,7 +2709,7 @@ function aiWhy(e){
 }
 function aiSystem(){
   const c=mine.chat||{},who=L((CATS.find(x=>x[0]===c.cat)||[0,0,['','']])[2]);
-  return `You are "ConsultBaat AI", the assistant of ConsultBaat, an Indian all-in-one guidance and consulting app for students, young people and families (tagline: Career • Clarity • Direction; "When all paths are closed, then come here").
+  return `You are "ConsultBaat AI", the assistant of ConsultBaat, an Indian all-in-one guidance and consulting app for students, young people and families (tagline: Career • Clarity • Direction; "Can't see the way? Aao, baat karein.").
 ConsultBaat helps with ALL of these areas, so never say ConsultBaat is only for career or refuse a topic because it is not about career: education and career (stream, courses, colleges, coaching), admissions and entrance exams, government jobs and defence, love and relationships (relationships, marriage, family issues), wellness (stress, sleep, motivation, healthy habits), life and personal growth (goals, confidence, decisions), business and jobs, and agriculture.
 For any of these, listen with care and give warm, practical, respectful guidance, and say a ConsultBaat expert for that area can help further.
 The human ConsultBaat team or expert is not in this chat right now. You may send at most ${AI_SESS_MAX} replies in this session; this is reply ${aiUsed()+1} of ${AI_SESS_MAX}.
