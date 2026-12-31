@@ -1172,19 +1172,21 @@ function vFree(){
 /* ---------- Current Affairs: महीना → रविवार का संकलन और रोज़ की PDF (सूची: affairs/index.json, बनाता है affairs/build.mjs) ---------- */
 let caI=null;
 const caDay=(d,o)=>new Date(d+'T00:00:00Z').toLocaleDateString(LANG+'-IN',{timeZone:'UTC',...o});
-function vCa(){return `<div class="wrap pg" style="max-width:760px"><a class="back" href="#free">← ${T('Free Zone','फ्री ज़ोन')}</a><h2>📰 ${T('Daily Current Affairs','डेली करंट अफेयर्स')}</h2><p class="lead">${T('For UPSC, PCS, SSC, banking and railway exams. A new PDF from Monday to Saturday, the whole week on Sunday, and the whole month when it ends.','UPSC, PCS, SSC, Banking और Railway के लिए। सोमवार से शनिवार रोज़ नई PDF, रविवार को पूरे हफ़्ते की, और महीना पूरा होने पर पूरे महीने की।')}</p><div id="cabox"><p class="m">${T('Loading…','लोड हो रहा है…')}</p></div></div>`}
+function vCa(){return `<div class="wrap pg" style="max-width:760px"><a class="back" href="#free">← ${T('Free Zone','फ्री ज़ोन')}</a><h2>📰 ${T('Daily Current Affairs','डेली करंट अफेयर्स')}</h2><p class="lead">${T('For UPSC, PCS, SSC, banking and railway exams. A new PDF from Monday to Saturday, the whole week on Sunday, and the whole month after it ends. A separate Rajasthan PDF for RAS.','UPSC, PCS, SSC, Banking और Railway के लिए। सोमवार से शनिवार रोज़ नई PDF, रविवार को पूरे हफ़्ते की, और महीना पूरा होने के बाद पूरे महीने की। RAS के लिए राजस्थान की अलग PDF।')}</p><div id="cabox"><p class="m">${T('Loading…','लोड हो रहा है…')}</p></div></div>`}
 function drawCa(){
   const E=$('#cabox');if(!E)return;
   if(!caI)return;
   const btn=(f,n)=>`<span class="cab">${[['hi','हिंदी'],['en','English']].map(([l,t])=>`<a class="btn s ${l===LANG?'y':'o'}" href="affairs/pdf/${f}-${l}.pdf" target="_blank" rel="noopener noreferrer" aria-label="${esc(n)}, ${t} PDF">📄 ${t}</a>`).join('')}<button type="button" class="btn s o" data-cashare="${f}" aria-label="${T('Share','भेजें')}: ${esc(n)}">📤 ${T('Share','भेजें')}</button></span>`;
   const row=(c,h,s,f)=>`<div class="car ${c}"><b>${h}</b><small>${s}</small>${f?btn(f,h):''}</div>`;
+  // राजस्थान (RAS) की अलग PDF, उसी दिन या महीने के नीचे
+  const raj=(k,x)=>x?row('rj',`🏜️ ${T('Rajasthan (RAS)','राजस्थान (RAS)')}`,Array.isArray(x)?esc((x[LANG==='hi'?0:1]||[]).join(' · ')):T('The whole month in one PDF','पूरा महीना, एक ही PDF में'),'raj-'+k):'';
   const ds=Object.keys(caI.d||{}).sort().reverse(),ws=[...(caI.w||[])].sort().reverse(),ms=[...new Set([...ds,...ws,...(caI.m||[])].map(x=>x.slice(0,7)))].sort().reverse();
   const add=(d,n)=>new Date(Date.parse(d+'T00:00:00Z')+n*864e5).toISOString().slice(0,10);
   E.innerHTML=ms.map((m,i)=>{
-    const M=caDay(m+'-01',{month:'long',year:'numeric'}),nx=add(m+'-28',4).slice(0,8)+'01';
-    const li=[...ds.filter(d=>d.startsWith(m)).map(d=>[d,row('',caDay(d,{weekday:'long',day:'numeric',month:'long'}),esc((caI.d[d][LANG==='hi'?0:1]||[]).join(' · ')),d)]),
+    const M=caDay(m+'-01',{month:'long',year:'numeric'});
+    const li=[...ds.filter(d=>d.startsWith(m)).map(d=>[d,row('',caDay(d,{weekday:'long',day:'numeric',month:'long'}),esc((caI.d[d][LANG==='hi'?0:1]||[]).join(' · ')),d)+raj(d,(caI.r||{})[d])]),
       ...ws.filter(w=>w.startsWith(m)).map(w=>[w,row('wk',`📚 ${T('Weekly','साप्ताहिक')}: ${caDay(add(w,-6)<'2026-12-30'?'2026-12-30':add(w,-6),{day:'numeric',month:'short'})} – ${caDay(add(w,-1),{day:'numeric',month:'short'})}`,T('The whole week in one PDF','पूरा हफ़्ता, एक ही PDF में'),'w-'+w)])].sort((a,b)=>a[0]<b[0]?1:-1).map(x=>x[1]).join('');
-    return `<details class="panel cam"${i?'':' open'}><summary><b>🗓️ ${M}</b></summary>${(caI.m||[]).includes(m)?row('mo',`📕 ${T('Full month','पूरा महीना')}: ${M}`,T('The whole month in one PDF','पूरे महीने का संकलन, एक ही PDF में'),'m-'+m):row('mo',`📕 ${T('Full month','पूरा महीना')}: ${M}`,T('This PDF will come on ','यह PDF इस दिन आएगी: ')+caDay(nx,{day:'numeric',month:'long'}))}${li}</details>`}).join('')||`<p class="m">${T('The first PDF is coming soon.','पहली PDF जल्द आएगी।')}</p>`;
+    return `<details class="panel cam"${i?'':' open'}><summary><b>🗓️ ${M}</b></summary>${(caI.m||[]).includes(m)?row('mo',`📕 ${T('Full month','पूरा महीना')}: ${M}`,T('The whole month in one PDF','पूरे महीने का संकलन, एक ही PDF में'),'m-'+m):row('mo',`📕 ${T('Full month','पूरा महीना')}: ${M}`,T('This PDF will come after the month ends, once the government’s PIB PRiSM magazine for the month is out.','महीना पूरा होने पर, सरकार की PIB PRiSM पत्रिका का उस महीने का अंक आते ही यह PDF आएगी।'))}${raj(m,(caI.rm||[]).includes(m))}${li}</details>`}).join('')||`<p class="m">${T('The first PDF is coming soon.','पहली PDF जल्द आएगी।')}</p>`;
 }
 const loadCa=()=>fetch('affairs/index.json').then(r=>{if(!r.ok)throw Error(r.status);return r.json()}).then(j=>{caI=j;drawCa()}).catch(()=>{const E=$('#cabox');if(E&&!caI)E.innerHTML=`<p class="m">${T('Could not load. Check your internet.','लोड नहीं हुआ। Internet देखें।')}</p>`});
 async function caShare(f){
