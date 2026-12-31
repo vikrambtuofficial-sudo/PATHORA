@@ -14,6 +14,8 @@ Confused about your career or studies? ConsultBaat helps students and young peop
 • Chat with career experts, and ask for a 1-to-1 chat or video session
 • 300+ picture guides to read in Hindi and English
 • 58 short tests with the result at once and a 30-day plan
+• Daily current affairs PDF in Hindi and English, with weekly and monthly ones
+• Previous year papers and 150 full books to read in the app
 • Exam and job news with links to the source
 • English and हिंदी
 
@@ -38,6 +40,8 @@ Privacy Policy: https://consultbaat.com/privacy.html
 • करियर experts से Chat करें और 1-to-1 Chat या Video सेशन माँगें
 • 300+ guide, हिंदी और English में
 • 58 छोटे टेस्ट, नतीजा तुरंत और 30 दिन का प्लान
+• रोज़ की करंट अफेयर्स PDF, हिंदी और English में; साप्ताहिक और महीने वाली भी
+• पुराने साल के पेपर और 150 पूरी किताबें app में ही
 • परीक्षा और नौकरी की ख़बरें, स्रोत के link के साथ
 
 ध्यान दें

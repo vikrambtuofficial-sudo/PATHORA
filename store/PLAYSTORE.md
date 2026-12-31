@@ -5,7 +5,7 @@
 
 ---
 
-## भाग 1 — Domain खरीदें (आप)
+## भाग 1 — Domain (हो चुका: consultbaat.com चालू है)
 1. GoDaddy / Hostinger / BigRock / Namecheap / Cloudflare में से किसी पर जाएँ।
 2. नाम search करें (जैसे `consultbaat.com`) → खरीदें।
 3. DNS settings में ये records डालें (पुराने `A` / `CNAME` records जो "parked" हों, हटा दें):
@@ -25,6 +25,9 @@
 ## भाग 2 — Play Console account (आप)
 1. https://play.google.com/console/signup → **Personal** account (या business हो तो Organization) चुनें।
 2. $25 pay करें, PAN / Aadhaar से identity verify करें, फ़ोन नंबर verify करें (1–3 दिन)।
+3. **जान लें:** Personal account में Google Play पर आपका **असली (legal) नाम, देश और developer email सबको दिखता है**। App से Play पर कमाई करें तो पूरा पता भी। Developer name अलग ("ConsultBaat") रख सकते हैं।
+4. Prepaid card नहीं चलता। Android 10 या नए फ़ोन पर **Play Console app** से device verify करना होता है (1 मिनट)।
+5. Email के लिए ConsultBaat का अलग Gmail रखें, क्योंकि वह सबको दिखेगा।
 
 ## भाग 3 — App file (.aab)
 बन चुकी है: `android/` फ़ोल्डर से (package `com.consultbaat.app`, Android 16 / API 36, version 1.0)।
