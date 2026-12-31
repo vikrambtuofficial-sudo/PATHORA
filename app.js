@@ -2,7 +2,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebas
 import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { getFirestore, doc as fdoc, collection as fcol, getDoc, getDocs, setDoc, deleteDoc, addDoc, onSnapshot, query, where, orderBy, limitToLast, writeBatch, increment, arrayUnion, Bytes } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
-import { GCAT, GOLD, GUIDES_X, STORIES_X, BOOKCAT, BOOKS, FBOOKS, EXAMS } from "./content.js?v=8";
+import { GCAT, GOLD, GUIDES_X, STORIES_X, BOOKCAT, BOOKS, FBOOKS, FAU, SCAT, EXAMS } from "./content.js?v=9";
 import { PCAT, GUIDE_PPT, prepare, pptFind, pptSuggest, norm, words } from "./ppt.js";
 import { TCAT, SCALE, HELP, LV, okAns, enc, cut, order, score, level, report, full, TAG, parseTag, packForm, readForm } from "./tests.js?v=3";
 
@@ -122,7 +122,7 @@ const rupee=n=>'₹'+Number(n||0).toLocaleString('en-IN');
 
 /* ---------- App की गड़बड़ी अपने-आप दर्ज (errs) ----------
    सिर्फ़ तकनीकी पता: file, line, गड़बड़ी का प्रकार, screen का नाम और version। नाम, uid, संदेश या error का text कभी नहीं */
-const APPV=122,errSeen=new Set();
+const APPV=123,errSeen=new Set();
 function errLog(e,kind){
   try{
     if(!db||!uid||!navigator.onLine||errSeen.size>=5)return;
@@ -238,7 +238,7 @@ function render(soft,force){
   if(r!=='chat'){leaveChat();chat.mini=false}
   if(r!=='team')stopTeamChat();
   if(r!=='xp')stopXp();
-  const v={free:vFree,ca:vCa,papers:vPapers,enquiry:vEnquiry,my:vMy,team:vTeam,experts:vCons,call:vCons,expert:vExpert,chat:vChat,book:vBook,news:vNews,help:vHelp,guides:vGuides,guide:vGuide,n:vNewsItem,ppt:vPpt,stories:vStories,story:vStory,books:vBooks,ncert:vNcert,lg:vLive,ns:vNs,plans:vPlans,services:vServices,me:vMe,report:vReport,xp:vXp,join:vJoin,test:vTest,tests:vTests,t:vTake,delete:vDel}[r]||vHome;
+  const v={free:vFree,ca:vCa,papers:vPapers,freebooks:vFbooks,enquiry:vEnquiry,my:vMy,team:vTeam,experts:vCons,call:vCons,expert:vExpert,chat:vChat,book:vBook,news:vNews,help:vHelp,guides:vGuides,guide:vGuide,n:vNewsItem,ppt:vPpt,stories:vStories,story:vStory,books:vBooks,ncert:vNcert,lg:vLive,ns:vNs,plans:vPlans,services:vServices,me:vMe,report:vReport,xp:vXp,join:vJoin,test:vTest,tests:vTests,t:vTake,delete:vDel}[r]||vHome;
   if(soft&&r==='team'&&!force)return;
   $('#app').innerHTML=(GATED.includes(r)&&configured&&!uid)?vGate(r):v();if(!soft)window.scrollTo(0,0);
   if(r==='team'&&teamOpen()){teamBody();payCount()}
@@ -256,6 +256,7 @@ function render(soft,force){
   if(r==='story')drawStory();
   if(r==='books')bChip();
   if(r==='ncert')drawNcert();
+  if(r==='freebooks'&&!soft){const e=$('#au-'+(location.hash.split('/')[1]||'x').replace(/\W/g,''));if(e)setTimeout(()=>e.scrollIntoView(),60)}
   if(r==='papers')drawPapers();
   if(r==='ca'){drawCa();loadCa()}
   if(r==='xp')xpBody();
@@ -624,7 +625,7 @@ const gCover=(g,big)=>GIMG[g.id]?`<div class="gcov pic${big?' big':''}" style="b
 const gCard=(g,k='guide')=>`<a class="panel gcard" href="#${k}/${g.id}">${gCover(g)}<div class="gtx"><b>${esc(L(g.t))}</b><span class="m">${k==='story'?'✨ '+T('Inspiring story','प्रेरक कहानी')+' · ':'📚 '+T('Guide','गाइड')+' · '}${esc(L(g.s))}</span></div></a>`;
 GUIDES.forEach(g=>{const o=GOLD[g.id];if(o){g.c=o[0];g.k=o[1]}});GUIDES.push(...GUIDES_X);
 const GX={stream10:[['Subject combination for your goal','आपके लक्ष्य के लिए विषयों का सही combination'],['Free stream test and a talk with an expert','मुफ़्त stream test और expert से बात']],nda:[['Personal SSB and fitness plan','SSB और fitness का निजी plan'],['Form filling and documents','फ़ॉर्म भरना और documents']],govt:[['Which exam suits your qualification','आपकी योग्यता के हिसाब से कौन-सी परीक्षा'],['A study plan that fits your day','आपकी दिनचर्या के हिसाब से study plan']],after12:[['Best course for your marks and budget','आपके marks और बजट के हिसाब से सबसे अच्छा course'],['College and entrance choices','College और entrance का चुनाव']],stress:[['Private talk with a wellness expert','Wellness expert से निजी बातचीत']],rel:[['Private talk with a relationship expert','Relationship expert से निजी बातचीत']],biz:[['Help with your business plan and loan','Business plan और loan में मदद']],agri:[['Schemes and subsidy for your farm','आपके खेत के लिए योजनाएँ और subsidy']]};
-let gFil='all',bCat='*',bMed='all',bQ='',sAll=false;
+let gFil='all',bCat='*',bMed='all',bQ='',sAll=false,sCat='all';
 const gRow=g=>`<a class="panel scard" href="#guide/${g.id}"><span class="sic" style="background:linear-gradient(135deg,${GIMG[g.id]?pastel(g.bg):g.bg})">${GIMG[g.id]?`<img src="${UI(GIMG[g.id])}" alt="" loading="lazy">`:g.ic}</span><div><b>${esc(L(g.t))}</b><span class="m">${esc(L(g.s))}</span></div></a>`;
 function guideSec(){
   const list=GUIDES.filter(g=>gFil==='all'||g.c===gFil);
@@ -638,7 +639,8 @@ function guideSec(){
 function storySec(){
   return `<section id="ssec"><div class="shead"><h2>✨ ${T('Inspiring stories','प्रेरक कहानियाँ')}</h2><span class="m" id="scount">${STORIES.length} ${T('stories','कहानियाँ')}</span></div>
    <p class="m" style="margin:-4px 0 12px">${T('New success stories from the news (IIT, NEET, UPSC, jobs…) come first, one after another with stories of great people.','खबरों से आई नई सफलता की कहानियाँ (IIT, NEET, UPSC, नौकरी…) सबसे ऊपर, और उनके बीच-बीच में महान हस्तियों की कहानियाँ।')}</p>
-   <div class="plist" id="smix">${STORIES.slice(0,30).map(pCard).join('')}</div><div id="smore"></div></section>`;
+   <div class="chips hs" style="margin-bottom:12px">${[['all',['📋',['All','सभी']]],...Object.entries(SCAT)].map(([k,[ic,t]])=>`<button class="chip ${sCat===k?'on':''}" data-scat="${k}">${ic} ${esc(L(t))}</button>`).join('')}</div>
+   <div class="plist" id="smix">${(sCat==='all'?STORIES.slice(0,30):SCAT[sCat][2].split(' ').map(i=>STORIES.find(g=>g.id===i)).filter(Boolean)).map(pCard).join('')}</div><div id="smore"></div></section>`;
 }
 /* नई (खबरों वाली) कहानियाँ: भाषा के हिसाब से पहले, फिर एक नई, एक महान हस्ती, बारी-बारी */
 function storyNews(){const st=(news&&news.stories)||[];const mine=st.filter(x=>(x.g||'en')===LANG),oth=st.filter(x=>(x.g||'en')!==LANG);return [...mine,...oth]}
@@ -671,7 +673,7 @@ const bOk=b=>bMed==='all'||(bMed==='hi'?b.m!=='en':b.m!=='hi');
 function bList(){
   const ok=bOk,W=bQ.toLowerCase().split(/\s+/).filter(Boolean);
   if(W.length){const seen=new Set(),hit=s=>{s=' '+s.toLowerCase();return W.every(w=>w.length<4&&/^[a-z]+$/.test(w)?RegExp('[^a-z]'+w+'(?![a-z])').test(s):s.includes(w))};
-    const cn=b=>BOOKCAT[b.c][1].join(' ')+' '+b.c,bs=BOOKS.filter(b=>ok(b)&&hit([b.t,b.h,b.a,...b.w,cn(b)].join(' '))).sort((x,y)=>hit(cn(y))-hit(cn(x))).filter(b=>{const k=(b.t||b.h)+b.a;return !seen.has(k)&&seen.add(k)}),fs=FBOOKS.filter(b=>(bMed==='all'||b.g===bMed)&&hit([b.t,b.a,...b.w].join(' ')));
+    const cn=b=>BOOKCAT[b.c][1].join(' ')+' '+b.c,bs=BOOKS.filter(b=>ok(b)&&hit([b.t,b.h,b.a,...b.w,cn(b)].join(' '))).sort((x,y)=>hit(cn(y))-hit(cn(x))).filter(b=>{const k=(b.t||b.h)+b.a;return !seen.has(k)&&seen.add(k)}),fs=FBOOKS.filter(b=>(bMed==='all'||b.g===bMed)&&hit([b.t,b.a,...b.w,...((FAU.find(a=>a.k===b.s)||{}).t||[])].join(' ')));
     return (bs.length?`<h3 class="subh">🔎 ${T('Books found','मिली हुई किताबें')} <small class="m">(${bs.length})</small></h3><div class="blist">${bs.map(bCard).join('')}</div>`:'')+(fs.length?`<h3 class="subh">🆓 ${T('Free full books','मुफ़्त पूरी किताबें')} <small class="m">(${fs.length})</small></h3><div class="blist">${fs.map(fbCard).join('')}</div>`:'')||`<p class="m">${T('No book found. Try another word, like RAS, JEE, NEET or Premchand.','कोई किताब नहीं मिली। दूसरा शब्द लिखें, जैसे RAS, JEE, NEET या प्रेमचंद।')}</p>`}
   /* '*' = सभी; 'all' = "सबके लिए" वाली श्रेणी। कोई परीक्षा/पड़ाव चुना हो तो पहले उसी की किताबें, उपन्यास नहीं */
   const one=bCat!=='*',school=/^(k1[02]|jee|neet)$/.test(bCat),cats=Object.entries(BOOKCAT).filter(([k])=>!one||bCat===k);
@@ -691,7 +693,18 @@ function bookSec(){
 /* मुफ़्त किताबें: इनका copyright ख़त्म हो चुका है, इसलिए पूरी PDF app में ही है (books/) */
 const fbCard=b=>`<a class="panel bcard fb" href="books/${b.f}.pdf" target="_blank" rel="noopener"><span class="bk">📗</span><div><b>${esc(b.t)}</b><span class="au">✍️ ${esc(b.a)}</span><span class="m">${esc(L(b.w))}</span><span class="badge">${b.g==='hi'?'हिंदी':'English'} · ${b.n} ${T('pages','पेज')} · ${b.mb} MB</span><span class="bgo">📖 ${T('Read now','अभी पढ़ें')}</span></div></a>`;
 const FBK=[['life','🧭',['Career and life','करियर और जीवन']],['bio','🌟',['Life stories','जीवनियाँ']],['lit','📖',['Stories and literature','कहानियाँ और साहित्य']]];
-const fbSec=()=>{const fs=FBOOKS.filter(b=>bMed==='all'||b.g===bMed).sort((x,y)=>LANG==='hi'?(y.g==='hi')-(x.g==='hi'):(y.g==='en')-(x.g==='en'));return `<h3 class="subh">🆓 ${T('Free: read the whole book here','मुफ़्त: पूरी किताब यहीं पढ़ें')} <small class="m">(${fs.length} PDF)</small></h3>${FBK.map(([k,i,t])=>{const x=fs.filter(b=>b.k===k);return x.length?`<h4 class="subh" style="font-size:17px">${i} ${L(t)}</h4><div class="blist">${x.map(fbCard).join('')}</div>`:''}).join('')}`};
+const fbSec=()=>{const fs=FBOOKS.filter(b=>bMed==='all'||b.g===bMed).sort((x,y)=>LANG==='hi'?(y.g==='hi')-(x.g==='hi'):(y.g==='en')-(x.g==='en'));return `<h3 class="subh">🆓 ${T('Free: read the whole book here','मुफ़्त: पूरी किताब यहीं पढ़ें')} <small class="m">(${fs.length} PDF)</small></h3>${FBK.map(([k,i,t])=>{const x=fs.filter(b=>b.k===k);return x.length?`<h4 class="subh" style="font-size:17px">${i} ${L(t)}</h4><div class="blist">${x.slice(0,8).map(fbCard).join('')}</div>`:''}).join('')}<a class="btn o" style="width:100%;margin-top:10px" href="#freebooks">📚 ${T('See all '+FBOOKS.length+' free books','सभी '+FBOOKS.length+' मुफ़्त किताबें देखें')} →</a>${fxSec()}`};
+/* Free Zone → मुफ़्त किताबें: सारी किताबें सीधे, लेखक के क्रम से। बाहर के links यहाँ नहीं, सिर्फ़ #books में (fxSec) */
+const fxCard=([t,u,g])=>`<a class="panel bcard fb" href="${esc(u)}" target="_blank" rel="noopener noreferrer"><span class="bk">🌐</span><div><b>${esc(L(t))}</b><span class="m">${esc(new URL(u).hostname.replace('www.',''))}</span>${g?`<span class="badge">${g==='hi'?'हिंदी':'English'}</span>`:''}<span class="bgo">🔗 ${T('Open on that site','उस site पर खोलें')} ↗</span></div></a>`;
+const fxSec=()=>`<h3 class="subh">🌐 ${T('Free on other sites','दूसरी site पर मुफ़्त')}</h3><p class="m" style="margin:-4px 0 10px">${T('Nehru, Ambedkar, Gandhi and more. These open outside ConsultBaat; large files can take time.','नेहरू, अंबेडकर, गांधी और बाकी। ये ConsultBaat से बाहर खुलती हैं; बड़ी फ़ाइल में समय लग सकता है।')}</p>${FAU.filter(a=>a.x).map(a=>`<h4 class="subh" style="font-size:17px">${a.i} ${esc(L(a.t))}</h4><div class="blist">${a.x.filter(e=>bMed==='all'||!e[2]||e[2]===bMed).map(fxCard).join('')}</div>`).join('')}`;
+const fbOrd=xs=>[...xs].sort((x,y)=>LANG==='hi'?(y.g==='hi')-(x.g==='hi'):0);
+let fbQ='';
+function fbAll(){
+  const W=fbQ.toLowerCase().split(/\s+/).filter(Boolean);
+  return FAU.map(a=>{const xs=fbOrd(FBOOKS.filter(b=>{if(b.s!==a.k)return false;const s=[b.t,b.a,...b.w,...a.t].join(' ').toLowerCase();return W.every(w=>s.includes(w))}));return xs.length?`<h3 class="subh" style="scroll-margin-top:80px" id="au-${a.k}">${a.i} ${esc(L(a.t))} <small class="m">(${xs.length})</small></h3><div class="blist">${xs.map(fbCard).join('')}</div>`:''}).join('')||`<p class="m">${T('No book found. Try another word.','कोई किताब नहीं मिली। दूसरा शब्द लिखें।')}</p>`;
+}
+const vFbooks=()=>`<div class="wrap pg" style="max-width:980px"><a class="back" href="#free">← ${T('Free Zone','फ्री ज़ोन')}</a><h2>📚 ${T('Free Books','मुफ़्त किताबें')}</h2><p class="lead">${T(FBOOKS.length+' full books, one after another by author. They open right here as PDF, free of cost.',FBOOKS.length+' पूरी किताबें, लेखक के क्रम से। यहीं PDF में खुलती हैं, बिल्कुल मुफ़्त।')}</p>
+   <input class="in" id="fbq" type="search" autocomplete="off" value="${esc(fbQ)}" placeholder="🔍 ${T('Search: Gandhi, Premchand, Gita…','खोजें: गांधी, प्रेमचंद, गोदान, गीता…')}"><div id="fbl">${fbAll()}</div></div>`;
 /* NCERT की किताबें उसकी अपनी site पर मुफ़्त हैं (हिंदी + English), पर दोबारा छापने का हक़ सिर्फ़ NCERT का है */
 const bLink=b=>/^NCERT$/.test(b.a)?['#ncert/'+(['k12','jee','neet'].includes(b.c)?12:10),T('Read chapter by chapter (PDF)','अध्याय चुनकर पढ़ें (PDF)')]:['https://www.google.com/search?tbm=bks&q='+encodeURIComponent((b.m==='hi'?b.h:b.t||b.h)+' '+b.a),T('See this book','किताब देखें')];
 const bCard=b=>{const [bu,bl]=bLink(b),hi=LANG==='hi'||bMed==='hi',t1=hi?(b.h||b.t):(b.t||b.h),t2=hi?(b.h&&b.t?b.t:''):(b.t&&b.h?b.h:'');
@@ -779,7 +792,7 @@ function drawGuideExtras(){
   const H1=$('#hlive');if(H1)H1.innerHTML=lg.slice(0,6).map(lgCard).join('');
   const mix=storyMix();
   const H2=$('#hstories');if(H2&&st.length){H2.innerHTML=mix.slice(0,14).map(mixCard).join('');drawWp()}
-  const SM=$('#smix');if(SM&&st.length){const lim=sAll?mix.length:30;SM.innerHTML=mix.slice(0,lim).map(mixCard).join('');$('#smore').innerHTML=mix.length>lim?`<button class="btn o" style="width:100%;margin-top:10px" data-smore>${T('Show more stories','और कहानियाँ दिखाएँ')} (${mix.length-lim})</button>`:'';drawWp()}
+  const SM=$('#smix');if(SM&&st.length&&sCat==='all'){const lim=sAll?mix.length:30;SM.innerHTML=mix.slice(0,lim).map(mixCard).join('');$('#smore').innerHTML=mix.length>lim?`<button class="btn o" style="width:100%;margin-top:10px" data-smore>${T('Show more stories','और कहानियाँ दिखाएँ')} (${mix.length-lim})</button>`:'';drawWp()}
   const G1=$('#glive');if(G1)G1.innerHTML=lg.length?`<h3 class="subh">🔴 ${T('Live now: forms, admit cards, results','अभी Live: फ़ॉर्म, admit card, result')}</h3><div class="hscroll">${lg.slice(0,12).map(lgCard).join('')}</div>`:'';
   const G2=$('#gnew');if(G2){const it=gd.filter(x=>gFil==='all'||x.k===gFil).slice(0,10);G2.innerHTML=it.length?`<h3 class="subh">🆕 ${T('Latest guidance from the news','खबरों से ताज़ा guidance')} <small class="m">(${T('updates by itself','अपने-आप अपडेट')})</small></h3><div class="alist">${it.map(x=>aRow(x,'💡')).join('')}</div>`:''}
   const SC=$('#scount');if(SC)SC.textContent=(STORIES.length+st.length)+' '+T('stories','कहानियाँ');
@@ -807,7 +820,7 @@ function drawWp(){
 }
 /* पूरी कहानी app के अंदर ही: stories-more.js से */
 let moreSt=null;
-const drawStory=()=>(moreSt||(moreSt=import('./stories-more.js').then(m=>m.MORE_STORY).catch(e=>{moreSt=null;throw e}))).then(M=>{const E=$('#smtx');if(E)E.innerHTML=(M[E.dataset.s]||[]).map(x=>`<p style="line-height:1.7">${esc(L(x))}</p>`).join('')}).catch(()=>{const E=$('#smtx');if(E)E.innerHTML=`<p class="m">${T('Could not load the full story. Check the internet.','पूरी कहानी नहीं खुली। Internet देखें।')}</p>`});
+const drawStory=()=>(moreSt||(moreSt=import('./stories-more.js?v=2').then(m=>m.MORE_STORY).catch(e=>{moreSt=null;throw e}))).then(M=>{const E=$('#smtx');if(E)E.innerHTML=(M[E.dataset.s]||[]).map(x=>`<p style="line-height:1.7">${esc(L(x))}</p>`).join('')}).catch(()=>{const E=$('#smtx');if(E)E.innerHTML=`<p class="m">${T('Could not load the full story. Check the internet.','पूरी कहानी नहीं खुली। Internet देखें।')}</p>`});
 const SOLD={kalam:['A._P._J._Abdul_Kalam',['Missile scientist and 11th President of India (1931–2015)','मिसाइल वैज्ञानिक और भारत के 11वें राष्ट्रपति (1931–2015)']],ansar:['',['Became an IAS officer at 21 in his first attempt','पहले ही प्रयास में 21 साल की उम्र में IAS बने']],marykom:['Mary_Kom',['Six-time world boxing champion and Olympic medallist','छह बार की विश्व मुक्केबाज़ी चैंपियन और ओलंपिक पदक विजेता']],kalpana:['Kalpana_Chawla',['First woman of Indian origin in space (1962–2003)','अंतरिक्ष में जाने वाली भारतीय मूल की पहली महिला (1962–2003)']],manjhi:['Dashrath_Manjhi',['"Mountain Man" who carved a road through a hill in Bihar','"माउंटेन मैन", जिन्होंने बिहार में पहाड़ काटकर रास्ता बनाया']],lijjat:['',['A women-run cooperative started in Mumbai in 1959','1959 में मुंबई में शुरू हुई महिलाओं की सहकारी संस्था']],kurien:['Verghese_Kurien',['Father of the White Revolution and of Amul','श्वेत क्रांति और Amul के जनक']]};
 const pPhoto=(g,big)=>{const w=g.w??(SOLD[g.id]||[])[0];return `<span class="ph${big?' big':''}" style="background:linear-gradient(135deg,${GIMG[g.id]?pastel(g.bg):g.bg})">${GIMG[g.id]?`<img class="ill" src="${UI(GIMG[g.id])}" alt="" loading="lazy">`:`<i>${g.ic}</i>`}${w?`<img class="wp" data-wp="${esc(w)}"${big?' data-big="1"':''} alt="${esc(L(g.s))}" hidden referrerpolicy="no-referrer" onerror="this.remove()">`:''}</span>`};
 const pIntro=g=>g.i||(SOLD[g.id]||[])[1]||g.s;
@@ -851,6 +864,8 @@ const STORIES=[
   l:['When people join hands, even small farmers can build something huge.','जब लोग हाथ मिलाते हैं, तो छोटे किसान भी कुछ बहुत बड़ा बना सकते हैं।']}
 ];
 STORIES.push(...STORIES_X);
+/* हर हिस्से से बारी-बारी, ताकि नई और अलग-अलग क्षेत्र की कहानियाँ ऊपर दिखें */
+{const q=Object.values(SCAT).map(x=>x[2].split(' ')),o=[];for(let i=0;i<30;i++)for(const x of q)if(x[i])o.push(x[i]);const at=g=>{const i=o.indexOf(g.id);return i<0?999:i};STORIES.sort((a,b)=>at(a)-at(b))}
 const sCard=g=>`<a class="panel scard" href="#story/${g.id}"><span class="sic" style="background:linear-gradient(135deg,${GIMG[g.id]?pastel(g.bg):g.bg})">${GIMG[g.id]?`<img src="${UI(GIMG[g.id])}" alt="" loading="lazy">`:g.ic}</span><div><b>${esc(L(g.t))}</b><span class="m">${esc(L(g.s))}</span></div></a>`;
 function vStories(){
   return `<div class="wrap pg" style="max-width:980px"><a class="back" href="#">← ${T('Home','होम')}</a>${storySec()}</div>`;
@@ -865,6 +880,7 @@ function vStory(){
    ${g.b.map(x=>`<p style="line-height:1.7">${esc(L(x))}</p>`).join('')}
    <div id="smtx" data-s="${esc(g.id)}"></div>
    <div class="note">💡 <b>${T('Lesson for you','आपके लिए सीख')}:</b> ${esc(L(g.l))}</div>
+   ${FAU.some(a=>a.k===g.id)?`<a class="btn o" style="width:100%;margin-top:12px" href="${FBOOKS.some(b=>b.s===g.id)?'#freebooks/'+g.id:'#books'}">📚 ${T('Free books','मुफ़्त किताबें')}: ${esc(L(FAU.find(a=>a.k===g.id).t))}</a>`:''}
    <a class="panel scard" style="margin-top:14px" href="#story/${nx.id}">${pPhoto(nx)}<div><span class="m">${T('Next story','अगली कहानी')} →</span><b>${esc(L(nx.s))}</b></div></a>
    <div class="acts2" style="margin-top:14px"><a class="btn y" href="#experts">💬 ${T('Talk to an expert','Expert से बात करें')}</a><a class="btn o" href="#stories">✨ ${T('More stories','और कहानियाँ')}</a></div></div>`;
 }
@@ -1177,7 +1193,7 @@ async function drawReport(){
 }
 /* मुफ़्त चीज़ों का फ़ोल्डर: Enquiry, Guide और टेस्ट एक जगह */
 function vFree(){
-  const A=[['#enquiry','📝',['Free Enquiry','मुफ़्त Enquiry'],['Write your question, our team will reply','अपना सवाल लिखें, हमारी टीम जवाब देगी']],['#ppt','📊',['Free Guides','मुफ़्त Guide'],['PPT and PDF on exams, courses and jobs','परीक्षा, course और नौकरी की PPT और PDF']],['#tests','🧩',['Free Career and Life Tests','मुफ़्त करियर और लाइफ़ टेस्ट'],['Tests on stream, career, govt jobs, study, stress, family and work','Stream, करियर, सरकारी नौकरी, पढ़ाई, तनाव, परिवार और काम से जुड़े टेस्ट']],['#ca','📰',['Daily Current Affairs','डेली करंट अफेयर्स'],['Daily, weekly and monthly PDF for UPSC, PCS, SSC and more','रोज़, हफ़्ते और महीने की PDF: UPSC, PCS, SSC और बाकी परीक्षाएँ']],['#papers','🗂️',['Previous Year Papers','पुराने साल के पेपर'],['JEE, NEET, UPSC, RAS, RSMSSB, other PCS and more','JEE, NEET, UPSC, RAS, RSMSSB, बाकी PCS और अन्य परीक्षाएँ']]];
+  const A=[['#enquiry','📝',['Free Enquiry','मुफ़्त Enquiry'],['Write your question, our team will reply','अपना सवाल लिखें, हमारी टीम जवाब देगी']],['#ppt','📊',['Free Guides','मुफ़्त Guide'],['PPT and PDF on exams, courses and jobs','परीक्षा, course और नौकरी की PPT और PDF']],['#tests','🧩',['Free Career and Life Tests','मुफ़्त करियर और लाइफ़ टेस्ट'],['Tests on stream, career, govt jobs, study, stress, family and work','Stream, करियर, सरकारी नौकरी, पढ़ाई, तनाव, परिवार और काम से जुड़े टेस्ट']],['#ca','📰',['Daily Current Affairs','डेली करंट अफेयर्स'],['Daily, weekly and monthly PDF for UPSC, PCS, SSC and more','रोज़, हफ़्ते और महीने की PDF: UPSC, PCS, SSC और बाकी परीक्षाएँ']],['#papers','🗂️',['Previous Year Papers','पुराने साल के पेपर'],['JEE, NEET, UPSC, RAS, RSMSSB, other PCS and more','JEE, NEET, UPSC, RAS, RSMSSB, बाकी PCS और अन्य परीक्षाएँ']],['#freebooks','📚',['Free Books','मुफ़्त किताबें'],[FBOOKS.length+' full books: Gandhi, Ambedkar, Premchand, Tagore and more',FBOOKS.length+' पूरी किताबें: गांधी, अंबेडकर, प्रेमचंद, टैगोर और बाकी']]];
   return `<div class="pg"><div class="wrap"><a class="back" href="#">← ${T('Home','होम')}</a><h2>🎁 ${T('Free Zone','फ्री ज़ोन')}</h2><p class="lead">${T('Everything here is free.','यहाँ सब कुछ मुफ़्त है।')}</p>
   <div class="fzone">${A.map(([h,i,t,d])=>`<a href="${h}"><i>${i}</i><span><b>${L(t)}</b><small>${L(d)}</small></span><em>→</em></a>`).join('')}</div></div></div>`;
 }
@@ -3714,7 +3730,7 @@ document.addEventListener('click',ev=>{
   {const st=t.closest('[data-st]');if(st){stClick(st.dataset.st);return}}
   if(t.closest('[data-cashare]')){caShare(t.closest('[data-cashare]').dataset.cashare);return}
   if(t.closest('[data-sback]')){ev.preventDefault();location.hash=backHash||'';return}
-  const b=t.closest('button[data-lang],[data-sreq],[data-aiflag],[data-more],[data-sfopen],[data-smini],[data-sfull],[data-ncat],[data-spk],[data-nlg],[data-install],[data-paysw],[data-oldchat],[data-delchat],[data-cmpl],[data-rvok],[data-rvno],[data-ars],[data-arw],[data-aigo],[data-repnow],[data-vcall],[data-vopt],[data-xcall],[data-plus],[data-money],[data-cam],[data-goto],[data-vask],[data-bks],[data-pcall],[data-ccat],[data-vlink],[data-svideo],[data-sexp],[data-vend],[data-vmic],[data-vcam],[data-vjoin],[data-xgo],[data-xslot],[data-xslotx],[data-gcont],[data-book],[data-xfee],[data-tellus],[data-dept],[data-rs],[data-jf],[data-jedit],[data-ast],[data-aok],[data-sfile],[data-xconv],[data-xback],[data-xstart],[data-xend],[data-xlive],[data-assign],[data-hf],[data-callgo],[data-ccall],[data-uncons],[data-lreq],[data-lcancel],[data-lend],[data-tlend],[data-tlive],[data-topup],[data-gcat],[data-gtopic],[data-gkind],[data-gfree],[data-gplan],[data-pcat],[data-sclose],[data-sopen],[data-svc2],[data-unpref],[data-jitsi],[data-tchat],[data-tab],[data-conv],[data-convback],[data-cf],[data-cchat],[data-cedit],[data-cfield],[data-csave],[data-cdel],[data-cpdel],[data-gfil],[data-bcat],[data-bmed],[data-smore],[data-bopen],[data-plan],[data-copy],[data-rzp],[data-fpick],[data-clive],[data-fileed],[data-filecancel],[data-fdl],[data-pact],[data-prej],[data-delreq],[data-delcancel],[data-delwipe],[data-deldone],[data-subsre],[data-sset],[data-notify],[data-quick],[data-svc],[data-pick],[data-int],[data-print],[data-reload],[data-f],[data-open],[data-close],[data-save]');if(!b)return;
+  const b=t.closest('button[data-lang],[data-sreq],[data-aiflag],[data-more],[data-sfopen],[data-smini],[data-sfull],[data-ncat],[data-spk],[data-nlg],[data-install],[data-paysw],[data-oldchat],[data-delchat],[data-cmpl],[data-rvok],[data-rvno],[data-ars],[data-arw],[data-aigo],[data-repnow],[data-vcall],[data-vopt],[data-xcall],[data-plus],[data-money],[data-cam],[data-goto],[data-vask],[data-bks],[data-pcall],[data-ccat],[data-vlink],[data-svideo],[data-sexp],[data-vend],[data-vmic],[data-vcam],[data-vjoin],[data-xgo],[data-xslot],[data-xslotx],[data-gcont],[data-book],[data-xfee],[data-tellus],[data-dept],[data-rs],[data-jf],[data-jedit],[data-ast],[data-aok],[data-sfile],[data-xconv],[data-xback],[data-xstart],[data-xend],[data-xlive],[data-assign],[data-hf],[data-callgo],[data-ccall],[data-uncons],[data-lreq],[data-lcancel],[data-lend],[data-tlend],[data-tlive],[data-topup],[data-gcat],[data-gtopic],[data-gkind],[data-gfree],[data-gplan],[data-pcat],[data-sclose],[data-sopen],[data-svc2],[data-unpref],[data-jitsi],[data-tchat],[data-tab],[data-conv],[data-convback],[data-cf],[data-cchat],[data-cedit],[data-cfield],[data-csave],[data-cdel],[data-cpdel],[data-gfil],[data-scat],[data-bcat],[data-bmed],[data-smore],[data-bopen],[data-plan],[data-copy],[data-rzp],[data-fpick],[data-clive],[data-fileed],[data-filecancel],[data-fdl],[data-pact],[data-prej],[data-delreq],[data-delcancel],[data-delwipe],[data-deldone],[data-subsre],[data-sset],[data-notify],[data-quick],[data-svc],[data-pick],[data-int],[data-print],[data-reload],[data-f],[data-open],[data-close],[data-save]');if(!b)return;
   const d=b.dataset,has=k=>k in d;
   if(has('lang')){tkForm();setLang(d.lang);return}
   if(has('nlg')){newsLg=d.nlg;render(true);return}
@@ -3777,6 +3793,7 @@ document.addEventListener('click',ev=>{
   if(has('gcont')){selfLive();return}
   if(has('book')){bookSess(d.book);return}
   if(has('xfee')){saveXFee();return}
+  if(has('scat')){sCat=d.scat;render(true);return}
   if(has('gfil')){gFil=d.gfil;render(true);return}
   if(has('bcat')){bCat=d.bcat;bQ='';render(true);return}
   if(has('bmed')){bMed=d.bmed;render(true);return}
@@ -3859,6 +3876,7 @@ async function consPhoto(inp){
   }catch(e){toast(T('Could not read this photo. Try another.','यह फ़ोटो नहीं खुली। दूसरी चुनें।'))}
 }
 document.addEventListener('input',ev=>{const t=ev.target;
+  if(t.id==='fbq'){fbQ=t.value.trim();$('#fbl').innerHTML=fbAll();return}
   if(t.id==='bq'){bQ=t.value.trim();$('#blst').innerHTML=bList();return}
   if(t.id==='ttq'){ttUi.q=t.value;drawTests();return}
   if(t.id==='pptq'){pptUi.q=t.value;drawPptLib();return}
@@ -3883,7 +3901,7 @@ function openLink(){
   return keep||(nav==='navigate'&&location.hash!==last);
 }
 // पहली बार खुलने पर Home (browser पिछला page, जैसे किसी expert की profile, फिर से खोल देता है)
-if(['expert','experts','call','services','me','news','book','help','guides','guide','stories','story','books','ncert','papers','lg','ns','n'].includes(route())){
+if(['expert','experts','call','services','me','news','book','help','guides','guide','stories','story','books','ncert','papers','freebooks','lg','ns','n'].includes(route())){
   if(!openLink())history.replaceState(null,'',location.pathname+location.search);
 }
 staticText();
