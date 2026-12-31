@@ -2,7 +2,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebas
 import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { getFirestore, doc as fdoc, collection as fcol, getDoc, getDocs, setDoc, deleteDoc, addDoc, onSnapshot, query, where, orderBy, limitToLast, writeBatch, increment, arrayUnion, Bytes } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
-import { GCAT, GOLD, GUIDES_X, STORIES_X, BOOKCAT, BOOKS, FBOOKS, EXAMS } from "./content.js?v=7";
+import { GCAT, GOLD, GUIDES_X, STORIES_X, BOOKCAT, BOOKS, FBOOKS, EXAMS } from "./content.js?v=8";
 import { PCAT, GUIDE_PPT, prepare, pptFind, pptSuggest, norm, words } from "./ppt.js";
 import { TCAT, SCALE, HELP, LV, okAns, enc, cut, order, score, level, report, full, TAG, parseTag, packForm, readForm } from "./tests.js?v=3";
 
@@ -122,7 +122,7 @@ const rupee=n=>'₹'+Number(n||0).toLocaleString('en-IN');
 
 /* ---------- App की गड़बड़ी अपने-आप दर्ज (errs) ----------
    सिर्फ़ तकनीकी पता: file, line, गड़बड़ी का प्रकार, screen का नाम और version। नाम, uid, संदेश या error का text कभी नहीं */
-const APPV=121,errSeen=new Set();
+const APPV=122,errSeen=new Set();
 function errLog(e,kind){
   try{
     if(!db||!uid||!navigator.onLine||errSeen.size>=5)return;
@@ -624,7 +624,7 @@ const gCover=(g,big)=>GIMG[g.id]?`<div class="gcov pic${big?' big':''}" style="b
 const gCard=(g,k='guide')=>`<a class="panel gcard" href="#${k}/${g.id}">${gCover(g)}<div class="gtx"><b>${esc(L(g.t))}</b><span class="m">${k==='story'?'✨ '+T('Inspiring story','प्रेरक कहानी')+' · ':'📚 '+T('Guide','गाइड')+' · '}${esc(L(g.s))}</span></div></a>`;
 GUIDES.forEach(g=>{const o=GOLD[g.id];if(o){g.c=o[0];g.k=o[1]}});GUIDES.push(...GUIDES_X);
 const GX={stream10:[['Subject combination for your goal','आपके लक्ष्य के लिए विषयों का सही combination'],['Free stream test and a talk with an expert','मुफ़्त stream test और expert से बात']],nda:[['Personal SSB and fitness plan','SSB और fitness का निजी plan'],['Form filling and documents','फ़ॉर्म भरना और documents']],govt:[['Which exam suits your qualification','आपकी योग्यता के हिसाब से कौन-सी परीक्षा'],['A study plan that fits your day','आपकी दिनचर्या के हिसाब से study plan']],after12:[['Best course for your marks and budget','आपके marks और बजट के हिसाब से सबसे अच्छा course'],['College and entrance choices','College और entrance का चुनाव']],stress:[['Private talk with a wellness expert','Wellness expert से निजी बातचीत']],rel:[['Private talk with a relationship expert','Relationship expert से निजी बातचीत']],biz:[['Help with your business plan and loan','Business plan और loan में मदद']],agri:[['Schemes and subsidy for your farm','आपके खेत के लिए योजनाएँ और subsidy']]};
-let gFil='all',bCat='*',bMed='all',sAll=false;
+let gFil='all',bCat='*',bMed='all',bQ='',sAll=false;
 const gRow=g=>`<a class="panel scard" href="#guide/${g.id}"><span class="sic" style="background:linear-gradient(135deg,${GIMG[g.id]?pastel(g.bg):g.bg})">${GIMG[g.id]?`<img src="${UI(GIMG[g.id])}" alt="" loading="lazy">`:g.ic}</span><div><b>${esc(L(g.t))}</b><span class="m">${esc(L(g.s))}</span></div></a>`;
 function guideSec(){
   const list=GUIDES.filter(g=>gFil==='all'||g.c===gFil);
@@ -666,23 +666,34 @@ function drawNs(){
 }
 /* चुना हुआ बटन पट्टी में दिखता रहे */
 const bChip=()=>{const c=$('#bsec .hs .on');if(c)c.parentNode.scrollLeft=c.offsetLeft-c.parentNode.offsetLeft-16};
-function bookSec(){
-  const ok=b=>bMed==='all'||(bMed==='hi'?b.m!=='en':b.m!=='hi');
+const bOk=b=>bMed==='all'||(bMed==='hi'?b.m!=='en':b.m!=='hi');
+/* किताबों की सूची: खोज लिखी हो तो उसी के नतीजे, नहीं तो चुनी हुई श्रेणी */
+function bList(){
+  const ok=bOk,W=bQ.toLowerCase().split(/\s+/).filter(Boolean);
+  if(W.length){const seen=new Set(),hit=s=>{s=' '+s.toLowerCase();return W.every(w=>w.length<4&&/^[a-z]+$/.test(w)?RegExp('[^a-z]'+w+'(?![a-z])').test(s):s.includes(w))};
+    const cn=b=>BOOKCAT[b.c][1].join(' ')+' '+b.c,bs=BOOKS.filter(b=>ok(b)&&hit([b.t,b.h,b.a,...b.w,cn(b)].join(' '))).sort((x,y)=>hit(cn(y))-hit(cn(x))).filter(b=>{const k=(b.t||b.h)+b.a;return !seen.has(k)&&seen.add(k)}),fs=FBOOKS.filter(b=>(bMed==='all'||b.g===bMed)&&hit([b.t,b.a,...b.w].join(' ')));
+    return (bs.length?`<h3 class="subh">🔎 ${T('Books found','मिली हुई किताबें')} <small class="m">(${bs.length})</small></h3><div class="blist">${bs.map(bCard).join('')}</div>`:'')+(fs.length?`<h3 class="subh">🆓 ${T('Free full books','मुफ़्त पूरी किताबें')} <small class="m">(${fs.length})</small></h3><div class="blist">${fs.map(fbCard).join('')}</div>`:'')||`<p class="m">${T('No book found. Try another word, like RAS, JEE, NEET or Premchand.','कोई किताब नहीं मिली। दूसरा शब्द लिखें, जैसे RAS, JEE, NEET या प्रेमचंद।')}</p>`}
   /* '*' = सभी; 'all' = "सबके लिए" वाली श्रेणी। कोई परीक्षा/पड़ाव चुना हो तो पहले उसी की किताबें, उपन्यास नहीं */
-  const one=bCat!=='*',school=/^k1[02]$/.test(bCat),cats=Object.entries(BOOKCAT).filter(([k])=>!one||bCat===k);
+  const one=bCat!=='*',school=/^(k1[02]|jee|neet)$/.test(bCat),cats=Object.entries(BOOKCAT).filter(([k])=>!one||bCat===k);
   const list=cats.map(([k,[ic,t]])=>{const bs=BOOKS.filter(b=>b.c===k&&ok(b));return bs.length?`<h3 class="subh">${ic} ${esc(L(t))}${one?` <small class="m">(${bs.length} ${T('books','किताबें')})</small>`:''}</h3><div class="blist">${bs.map(bCard).join('')}</div>`:''}).join('');
   const ncBox=`<a class="panel bcard fb" href="#ncert" style="margin:14px 0"><span class="bk">📘</span><div><b>${T('All NCERT books: Class 1 to 12','NCERT की सभी किताबें: कक्षा 1 से 12')}</b><span class="m">${T('Free PDF of every chapter, in Hindi and English','हर अध्याय की मुफ़्त PDF, हिंदी और English में')}</span><span class="bgo">📖 ${T('Choose your class','अपनी कक्षा चुनें')} →</span></div></a>`;
+  return !one?ncBox+fbSec()+list:school?ncBox+list:bCat==='all'?fbSec()+list:list+ncBox;
+}
+function bookSec(){
   return `<section id="bsec"><div class="shead"><h2>📖 ${T('Books to read','पढ़ने लायक किताबें')}</h2><span class="m">${BOOKS.length} ${T('books','किताबें')}</span></div>
    <p class="m" style="margin:-4px 0 10px">${T('Hand-picked books for each stage of life, with the author\u2019s name. Ask a ConsultBaat expert which one to start with.','ज़िंदगी के हर पड़ाव के लिए चुनी हुई किताबें, लेखक के नाम के साथ। कौन-सी पहले पढ़ें, ConsultBaat expert से पूछें।')}</p>
+   <input class="in" id="bq" type="search" autocomplete="off" style="margin-bottom:10px" value="${esc(bQ)}" placeholder="🔍 ${T('Search: RAS, JEE, NEET, Premchand…','खोजें: RAS, JEE, NEET, प्रेमचंद…')}">
    <div class="chips" style="margin-bottom:8px">${[['all',T('Hindi + English','हिंदी + English')],['hi',T('Hindi medium','हिंदी माध्यम')],['en',T('English medium','English माध्यम')]].map(([k,t])=>`<button class="chip ${bMed===k?'on':''}" data-bmed="${k}">${t}</button>`).join('')}</div>
    <div class="chips hs" style="margin-bottom:12px">${[['*',['📚',['All','सभी']]],...Object.entries(BOOKCAT)].map(([k,[ic,t]])=>`<button class="chip ${bCat===k?'on':''}" data-bcat="${k}">${ic} ${esc(L(t))}</button>`).join('')}</div>
-   ${!one?ncBox+fbSec()+list:school?ncBox+list:bCat==='all'?list+fbSec():list+ncBox}
+   <div id="blst">${bList()}</div>
    <div id="bnew"></div></section>`;
 }
 /* मुफ़्त किताबें: इनका copyright ख़त्म हो चुका है, इसलिए पूरी PDF app में ही है (books/) */
-const fbSec=()=>{const fs=FBOOKS.filter(b=>bMed==='all'||b.g===bMed);return `<h3 class="subh">🆓 ${T('Free: read the whole book here','मुफ़्त: पूरी किताब यहीं पढ़ें')} <small class="m">(PDF)</small></h3><div class="blist">${fs.map(b=>`<a class="panel bcard fb" href="books/${b.f}.pdf" target="_blank" rel="noopener"><span class="bk">📗</span><div><b>${esc(b.t)}</b><span class="au">✍️ ${esc(b.a)}</span><span class="m">${esc(L(b.w))}</span><span class="badge">${b.g==='hi'?'हिंदी':'English'} · ${b.n} ${T('pages','पेज')} · ${b.mb} MB</span><span class="bgo">📖 ${T('Read now','अभी पढ़ें')}</span></div></a>`).join('')}</div>`};
+const fbCard=b=>`<a class="panel bcard fb" href="books/${b.f}.pdf" target="_blank" rel="noopener"><span class="bk">📗</span><div><b>${esc(b.t)}</b><span class="au">✍️ ${esc(b.a)}</span><span class="m">${esc(L(b.w))}</span><span class="badge">${b.g==='hi'?'हिंदी':'English'} · ${b.n} ${T('pages','पेज')} · ${b.mb} MB</span><span class="bgo">📖 ${T('Read now','अभी पढ़ें')}</span></div></a>`;
+const FBK=[['life','🧭',['Career and life','करियर और जीवन']],['bio','🌟',['Life stories','जीवनियाँ']],['lit','📖',['Stories and literature','कहानियाँ और साहित्य']]];
+const fbSec=()=>{const fs=FBOOKS.filter(b=>bMed==='all'||b.g===bMed).sort((x,y)=>LANG==='hi'?(y.g==='hi')-(x.g==='hi'):(y.g==='en')-(x.g==='en'));return `<h3 class="subh">🆓 ${T('Free: read the whole book here','मुफ़्त: पूरी किताब यहीं पढ़ें')} <small class="m">(${fs.length} PDF)</small></h3>${FBK.map(([k,i,t])=>{const x=fs.filter(b=>b.k===k);return x.length?`<h4 class="subh" style="font-size:17px">${i} ${L(t)}</h4><div class="blist">${x.map(fbCard).join('')}</div>`:''}).join('')}`};
 /* NCERT की किताबें उसकी अपनी site पर मुफ़्त हैं (हिंदी + English), पर दोबारा छापने का हक़ सिर्फ़ NCERT का है */
-const bLink=b=>/^NCERT$/.test(b.a)?['#ncert/'+(b.c==='k12'?12:10),T('Read chapter by chapter (PDF)','अध्याय चुनकर पढ़ें (PDF)')]:['https://www.google.com/search?tbm=bks&q='+encodeURIComponent((b.m==='hi'?b.h:b.t||b.h)+' '+b.a),T('See this book','किताब देखें')];
+const bLink=b=>/^NCERT$/.test(b.a)?['#ncert/'+(['k12','jee','neet'].includes(b.c)?12:10),T('Read chapter by chapter (PDF)','अध्याय चुनकर पढ़ें (PDF)')]:['https://www.google.com/search?tbm=bks&q='+encodeURIComponent((b.m==='hi'?b.h:b.t||b.h)+' '+b.a),T('See this book','किताब देखें')];
 const bCard=b=>{const [bu,bl]=bLink(b),hi=LANG==='hi'||bMed==='hi',t1=hi?(b.h||b.t):(b.t||b.h),t2=hi?(b.h&&b.t?b.t:''):(b.t&&b.h?b.h:'');
   return `<div class="panel bcard"><span class="bk">📕</span><div><b>${esc(t1)}</b>${t2?`<span class="m">${esc(t2)}</span>`:''}<span class="au">✍️ ${esc(b.a)}</span><span class="m">${esc(L(b.w))}</span>${b.m==='both'?`<span class="badge">${T('Hindi & English','हिंदी और English')}</span>`:b.m==='hi'?`<span class="badge">हिंदी</span>`:''}${bu[0]==='#'?`<a class="bgo" href="${bu}">📖 ${bl} →</a>`:`<a class="bgo" href="${esc(bu)}" target="_blank" rel="noopener noreferrer">🔗 ${bl} ↗</a>`}</div></div>`};
 /* ---------- NCERT: कक्षा → भाषा → किताब → अध्याय। PDF NCERT के server से ही खुलती है (सूची: ncert.js) ---------- */
@@ -1166,26 +1177,34 @@ async function drawReport(){
 }
 /* मुफ़्त चीज़ों का फ़ोल्डर: Enquiry, Guide और टेस्ट एक जगह */
 function vFree(){
-  const A=[['#enquiry','📝',['Free Enquiry','मुफ़्त Enquiry'],['Write your question, our team will reply','अपना सवाल लिखें, हमारी टीम जवाब देगी']],['#ppt','📊',['Free Guides','मुफ़्त Guide'],['PPT and PDF on exams, courses and jobs','परीक्षा, course और नौकरी की PPT और PDF']],['#tests','🧩',['Free Career and Life Tests','मुफ़्त करियर और लाइफ़ टेस्ट'],['Tests on stream, career, govt jobs, study, stress, family and work','Stream, करियर, सरकारी नौकरी, पढ़ाई, तनाव, परिवार और काम से जुड़े टेस्ट']],['#ca','📰',['Daily Current Affairs','डेली करंट अफेयर्स'],['Daily, weekly and monthly PDF for UPSC, PCS, SSC and more','रोज़, हफ़्ते और महीने की PDF: UPSC, PCS, SSC और बाकी परीक्षाएँ']],['#papers','🗂️',['Previous Year Papers','पुराने साल के पेपर'],['UPSC, RAS, RSMSSB, other PCS and more','UPSC, RAS, RSMSSB, बाकी PCS और अन्य परीक्षाएँ']]];
+  const A=[['#enquiry','📝',['Free Enquiry','मुफ़्त Enquiry'],['Write your question, our team will reply','अपना सवाल लिखें, हमारी टीम जवाब देगी']],['#ppt','📊',['Free Guides','मुफ़्त Guide'],['PPT and PDF on exams, courses and jobs','परीक्षा, course और नौकरी की PPT और PDF']],['#tests','🧩',['Free Career and Life Tests','मुफ़्त करियर और लाइफ़ टेस्ट'],['Tests on stream, career, govt jobs, study, stress, family and work','Stream, करियर, सरकारी नौकरी, पढ़ाई, तनाव, परिवार और काम से जुड़े टेस्ट']],['#ca','📰',['Daily Current Affairs','डेली करंट अफेयर्स'],['Daily, weekly and monthly PDF for UPSC, PCS, SSC and more','रोज़, हफ़्ते और महीने की PDF: UPSC, PCS, SSC और बाकी परीक्षाएँ']],['#papers','🗂️',['Previous Year Papers','पुराने साल के पेपर'],['JEE, NEET, UPSC, RAS, RSMSSB, other PCS and more','JEE, NEET, UPSC, RAS, RSMSSB, बाकी PCS और अन्य परीक्षाएँ']]];
   return `<div class="pg"><div class="wrap"><a class="back" href="#">← ${T('Home','होम')}</a><h2>🎁 ${T('Free Zone','फ्री ज़ोन')}</h2><p class="lead">${T('Everything here is free.','यहाँ सब कुछ मुफ़्त है।')}</p>
   <div class="fzone">${A.map(([h,i,t,d])=>`<a href="${h}"><i>${i}</i><span><b>${L(t)}</b><small>${L(d)}</small></span><em>→</em></a>`).join('')}</div></div></div>`;
 }
 /* ---------- पुराने पेपर: फ़ोल्डर → Prelims/Mains → साल। PDF आयोग की अपनी site से खुलती है (UPSC की सूची: papers.js) ---------- */
 let ppM=null;
 const RR='https://rajras.in/wp-content/uploads/',RP='https://rpsc.rajasthan.gov.in/Static/PreviousQuestionPaper/';
-const PPF=[['upsc','🇮🇳',['UPSC Civil Services','UPSC सिविल सेवा'],['Prelims GS, CSAT and Mains, 2016 to 2026','Prelims GS, CSAT और Mains, 2016 से 2026']],['ras','🏜️',['RAS (Rajasthan)','RAS (राजस्थान)'],['Prelims and Mains','Prelims और Mains']],
+const JA='https://jeeadv.ac.in/past_qps/';
+const PPF=[['jee','⚙️',['JEE Main and Advanced','JEE Main और Advanced'],['After 12th: engineering. JEE Advanced papers from 2007 to 2026','12वीं के बाद: Engineering। JEE Advanced के 2007 से 2026 के पेपर']],['neet','🩺',['NEET UG','NEET UG'],['After 12th: MBBS, BDS and other medical courses','12वीं के बाद: MBBS, BDS और बाकी medical course']],['upsc','🇮🇳',['UPSC Civil Services','UPSC सिविल सेवा'],['Prelims GS, CSAT and Mains, 2016 to 2026','Prelims GS, CSAT और Mains, 2016 से 2026']],['ras','🏜️',['RAS (Rajasthan)','RAS (राजस्थान)'],['Prelims and Mains','Prelims और Mains']],
  ['rsmssb','📝',['RSMSSB / RSSB (Rajasthan)','RSMSSB / RSSB (राजस्थान)'],['Teacher recruitment, CET, Patwar, VDO, LDC and more','शिक्षक भर्ती, CET, Patwar, VDO, LDC और बाकी']],['uppsc','🏛️',['UPPSC (Uttar Pradesh)','UPPSC (उत्तर प्रदेश)'],['Official website of the commission','आयोग की आधिकारिक website']],['bpsc','🏛️',['BPSC (Bihar)','BPSC (बिहार)'],['Question booklets on the commission’s website','आयोग की website पर Question Booklets']],['mppsc','🏛️',['MPPSC (Madhya Pradesh)','MPPSC (मध्य प्रदेश)'],['Official website of the commission','आयोग की आधिकारिक website']],
- ['other','📁',['Other exams','अन्य परीक्षाएँ'],['NDA, CDS, CAPF, Engineering, Medical, Forest and SSC','NDA, CDS, CAPF, Engineering, Medical, Forest और SSC']]];
+ ['hpsc','🌾',['HPSC / HCS (Haryana)','HPSC / HCS (हरियाणा)'],['HCS papers on the commission’s website','आयोग की website पर HCS के पेपर']],['other','📁',['Other exams','अन्य परीक्षाएँ'],['NDA, CDS, CAPF, Engineering, Medical, Forest and SSC','NDA, CDS, CAPF, Engineering, Medical, Forest और SSC']]];
 const PPO=[['nda','NDA'],['cds','CDS'],['capf','CAPF'],['ese','Engineering (ESE)'],['cms','Medical (CMS)'],['ifs','Forest (IFoS)'],['ies','IES / ISS'],['geo','Geo-Scientist'],['ssc','SSC']];
 function vPapers(){const f=PPF.find(x=>x[0]===location.hash.split('/')[1]);
   return `<div class="wrap pg" style="max-width:760px"><a class="back" href="${f?'#papers':'#free'}">← ${f?T('All exams','सभी परीक्षाएँ'):T('Free Zone','फ्री ज़ोन')}</a><h2>${f?f[1]+' '+L(f[2]):'🗂️ '+T('Previous Year Papers','पुराने साल के पेपर')}</h2><div id="ppbox"><p class="m">${T('Loading…','लोड हो रहा है…')}</p></div></div>`}
 function drawPapers(){
   const E=$('#ppbox');if(!E)return;const [,f,s0]=location.hash.split('/');
-  if(!PPF.some(x=>x[0]===f)){E.innerHTML=`<p class="lead">${T('Real papers of UPSC, PCS and other exams, year by year. Free.','UPSC, PCS और अन्य परीक्षाओं के असली पेपर, साल के हिसाब से। मुफ़्त।')}</p><div class="fzone">${PPF.map(([k,i,t,d])=>`<a href="#papers/${k}"><i>${i}</i><span><b>${L(t)}</b><small>${L(d)}</small></span><em>→</em></a>`).join('')}</div>`;return}
+  if(!PPF.some(x=>x[0]===f)){E.innerHTML=`<p class="lead">${T('Real papers of JEE, NEET, UPSC, PCS and other exams. Free.','JEE, NEET, UPSC, PCS और अन्य परीक्षाओं के असली पेपर। मुफ़्त।')}</p><div class="fzone">${PPF.map(([k,i,t,d])=>`<a href="#papers/${k}"><i>${i}</i><span><b>${L(t)}</b><small>${L(d)}</small></span><em>→</em></a>`).join('')}</div>`;return}
   const A=(u,t,k='')=>`<a class="btn s o ${k}" href="${esc(u)}" target="_blank" rel="noopener noreferrer">📄 ${esc(t)}</a>`,chips=(ls,s)=>`<div class="chips" style="margin-bottom:12px">${ls.map(([k,t])=>`<a class="chip ${k===s?'on':''}" href="#papers/${f}/${k}">${t}</a>`).join('')}</div>`;
   const row=(h,b,m='')=>`<div class="panel" style="padding:13px 16px;margin:0 0 8px"><b style="font-size:17px">${h}</b>${m?`<span class="m" style="display:block">${m}</span>`:''}<span class="cab">${b}</span></div>`,note=t=>`<p class="note" style="margin-top:16px">${t}</p>`;
   const site=(t,u,b)=>row(t[0],A(u,b),t[1]),UN=note(T('Source: Union Public Service Commission (upsc.gov.in). The PDFs open from UPSC’s own website, free. Some are large scans, so they may take a little time.','स्रोत: संघ लोक सेवा आयोग (upsc.gov.in)। PDF UPSC की अपनी website से मुफ़्त खुलती हैं। कुछ बड़ी scan files हैं, खुलने में थोड़ा समय लग सकता है।'));
   const go=T('Open official website','आधिकारिक website खोलें'),old=T('Look for “Question Paper” or “Answer Key” on the website.','Website पर “Question Paper” या “Answer Key” देखें।');
+  if(f==='hpsc'){E.innerHTML=site([T('HCS (Ex. Br.) Prelims','HCS (Ex. Br.) Prelims'),T('General Studies and CSAT papers of 2023, 2022, 2021 and older years are in the list on that page.','2023, 2022, 2021 और उससे पुराने साल के General Studies और CSAT के पेपर उस पन्ने की सूची में हैं।')],'https://hpsc.gov.in/en-us/Previous-Question-Papers',T('Open HPSC papers','HPSC के पेपर खोलें'))+note(T('Source: Haryana Public Service Commission (hpsc.gov.in). The papers open from the commission’s own website, free.','स्रोत: हरियाणा लोक सेवा आयोग (hpsc.gov.in)। पेपर आयोग की अपनी website से मुफ़्त खुलते हैं।'));return}
+  const way=(h,m,s)=>row(h,`<ol style="margin:4px 0 0;padding-left:22px">${s.map(x=>`<li>${x}</li>`).join('')}</ol>`,m),NT=T('Free from NTA’s own website','NTA की अपनी website पर मुफ़्त');
+  if(f==='jee'){const s=s0==='main'?s0:'adv',yr=[];for(let y=2026;y>2006;y--)yr.push(y);
+    E.innerHTML=chips([['main','JEE Main'],['adv','JEE Advanced']],s)+(s==='adv'?yr.map(y=>row('JEE Advanced '+y+(y<2013?' (IIT-JEE)':''),y>2018?[['Hindi',T('Hindi','हिंदी')],['English','English']].map(([l,t])=>A(`${JA}${y}_1_${l}.pdf`,'Paper 1 · '+t)+A(`${JA}${y}_2_${l}.pdf`,'Paper 2 · '+t)).join(''):A(`${JA}${y}_1.pdf`,'Paper 1')+A(`${JA}${y}_2.pdf`,'Paper 2'))).join('')+note(T('Source: JEE (Advanced) official website, jeeadv.ac.in. The PDFs open from there, free.','स्रोत: JEE (Advanced) की आधिकारिक website, jeeadv.ac.in। PDF वहीं से मुफ़्त खुलती हैं।'))
+      :way('JEE Main 2026',NT,[T('Open <b>jeemain.nta.nic.in</b> in your browser.','Browser में <b>jeemain.nta.nic.in</b> खोलें।'),T('Tap “Question Papers” in the menu.','Menu में “Question Papers” दबाएँ।'),T('Choose the date and shift. Papers of April 2026 are there.','तारीख़ और shift चुनें। अप्रैल 2026 के पेपर वहाँ हैं।')])+way('JEE Main 2025',NT,[T('In the same “Question Papers” menu, tap “See more”.','उसी “Question Papers” menu में “See more” दबाएँ।'),T('Tap “View” next to the paper you want.','अपने पेपर के सामने “View” दबाएँ।')])+note(T('NTA holds JEE Main. ConsultBaat is not connected with NTA.','JEE Main परीक्षा NTA कराता है। ConsultBaat का NTA से कोई संबंध नहीं है।')));return}
+  if(f==='neet'){E.innerHTML=way(T('Answer keys and notices','उत्तर कुंजी और सूचनाएँ'),NT,[T('Open <b>neet.nta.nic.in</b> in your browser.','Browser में <b>neet.nta.nic.in</b> खोलें।'),T('The final answer key of NEET UG 2026 is on the first page. Older ones are under “Archive”.','NEET UG 2026 की final उत्तर कुंजी पहले पन्ने पर है। पुरानी “Archive” में हैं।')])+row(T('Question papers, 2016 to 2026','प्रश्न पत्र, 2016 से 2026'),A('https://admission.aglasem.com/neet-question-papers/',T('Open the papers','पेपर खोलें')),T('On aglasem.com, a private website','aglasem.com पर, यह एक निजी website है'))
+    +note(T('NTA holds NEET UG. We did not find a list of old question papers on its website. ConsultBaat is not connected with NTA or aglasem.com.','NEET UG परीक्षा NTA कराता है। उसकी website पर पुराने प्रश्न पत्रों की सूची हमें नहीं मिली। ConsultBaat का NTA या aglasem.com से कोई संबंध नहीं है।'));return}
   if(f==='uppsc'){E.innerHTML=site(['UPPSC',old],'https://uppsc.up.nic.in/',go);return}
   if(f==='mppsc'){E.innerHTML=site(['MPPSC',old],'https://mppsc.mp.gov.in/',go);return}
   if(f==='bpsc'){E.innerHTML=site([T('BPSC Question Booklets','BPSC Question Booklets'),T('Choose your exam from the list on that page.','उस पन्ने की सूची में अपनी परीक्षा चुनें।')],'https://bpsc.bihar.gov.in/question-booklets/',T('Open the papers','पेपर खोलें'));return}
@@ -1216,7 +1235,7 @@ function drawCa(){
   const btn=(f,n)=>`<span class="cab">${[['hi','हिंदी'],['en','English']].map(([l,t])=>`<a class="btn s ${l===LANG?'y':'o'}" href="affairs/pdf/${f}-${l}.pdf" target="_blank" rel="noopener noreferrer" aria-label="${esc(n)}, ${t} PDF">📄 ${t}</a>`).join('')}<button type="button" class="btn s o" data-cashare="${f}" aria-label="${T('Share','भेजें')}: ${esc(n)}">📤 ${T('Share','भेजें')}</button></span>`;
   const row=(c,h,s,f)=>`<div class="car ${c}"><b>${h}</b><small>${s}</small>${f?btn(f,h):''}</div>`;
   // राजस्थान (RAS) की अलग PDF, उसी दिन या महीने के नीचे; PIB PRiSM वाली महीने की PDF के पास
-  const raj=(k,x)=>x?row('rj',`🏜️ ${T('Rajasthan (RAS)','राजस्थान (RAS)')}`,Array.isArray(x)?esc((x[LANG==='hi'?0:1]||[]).join(' · ')):T('The whole month in one PDF','पूरा महीना, एक ही PDF में'),'raj-'+k):'';
+  const raj=(k,x)=>x?row('rj',`🏜️ ${T('Rajasthan Specific (RAS)','राजस्थान स्पेसिफिक (RAS)')}`,Array.isArray(x)?esc((x[LANG==='hi'?0:1]||[]).join(' · ')):T('The whole month in one PDF','पूरा महीना, एक ही PDF में'),'raj-'+k):'';
   const ds=Object.keys(caI.d||{}).sort().reverse(),ws=[...(caI.w||[])].sort().reverse(),ms=[...new Set([...ds,...ws,...(caI.m||[]),...(caI.pm||[])].map(x=>x.slice(0,7)))].sort().reverse();
   const add=(d,n)=>new Date(Date.parse(d+'T00:00:00Z')+n*864e5).toISOString().slice(0,10);
   E.innerHTML=ms.map((m,i)=>{
@@ -2823,12 +2842,12 @@ const HABK='habit focus motivation confidence stress mobile phone delay lazy con
 const BKR=[[/Lucent|ल्यूसेंट|Quantitative|Reasoning|Objective General|Fast Track/,GOVK],[/General Physics/,'jee iit'],[/Concepts of Physics|Fundamentals of Physics|Organic Chemistry/,'neet jee iit pcm pcb physics chemistry mbbs doctor engineer btech नीट जेईई डॉक्टर इंजीनियर'],
  [/Objective Biology|Fingertips/,'neet pcb biology bio mbbs doctor नीट बायो बायोलॉजी डॉक्टर'],[/^Mathematics \(Class/,'jee iit pcm maths nda engineer btech जेईई इंजीनियर'],[/Book Keeping/,'commerce accounts accountancy कॉमर्स'],[/Microeconomics/,'commerce economics कॉमर्स'],
  [/Class 11–12|Exemplar/,'12th 11th 12 11 boards neet jee cuet pcm pcb नीट जेईई'],[/साहित्य का इतिहास|निर्मला|चित्रलेखा/,'arts literature sahitya आर्ट्स साहित्य'],[/Word Power/,'english cuet clat अंग्रेजी'],[/After Gandhi/,'upsc ias history यूपीएससी'],[/डार्क हॉर्स/,'upsc ias यूपीएससी'],[/औघड़|मुसाफ़िर/,'novel kahani upanyas उपन्यास कहानी']];
-const BKC={k10:'10th 9th 8th 10',grad:HABK,govt:'upsc ias ips psc civil ras uppcs hcs यूपीएससी आईएएस',ras:'ras rajasthan rpsc patwari आरएएस राजस्थान पटवारी',uppcs:'uppcs uppsc यूपीपीएससी',hcs:'hcs hssc haryana हरियाणा',dsssb:'dsssb',teach:'teacher teaching ctet reet tet net bed professor शिक्षक टीचर बीएड',com:'invest investing investment stock share finance trading निवेश शेयर',job:'office boss promotion salary interview workplace ऑफिस बॉस इंटरव्यू',biz:'business startup dukan shop बिजनेस दुकान व्यापार',yt:'youtube content creator reels यूट्यूब',all:HABK+' anxiety sad lonely breakup relationship akela अकेला उदास'};
+const BKC={k10:'10th 9th 8th 10',jee:'jee iit pcm engineer btech जेईई इंजीनियर',neet:'neet pcb mbbs doctor नीट डॉक्टर',grad:HABK,govt:'upsc ias ips psc civil ras uppcs hcs यूपीएससी आईएएस',ras:'ras rajasthan rpsc patwari आरएएस राजस्थान पटवारी',uppcs:'uppcs uppsc यूपीपीएससी',hcs:'hcs hssc haryana हरियाणा',dsssb:'dsssb',teach:'teacher teaching ctet reet tet net bed professor शिक्षक टीचर बीएड',com:'invest investing investment stock share finance trading निवेश शेयर',job:'office boss promotion salary interview workplace ऑफिस बॉस इंटरव्यू',biz:'business startup dukan shop बिजनेस दुकान व्यापार',yt:'youtube content creator reels यूट्यूब',all:HABK+' anxiety sad lonely breakup relationship akela अकेला उदास'};
 const bkKey=b=>(BKR.find(([re])=>re.test(b.t+' '+b.h))||[0,BKC[b.c]||''])[1];
 const bookOk=(g,txt)=>{const W=words(txt),K=norm(g.k).split(' ');return W.some(w=>K.some(k=>w===k||(k.length>3&&w.startsWith(k))))};
 let bkL=null;
 const bkId=b=>{let h=5381;for(const c of (b.t||b.h)+b.a)h=(h*33^c.codePointAt(0))>>>0;return 'b'+h.toString(36)};
-const bkList=()=>bkL||(bkL=prepare(BOOKS.map(b=>({B:b,id:bkId(b),c:b.c,t:[b.t||'',b.h||''],s:[...b.w],b:b.a,k:bkKey(b)}))));
+const bkList=()=>bkL||(bkL=prepare(BOOKS.filter((b,i)=>BOOKS.findIndex(x=>bkId(x)===bkId(b))===i).map(b=>({B:b,id:bkId(b),c:b.c,t:[b.t||'',b.h||''],s:[...b.w],b:b.a,k:bkKey(b)}))));
 const helpOk=id=>['grad','pro'].includes(mine.chat?.cat)||!['marriage','after-marriage','breakup','love','love-family'].includes(id);
 // rep: report के समय सिर्फ़ पिछली report वाली चीज़ें दोबारा नहीं; बातचीत में भेजी guide report में फिर आ सकती है
 const helpHad=rep=>new Set(aiSessMsgs().flatMap(m=>{const h=parseHelp(m.t),g=parseTag(m.t);return h?rep&&!h.r?[]:[...h.p,...h.x.map(x=>'t:'+x),...h.b]:g?['t:'+g.id]:[]}));
@@ -3759,9 +3778,9 @@ document.addEventListener('click',ev=>{
   if(has('book')){bookSess(d.book);return}
   if(has('xfee')){saveXFee();return}
   if(has('gfil')){gFil=d.gfil;render(true);return}
-  if(has('bcat')){bCat=d.bcat;render(true);return}
+  if(has('bcat')){bCat=d.bcat;bQ='';render(true);return}
   if(has('bmed')){bMed=d.bmed;render(true);return}
-  if(has('bopen')){bCat=d.bopen;location.hash='books';return}
+  if(has('bopen')){bCat=d.bopen;bQ='';location.hash='books';return}
   if(has('smore')){sAll=true;drawGuideExtras();return}
   if(has('cpdel')){if(cEdit){cEdit.up='';$('#c-photo').value='';$('#c-pv').textContent='📷'}return}
   if(has('ncat')){newsF=d.ncat;$$('[data-ncat]').forEach(b=>b.classList.toggle('on',b.dataset.ncat===newsF));drawNews();return}
@@ -3840,6 +3859,7 @@ async function consPhoto(inp){
   }catch(e){toast(T('Could not read this photo. Try another.','यह फ़ोटो नहीं खुली। दूसरी चुनें।'))}
 }
 document.addEventListener('input',ev=>{const t=ev.target;
+  if(t.id==='bq'){bQ=t.value.trim();$('#blst').innerHTML=bList();return}
   if(t.id==='ttq'){ttUi.q=t.value;drawTests();return}
   if(t.id==='pptq'){pptUi.q=t.value;drawPptLib();return}
   if(t.id==='cq'){conQ.q=t.value;drawCons()}
