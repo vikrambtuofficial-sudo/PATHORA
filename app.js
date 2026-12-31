@@ -2,7 +2,7 @@ import { initializeApp } from "https://www.gstatic.com/firebasejs/13.5.1/firebas
 import { getAuth, onAuthStateChanged, GoogleAuthProvider, signInWithPopup, signOut } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-auth.js";
 import { getFirestore, doc as fdoc, collection as fcol, getDoc, getDocs, setDoc, deleteDoc, addDoc, onSnapshot, query, where, orderBy, limitToLast, writeBatch, increment, arrayUnion, Bytes } from "https://www.gstatic.com/firebasejs/13.5.1/firebase-firestore.js";
 import { firebaseConfig } from "./firebase-config.js";
-import { GCAT, GOLD, GUIDES_X, STORIES_X, BOOKCAT, BOOKS, FBOOKS, FAU, FMIX, SCAT, EXAMS } from "./content.js?v=12";
+import { GCAT, GOLD, GUIDES_X, STORIES_X, BOOKCAT, BOOKS, FBOOKS, FAU, FMIX, SCAT, EXAMS } from "./content.js?v=13";
 import { PCAT, GUIDE_PPT, prepare, pptFind, pptSuggest, norm, words } from "./ppt.js";
 import { TCAT, SCALE, HELP, LV, okAns, enc, cut, order, score, level, report, full, TAG, parseTag, packForm, readForm } from "./tests.js?v=3";
 
@@ -122,7 +122,7 @@ const rupee=n=>'₹'+Number(n||0).toLocaleString('en-IN');
 
 /* ---------- App की गड़बड़ी अपने-आप दर्ज (errs) ----------
    सिर्फ़ तकनीकी पता: file, line, गड़बड़ी का प्रकार, screen का नाम और version। नाम, uid, संदेश या error का text कभी नहीं */
-const APPV=126,errSeen=new Set();
+const APPV=127,errSeen=new Set();
 function errLog(e,kind){
   try{
     if(!db||!uid||!navigator.onLine||errSeen.size>=5)return;
