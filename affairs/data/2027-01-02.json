@@ -1,0 +1,1088 @@
+{
+ "date": "2027-01-02",
+ "topics": [
+  {
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2358019",
+   "s": "PIB",
+   "hi": {
+    "tag": "GS 3: पर्यावरण",
+    "h": "इस्पात उद्योग भी अब carbon बाज़ार में",
+    "why": [
+     "केंद्र ने लोहा और इस्पात उद्योग के लिए **Greenhouse Gas Emission Intensity (GEI)** के लक्ष्य अधिसूचित किए। अधिसूचना 29 दिसंबर 2026 की है और इसमें **255 इकाइयाँ** आती हैं।"
+    ],
+    "b": [
+     {
+      "h": "अब तक कौन से उद्योग जुड़े",
+      "tb": [
+       [
+        "कब",
+        "उद्योग",
+        "इकाइयाँ"
+       ],
+       [
+        "अक्टूबर 2025",
+        "एल्युमिनियम, सीमेंट, chlor-alkali, pulp और कागज़",
+        "282"
+       ],
+       [
+        "जनवरी 2026",
+        "द्वितीयक एल्युमिनियम, petroleum refinery, petrochemical, कपड़ा",
+        "208"
+       ],
+       [
+        "दिसंबर 2026",
+        "लोहा और इस्पात",
+        "255"
+       ],
+       [
+        "कुल",
+        "",
+        "745"
+       ]
+      ]
+     },
+     {
+      "h": "Compliance कैसे चलता है",
+      "tb": [
+       [
+        "स्थिति",
+        "मतलब"
+       ],
+       [
+        "लक्ष्य",
+        "हर इकाई के लिए प्रति टन उत्पादन उत्सर्जन की सीमा"
+       ],
+       [
+        "लक्ष्य से बेहतर",
+        "Carbon Credit Certificate मिलते हैं"
+       ],
+       [
+        "लक्ष्य से पीछे",
+        "कमी के बराबर certificate जमा करने होंगे"
+       ]
+      ]
+     },
+     {
+      "h": "ध्यान दें",
+      "ul": [
+       "लक्ष्य **तीव्रता** पर है, यानी एक टन उत्पाद पर कितना उत्सर्जन। यह **कुल उत्सर्जन** की सीमा नहीं है।",
+       "योजना के दो रास्ते हैं: **compliance** (तय उद्योगों के लिए ज़रूरी) और **offset** (बाकी के लिए स्वैच्छिक)।"
+      ]
+     }
+    ],
+    "st": [
+     "**Carbon Credit Trading Scheme (CCTS), 2023:** ऊर्जा संरक्षण अधिनियम 2001 के तहत, जिसमें 2022 में संशोधन हुआ।",
+     "**कौन क्या करता है:** BEE (विद्युत मंत्रालय) प्रशासक है, Grid Controller of India registry है। GEI लक्ष्य पर्यावरण मंत्रालय अधिसूचित करता है।",
+     "**भारत का NDC, 2035 तक:** 2005 के मुक़ाबले GDP की उत्सर्जन तीव्रता 47% घटाना। **Net zero: 2070।**",
+     "**EU का CBAM:** इस्पात, सीमेंट, एल्युमिनियम जैसे आयात पर carbon की क़ीमत। इसका भुगतान वाला चरण 1 जनवरी 2026 से है।"
+    ],
+    "rv": [
+     "282 + 208 + 255 = 745 इकाइयाँ",
+     "1 Carbon Credit Certificate = 1 टन CO₂ के बराबर उत्सर्जन"
+    ]
+   },
+   "en": {
+    "tag": "GS 3: Environment",
+    "h": "The steel industry joins the carbon market",
+    "why": [
+     "The Centre has notified **Greenhouse Gas Emission Intensity (GEI)** targets for iron and steel. The notification is dated 29 December 2026 and covers **255 units**."
+    ],
+    "b": [
+     {
+      "h": "Industries covered so far",
+      "tb": [
+       [
+        "When",
+        "Industries",
+        "Units"
+       ],
+       [
+        "October 2025",
+        "Aluminium, cement, chlor-alkali, pulp and paper",
+        "282"
+       ],
+       [
+        "January 2026",
+        "Secondary aluminium, petroleum refining, petrochemicals, textiles",
+        "208"
+       ],
+       [
+        "December 2026",
+        "Iron and steel",
+        "255"
+       ],
+       [
+        "Total",
+        "",
+        "745"
+       ]
+      ]
+     },
+     {
+      "h": "How compliance works",
+      "tb": [
+       [
+        "Case",
+        "What it means"
+       ],
+       [
+        "Target",
+        "A limit on emissions per tonne of output for each unit"
+       ],
+       [
+        "Better than target",
+        "Earns Carbon Credit Certificates"
+       ],
+       [
+        "Behind target",
+        "Must surrender certificates equal to the gap"
+       ]
+      ]
+     },
+     {
+      "h": "Note carefully",
+      "ul": [
+       "The target is on **intensity**, that is, emissions per tonne of product. It is not a cap on **total emissions**.",
+       "The scheme has two routes: **compliance** (a must for named industries) and **offset** (voluntary for others)."
+      ]
+     }
+    ],
+    "st": [
+     "**Carbon Credit Trading Scheme (CCTS), 2023:** made under the Energy Conservation Act, 2001, as amended in 2022.",
+     "**Who does what:** BEE (Ministry of Power) is the administrator and Grid Controller of India is the registry. The Environment Ministry notifies GEI targets.",
+     "**India’s NDC up to 2035:** cut the emission intensity of GDP by 47% from the 2005 level. **Net zero: 2070.**",
+     "**CBAM of the EU:** a carbon price on imports such as steel, cement and aluminium. Its paying phase began on 1 January 2026."
+    ],
+    "rv": [
+     "282 + 208 + 255 = 745 units",
+     "1 Carbon Credit Certificate = 1 tonne of CO₂ equivalent"
+    ]
+   }
+  },
+  {
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2358054",
+   "s": "PIB",
+   "hi": {
+    "tag": "GS 2: शासन",
+    "h": "TV और radio के लिए एक नई नियम पुस्तिका",
+    "why": [
+     "सूचना एवं प्रसारण मंत्रालय ने **Telecommunications (Television, Radio and Associated Services) Rules, 2026** अधिसूचित किए। छह अलग दिशानिर्देश अब एक ही नियम में आ गए हैं।"
+    ],
+    "b": [
+     {
+      "h": "क्या बदला",
+      "tb": [
+       [
+        "बात",
+        "पहले",
+        "अब"
+       ],
+       [
+        "अनुमति का ढाँचा",
+        "Licence और समझौता",
+        "Authorisation, समझौते (GOPA) की ज़रूरत नहीं"
+       ],
+       [
+        "Community radio का नवीनीकरण",
+        "5 साल",
+        "10 साल"
+       ],
+       [
+        "TV news agency",
+        "5 साल",
+        "10 साल"
+       ],
+       [
+        "Live event का पंजीकरण",
+        "15 दिन पहले",
+        "7 दिन पहले; शुल्क न हो तो 3 दिन"
+       ]
+      ]
+     },
+     {
+      "h": "किन छह सेवाओं पर लागू",
+      "ul": [
+       "TV channel, TV channel का वितरण (DTH, HITS, IPTV), teleport, निजी radio, community radio और TV news agency।",
+       "आवेदन से मंज़ूरी तक सब कुछ online portal पर होगा।",
+       "पुराने licence वाले नई व्यवस्था में **अपनी मर्ज़ी** से आ सकते हैं; इसका शुल्क नहीं है।",
+       "TV कार्यक्रम और विज्ञापन संहिता पर **स्व-नियमन** पहले जैसा रहेगा।"
+      ]
+     }
+    ],
+    "st": [
+     "**दूरसंचार अधिनियम, 2023** ने भारतीय तार अधिनियम, 1885 की जगह ली।",
+     "**Airwaves सार्वजनिक संपत्ति हैं:** सुप्रीम कोर्ट, 1995, सूचना एवं प्रसारण मंत्रालय बनाम Cricket Association of Bengal।",
+     "**अनुच्छेद 19(1)(a):** बोलने की आज़ादी, जिसमें प्रसारण और जानकारी पाने का हक़ भी आता है। रोक सिर्फ़ **19(2)** के आधारों पर।",
+     "**प्रसार भारती:** 1990 के अधिनियम से, 1997 में बनी। इसमें दूरदर्शन और आकाशवाणी हैं।"
+    ],
+    "rv": [
+     "Community radio को अपने नाम में “Community” लिखना होगा",
+     "नियम I&B मंत्रालय के हैं, दूरसंचार विभाग के नहीं"
+    ]
+   },
+   "en": {
+    "tag": "GS 2: Governance",
+    "h": "One new rule book for TV and radio",
+    "why": [
+     "The Ministry of Information and Broadcasting has notified the **Telecommunications (Television, Radio and Associated Services) Rules, 2026**. Six separate guidelines now sit in one set of rules."
+    ],
+    "b": [
+     {
+      "h": "What has changed",
+      "tb": [
+       [
+        "Point",
+        "Earlier",
+        "Now"
+       ],
+       [
+        "Form of permission",
+        "Licence and agreement",
+        "Authorisation, with no agreement (GOPA) to sign"
+       ],
+       [
+        "Renewal of community radio",
+        "5 years",
+        "10 years"
+       ],
+       [
+        "TV news agency",
+        "5 years",
+        "10 years"
+       ],
+       [
+        "Registering a live event",
+        "15 days ahead",
+        "7 days ahead; 3 days if no fee"
+       ]
+      ]
+     },
+     {
+      "h": "The six services covered",
+      "ul": [
+       "TV channels, distribution of TV channels (DTH, HITS, IPTV), teleports, private radio, community radio and news agencies for TV.",
+       "Everything from application to approval will be on an online portal.",
+       "Present licence holders may move to the new system **by choice**, with no fee.",
+       "**Self-regulation** of the TV programme and advertising codes continues as before."
+      ]
+     }
+    ],
+    "st": [
+     "**Telecommunications Act, 2023** replaced the Indian Telegraph Act, 1885.",
+     "**Airwaves are public property:** Supreme Court, 1995, Ministry of I&B v. Cricket Association of Bengal.",
+     "**Article 19(1)(a):** free speech, which covers broadcasting and the right to receive information. Limits only on the grounds in **19(2)**.",
+     "**Prasar Bharati:** set up in 1997 under an Act of 1990. It runs Doordarshan and Akashvani."
+    ],
+    "rv": [
+     "Community radio must carry the word “Community” in its name",
+     "The rules are from the I&B Ministry, not the Department of Telecommunications"
+    ]
+   }
+  },
+  {
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2358081",
+   "s": "PIB",
+   "hi": {
+    "tag": "GS 1: कला और संस्कृति",
+    "h": "मोढेरा सूर्य मंदिर के 1,000 साल",
+    "why": [
+     "1 जनवरी 2027 को गुजरात के मोढेरा में **‘स्वाभिमान सूर्योत्सव’** हुआ। 1,000 से ज़्यादा लोगों ने सूर्य नमस्कार किया। इस मौके पर स्मारक सिक्का और डाक टिकट जारी हुए।"
+    ],
+    "b": [
+     {
+      "h": "मंदिर को जानिए",
+      "tb": [
+       [
+        "बात",
+        "ब्योरा"
+       ],
+       [
+        "जगह",
+        "मेहसाणा ज़िला, पुष्पावती नदी के किनारे"
+       ],
+       [
+        "किसने बनवाया",
+        "सोलंकी (चालुक्य) राजा भीमदेव प्रथम"
+       ],
+       [
+        "समय",
+        "1026-27 ईस्वी के आसपास"
+       ],
+       [
+        "शैली",
+        "मारु-गुर्जर"
+       ],
+       [
+        "UNESCO",
+        "अभी सिर्फ़ संभावित (tentative) सूची में"
+       ]
+      ]
+     },
+     {
+      "h": "तीन हिस्से",
+      "ul": [
+       "**सूर्य कुंड:** सीढ़ियों वाला जलाशय, जिसके किनारे छोटे-छोटे मंदिर हैं।",
+       "**सभा मंडप:** खंभों वाला खुला सभा भवन।",
+       "**गर्भगृह वाला हिस्सा (गूढ़ मंडप):** ऐसे बना कि उगते सूरज की रोशनी अंदर पहुँचे।"
+      ]
+     }
+    ],
+    "st": [
+     "**कोणार्क सूर्य मंदिर, ओडिशा:** 13वीं सदी, पूर्वी गंग राजा नरसिंहदेव प्रथम, कलिंग शैली। UNESCO सूची में 1984 से।",
+     "**मार्तंड सूर्य मंदिर, कश्मीर:** 8वीं सदी, कार्कोट राजा ललितादित्य मुक्तापीड।",
+     "**नागर शैली:** ऊँचा घुमावदार शिखर। मारु-गुर्जर इसी का पश्चिम भारत वाला रूप है।",
+     "**सोलंकी काल की दूसरी धरोहर:** पाटन की रानी की वाव, जिसे भीमदेव प्रथम की रानी उदयमति ने बनवाया। UNESCO सूची में 2014 से।"
+    ],
+    "rv": [
+     "Tentative सूची में होना विश्व धरोहर होना नहीं है",
+     "महमूद ग़ज़नवी का सोमनाथ पर हमला (1025-26) भी भीमदेव प्रथम के समय हुआ"
+    ]
+   },
+   "en": {
+    "tag": "GS 1: Art and culture",
+    "h": "1,000 years of the Modhera Sun Temple",
+    "why": [
+     "**‘Swabhiman Suryotsav’** was held at Modhera, Gujarat, on 1 January 2027. Over 1,000 people performed Surya Namaskar. A commemorative coin and a postage stamp were released."
+    ],
+    "b": [
+     {
+      "h": "Know the temple",
+      "tb": [
+       [
+        "Point",
+        "Detail"
+       ],
+       [
+        "Place",
+        "Mehsana district, on the Pushpavati river"
+       ],
+       [
+        "Built by",
+        "Solanki (Chaulukya) king Bhima I"
+       ],
+       [
+        "Time",
+        "Around 1026-27 CE"
+       ],
+       [
+        "Style",
+        "Maru-Gurjara"
+       ],
+       [
+        "UNESCO",
+        "Only on the Tentative List so far"
+       ]
+      ]
+     },
+     {
+      "h": "Three parts",
+      "ul": [
+       "**Surya Kund:** a stepped tank lined with small shrines.",
+       "**Sabha Mandap:** an open assembly hall of pillars.",
+       "**Shrine hall (Gudha Mandap) with the sanctum:** placed so that the light of the rising sun reaches inside."
+      ]
+     }
+    ],
+    "st": [
+     "**Konark Sun Temple, Odisha:** 13th century, Eastern Ganga king Narasimhadeva I, Kalinga style. On the UNESCO list since 1984.",
+     "**Martand Sun Temple, Kashmir:** 8th century, Karkota king Lalitaditya Muktapida.",
+     "**Nagara style:** a tall curving shikhara. Maru-Gurjara is its western Indian form.",
+     "**Another Solanki treasure:** Rani ki Vav at Patan, built by Udayamati, queen of Bhima I. On the UNESCO list since 2014."
+    ],
+    "rv": [
+     "Being on the Tentative List does not make a place a World Heritage Site",
+     "Mahmud of Ghazni’s raid on Somnath (1025-26) also came in the time of Bhima I"
+    ]
+   }
+  },
+  {
+   "u": "https://www.business-standard.com/economy/news/rbi-raises-states-wma-limit-by-11-2-to-67-839-crore-from-january-1-2027-126123101040_1.html",
+   "s": "Business Standard, ANI",
+   "hi": {
+    "tag": "GS 3: अर्थव्यवस्था",
+    "h": "राज्यों को RBI से ज़्यादा उधार की छूट",
+    "why": [
+     "RBI ने राज्यों और केंद्रशासित प्रदेशों की **Ways and Means Advances (WMA)** की कुल सीमा ₹61,008 करोड़ से बढ़ाकर **₹67,839 करोड़** की। यह 1 जनवरी 2027 से लागू है।"
+    ],
+    "b": [
+     {
+      "h": "उधार के तीन दरवाज़े",
+      "tb": [
+       [
+        "नाम",
+        "क्या है"
+       ],
+       [
+        "Special Drawing Facility (SDF)",
+        "राज्य के रिज़र्व कोष के बदले उधार"
+       ],
+       [
+        "WMA",
+        "तय सीमा तक, बिना गिरवी के छोटा उधार"
+       ],
+       [
+        "Overdraft",
+        "WMA की सीमा से ऊपर गया उधार"
+       ]
+      ]
+     },
+     {
+      "h": "नए नियम",
+      "ul": [
+       "कुल सीमा में **11.2%** की बढ़ोतरी। सिफ़ारिश **I.S.N. प्रसाद** समिति की थी।",
+       "SDF: राज्य अब कोष के **75%** तक उधार ले सकते हैं, पहले 50% था।",
+       "WMA पर 90 दिन तक **repo rate**, उसके बाद repo से 1 प्रतिशत अंक ज़्यादा।",
+       "Overdraft लगातार **14 कामकाजी दिन** और एक तिमाही में 36 दिन से ज़्यादा नहीं। वरना भुगतान रोक दिए जाएँगे।"
+      ]
+     }
+    ],
+    "st": [
+     "**WMA क्या है:** कमाई और ख़र्च के समय में फ़र्क़ को भरने का थोड़े दिन का उधार। यह घाटा भरने का पक्का रास्ता नहीं।",
+     "**क़ानून:** RBI अधिनियम, 1934 की **धारा 17(5)**। हर उधार तीन महीने के अंदर लौटाना होता है।",
+     "**केंद्र के लिए** यह 1 अप्रैल 1997 से है; इसने ad hoc treasury bills की जगह ली।",
+     "**अनुच्छेद 293:** राज्य सिर्फ़ भारत के अंदर से उधार ले सकते हैं। केंद्र का कर्ज़ बाकी हो तो उसकी मंज़ूरी चाहिए।"
+    ],
+    "rv": [
+     "WMA राजस्व नहीं, उधार है",
+     "राज्यों का बाज़ार से उधार: State Development Loans / State Government Securities"
+    ]
+   },
+   "en": {
+    "tag": "GS 3: Economy",
+    "h": "States can borrow more from the RBI",
+    "why": [
+     "The RBI has raised the total limit of **Ways and Means Advances (WMA)** for States and Union Territories from ₹61,008 crore to **₹67,839 crore**. It applies from 1 January 2027."
+    ],
+    "b": [
+     {
+      "h": "Three doors to short loans",
+      "tb": [
+       [
+        "Name",
+        "What it is"
+       ],
+       [
+        "Special Drawing Facility (SDF)",
+        "A loan against the State’s reserve funds"
+       ],
+       [
+        "WMA",
+        "A short loan up to a set limit, without security"
+       ],
+       [
+        "Overdraft",
+        "Borrowing beyond the WMA limit"
+       ]
+      ]
+     },
+     {
+      "h": "The new rules",
+      "ul": [
+       "The total limit is up by **11.2%**, as advised by the **I.S.N. Prasad** committee.",
+       "SDF: States can now borrow up to **75%** of the funds, earlier 50%.",
+       "WMA is charged at the **repo rate** for up to 90 days, and 1 percentage point more after that.",
+       "An overdraft cannot run beyond **14 working days** at a stretch or 36 in a quarter. Otherwise payments are stopped."
+      ]
+     }
+    ],
+    "st": [
+     "**What WMA is:** a loan for a few days to cover the gap between the timing of income and spending. It is not a lasting way to fund a deficit.",
+     "**Law:** **Section 17(5)** of the RBI Act, 1934. Each loan must be repaid within three months.",
+     "**For the Centre** it began on 1 April 1997, in place of ad hoc treasury bills.",
+     "**Article 293:** States can borrow only within India. They need the Centre’s consent if they still owe it money."
+    ],
+    "rv": [
+     "WMA is borrowing, not revenue",
+     "Market borrowing by States: State Development Loans / State Government Securities"
+    ]
+   }
+  }
+ ],
+ "quick": [
+  {
+   "h": [
+    "कूनो में पाँच चीता शावक",
+    "Five cheetah cubs at Kuno"
+   ],
+   "p": [
+    "1 जनवरी को मादा चीता वीरा ने पाँच शावकों को जन्म दिया। भारत में अब 68 चीते हैं, जिनमें 49 यहीं जन्मे हैं।",
+    "Veera, a female cheetah, gave birth to five cubs on 1 January. India now has 68 cheetahs, 49 of them born here."
+   ],
+   "st": [
+    "भारत में चीता 1952 में विलुप्त घोषित हुआ। Project Cheetah 17 सितंबर 2022 को नामीबिया के 8 चीतों से शुरू। IUCN: Vulnerable।",
+    "India declared the cheetah extinct in 1952. Project Cheetah began on 17 September 2022 with 8 from Namibia. IUCN: Vulnerable."
+   ],
+   "s": "PIB",
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2358273"
+  },
+  {
+   "h": [
+    "दिसंबर में GST ₹2.16 लाख करोड़",
+    "GST at ₹2.16 lakh crore in December"
+   ],
+   "p": [
+    "सकल वसूली एक साल पहले से करीब 24% ज़्यादा रही। आयात से IGST 38.3% बढ़कर ₹71,887 करोड़ हुआ।",
+    "Gross collection was about 24% higher than a year ago. IGST on imports rose 38.3% to ₹71,887 crore."
+   ],
+   "st": [
+    "GST 1 जुलाई 2017 से, 101वें संविधान संशोधन से। GST परिषद: अनुच्छेद 279A।",
+    "GST began on 1 July 2017 through the 101st Amendment. GST Council: Article 279A."
+   ],
+   "s": "ANI, Deccan Herald",
+   "u": "https://www.deccanherald.com/business/gross-gst-collection-jumps-24-to-over-rs-216-lakh-crore-in-december-on-strong-domestic-demand-4274389"
+  },
+  {
+   "h": [
+    "CBDT के नए अध्यक्ष सुनील कुमार सिंह",
+    "Sunil Kumar Singh is the new CBDT Chairman"
+   ],
+   "p": [
+    "1991 batch के आयकर अधिकारी ने 1 जनवरी को पद संभाला।",
+    "The 1991-batch income tax officer took charge on 1 January."
+   ],
+   "st": [
+    "CBDT प्रत्यक्ष कर देखता है। यह Central Boards of Revenue Act, 1963 से बनी वैधानिक संस्था है। अप्रत्यक्ष कर: CBIC।",
+    "CBDT handles direct taxes. It is a statutory body under the Central Boards of Revenue Act, 1963. Indirect taxes: CBIC."
+   ],
+   "s": "PIB",
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2358126"
+  },
+  {
+   "h": [
+    "Challan के हिसाब से गाड़ी का बीमा: प्रस्ताव",
+    "Motor insurance linked to challans: a proposal"
+   ],
+   "p": [
+    "Third-party बीमा में नियम मानने वालों को छूट और उल्लंघन पर ज़्यादा premium का प्रस्ताव है। नई कार का बीमा 3 की जगह 4 साल और दोपहिया का 5 की जगह 6 साल का होगा।",
+    "Careful drivers would get a discount on third-party cover and violators would pay more. Cover for new cars would run 4 years, not 3, and for two-wheelers 6 years, not 5."
+   ],
+   "st": [
+    "Third-party बीमा मोटर वाहन अधिनियम, 1988 में ज़रूरी है। बीमा नियामक IRDAI, हैदराबाद।",
+    "Third-party cover is a must under the Motor Vehicles Act, 1988. Insurance regulator: IRDAI, Hyderabad."
+   ],
+   "s": "PIB",
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2358288"
+  },
+  {
+   "h": [
+    "कपास के आयात पर शुल्क छूट 30 जून तक",
+    "Cotton import duty waiver till 30 June"
+   ],
+   "p": [
+    "छूट 31 दिसंबर 2026 को ख़त्म हो रही थी। इसे छह महीने बढ़ाया गया, ताकि कपड़ा उद्योग को कच्चा माल सस्ता मिले।",
+    "The waiver was to end on 31 December 2026. It runs six months more, to keep raw material cheap for the textile industry."
+   ],
+   "st": [
+    "कपास ख़रीफ़ की फ़सल है; काली मिट्टी इसके लिए सबसे अच्छी मानी जाती है।",
+    "Cotton is a kharif crop, and black soil suits it best."
+   ],
+   "s": "PIB",
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2358166"
+  },
+  {
+   "h": [
+    "दिसंबर में कोयला उत्पादन 9.48% बढ़ा",
+    "Coal output up 9.48% in December"
+   ],
+   "p": [
+    "उत्पादन 111.22 मिलियन टन और भेजा गया कोयला 104.95 मिलियन टन रहा (अस्थायी आँकड़े)।",
+    "Output was 111.22 million tonnes and dispatch 104.95 million tonnes (provisional)."
+   ],
+   "st": [
+    "Coal India 1975 में बनी, मुख्यालय कोलकाता। भारत का ज़्यादातर कोयला गोंडवाना काल का है।",
+    "Coal India was formed in 1975, with its head office in Kolkata. Most Indian coal is of Gondwana age."
+   ],
+   "s": "PIB",
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2358223"
+  },
+  {
+   "h": [
+    "पहले World Girmitiya Games कोलकाता में",
+    "First World Girmitiya Games in Kolkata"
+   ],
+   "p": [
+    "3 से 5 जनवरी तक 12 देशों के 500 खिलाड़ी athletics, football और तैराकी में खेलेंगे।",
+    "From 3 to 5 January, 500 athletes from 12 nations will compete in athletics, football and swimming."
+   ],
+   "st": [
+    "गिरमिटिया: 1834 से समझौते (agreement से ‘गिरमिट’) पर मॉरीशस, फ़िजी, कैरिबियाई देश आदि भेजे गए भारतीय मज़दूर।",
+    "Girmitiyas: Indian workers sent from 1834 under an agreement (‘girmit’) to Mauritius, Fiji, the Caribbean and other places."
+   ],
+   "s": "PIB",
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2358299"
+  },
+  {
+   "h": [
+    "बिहार की सड़कों के लिए ADB से कर्ज़",
+    "ADB loan for Bihar roads"
+   ],
+   "p": [
+    "1 जनवरी को करीब 20 करोड़ डॉलर के कर्ज़ पर दस्तख़त हुए। इससे 225 किमी ज़िला सड़कें चौड़ी होंगी।",
+    "A loan of about $200 million was signed on 1 January. It will widen 225 km of district roads."
+   ],
+   "st": [
+    "ADB: 1966 में स्थापित, मुख्यालय मनीला (फ़िलीपींस)।",
+    "ADB: set up in 1966, head office in Manila, the Philippines."
+   ],
+   "s": "PIB",
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2358114"
+  }
+ ],
+ "jobs": [
+  [
+   [
+    "RRB Group D",
+    "करीब 35,600 पद, आवेदन 5 जनवरी से 3 फ़रवरी (संभावित)",
+    "rrbapply.gov.in"
+   ],
+   [
+    "RRB Group D",
+    "About 35,600 posts, apply 5 January to 3 February (tentative)",
+    "rrbapply.gov.in"
+   ]
+  ],
+  [
+   [
+    "पश्चिम बंगाल पुलिस",
+    "Constable के 11,056 पद, आवेदन 15 जनवरी से 15 फ़रवरी",
+    "prb.wb.gov.in"
+   ],
+   [
+    "West Bengal Police",
+    "11,056 constable posts, apply 15 January to 15 February",
+    "prb.wb.gov.in"
+   ]
+  ],
+  [
+   [
+    "Pariksha Pe Charcha 2027",
+    "दसवें संस्करण के लिए पंजीकरण शुरू",
+    "PIB"
+   ],
+   [
+    "Pariksha Pe Charcha 2027",
+    "Registration open for the tenth edition",
+    "PIB"
+   ]
+  ],
+  [
+   [
+    "UPSSSC",
+    "सहायक उपनियंत्रक के 105 पद, notification जारी",
+    "upsssc.gov.in"
+   ],
+   [
+    "UPSSSC",
+    "105 posts of Assistant Deputy Controller, notification out",
+    "upsssc.gov.in"
+   ]
+  ]
+ ],
+ "mains": {
+  "hi": {
+   "q": "भारत की Carbon Credit Trading Scheme क्या है? क्या उत्सर्जन की तीव्रता पर आधारित लक्ष्य भारत को net zero तक ले जाने के लिए काफ़ी हैं? चर्चा कीजिए। (250 शब्द, 15 अंक)",
+   "a": [
+    [
+     "परिचय",
+     [
+      "CCTS (2023) में उत्सर्जन की क़ीमत तय होती है। दिसंबर 2026 में इस्पात जुड़ने से 745 इकाइयाँ इसके दायरे में हैं।"
+     ]
+    ],
+    [
+     "तीव्रता के लक्ष्य क्यों ठीक हैं",
+     [
+      "उद्योग **बढ़ते हुए** भी साफ़ हो सकते हैं। विकासशील देश के लिए यह ज़रूरी है।",
+      "यह भारत के NDC से मेल खाता है, जो ख़ुद तीव्रता पर है।",
+      "CBAM जैसे शुल्क के दौर में निर्यातकों को तैयारी का मौका मिलता है।"
+     ]
+    ],
+    [
+     "सीमाएँ",
+     [
+      "उत्पादन तेज़ी से बढ़े तो **कुल उत्सर्जन** भी बढ़ सकता है।",
+      "लक्ष्य ढीले हों तो certificate ज़्यादा और क़ीमत कम हो जाएगी।",
+      "माप और जाँच कमज़ोर हो तो भरोसा टूटेगा। छोटी इकाइयों पर ख़र्च भारी पड़ेगा।"
+     ]
+    ],
+    [
+     "आगे की राह",
+     [
+      "लक्ष्य समय के साथ कड़े हों और उनका रास्ता पहले से बताया जाए।",
+      "स्वतंत्र जाँच, खुला data और certificate की न्यूनतम क़ीमत पर विचार।",
+      "Green steel, hydrogen और छोटी इकाइयों के लिए सस्ता पैसा।"
+     ]
+    ],
+    [
+     "निष्कर्ष",
+     [
+      "तीव्रता के लक्ष्य अच्छी शुरुआत हैं। 2070 तक पहुँचने के लिए इन्हें धीरे-धीरे कुल उत्सर्जन की सीमा से जोड़ना होगा।"
+     ]
+    ]
+   ]
+  },
+  "en": {
+   "q": "What is India’s Carbon Credit Trading Scheme? Are targets based on emission intensity enough to take India to net zero? Discuss. (250 words, 15 marks)",
+   "a": [
+    [
+     "Introduction",
+     [
+      "The CCTS (2023) puts a price on emissions. With steel added in December 2026, it covers 745 units."
+     ]
+    ],
+    [
+     "Why intensity targets make sense",
+     [
+      "Industry can become cleaner **while it grows**, which a developing country needs.",
+      "They match India’s NDC, which is itself based on intensity.",
+      "Exporters get time to prepare for charges such as CBAM."
+     ]
+    ],
+    [
+     "Limits",
+     [
+      "If output grows fast, **total emissions** can still rise.",
+      "Loose targets mean too many certificates and a low price.",
+      "Weak measuring and checking would break trust. Costs weigh more on small units."
+     ]
+    ],
+    [
+     "Way forward",
+     [
+      "Tighten targets over time and announce the path in advance.",
+      "Independent checks, open data and a look at a floor price for certificates.",
+      "Cheaper finance for green steel, hydrogen and small units."
+     ]
+    ],
+    [
+     "Conclusion",
+     [
+      "Intensity targets are a good start. To reach 2070 they must be linked step by step to a limit on total emissions."
+     ]
+    ]
+   ]
+  }
+ },
+ "ed": {
+  "s": [
+   "The Hindu, संपादकीय “Inadequate signals”, 1 जनवरी 2027",
+   "The Hindu, editorial “Inadequate signals”, 1 January 2027"
+  ],
+  "u": "https://www.thehindu.com/opinion/editorial/",
+  "hi": {
+   "tag": "GS3 · अर्थव्यवस्था, उद्योग",
+   "h": "एक महीने का आँकड़ा पूरी कहानी नहीं",
+   "idea": "नवंबर 2026 में औद्योगिक उत्पादन (IIP) सिर्फ़ 2.8% बढ़ा, जो 13 महीने में सबसे कम है। संपादकीय कहता है कि इस एक आँकड़े से अर्थव्यवस्था कमज़ोर मान लेना जल्दबाज़ी होगी। असली नज़र आगे की माँग, सरकारी ख़र्च और निर्यात पर रहनी चाहिए।",
+   "b": [
+    [
+     "क्या हुआ",
+     [
+      "बढ़त सितंबर में 6.3%, अक्टूबर में 14.2% और नवंबर में 2.8% रही।",
+      "नवंबर में खनन 4.7% घटा, विनिर्माण 2.8% और बिजली-गैस 9.8% बढ़ी।"
+     ]
+    ],
+    [
+     "घबराने की वजह क्यों नहीं",
+     [
+      "त्योहारों की तारीख़ें बदलने से कामकाजी दिन घटे और एक महीने का आँकड़ा हिल गया।",
+      "तीन महीने का औसत 7.7% है, जो तीन साल में इन्हीं महीनों का सबसे ऊँचा है।"
+     ]
+    ],
+    [
+     "चिंताएँ",
+     [
+      "ऊँची ब्याज दर, धीमी मज़दूरी और महँगाई लोगों की ख़रीद घटा सकती है।",
+      "केंद्र की कमाई बजट अनुमान से पीछे है, इसलिए पूँजीगत ख़र्च पर दबाव आ सकता है।"
+     ]
+    ],
+    [
+     "आगे की राह",
+     [
+      "नीति बनाते समय एक महीने की जगह कई महीनों का रुझान देखें।",
+      "2027 में लागू होने वाले व्यापार समझौतों का फ़ायदा गुणवत्ता सुधारकर ही मिलेगा।",
+      "इसके लिए MSME को जाँच, मानक और सस्ते कर्ज़ में मदद चाहिए।"
+     ]
+    ]
+   ],
+   "facts": [
+    "**IIP:** NSO (MoSPI) हर महीने की 28 तारीख़ के आसपास निकालता है। सबसे ज़्यादा वज़न **विनिर्माण** का है। आधार वर्ष 2022-23।",
+    "**Base effect:** पिछले साल का आँकड़ा बहुत ऊँचा या नीचा हो तो इस साल की बढ़त असल से कम या ज़्यादा दिखती है।",
+    "**पूँजीगत ख़र्च:** सड़क, रेल, कारख़ाने जैसी संपत्ति पर। यह निजी निवेश को भी खींचता है (crowding in)।"
+   ],
+   "q": "अल्पकालिक आर्थिक आँकड़ों के आधार पर नीति बनाने के क्या ख़तरे हैं? भारत के औद्योगिक उत्पादन के संदर्भ में चर्चा कीजिए। (150 शब्द, 10 अंक)"
+  },
+  "en": {
+   "tag": "GS3 · Economy, industry",
+   "h": "One month’s number is not the whole story",
+   "idea": "Industrial output (IIP) grew only 2.8% in November 2026, the lowest in 13 months. The editorial says it would be hasty to call the economy weak from this one number. The real watch should be on demand, government spending and exports ahead.",
+   "b": [
+    [
+     "What happened",
+     [
+      "Growth was 6.3% in September, 14.2% in October and 2.8% in November.",
+      "In November mining fell 4.7%, manufacturing rose 2.8% and electricity and gas rose 9.8%."
+     ]
+    ],
+    [
+     "Why there is no need to panic",
+     [
+      "A shift in festival dates cut working days and shook one month’s figure.",
+      "The three-month average is 7.7%, the best for these months in three years."
+     ]
+    ],
+    [
+     "Concerns",
+     [
+      "High interest rates, slow wage growth and inflation can reduce what people buy.",
+      "The Centre’s revenue is behind the Budget estimate, so capital spending may come under pressure."
+     ]
+    ],
+    [
+     "Way forward",
+     [
+      "Policy should look at the trend over many months, not one.",
+      "Trade deals starting in 2027 will help only if quality improves.",
+      "For this, MSMEs need support with testing, standards and cheaper loans."
+     ]
+    ]
+   ],
+   "facts": [
+    "**IIP:** released by the NSO (MoSPI) around the 28th of every month. **Manufacturing** has the largest weight. Base year 2022-23.",
+    "**Base effect:** if last year’s figure was very high or low, this year’s growth looks smaller or bigger than it really is.",
+    "**Capital expenditure:** spending on assets such as roads, railways and factories. It also draws in private investment (crowding in)."
+   ],
+   "q": "What are the risks of making policy on the basis of short-term economic data? Discuss with reference to India’s industrial output. (150 words, 10 marks)"
+  }
+ },
+ "quiz": [
+  {
+   "a": 1,
+   "hi": [
+    "Carbon Credit Trading Scheme पर कितने कथन सही हैं? (1) GEI लक्ष्य कुल उत्सर्जन की सीमा तय करते हैं। (2) BEE इसका प्रशासक है। (3) लक्ष्य से पीछे रहने वाली इकाई को certificate जमा करने होते हैं।",
+    [
+     "सिर्फ़ एक",
+     "सिर्फ़ दो",
+     "तीनों",
+     "कोई नहीं"
+    ],
+    "2 और 3 सही। लक्ष्य प्रति टन उत्पाद उत्सर्जन पर है, कुल पर नहीं।"
+   ],
+   "en": [
+    "How many statements on the Carbon Credit Trading Scheme are correct? (1) GEI targets cap total emissions. (2) BEE is its administrator. (3) A unit that misses its target must surrender certificates.",
+    [
+     "Only one",
+     "Only two",
+     "All three",
+     "None"
+    ],
+    "2 and 3 are correct. The target is on emissions per tonne of product, not the total."
+   ]
+  },
+  {
+   "a": 3,
+   "hi": [
+    "दिसंबर 2026 में किस उद्योग को GEI लक्ष्यों के दायरे में लाया गया?",
+    [
+     "सीमेंट",
+     "कपड़ा",
+     "Petroleum refinery",
+     "लोहा और इस्पात"
+    ],
+    "सीमेंट अक्टूबर 2025 में; कपड़ा और refinery जनवरी 2026 में जुड़े।"
+   ],
+   "en": [
+    "Which industry was brought under GEI targets in December 2026?",
+    [
+     "Cement",
+     "Textiles",
+     "Petroleum refining",
+     "Iron and steel"
+    ],
+    "Cement joined in October 2025; textiles and refining in January 2026."
+   ]
+  },
+  {
+   "a": 0,
+   "hi": [
+    "Telecommunications (Television, Radio and Associated Services) Rules, 2026 किस मंत्रालय ने अधिसूचित किए?",
+    [
+     "सूचना एवं प्रसारण",
+     "संचार",
+     "Electronics और IT",
+     "गृह"
+    ],
+    "TV और radio से जुड़े प्रावधान यही मंत्रालय देखता है।"
+   ],
+   "en": [
+    "Which Ministry notified the Telecommunications (Television, Radio and Associated Services) Rules, 2026?",
+    [
+     "Information and Broadcasting",
+     "Communications",
+     "Electronics and IT",
+     "Home Affairs"
+    ],
+    "It handles the provisions on TV and radio."
+   ]
+  },
+  {
+   "a": 1,
+   "hi": [
+    "कथन: (1) पुराने licence वालों के लिए नई व्यवस्था में आना अनिवार्य है। (2) Community radio का नवीनीकरण अब 10 साल का है। कौन सा सही है?",
+    [
+     "सिर्फ़ 1",
+     "सिर्फ़ 2",
+     "1 और 2 दोनों",
+     "न 1, न 2"
+    ],
+    "नई व्यवस्था में आना अपनी मर्ज़ी से है।"
+   ],
+   "en": [
+    "Statements: (1) Present licence holders must move to the new system. (2) Community radio is now renewed for 10 years. Which is correct?",
+    [
+     "1 only",
+     "2 only",
+     "Both 1 and 2",
+     "Neither 1 nor 2"
+    ],
+    "Moving to the new system is voluntary."
+   ]
+  },
+  {
+   "a": 2,
+   "hi": [
+    "मिलान कीजिए: (A) मोढेरा (B) कोणार्क (C) मार्तंड; (1) ललितादित्य (2) भीमदेव प्रथम (3) नरसिंहदेव प्रथम",
+    [
+     "A-1, B-2, C-3",
+     "A-3, B-2, C-1",
+     "A-2, B-3, C-1",
+     "A-2, B-1, C-3"
+    ],
+    "मोढेरा: सोलंकी; कोणार्क: पूर्वी गंग; मार्तंड: कार्कोट वंश।"
+   ],
+   "en": [
+    "Match: (A) Modhera (B) Konark (C) Martand; (1) Lalitaditya (2) Bhima I (3) Narasimhadeva I",
+    [
+     "A-1, B-2, C-3",
+     "A-3, B-2, C-1",
+     "A-2, B-3, C-1",
+     "A-2, B-1, C-3"
+    ],
+    "Modhera: Solanki; Konark: Eastern Ganga; Martand: Karkota dynasty."
+   ]
+  },
+  {
+   "a": 3,
+   "hi": [
+    "कथन: (1) मोढेरा सूर्य मंदिर UNESCO विश्व धरोहर स्थल है। (2) यह साबरमती के किनारे है। कौन सा सही है?",
+    [
+     "सिर्फ़ 1",
+     "सिर्फ़ 2",
+     "1 और 2 दोनों",
+     "न 1, न 2"
+    ],
+    "यह अभी tentative सूची में है और पुष्पावती नदी के किनारे है।"
+   ],
+   "en": [
+    "Statements: (1) The Modhera Sun Temple is a UNESCO World Heritage Site. (2) It stands on the Sabarmati. Which is correct?",
+    [
+     "1 only",
+     "2 only",
+     "Both 1 and 2",
+     "Neither 1 nor 2"
+    ],
+    "It is on the Tentative List so far and stands on the Pushpavati."
+   ]
+  },
+  {
+   "a": 2,
+   "hi": [
+    "Ways and Means Advances के बारे में कौन सा कथन सही है?",
+    [
+     "यह राज्यों का राजस्व है",
+     "यह सिर्फ़ केंद्र को मिलता है",
+     "यह RBI से थोड़े दिन का उधार है",
+     "इसे वित्त आयोग देता है"
+    ],
+    "RBI अधिनियम की धारा 17(5) के तहत; तीन महीने के अंदर लौटाना होता है।"
+   ],
+   "en": [
+    "Which statement on Ways and Means Advances is correct?",
+    [
+     "It is revenue of the States",
+     "Only the Centre gets it",
+     "It is a short loan from the RBI",
+     "The Finance Commission gives it"
+    ],
+    "It is under Section 17(5) of the RBI Act and must be repaid within three months."
+   ]
+  },
+  {
+   "a": 0,
+   "hi": [
+    "राज्यों के उधार की बात संविधान के किस अनुच्छेद में है?",
+    [
+     "अनुच्छेद 293",
+     "अनुच्छेद 280",
+     "अनुच्छेद 275",
+     "अनुच्छेद 360"
+    ],
+    "280: वित्त आयोग; 275: कुछ राज्यों को अनुदान; 360: वित्तीय आपातकाल।"
+   ],
+   "en": [
+    "Which Article of the Constitution deals with borrowing by States?",
+    [
+     "Article 293",
+     "Article 280",
+     "Article 275",
+     "Article 360"
+    ],
+    "280: Finance Commission; 275: grants to some States; 360: financial emergency."
+   ]
+  },
+  {
+   "a": 1,
+   "hi": [
+    "Project Cheetah पर कितने कथन सही हैं? (1) यह 2022 में नामीबिया के चीतों से शुरू हुआ। (2) कूनो राष्ट्रीय उद्यान मध्य प्रदेश में है। (3) चीता IUCN की सूची में Critically Endangered है।",
+    [
+     "सिर्फ़ एक",
+     "सिर्फ़ दो",
+     "तीनों",
+     "कोई नहीं"
+    ],
+    "1 और 2 सही। चीता Vulnerable है; एशियाई चीता Critically Endangered है।"
+   ],
+   "en": [
+    "How many statements on Project Cheetah are correct? (1) It began in 2022 with cheetahs from Namibia. (2) Kuno National Park is in Madhya Pradesh. (3) The cheetah is Critically Endangered on the IUCN list.",
+    [
+     "Only one",
+     "Only two",
+     "All three",
+     "None"
+    ],
+    "1 and 2 are correct. The cheetah is Vulnerable; the Asiatic cheetah is Critically Endangered."
+   ]
+  },
+  {
+   "a": 2,
+   "hi": [
+    "कथन: (1) CBDT एक वैधानिक संस्था है। (2) वह प्रत्यक्ष कर देखता है। कौन सा सही है?",
+    [
+     "सिर्फ़ 1",
+     "सिर्फ़ 2",
+     "1 और 2 दोनों",
+     "न 1, न 2"
+    ],
+    "CBDT 1963 के अधिनियम से बना। अप्रत्यक्ष कर CBIC देखता है।"
+   ],
+   "en": [
+    "Statements: (1) CBDT is a statutory body. (2) It handles direct taxes. Which is correct?",
+    [
+     "1 only",
+     "2 only",
+     "Both 1 and 2",
+     "Neither 1 nor 2"
+    ],
+    "CBDT was formed under an Act of 1963. CBIC handles indirect taxes."
+   ]
+  }
+ ]
+}
