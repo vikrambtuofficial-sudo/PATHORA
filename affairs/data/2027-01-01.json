@@ -1,0 +1,1140 @@
+{
+ "date": "2027-01-01",
+ "topics": [
+  {
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2357681",
+   "s": "PIB",
+   "hi": {
+    "tag": "GS 2: राजव्यवस्था",
+    "h": "नए परिसीमन आयोग ने काम शुरू किया",
+    "why": [
+     "सुप्रीम कोर्ट के पूर्व न्यायाधीश **सतीश चंद्र शर्मा** ने 31 दिसंबर 2026 को परिसीमन आयोग के अध्यक्ष का पद संभाला। आयोग 30 दिसंबर को बना और इसका कार्यकाल 2 साल है।"
+    ],
+    "b": [
+     {
+      "h": "आयोग की बनावट",
+      "tb": [
+       [
+        "कौन",
+        "भूमिका"
+       ],
+       [
+        "अध्यक्ष",
+        "सुप्रीम कोर्ट के मौजूदा या पूर्व न्यायाधीश"
+       ],
+       [
+        "पदेन सदस्य",
+        "मुख्य चुनाव आयुक्त और उस राज्य के राज्य चुनाव आयुक्त"
+       ],
+       [
+        "सहयोगी सदस्य",
+        "हर राज्य से 5 लोकसभा सांसद और 5 विधायक; वोट का हक़ नहीं"
+       ]
+      ]
+     },
+     {
+      "h": "आयोग क्या करेगा",
+      "ul": [
+       "लोकसभा और विधानसभाओं में **50% सीटें बढ़ेंगी**, हर राज्य में एक ही अनुपात से। जैसे ओडिशा में 21 से 32।",
+       "**एक-तिहाई सीटें महिलाओं के लिए**, इनमें SC और ST महिलाएँ भी शामिल।",
+       "लोकसभा की ऊपरी सीमा: राज्यों से 815 और केंद्रशासित प्रदेशों से 35, यानी **850**।"
+      ]
+     },
+     {
+      "h": "दो अलग जनगणनाएँ",
+      "ul": [
+       "राज्यों के बीच सीटों का बँटवारा: **1971** की जनगणना से जुड़ा रहेगा।",
+       "राज्य के अंदर सीमाएँ: क़ानून लागू होने के दिन मौजूद **सबसे ताज़ा प्रकाशित** जनगणना से।"
+      ]
+     }
+    ],
+    "st": [
+     "**अनुच्छेद 82:** हर जनगणना के बाद लोकसभा सीटों का फिर से समायोजन। **अनुच्छेद 170:** विधानसभाओं के लिए यही बात।",
+     "पहले आयोग: **1952, 1963, 1973 और 2002**। पिछले आयोग के अध्यक्ष: न्यायमूर्ति कुलदीप सिंह।",
+     "**42वाँ संशोधन (1976)** ने सीटों की संख्या रोकी। **84वें संशोधन (2001)** ने रोक 2026 के बाद की पहली जनगणना तक बढ़ाई।",
+     "आयोग के अंतिम आदेश क़ानून जैसे हैं। इन्हें अदालत में चुनौती नहीं दी जा सकती (अनुच्छेद 329)।"
+    ],
+    "rv": [
+     "106वाँ संशोधन (2023): महिला आरक्षण। 107वाँ (2026): सीट बढ़ोतरी और आरक्षण जल्दी लागू",
+     "107वें संशोधन को राष्ट्रपति की मंज़ूरी: 12 दिसंबर 2026",
+     "नई सीटें और सीमाएँ 2051 तक नहीं बदलेंगी"
+    ]
+   },
+   "en": {
+    "tag": "GS 2: Polity",
+    "h": "The new Delimitation Commission begins work",
+    "why": [
+     "Former Supreme Court judge **Satish Chandra Sharma** took charge as Chairperson of the Delimitation Commission on 31 December 2026. The Commission was set up on 30 December for a term of 2 years."
+    ],
+    "b": [
+     {
+      "h": "Who is in the Commission",
+      "tb": [
+       [
+        "Who",
+        "Role"
+       ],
+       [
+        "Chairperson",
+        "A serving or former Supreme Court judge"
+       ],
+       [
+        "Ex-officio members",
+        "The Chief Election Commissioner and the State Election Commissioner of that State"
+       ],
+       [
+        "Associate members",
+        "5 Lok Sabha MPs and 5 MLAs from each State; no vote"
+       ]
+      ]
+     },
+     {
+      "h": "What it will do",
+      "ul": [
+       "Seats in the Lok Sabha and the Assemblies will rise by **50%**, in the same proportion in every State. Odisha, for example, goes from 21 to 32.",
+       "**One-third of seats for women**, including SC and ST women.",
+       "Upper limit for the Lok Sabha: 815 from States and 35 from Union Territories, that is **850**."
+      ]
+     },
+     {
+      "h": "Two different censuses",
+      "ul": [
+       "Sharing of seats among States: stays linked to the **1971** Census.",
+       "Boundaries inside a State: the **latest published** census on the day the law came into force."
+      ]
+     }
+    ],
+    "st": [
+     "**Article 82:** Lok Sabha seats are readjusted after every census. **Article 170:** the same for State Assemblies.",
+     "Earlier Commissions: **1952, 1963, 1973 and 2002**. Justice Kuldip Singh chaired the last one.",
+     "The **42nd Amendment (1976)** froze the number of seats. The **84th Amendment (2001)** extended the freeze to the first census after 2026.",
+     "The Commission’s final orders have the force of law and cannot be challenged in court (Article 329)."
+    ],
+    "rv": [
+     "106th Amendment (2023): women’s reservation. 107th (2026): more seats and early reservation",
+     "President’s assent to the 107th Amendment: 12 December 2026",
+     "The new seats and boundaries stay fixed until 2051"
+    ]
+   }
+  },
+  {
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2357664",
+   "s": "PIB, ANI, Millennium Post",
+   "hi": {
+    "tag": "GS 3: अर्थव्यवस्था",
+    "h": "GDP की पुरानी गिनती नए आधार वर्ष पर",
+    "why": [
+     "सांख्यिकी मंत्रालय (MoSPI) ने 31 दिसंबर 2026 को आधार वर्ष **2022-23** पर GDP की back series जारी की। यानी पुराने सालों की GDP भी अब नए तरीके से गिनी गई है।"
+    ],
+    "b": [
+     {
+      "h": "वास्तविक GDP की बढ़त: क्या बदला",
+      "tb": [
+       [
+        "साल",
+        "पुरानी series (2011-12)",
+        "नई series (2022-23)"
+       ],
+       [
+        "2020-21",
+        "−5.8%",
+        "−4.1%"
+       ],
+       [
+        "2021-22",
+        "9.7%",
+        "11.9%"
+       ],
+       [
+        "2022-23",
+        "7.6%",
+        "10.6%"
+       ]
+      ]
+     },
+     {
+      "h": "गिनने का तरीका कैसे बदला",
+      "ul": [
+       "**Double deflation:** manufacturing में अब तैयार माल और कच्चे माल, दोनों की क़ीमतों का असर अलग-अलग हटाया जाता है।",
+       "**कंपनियाँ:** 2017-18 से MGT-7 form के data से फिर गिनती।",
+       "**असंगठित क्षेत्र:** ASUSE और PLFS survey का इस्तेमाल।",
+       "2011-12 से पहले के साल **splicing** से जोड़े गए, यानी पुरानी कड़ी को नई कड़ी से मिलाकर।"
+      ]
+     },
+     {
+      "h": "कब क्या हुआ",
+      "flow": [
+       [
+        "27 फ़रवरी 2026",
+        "नई series जारी"
+       ],
+       [
+        "31 अगस्त 2026",
+        "नए IIP और PPI से सुधार"
+       ],
+       [
+        "31 दिसंबर 2026",
+        "Back series जारी"
+       ]
+      ]
+     }
+    ],
+    "st": [
+     "**आधार वर्ष:** वह साल जिसकी क़ीमतों पर बाकी सालों की GDP नापी जाती है।",
+     "**Nominal GDP** आज की क़ीमत पर, **real GDP** आधार वर्ष की क़ीमत पर। बढ़त real GDP से देखी जाती है।",
+     "**GDP = GVA + उत्पाद पर कर − उत्पाद पर सब्सिडी**।",
+     "**GDP deflator** = (nominal GDP ÷ real GDP) × 100।"
+    ],
+    "rv": [
+     "राष्ट्रीय लेखा NSO बनाता है, जो MoSPI के अंदर है",
+     "अंतरराष्ट्रीय मानक: System of National Accounts (SNA) 2008"
+    ]
+   },
+   "en": {
+    "tag": "GS 3: Economy",
+    "h": "Past GDP recalculated on the new base year",
+    "why": [
+     "On 31 December 2026 the Statistics Ministry (MoSPI) released the GDP back series with base year **2022-23**. Past years have now been measured with the new method too."
+    ],
+    "b": [
+     {
+      "h": "Real GDP growth: what changed",
+      "tb": [
+       [
+        "Year",
+        "Old series (2011-12)",
+        "New series (2022-23)"
+       ],
+       [
+        "2020-21",
+        "−5.8%",
+        "−4.1%"
+       ],
+       [
+        "2021-22",
+        "9.7%",
+        "11.9%"
+       ],
+       [
+        "2022-23",
+        "7.6%",
+        "10.6%"
+       ]
+      ]
+     },
+     {
+      "h": "How the method changed",
+      "ul": [
+       "**Double deflation:** in manufacturing, price changes are now removed separately from output and from inputs.",
+       "**Companies:** recalculated from 2017-18 with data from the MGT-7 form.",
+       "**Unorganised sector:** uses the ASUSE and PLFS surveys.",
+       "Years before 2011-12 were joined by **splicing**, that is, by linking the old series to the new one."
+      ]
+     },
+     {
+      "h": "Timeline",
+      "flow": [
+       [
+        "27 February 2026",
+        "New series released"
+       ],
+       [
+        "31 August 2026",
+        "Updated with new IIP and PPI"
+       ],
+       [
+        "31 December 2026",
+        "Back series released"
+       ]
+      ]
+     }
+    ],
+    "st": [
+     "**Base year:** the year whose prices are used to measure GDP of other years.",
+     "**Nominal GDP** uses current prices, **real GDP** uses base-year prices. Growth is read from real GDP.",
+     "**GDP = GVA + taxes on products − subsidies on products**.",
+     "**GDP deflator** = (nominal GDP ÷ real GDP) × 100."
+    ],
+    "rv": [
+     "National accounts are prepared by the NSO, which is under MoSPI",
+     "Global standard: System of National Accounts (SNA) 2008"
+    ]
+   }
+  },
+  {
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2357856",
+   "s": "PIB",
+   "hi": {
+    "tag": "GS 3: पर्यावरण",
+    "h": "दिल्ली की हवा: 2018 के बाद सबसे अच्छा साल, COVID वाला साल छोड़कर",
+    "why": [
+     "CAQM ने 31 दिसंबर 2026 को बताया कि 2026 में दिल्ली का औसत AQI **187** रहा। सिर्फ़ 2020 (185) इससे कम था।"
+    ],
+    "b": [
+     {
+      "h": "साल भर का हिसाब",
+      "tb": [
+       [
+        "बात",
+        "2018",
+        "2025",
+        "2026"
+       ],
+       [
+        "औसत AQI",
+        "225",
+        "201",
+        "187"
+       ],
+       [
+        "PM2.5 (µg/m³)",
+        "113",
+        "96",
+        "83"
+       ],
+       [
+        "PM10 (µg/m³)",
+        "241",
+        "197",
+        "185"
+       ],
+       [
+        "‘गंभीर’ या उससे ऊपर के दिन",
+        "20",
+        "8",
+        "2"
+       ]
+      ]
+     },
+     {
+      "h": "अच्छी बात और बाकी चिंता",
+      "ul": [
+       "226 दिन AQI 200 या उससे कम रहा।",
+       "फिर भी PM2.5 **राष्ट्रीय सालाना मानक (40)** से दोगुने से ज़्यादा है।",
+       "PM10 भी मानक (60) से करीब तीन गुना है।"
+      ]
+     },
+     {
+      "h": "GRAP: AQI के हिसाब से कदम",
+      "flow": [
+       [
+        "चरण 1",
+        "201-300 ख़राब"
+       ],
+       [
+        "चरण 2",
+        "301-400 बहुत ख़राब"
+       ],
+       [
+        "चरण 3",
+        "401-450 गंभीर"
+       ],
+       [
+        "चरण 4",
+        "450 से ऊपर"
+       ]
+      ]
+     }
+    ],
+    "st": [
+     "**CAQM:** 2021 के क़ानून से बनी **वैधानिक** संस्था। दिल्ली-NCR और आसपास के इलाक़े देखती है।",
+     "**AQI में 8 प्रदूषक:** PM10, PM2.5, NO₂, SO₂, CO, O₃, अमोनिया (NH₃) और सीसा (Pb)। CO₂ इसमें नहीं है।",
+     "**CPCB:** 1974 के जल अधिनियम से बना। वायु अधिनियम 1981 में आया।",
+     "**NCAP (2019):** PM10 को 2025-26 तक 40% घटाने का लक्ष्य, आधार 2017-18।"
+    ],
+    "rv": [
+     "AQI की 6 श्रेणियाँ: अच्छा, संतोषजनक, मध्यम, ख़राब, बहुत ख़राब, गंभीर",
+     "सर्दी में प्रदूषण क्यों: ताप व्युत्क्रमण (temperature inversion) और धीमी हवा"
+    ]
+   },
+   "en": {
+    "tag": "GS 3: Environment",
+    "h": "Delhi’s air: best year since 2018, leaving out the COVID year",
+    "why": [
+     "CAQM said on 31 December 2026 that Delhi’s average AQI for 2026 was **187**. Only 2020 (185) was lower."
+    ],
+    "b": [
+     {
+      "h": "The year in numbers",
+      "tb": [
+       [
+        "Point",
+        "2018",
+        "2025",
+        "2026"
+       ],
+       [
+        "Average AQI",
+        "225",
+        "201",
+        "187"
+       ],
+       [
+        "PM2.5 (µg/m³)",
+        "113",
+        "96",
+        "83"
+       ],
+       [
+        "PM10 (µg/m³)",
+        "241",
+        "197",
+        "185"
+       ],
+       [
+        "Days of ‘Severe’ or worse",
+        "20",
+        "8",
+        "2"
+       ]
+      ]
+     },
+     {
+      "h": "The good and the worry",
+      "ul": [
+       "The AQI was 200 or below on 226 days.",
+       "Even so, PM2.5 is more than double the **national annual standard (40)**.",
+       "PM10 is about three times its standard (60)."
+      ]
+     },
+     {
+      "h": "GRAP: steps by AQI level",
+      "flow": [
+       [
+        "Stage 1",
+        "201-300 Poor"
+       ],
+       [
+        "Stage 2",
+        "301-400 Very Poor"
+       ],
+       [
+        "Stage 3",
+        "401-450 Severe"
+       ],
+       [
+        "Stage 4",
+        "Above 450"
+       ]
+      ]
+     }
+    ],
+    "st": [
+     "**CAQM:** a **statutory** body under a 2021 law. It covers Delhi-NCR and adjoining areas.",
+     "**8 pollutants in the AQI:** PM10, PM2.5, NO₂, SO₂, CO, O₃, ammonia (NH₃) and lead (Pb). CO₂ is not one of them.",
+     "**CPCB:** set up under the Water Act, 1974. The Air Act came in 1981.",
+     "**NCAP (2019):** aims to cut PM10 by 40% by 2025-26, from the 2017-18 level."
+    ],
+    "rv": [
+     "6 AQI categories: Good, Satisfactory, Moderate, Poor, Very Poor, Severe",
+     "Why winter is worse: temperature inversion and slow winds"
+    ]
+   }
+  },
+  {
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2357703",
+   "s": "PIB",
+   "hi": {
+    "tag": "GS 2: योजनाएँ और क़ानून",
+    "h": "VB–G RAM G के छह महीने: 84 करोड़ व्यक्ति-दिवस काम",
+    "why": [
+     "ग्रामीण विकास मंत्री शिवराज सिंह चौहान ने 31 दिसंबर 2026 को मंत्रालय का साल भर का काम बताया। MGNREGA की जगह आया नया क़ानून **1 जुलाई 2026** से पूरे देश में लागू है।"
+    ],
+    "b": [
+     {
+      "h": "MGNREGA और नए क़ानून में फ़र्क़",
+      "tb": [
+       [
+        "बात",
+        "MGNREGA, 2005",
+        "VB–G RAM G, 2025"
+       ],
+       [
+        "काम की गारंटी",
+        "100 दिन",
+        "125 दिन"
+       ],
+       [
+        "पैसा",
+        "माँग के हिसाब से",
+        "राज्यों को तय आवंटन (normative)"
+       ],
+       [
+        "बुवाई-कटाई में रोक",
+        "नहीं",
+        "कुल 60 दिन"
+       ],
+       [
+        "प्रशासनिक ख़र्च",
+        "6% तक",
+        "9% तक"
+       ]
+      ]
+     },
+     {
+      "h": "और क्या जानना है",
+      "ul": [
+       "**ख़र्च का बँटवारा:** केंद्र और राज्य 60:40; पूर्वोत्तर और हिमालयी राज्य 90:10; बिना विधानसभा वाले UT में 100% केंद्र।",
+       "रोक इसलिए कि बुवाई और कटाई में किसानों को मज़दूर मिलें।",
+       "**चार तरह के काम:** पानी, गाँव का बुनियादी ढाँचा, आजीविका और मौसम की मार से बचाव।",
+       "सूखे वाले इलाक़ों में गारंटी 175 दिन तक बढ़ाई गई।"
+      ]
+     },
+     {
+      "h": "मंत्रालय के दूसरे आँकड़े",
+      "ul": [
+       "**लखपति दीदी:** 4.19 करोड़; नया लक्ष्य 6 करोड़।",
+       "**PMAY-G:** 3.26 करोड़ घर पूरे; 79% में मालिक या साझा मालिक महिला।"
+      ]
+     }
+    ],
+    "st": [
+     "**अनुच्छेद 41** (नीति निदेशक तत्व): काम का अधिकार, राज्य की आर्थिक क्षमता के अंदर।",
+     "काम के क़ानूनी हक़ का पहला उदाहरण: **महाराष्ट्र का रोज़गार गारंटी क़ानून, 1977**।",
+     "**Central sector** में पूरा पैसा केंद्र का; **centrally sponsored** में राज्य भी हिस्सा देते हैं।"
+    ],
+    "rv": [
+     "मज़दूरी हर हफ़्ते, ज़्यादा से ज़्यादा 15 दिन में",
+     "लखपति दीदी: साल में कम से कम ₹1 लाख कमाने वाली SHG सदस्य"
+    ]
+   },
+   "en": {
+    "tag": "GS 2: Schemes and laws",
+    "h": "Six months of VB–G RAM G: 84 crore person-days of work",
+    "why": [
+     "Rural Development Minister Shivraj Singh Chouhan presented the ministry’s work for the year on 31 December 2026. The law that replaced MGNREGA has been in force across India since **1 July 2026**."
+    ],
+    "b": [
+     {
+      "h": "MGNREGA and the new law",
+      "tb": [
+       [
+        "Point",
+        "MGNREGA, 2005",
+        "VB–G RAM G, 2025"
+       ],
+       [
+        "Guaranteed work",
+        "100 days",
+        "125 days"
+       ],
+       [
+        "Money",
+        "Based on demand",
+        "Fixed allocation to States (normative)"
+       ],
+       [
+        "Pause for sowing and harvest",
+        "No",
+        "60 days in all"
+       ],
+       [
+        "Administrative cost",
+        "Up to 6%",
+        "Up to 9%"
+       ]
+      ]
+     },
+     {
+      "h": "What else to know",
+      "ul": [
+       "**Cost sharing:** Centre and States 60:40; North-Eastern and Himalayan States 90:10; 100% Centre in UTs without a legislature.",
+       "The pause is meant to help farmers find labour in the busy season.",
+       "**Four kinds of work:** water, village infrastructure, livelihoods and protection from extreme weather.",
+       "In drought-hit areas the guarantee goes up to 175 days."
+      ]
+     },
+     {
+      "h": "Other figures from the ministry",
+      "ul": [
+       "**Lakhpati Didi:** 4.19 crore; the new target is 6 crore.",
+       "**PMAY-G:** 3.26 crore houses completed; women own or co-own 79%."
+      ]
+     }
+    ],
+    "st": [
+     "**Article 41** (Directive Principles): right to work, within the State’s economic capacity.",
+     "First example of a legal right to work: **Maharashtra’s Employment Guarantee Act, 1977**.",
+     "In a **central sector** scheme the Centre pays everything; in a **centrally sponsored** one the States also pay."
+    ],
+    "rv": [
+     "Wages every week, and within 15 days at the most",
+     "Lakhpati Didi: an SHG member earning at least ₹1 lakh a year"
+    ]
+   }
+  }
+ ],
+ "quick": [
+  {
+   "h": [
+    "UN सुरक्षा परिषद में पाँच नए सदस्य",
+    "Five new members in the UN Security Council"
+   ],
+   "p": [
+    "ऑस्ट्रिया, किर्गिज़स्तान, पुर्तगाल, त्रिनिदाद और टोबैगो तथा ज़िम्बाब्वे का दो साल का कार्यकाल 1 जनवरी 2027 से शुरू। किर्गिज़स्तान पहली बार सदस्य बना। पाकिस्तान, डेनमार्क, ग्रीस, पनामा और सोमालिया बाहर हुए।",
+    "Austria, Kyrgyzstan, Portugal, Trinidad and Tobago, and Zimbabwe begin two-year terms on 1 January 2027. It is Kyrgyzstan’s first time. Pakistan, Denmark, Greece, Panama and Somalia leave."
+   ],
+   "st": [
+    "15 सदस्य: 5 स्थायी, 10 अस्थायी। अस्थायी सदस्य महासभा दो-तिहाई बहुमत से चुनती है।",
+    "15 members: 5 permanent, 10 elected. The General Assembly elects them by a two-thirds majority."
+   ],
+   "s": "UN Press",
+   "u": "https://press.un.org/en/2026/ga12762.doc.htm"
+  },
+  {
+   "h": [
+    "BRICS की अध्यक्षता अब चीन के पास",
+    "China takes the BRICS chair"
+   ],
+   "p": [
+    "2026 में अध्यक्ष भारत था और 18वाँ शिखर सम्मेलन नई दिल्ली में हुआ। 2027 में चीन अध्यक्ष है और 19वाँ सम्मेलन वहीं होगा।",
+    "India was the chair in 2026 and hosted the 18th summit in New Delhi. China is the chair for 2027 and will host the 19th summit."
+   ],
+   "st": [
+    "पहला शिखर सम्मेलन: 2009, येकातेरिनबर्ग (रूस)। New Development Bank का मुख्यालय: शंघाई।",
+    "First summit: 2009, Yekaterinburg (Russia). New Development Bank headquarters: Shanghai."
+   ],
+   "s": "TASS, Asian Age",
+   "u": "https://tass.com/world/2186591"
+  },
+  {
+   "h": [
+    "गुलाब चंद कटारिया को हरियाणा का भी ज़िम्मा",
+    "Gulab Chand Kataria to look after Haryana too"
+   ],
+   "p": [
+    "राष्ट्रपति के आदेश से प्रो. आशिम कुमार घोष हरियाणा के राज्यपाल नहीं रहे। पंजाब के राज्यपाल कटारिया अब हरियाणा का काम भी देखेंगे।",
+    "By the President’s order, Prof. Ashim Kumar Ghosh is no longer Governor of Haryana. Punjab Governor Kataria will also do the work of Haryana’s Governor."
+   ],
+   "st": [
+    "एक व्यक्ति दो राज्यों का राज्यपाल हो सकता है: अनुच्छेद 153, 7वाँ संशोधन 1956। अनुच्छेद 156: राष्ट्रपति के प्रसादपर्यंत पद।",
+    "One person can be Governor of two States: Article 153, 7th Amendment, 1956. Article 156: office during the President’s pleasure."
+   ],
+   "s": "PIB",
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2357620"
+  },
+  {
+   "h": [
+    "मातृ वंदना योजना के 10 साल पूरे",
+    "Ten years of the Matru Vandana Yojana"
+   ],
+   "p": [
+    "15 दिसंबर 2026 तक 4.76 करोड़ महिलाओं को ₹22,148 करोड़ मिले। पहले बच्चे पर ₹5,000; दूसरा बच्चा बेटी हो तो ₹6,000।",
+    "₹22,148 crore had reached 4.76 crore women by 15 December 2026. ₹5,000 for the first child; ₹6,000 if the second child is a girl."
+   ],
+   "st": [
+    "1 जनवरी 2017 से लागू। महिला एवं बाल विकास मंत्रालय; अब Mission Shakti का हिस्सा।",
+    "In force from 1 January 2017. Ministry of Women and Child Development; now part of Mission Shakti."
+   ],
+   "s": "PIB",
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2357602"
+  },
+  {
+   "h": [
+    "केंद्र का हिसाब: नवंबर 2026 तक",
+    "Centre’s accounts up to November 2026"
+   ],
+   "p": [
+    "कुल आमदनी ₹21.34 लाख करोड़, ख़र्च ₹32.05 लाख करोड़। दोनों का अंतर करीब ₹10.71 लाख करोड़। ब्याज पर ₹8.37 लाख करोड़ गए।",
+    "Total receipts ₹21.34 lakh crore, spending ₹32.05 lakh crore. The gap is about ₹10.71 lakh crore. Interest took ₹8.37 lakh crore."
+   ],
+   "st": [
+    "राजकोषीय घाटा = कुल ख़र्च − (राजस्व आमदनी + बिना क़र्ज़ वाली पूँजीगत आमदनी)।",
+    "Fiscal deficit = total spending − (revenue receipts + non-debt capital receipts)."
+   ],
+   "s": "PIB",
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2357716"
+  },
+  {
+   "h": [
+    "21वाँ रोज़गार मेला 2 जनवरी को",
+    "21st Rozgar Mela on 2 January"
+   ],
+   "p": [
+    "प्रधानमंत्री 71,000 से ज़्यादा नियुक्ति पत्र देंगे। PM विकसित भारत रोज़गार योजना के ₹3,900 करोड़ भी बाँटे जाएँगे।",
+    "The Prime Minister will give over 71,000 appointment letters. About ₹3,900 crore under the PM Viksit Bharat Rozgar Yojana will also be paid."
+   ],
+   "st": [
+    "PM-VBRY: श्रम मंत्रालय, EPFO के ज़रिए; ₹99,446 करोड़; दो साल में 3.5 करोड़ नौकरियों का लक्ष्य।",
+    "PM-VBRY: Labour Ministry, through the EPFO; ₹99,446 crore; aims at 3.5 crore jobs in two years."
+   ],
+   "s": "PIB",
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2357564"
+  },
+  {
+   "h": [
+    "Quantum mission पर सरकार का जवाब",
+    "Government’s reply on the quantum mission"
+   ],
+   "p": [
+    "लोकसभा में बताया गया कि quantum computing का hub IISc बेंगलुरु में C-DAC के साथ बना है। Qniverse platform पर शोध करने वाले प्रयोग कर सकते हैं।",
+    "The Lok Sabha was told that the quantum computing hub is at IISc Bengaluru with C-DAC. Researchers can run experiments on the Qniverse platform."
+   ],
+   "st": [
+    "National Quantum Mission: 19 अप्रैल 2023, 8 साल, ₹6,003.65 करोड़। Qubit एक साथ 0 और 1 दोनों स्थिति में रह सकता है।",
+    "National Quantum Mission: 19 April 2023, 8 years, ₹6,003.65 crore. A qubit can be in a mix of 0 and 1 at the same time."
+   ],
+   "s": "PIB",
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2357688"
+  }
+ ],
+ "jobs": [
+  [
+   [
+    "BPSC 72वीं CCE",
+    "प्रारंभिक परीक्षा 17 जनवरी 2027",
+    "Careers360"
+   ],
+   [
+    "BPSC 72nd CCE",
+    "Prelims on 17 January 2027",
+    "Careers360"
+   ]
+  ],
+  [
+   [
+    "Punjab Master Cadre",
+    "5,051 पद, आवेदन 11 जनवरी से",
+    "Adda247"
+   ],
+   [
+    "Punjab Master Cadre",
+    "5,051 posts, apply from 11 January",
+    "Adda247"
+   ]
+  ],
+  [
+   [
+    "आंध्र प्रदेश ज़िला अदालतें",
+    "2,060 पद, आवेदन 18 जनवरी से",
+    "The Times of India"
+   ],
+   [
+    "Andhra Pradesh district courts",
+    "2,060 posts, apply online from 18 January",
+    "The Times of India"
+   ]
+  ],
+  [
+   [
+    "IIMC PhD 2026-27",
+    "आवेदन 1 जनवरी से 10 फ़रवरी 2027 तक",
+    "PIB"
+   ],
+   [
+    "IIMC PhD 2026-27",
+    "Apply from 1 January to 10 February 2027",
+    "PIB"
+   ]
+  ]
+ ],
+ "mains": {
+  "hi": {
+   "q": "“परिसीमन सिर्फ़ सीमाएँ खींचना नहीं, प्रतिनिधित्व और संघवाद के बीच संतुलन है।” 2026 के क़ानूनों के संदर्भ में चर्चा कीजिए। (250 शब्द, 15 अंक)",
+   "a": [
+    [
+     "परिचय",
+     [
+      "30 दिसंबर 2026 को नया परिसीमन आयोग बना। लोकसभा और विधानसभाओं में 50% सीटें बढ़नी हैं।"
+     ]
+    ],
+    [
+     "प्रतिनिधित्व के पक्ष में",
+     [
+      "1951-52 में एक सांसद करीब 7.4 लाख लोगों का था, आज करीब 25.8 लाख का।",
+      "**एक वोट, एक मूल्य:** 2024 में मलकाजगिरि में 37.8 लाख मतदाता थे, अरुणाचल पूर्व में 3.78 लाख।",
+      "महिलाओं को एक-तिहाई सीटें जल्दी मिलेंगी।"
+     ]
+    ],
+    [
+     "संघवाद का सवाल",
+     [
+      "जिन राज्यों ने आबादी घटाई, उन्हें असर कम होने का डर रहा है।",
+      "सबकी सीटें एक अनुपात में बढ़ने से हिस्सा करीब वही रहता है।",
+      "पर सीटों का अंतर **संख्या** में बढ़ेगा, और 1971 की जनगणना आज की आबादी नहीं दिखाती।"
+     ]
+    ],
+    [
+     "आगे की राह",
+     [
+      "आयोग खुली सुनवाई करे और data सबके सामने रखे।",
+      "राज्यसभा और अंतर-राज्य परिषद (अनुच्छेद 263) की भूमिका मज़बूत हो।",
+      "बड़े सदन के लिए बैठकें और समितियाँ बढ़ें।"
+     ]
+    ],
+    [
+     "निष्कर्ष",
+     [
+      "बराबर वोट और राज्यों का भरोसा, दोनों साथ चलें तभी बड़ा सदन बेहतर सदन बनेगा।"
+     ]
+    ]
+   ]
+  },
+  "en": {
+   "q": "“Delimitation is not just drawing boundaries; it is a balance between representation and federalism.” Discuss in the light of the 2026 laws. (250 words, 15 marks)",
+   "a": [
+    [
+     "Introduction",
+     [
+      "A new Delimitation Commission was set up on 30 December 2026. Seats in the Lok Sabha and the Assemblies are to rise by 50%."
+     ]
+    ],
+    [
+     "For representation",
+     [
+      "One MP stood for about 7.4 lakh people in 1951-52 and about 25.8 lakh today.",
+      "**One vote, one value:** in 2024 Malkajgiri had 37.8 lakh electors and Arunachal East 3.78 lakh.",
+      "Women will get one-third of the seats sooner."
+     ]
+    ],
+    [
+     "The federal question",
+     [
+      "States that controlled their population have feared losing influence.",
+      "An equal proportional rise keeps each State’s share about the same.",
+      "But the gap in **number** of seats will grow, and the 1971 Census does not show today’s population."
+     ]
+    ],
+    [
+     "Way forward",
+     [
+      "The Commission should hold open hearings and publish its data.",
+      "Strengthen the Rajya Sabha and the Inter-State Council (Article 263).",
+      "A bigger House needs more sittings and stronger committees."
+     ]
+    ],
+    [
+     "Conclusion",
+     [
+      "A bigger House will be a better House only if equal votes and the trust of the States go together."
+     ]
+    ]
+   ]
+  }
+ },
+ "ed": {
+  "s": [
+   "The Hindu, लेख “The dangerous expansion of pre-emptive self-defence”, 31 दिसंबर 2026",
+   "The Hindu, article “The dangerous expansion of pre-emptive self-defence”, 31 December 2026"
+  ],
+  "u": "https://www.thehindu.com/opinion/",
+  "hi": {
+   "tag": "GS2 · अंतरराष्ट्रीय क़ानून, UN",
+   "h": "‘पहले हमला’ और आत्मरक्षा की सीमा",
+   "idea": "28 दिसंबर 2026 को अमेरिका ने क्यूबा के हवाना में हमला किया और वजह वहाँ का drone और missile कार्यक्रम बताई। लेख कहता है कि किसी देश की ताक़त या इरादे का शक, हमला हो जाने के बराबर नहीं है। आत्मरक्षा का दायरा ऐसे ही फैलता गया तो बल प्रयोग पर रोक का नियम खोखला हो जाएगा।",
+   "b": [
+    [
+     "क्या हुआ",
+     [
+      "हमले को सुरक्षा परिषद की मंज़ूरी नहीं थी। 29 दिसंबर को परिषद की आपात बैठक हुई।",
+      "UN महासचिव गुटेरेस ने इसे अंतरराष्ट्रीय क़ानून का उल्लंघन कहा।"
+     ]
+    ],
+    [
+     "छूट के पक्ष में तर्क",
+     [
+      "Missile और drone के दौर में पहला वार झेलना बहुत महँगा पड़ सकता है।",
+      "कुछ जानकार मानते हैं कि हमला बिल्कुल सामने हो तो पहले बचाव किया जा सकता है।"
+     ]
+    ],
+    [
+     "चिंताएँ",
+     [
+      "**सामने खड़ा ख़तरा** और **आगे कभी का ख़तरा** अलग बातें हैं। दूसरे में सबूत की जगह अंदाज़ा होता है।",
+      "हर ताक़तवर देश यही तर्क दे सकता है।",
+      "छोटे देशों की संप्रभुता सबसे पहले ख़तरे में आती है।"
+     ]
+    ],
+    [
+     "आगे की राह",
+     [
+      "हमला करने वाला देश सबूत दे और **ज़रूरत** तथा **अनुपात** साबित करे।",
+      "मामला पहले सुरक्षा परिषद और बातचीत में जाए।",
+      "भारत ने हमले को “गहरी चिंता” की बात कहा; सबके लिए एक से नियम उसके हित में हैं।"
+     ]
+    ]
+   ],
+   "facts": [
+    "**UN Charter अनुच्छेद 2(4):** बल प्रयोग और उसकी धमकी पर रोक। दो छूट: **अनुच्छेद 51** (हथियारबंद हमले पर आत्मरक्षा) और सुरक्षा परिषद की मंज़ूरी (अध्याय VII)।",
+    "**Caroline मामला, 1837:** आत्मरक्षा की ज़रूरत तुरंत और भारी हो, और कोई दूसरा रास्ता न बचे।",
+    "**ICJ के फ़ैसले:** निकारागुआ (1986) और Oil Platforms (2003), दोनों में अमेरिका का आत्मरक्षा का दावा नहीं माना गया।"
+   ],
+   "q": "क्या संभावित ख़तरे के नाम पर पहले हमला करना UN Charter की भावना के अनुरूप है? भारत के हितों के संदर्भ में चर्चा कीजिए। (150 शब्द, 10 अंक)"
+  },
+  "en": {
+   "tag": "GS2 · International law, UN",
+   "h": "Striking first and the limits of self-defence",
+   "idea": "On 28 December 2026 the United States struck Havana, Cuba, and pointed to a drone and missile programme there. The article argues that suspicion about a country’s power or plans is not the same as an attack. If self-defence keeps being stretched this way, the rule against the use of force will become hollow.",
+   "b": [
+    [
+     "What happened",
+     [
+      "The Security Council had not approved the strike. It held an emergency meeting on 29 December.",
+      "UN Secretary-General Guterres called it a violation of international law."
+     ]
+    ],
+    [
+     "The case for more room",
+     [
+      "In the age of missiles and drones, waiting for the first blow can cost a great deal.",
+      "Some experts accept action when an attack is just about to happen."
+     ]
+    ],
+    [
+     "Concerns",
+     [
+      "A threat **about to strike** and a threat **some day** are different. The second rests on guesses, not proof.",
+      "Any powerful country could use the same argument.",
+      "The sovereignty of small countries is the first to suffer."
+     ]
+    ],
+    [
+     "Way forward",
+     [
+      "A country that uses force should show evidence and prove **necessity** and **proportionality**.",
+      "Take the matter to the Security Council and to talks first.",
+      "India called the strike “deeply concerning”; equal rules for all serve its interests."
+     ]
+    ]
+   ],
+   "facts": [
+    "**UN Charter, Article 2(4):** bans the use and threat of force. Two exceptions: **Article 51** (self-defence after an armed attack) and Security Council approval (Chapter VII).",
+    "**Caroline case, 1837:** the need for self-defence must be instant and overwhelming, with no other choice left.",
+    "**ICJ rulings:** in Nicaragua (1986) and Oil Platforms (2003), the US claim of self-defence was not accepted."
+   ],
+   "q": "Is striking first in the name of a possible threat in line with the spirit of the UN Charter? Discuss with reference to India’s interests. (150 words, 10 marks)"
+  }
+ },
+ "quiz": [
+  {
+   "a": 1,
+   "hi": [
+    "परिसीमन आयोग के बारे में कितने कथन सही हैं? (1) इसके अंतिम आदेशों को अदालत में चुनौती नहीं दी जा सकती। (2) सहयोगी सदस्य सांसदों को वोट का हक़ है। (3) मुख्य चुनाव आयुक्त इसके पदेन सदस्य हैं।",
+    [
+     "सिर्फ़ एक",
+     "सिर्फ़ दो",
+     "तीनों",
+     "कोई नहीं"
+    ],
+    "1 और 3 सही। सहयोगी सदस्य सलाह देते हैं, वोट नहीं करते।"
+   ],
+   "en": [
+    "How many statements about the Delimitation Commission are correct? (1) Its final orders cannot be challenged in court. (2) Associate member MPs have a right to vote. (3) The Chief Election Commissioner is an ex-officio member.",
+    [
+     "Only one",
+     "Only two",
+     "All three",
+     "None"
+    ],
+    "1 and 3 are correct. Associate members assist but do not vote."
+   ]
+  },
+  {
+   "a": 0,
+   "hi": [
+    "सही मिलान चुनिए: A. अनुच्छेद 82, B. अनुच्छेद 170, C. अनुच्छेद 153। (1) विधानसभाओं की बनावट (2) राज्यपाल (3) जनगणना के बाद लोकसभा सीटों का समायोजन",
+    [
+     "A-3, B-1, C-2",
+     "A-1, B-3, C-2",
+     "A-3, B-2, C-1",
+     "A-2, B-1, C-3"
+    ],
+    "82 लोकसभा सीटों का समायोजन, 170 विधानसभाओं की बनावट, 153 राज्यपाल।"
+   ],
+   "en": [
+    "Match correctly: A. Article 82, B. Article 170, C. Article 153. (1) Composition of Assemblies (2) Governor (3) Readjustment of Lok Sabha seats after a census",
+    [
+     "A-3, B-1, C-2",
+     "A-1, B-3, C-2",
+     "A-3, B-2, C-1",
+     "A-2, B-1, C-3"
+    ],
+    "82 is readjustment of Lok Sabha seats, 170 composition of Assemblies, 153 Governors."
+   ]
+  },
+  {
+   "a": 2,
+   "hi": [
+    "लोकसभा सीटों की संख्या पर रोक सबसे पहले किस संशोधन से लगी?",
+    [
+     "24वाँ",
+     "44वाँ",
+     "42वाँ",
+     "84वाँ"
+    ],
+    "42वें संशोधन (1976) से। 84वें (2001) ने यह रोक आगे बढ़ाई।"
+   ],
+   "en": [
+    "Which amendment first froze the number of Lok Sabha seats?",
+    [
+     "24th",
+     "44th",
+     "42nd",
+     "84th"
+    ],
+    "The 42nd Amendment (1976). The 84th (2001) extended the freeze."
+   ]
+  },
+  {
+   "a": 3,
+   "hi": [
+    "GDP की नई series का आधार वर्ष कौन सा है?",
+    [
+     "2011-12",
+     "2017-18",
+     "2020-21",
+     "2022-23"
+    ],
+    "पुराना आधार 2011-12 था। 2017-18 कंपनियों के data की कड़ी वाला साल है।"
+   ],
+   "en": [
+    "What is the base year of the new GDP series?",
+    [
+     "2011-12",
+     "2017-18",
+     "2020-21",
+     "2022-23"
+    ],
+    "The old base was 2011-12. 2017-18 is the link year for company data."
+   ]
+  },
+  {
+   "a": 0,
+   "hi": [
+    "कथन: (1) Real GDP आधार वर्ष की क़ीमतों पर नापी जाती है। (2) GDP = GVA − उत्पाद पर कर + उत्पाद पर सब्सिडी। कौन सा सही है?",
+    [
+     "सिर्फ़ 1",
+     "सिर्फ़ 2",
+     "1 और 2 दोनों",
+     "न 1, न 2"
+    ],
+    "कथन 2 उल्टा है: GVA में उत्पाद पर कर जुड़ता है और सब्सिडी घटती है।"
+   ],
+   "en": [
+    "Statements: (1) Real GDP is measured at base-year prices. (2) GDP = GVA − taxes on products + subsidies on products. Which is correct?",
+    [
+     "1 only",
+     "2 only",
+     "Both 1 and 2",
+     "Neither 1 nor 2"
+    ],
+    "Statement 2 is reversed: product taxes are added to GVA and subsidies are subtracted."
+   ]
+  },
+  {
+   "a": 1,
+   "hi": [
+    "भारत के AQI में इनमें से कौन शामिल नहीं है?",
+    [
+     "अमोनिया",
+     "कार्बन डाइऑक्साइड",
+     "सीसा",
+     "ओज़ोन"
+    ],
+    "AQI में 8 प्रदूषक हैं। CO₂ ग्रीनहाउस गैस है, AQI का हिस्सा नहीं।"
+   ],
+   "en": [
+    "Which of these is not part of India’s AQI?",
+    [
+     "Ammonia",
+     "Carbon dioxide",
+     "Lead",
+     "Ozone"
+    ],
+    "The AQI has 8 pollutants. CO₂ is a greenhouse gas and is not part of it."
+   ]
+  },
+  {
+   "a": 0,
+   "hi": [
+    "कथन: (1) CAQM एक वैधानिक संस्था है। (2) 2026 में दिल्ली का सालाना PM2.5 राष्ट्रीय मानक के अंदर आ गया। कौन सा सही है?",
+    [
+     "सिर्फ़ 1",
+     "सिर्फ़ 2",
+     "1 और 2 दोनों",
+     "न 1, न 2"
+    ],
+    "2026 में PM2.5 औसत 83 रहा; सालाना मानक 40 है।"
+   ],
+   "en": [
+    "Statements: (1) CAQM is a statutory body. (2) In 2026 Delhi’s annual PM2.5 came within the national standard. Which is correct?",
+    [
+     "1 only",
+     "2 only",
+     "Both 1 and 2",
+     "Neither 1 nor 2"
+    ],
+    "Average PM2.5 in 2026 was 83; the annual standard is 40."
+   ]
+  },
+  {
+   "a": 2,
+   "hi": [
+    "VB–G RAM G क़ानून के बारे में कितने कथन सही हैं? (1) हर ग्रामीण परिवार को साल में 125 दिन काम की गारंटी। (2) यह centrally sponsored योजना है। (3) बुवाई और कटाई के समय के लिए कुल 60 दिन काम बंद रह सकता है।",
+    [
+     "सिर्फ़ एक",
+     "सिर्फ़ दो",
+     "तीनों",
+     "कोई नहीं"
+    ],
+    "तीनों सही। MGNREGA में गारंटी 100 दिन की थी।"
+   ],
+   "en": [
+    "How many statements about the VB–G RAM G law are correct? (1) 125 days of work a year guaranteed to each rural household. (2) It is a centrally sponsored scheme. (3) Work can pause for 60 days in all for sowing and harvest.",
+    [
+     "Only one",
+     "Only two",
+     "All three",
+     "None"
+    ],
+    "All three are correct. MGNREGA guaranteed 100 days."
+   ]
+  },
+  {
+   "a": 3,
+   "hi": [
+    "1 जनवरी 2027 से UN सुरक्षा परिषद का अस्थायी सदस्य पहली बार कौन बना?",
+    [
+     "पुर्तगाल",
+     "ज़िम्बाब्वे",
+     "ऑस्ट्रिया",
+     "किर्गिज़स्तान"
+    ],
+    "बाकी तीन पहले भी सदस्य रह चुके हैं। किर्गिज़स्तान की राजधानी बिश्केक है; चीन इसका पड़ोसी है।"
+   ],
+   "en": [
+    "Which country became an elected member of the UN Security Council for the first time from 1 January 2027?",
+    [
+     "Portugal",
+     "Zimbabwe",
+     "Austria",
+     "Kyrgyzstan"
+    ],
+    "The other three have served before. Kyrgyzstan’s capital is Bishkek; China is a neighbour."
+   ]
+  },
+  {
+   "a": 1,
+   "hi": [
+    "कथन: (1) मातृ वंदना योजना स्वास्थ्य मंत्रालय चलाता है। (2) दूसरा बच्चा बेटी हो तो इसमें ₹6,000 मिलते हैं। कौन सा सही है?",
+    [
+     "सिर्फ़ 1",
+     "सिर्फ़ 2",
+     "1 और 2 दोनों",
+     "न 1, न 2"
+    ],
+    "योजना महिला एवं बाल विकास मंत्रालय की है। कथन 2 सही है।"
+   ],
+   "en": [
+    "Statements: (1) The Matru Vandana Yojana is run by the Health Ministry. (2) It pays ₹6,000 if the second child is a girl. Which is correct?",
+    [
+     "1 only",
+     "2 only",
+     "Both 1 and 2",
+     "Neither 1 nor 2"
+    ],
+    "It is run by the Ministry of Women and Child Development. Statement 2 is correct."
+   ]
+  }
+ ]
+}
