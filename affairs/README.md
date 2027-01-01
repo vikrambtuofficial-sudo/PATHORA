@@ -8,6 +8,9 @@ App: Free Zone → Daily Current Affairs (`#ca`)। सब कुछ `affairs/da
 | रविवार | `node affairs/build.mjs week YYYY-MM-DD` (नई data file नहीं) |
 | महीने की 1 तारीख | `node affairs/build.mjs month YYYY-MM` (पिछला महीना), और उस महीने की raj file हों तो `node affairs/build.mjs raj YYYY-MM` |
 | जिस दिन PIB PRiSM का नया अंक आए | `data/prism/YYYY-MM.json` लिखें, फिर `node affairs/build.mjs prism YYYY-MM` |
+| साल पूरा होने पर, PIB के Year End Review आने के बाद | `data/year/YYYY.json` लिखें, फिर `node affairs/build.mjs year YYYY` (PDF) और `node affairs/ppt.cjs YYYY` (PPT) |
+
+**समय (user ने 2 जनवरी 2027 को तय किया): रोज़ की PDF, हिंदी और English दोनों, सुबह 6:00 बजे (भारत का समय) से पहले ऐप में live हो।** काम 4:49 पर शुरू होता है; कोशिश रहे कि 5:15 तक main पर पहुँच जाए, क्योंकि उसी से सुबह का वीडियो बनता है। पहले मुख्य रोज़ की PDF publish करें, फिर Rajasthan, monthly और बाकी। कहीं पुराना समय "7 बजे" लिखा मिले, तो 6:00 बजे मानें। समय बचाने के लिए तथ्य की जाँच कभी न छोड़ें; देर हो तो रिपोर्ट में साफ़ लिखें।
 
 पहले `export NODE_PATH=$(npm root -g)`। PDF, सूची (`index.json`) और 30 दिन से पुरानी रोज़ की PDF हटाना build ख़ुद करता है। `data/` की files, weekly और monthly कभी न हटाएँ।
 
@@ -26,6 +29,13 @@ App: Free Zone → Daily Current Affairs (`#ca`)। सब कुछ `affairs/da
 - format वही: `{date, topics, quick, quiz}`; 2 छोटे मुख्य विषय, 5–6 छोटी ख़बरें, 5 सवाल; करीब 5–7 मिनट। सिर्फ़ राजस्थान; देश की ख़बर रोज़ वाली PDF में।
 - स्रोत: PIB (राजस्थान/जयपुर), दो अख़बार, और सुजस (DIPR की पत्रिका)। `dipr.rajasthan.gov.in` और RPSC हमारे server से नहीं खुलतीं; `rajasthanexams.net/sujas-dainik-bulletin/` पर नया अंक हो तो मिलाएँ, पर वह अक्सर पुराना होता है। user सुजस की PDF भेजे तो वही पहला स्रोत।
 - उस दिन राजस्थान की 4 पक्की ख़बरें न मिलें तो PDF न बनाएँ, और यह बताएँ।
+
+## ईयरली PIB कंपाइलेशन (साल में एक बार)
+- स्रोत: PIB का Year End Review पेज, `www.pib.gov.in/EventDetail.aspx?ID=1244&reg=3&lang=1` (2026)। हर मंत्रालय का अलग लेख है।
+- `upto` में हिंदी और English तारीख (पूरा साल, 31 दिसंबर तक), हर विषय में `sec` यानी भाग का नाम [हिंदी, English]। बाकी ढाँचा रोज़ वाला ही।
+- App में यह सबसे ऊपर दिखता है। PDF के नीचे PPT के button हैं, इसलिए दोनों हमेशा साथ बनाएँ।
+- PPT (`affairs/ppt.cjs`) उसी data से बनती है और `pdf/y-YYYY-hi.pptx`, `-en.pptx` में जाती है। `pptxgenjs` repo में नहीं है: किसी बाहर के folder में `npm install pptxgenjs` करें और उसे `NODE_PATH` में दें। सही नाप के लिए system में Noto Sans Devanagari और Carlito font चाहिए (`apt-get install fonts-noto-core fonts-crosextra-carlito`)।
+- स्तर: इससे UPSC और RAS के सवाल हल हो सकें। राजस्थान का अपना भाग भी रखें।
 
 ## PRiSM फ़ैक्ट्स: महीने वाली के पास एक अलग PDF
 - Monthly 1 तारीख को ही बनती है। PRiSM वाली PDF अलग है और तभी बनती है जब उसी महीने का अंक `www.pib.gov.in/ViewAllEbooklet.aspx?reg=3&lang=1` पर हो। रोज़ देखें; अक्सर अगले महीने में आता है। दिसंबर 2026 से शुरू।
