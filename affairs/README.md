@@ -8,7 +8,7 @@ App: Free Zone → Daily Current Affairs (`#ca`)। सब कुछ `affairs/da
 | रविवार | `node affairs/build.mjs week YYYY-MM-DD` (नई data file नहीं) |
 | महीने की 1 तारीख | `node affairs/build.mjs month YYYY-MM` (पिछला महीना), और उस महीने की raj file हों तो `node affairs/build.mjs raj YYYY-MM` |
 | जिस दिन PIB PRiSM का नया अंक आए | `data/prism/YYYY-MM.json` लिखें, फिर `node affairs/build.mjs prism YYYY-MM` |
-| साल पूरा होने पर, PIB के Year End Review आने के बाद | `data/year/YYYY.json` लिखें, फिर `node affairs/build.mjs year YYYY` |
+| साल पूरा होने पर, PIB के Year End Review आने के बाद | `data/year/YYYY.json` लिखें, फिर `node affairs/build.mjs year YYYY` (PDF) और `node affairs/ppt.cjs YYYY` (PPT) |
 
 पहले `export NODE_PATH=$(npm root -g)`। PDF, सूची (`index.json`) और 30 दिन से पुरानी रोज़ की PDF हटाना build ख़ुद करता है। `data/` की files, weekly और monthly कभी न हटाएँ।
 
@@ -30,8 +30,10 @@ App: Free Zone → Daily Current Affairs (`#ca`)। सब कुछ `affairs/da
 
 ## ईयरली PIB कंपाइलेशन (साल में एक बार)
 - स्रोत: PIB का Year End Review पेज, `www.pib.gov.in/EventDetail.aspx?ID=1244&reg=3&lang=1` (2026)। हर मंत्रालय का अलग लेख है।
-- `upto` में हिंदी और English तारीख (2026 में 29 दिसंबर तक), हर विषय में `sec` यानी भाग का नाम [हिंदी, English]। बाकी ढाँचा रोज़ वाला ही।
-- App में यह सबसे ऊपर दिखता है। `app.js` के `drawCa` में "29 दिसंबर तक" लिखा है, अगले साल वह तारीख बदलें।
+- `upto` में हिंदी और English तारीख (पूरा साल, 31 दिसंबर तक), हर विषय में `sec` यानी भाग का नाम [हिंदी, English]। बाकी ढाँचा रोज़ वाला ही।
+- App में यह सबसे ऊपर दिखता है। PDF के नीचे PPT के button हैं, इसलिए दोनों हमेशा साथ बनाएँ।
+- PPT (`affairs/ppt.cjs`) उसी data से बनती है और `pdf/y-YYYY-hi.pptx`, `-en.pptx` में जाती है। `pptxgenjs` repo में नहीं है: किसी बाहर के folder में `npm install pptxgenjs` करें और उसे `NODE_PATH` में दें। सही नाप के लिए system में Noto Sans Devanagari और Carlito font चाहिए (`apt-get install fonts-noto-core fonts-crosextra-carlito`)।
+- स्तर: इससे UPSC और RAS के सवाल हल हो सकें। राजस्थान का अपना भाग भी रखें।
 
 ## PRiSM फ़ैक्ट्स: महीने वाली के पास एक अलग PDF
 - Monthly 1 तारीख को ही बनती है। PRiSM वाली PDF अलग है और तभी बनती है जब उसी महीने का अंक `www.pib.gov.in/ViewAllEbooklet.aspx?reg=3&lang=1` पर हो। रोज़ देखें; अक्सर अगले महीने में आता है। दिसंबर 2026 से शुरू।

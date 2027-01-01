@@ -2,8 +2,8 @@
  "year": "2026",
  "source": "https://www.pib.gov.in/EventDetail.aspx?ID=1244&reg=3&lang=1",
  "upto": [
-  "1 जनवरी से 29 दिसंबर 2026",
-  "1 January to 29 December 2026"
+  "1 जनवरी से 31 दिसंबर 2026",
+  "1 January to 31 December 2026"
  ],
  "topics": [
   {
@@ -451,6 +451,510 @@
      "125 days; work within 15 days",
      "60:40 and 90:10",
      "60-day pause in the farm season"
+    ]
+   }
+  },
+  {
+   "sec": [
+    "राजव्यवस्था, शासन और सुरक्षा",
+    "Polity, governance and security"
+   ],
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2350310",
+   "s": "PIB, FAQ on three Acts",
+   "hi": {
+    "tag": "GS 2: संविधान",
+    "h": "107वाँ संशोधन: परिसीमन और महिला आरक्षण",
+    "why": [
+     "तीन क़ानूनों के एक package ने महिला आरक्षण को अगली जनगणना के इंतज़ार से अलग कर दिया। अब वह संशोधन के बाद के पहले परिसीमन से लागू होगा।"
+    ],
+    "b": [
+     {
+      "h": "समय-रेखा",
+      "flow": [
+       [
+        "30 नवंबर 2026",
+        "तीनों विधेयक लोकसभा में पेश"
+       ],
+       [
+        "1 दिसंबर",
+        "लोकसभा से पास"
+       ],
+       [
+        "10 दिसंबर",
+        "28 में से 14 राज्यों की मंज़ूरी पूरी"
+       ],
+       [
+        "30 और 31 दिसंबर",
+        "परिसीमन आयोग बना; सतीश चंद्र शर्मा ने अध्यक्ष पद संभाला"
+       ]
+      ],
+      "on": 1
+     },
+     {
+      "h": "क्या बदलेगा",
+      "tb": [
+       [
+        "बात",
+        "नया नियम"
+       ],
+       [
+        "सीटें",
+        "हर राज्य और केंद्रशासित प्रदेश में 50% ज़्यादा"
+       ],
+       [
+        "लोकसभा की सीमा",
+        "850: राज्यों से 815 तक, केंद्रशासित प्रदेशों से 35 तक"
+       ],
+       [
+        "राज्यों का हिस्सा",
+        "1971 की जनगणना से जुड़ा, 2051 तक"
+       ],
+       [
+        "राज्य के अंदर सीमाएँ",
+        "क़ानून लागू होने के दिन के ताज़ा प्रकाशित आँकड़ों से (अभी 2011)"
+       ],
+       [
+        "महिलाएँ",
+        "एक-तिहाई सीटें, 15 साल तक; SC और ST सीटों में भी एक-तिहाई; बारी-बारी से"
+       ]
+      ]
+     },
+     {
+      "h": "आयोग",
+      "ul": [
+       "अध्यक्ष: सुप्रीम कोर्ट के मौजूदा या पूर्व न्यायाधीश। सदस्य: मुख्य चुनाव आयुक्त (या नामित आयुक्त) और राज्य चुनाव आयुक्त।",
+       "हर राज्य से 5 सांसद और 5 विधायक सहयोगी सदस्य, **पर वोट नहीं**।"
+      ]
+     }
+    ],
+    "st": [
+     "**106वाँ संशोधन (2023):** अनुच्छेद 330A और 332A, महिला आरक्षण। यह राज्यसभा और विधान परिषद पर लागू नहीं।",
+     "**42वाँ (1976)** और **84वाँ (2001)** संशोधन: सीटों की संख्या पर रोक।",
+     "**अनुच्छेद 368(2):** संसद में राज्यों के प्रतिनिधित्व जैसे विषयों पर आधे राज्यों की मंज़ूरी ज़रूरी।",
+     "अनुच्छेद 82, 170 और 329 भी साथ पढ़ें।"
+    ],
+    "rv": [
+     "850 = 815 + 35",
+     "राज्यों का हिस्सा 1971 से, सीमाएँ ताज़ा जनगणना से",
+     "अगला बदलाव 2051 के बाद"
+    ]
+   },
+   "en": {
+    "tag": "GS 2: Constitution",
+    "h": "107th Amendment: delimitation and women’s reservation",
+    "why": [
+     "A package of three laws has freed women’s reservation from waiting for the next census. It will now begin with the first delimitation after the amendment."
+    ],
+    "b": [
+     {
+      "h": "Timeline",
+      "flow": [
+       [
+        "30 November 2026",
+        "All three Bills introduced in the Lok Sabha"
+       ],
+       [
+        "1 December",
+        "Passed by the Lok Sabha"
+       ],
+       [
+        "10 December",
+        "Ratified by 14 of 28 States"
+       ],
+       [
+        "30 and 31 December",
+        "Delimitation Commission formed; Satish Chandra Sharma takes charge as Chairperson"
+       ]
+      ],
+      "on": 1
+     },
+     {
+      "h": "What changes",
+      "tb": [
+       [
+        "Point",
+        "New rule"
+       ],
+       [
+        "Seats",
+        "50% more in every State and Union Territory"
+       ],
+       [
+        "Lok Sabha ceiling",
+        "850: up to 815 from States, up to 35 from Union Territories"
+       ],
+       [
+        "Share of States",
+        "Tied to the 1971 Census until 2051"
+       ],
+       [
+        "Boundaries inside a State",
+        "Latest published census on the day the Act commences (now 2011)"
+       ],
+       [
+        "Women",
+        "One-third of seats for 15 years; also one-third of SC and ST seats; by rotation"
+       ]
+      ]
+     },
+     {
+      "h": "The Commission",
+      "ul": [
+       "Chair: a serving or former Supreme Court judge. Members: the Chief Election Commissioner (or a nominated Commissioner) and the State Election Commissioner.",
+       "5 MPs and 5 MLAs from each State are associate members, **without a vote**."
+      ]
+     }
+    ],
+    "st": [
+     "**106th Amendment (2023):** Articles 330A and 332A, women’s reservation. It does not cover the Rajya Sabha or Legislative Councils.",
+     "**42nd (1976)** and **84th (2001)** Amendments: the freeze on the number of seats.",
+     "**Article 368(2):** half the States must ratify changes on matters such as their representation in Parliament.",
+     "Read Articles 82, 170 and 329 along with this."
+    ],
+    "rv": [
+     "850 = 815 + 35",
+     "States’ share from 1971, boundaries from the latest census",
+     "Next change only after 2051"
+    ]
+   }
+  },
+  {
+   "sec": [
+    "राजव्यवस्था, शासन और सुरक्षा",
+    "Polity, governance and security"
+   ],
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2357356",
+   "s": "PIB, Panchayati Raj",
+   "hi": {
+    "tag": "GS 2: स्थानीय शासन",
+    "h": "पंचायतें: पैसा, अपनी कमाई और PESA के 30 साल",
+    "why": [
+     "16वें वित्त आयोग ने ग्रामीण निकायों का पैसा करीब दोगुना किया, और **PESA क़ानून के 30 साल** 24 दिसंबर 2026 को पूरे हुए।"
+    ],
+    "b": [
+     {
+      "h": "16वें वित्त आयोग का पैसा (ग्रामीण निकाय)",
+      "tb": [
+       [
+        "हिस्सा",
+        "रक़म और शर्त"
+       ],
+       [
+        "कुल",
+        "₹4,35,236 करोड़ (15वें में ₹2,36,805 करोड़)"
+       ],
+       [
+        "Basic, 80%",
+        "₹3,48,188 करोड़; इसका आधा सफ़ाई और पानी से बँधा"
+       ],
+       [
+        "Performance, 10%",
+        "₹43,524 करोड़, बिना शर्त"
+       ],
+       [
+        "राज्य का performance, 10%",
+        "₹43,524 करोड़, बिना शर्त"
+       ]
+      ]
+     },
+     {
+      "h": "नई योजनाएँ और औज़ार",
+      "ul": [
+       "**PMVGSY** (28 अक्टूबर 2026): केंद्र प्रायोजित, 2026–27 से 2030–31, **₹7,395.55 करोड़**। भाग IX से बाहर और छठी अनुसूची के इलाक़े भी शामिल।",
+       "**SAMARTH portal** और Model OSR Rules: पंचायत की अपनी कमाई बढ़ाने के लिए।",
+       "**PAI 3.0:** पंचायतों की तरक़्क़ी का सूचकांक, 9 विषय; संकेतक 516 से घटकर 150।",
+       "**SVAMITVA:** 3.28 लाख गाँवों में drone सर्वे; 3.48 करोड़ संपत्ति card।"
+      ]
+     },
+     {
+      "h": "PESA",
+      "ul": [
+       "10 राज्यों के **पाँचवीं अनुसूची** वाले इलाक़े। 9 राज्यों के नियम अधिसूचित; ओडिशा का मसौदा बाकी।",
+       "राज्यों की ranking: महाराष्ट्र, मध्य प्रदेश, हिमाचल प्रदेश।"
+      ]
+     }
+    ],
+    "st": [
+     "**73वाँ संशोधन 1992:** भाग IX, अनुच्छेद 243 से 243O, ग्यारहवीं अनुसूची के 29 विषय।",
+     "**PESA 1996** भूरिया समिति की सिफ़ारिश पर बना। ग्राम सभा को गौण वन उपज, छोटे जल स्रोत और ज़मीन लेने से पहले सलाह का हक़।",
+     "**अनुच्छेद 243-I:** राज्य वित्त आयोग, हर 5 साल में।"
+    ],
+    "rv": [
+     "80 + 10 + 10 का बँटवारा",
+     "PESA = पाँचवीं अनुसूची, 10 राज्य",
+     "PMVGSY: ₹7,395.55 करोड़"
+    ]
+   },
+   "en": {
+    "tag": "GS 2: Local government",
+    "h": "Panchayats: money, own income and 30 years of PESA",
+    "why": [
+     "The 16th Finance Commission nearly doubled the money for rural local bodies, and the **PESA Act completed 30 years** on 24 December 2026."
+    ],
+    "b": [
+     {
+      "h": "16th Finance Commission money (rural bodies)",
+      "tb": [
+       [
+        "Part",
+        "Amount and condition"
+       ],
+       [
+        "Total",
+        "₹4,35,236 crore (₹2,36,805 crore under the 15th)"
+       ],
+       [
+        "Basic, 80%",
+        "₹3,48,188 crore; half of it tied to sanitation and water"
+       ],
+       [
+        "Performance, 10%",
+        "₹43,524 crore, untied"
+       ],
+       [
+        "State performance, 10%",
+        "₹43,524 crore, untied"
+       ]
+      ]
+     },
+     {
+      "h": "New schemes and tools",
+      "ul": [
+       "**PMVGSY** (28 October 2026): centrally sponsored, 2026–27 to 2030–31, **₹7,395.55 crore**. Also covers non-Part IX and Sixth Schedule areas.",
+       "**SAMARTH portal** and Model OSR Rules: to raise a panchayat’s own income.",
+       "**PAI 3.0:** an index of panchayat progress on 9 themes; indicators cut from 516 to 150.",
+       "**SVAMITVA:** drone survey in 3.28 lakh villages; 3.48 crore property cards."
+      ]
+     },
+     {
+      "h": "PESA",
+      "ul": [
+       "Applies to **Fifth Schedule** areas in 10 States. 9 have notified rules; Odisha’s are still a draft.",
+       "State rankings: Maharashtra, Madhya Pradesh, Himachal Pradesh."
+      ]
+     }
+    ],
+    "st": [
+     "**73rd Amendment, 1992:** Part IX, Articles 243 to 243O, 29 subjects in the Eleventh Schedule.",
+     "**PESA, 1996** followed the Bhuria Committee. Gram Sabhas get rights over minor forest produce and minor water bodies, and must be consulted before land is acquired.",
+     "**Article 243-I:** a State Finance Commission every 5 years."
+    ],
+    "rv": [
+     "Split of 80 + 10 + 10",
+     "PESA = Fifth Schedule, 10 States",
+     "PMVGSY: ₹7,395.55 crore"
+    ]
+   }
+  },
+  {
+   "sec": [
+    "राजव्यवस्था, शासन और सुरक्षा",
+    "Polity, governance and security"
+   ],
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2356100",
+   "s": "PIB, Law and Justice",
+   "hi": {
+    "tag": "GS 2: न्यायपालिका",
+    "h": "न्यायपालिका: सुप्रीम कोर्ट में 38 न्यायाधीश, शाम की अदालतें",
+    "why": [
+     "सुप्रीम कोर्ट में न्यायाधीशों की संख्या **34 से बढ़कर 38** हुई, और छोटे मुक़दमे जल्दी निपटाने के लिए **शाम की अदालतों** का pilot मंज़ूर हुआ।"
+    ],
+    "b": [
+     {
+      "h": "Evening Courts योजना",
+      "ul": [
+       "केंद्र प्रायोजित pilot: **दिल्ली, बिहार और आंध्र प्रदेश**, 62 ज़िले।",
+       "₹90.87 करोड़, इसमें केंद्र के ₹54.52 करोड़; 2026–27 से 2028–29।",
+       "काम: cheque bounce जैसे छोटे आपराधिक मामले, मौजूदा इमारतों में ही।"
+      ]
+     },
+     {
+      "h": "साल के बाकी क़दम",
+      "ul": [
+       "High Courts में 87 न्यायाधीश नियुक्त; 42 अतिरिक्त न्यायाधीश स्थायी।",
+       "**Nyaya Setu** (29 मार्च 2026): क़ानूनी जानकारी, 22 भाषाओं में।",
+       "**Jan Vishwas (संशोधन) अधिनियम 2026:** छोटी ग़लतियों पर जेल की जगह जुर्माना।"
+      ]
+     }
+    ],
+    "st": [
+     "**अनुच्छेद 124:** सुप्रीम कोर्ट में न्यायाधीशों की संख्या संसद क़ानून से तय करती है। शुरू में मुख्य न्यायाधीश और 7 अन्य थे।",
+     "High Court में संख्या **राष्ट्रपति** तय करते हैं (अनुच्छेद 216)।",
+     "रिटायर होने की उम्र: सुप्रीम कोर्ट 65, High Court 62।",
+     "**अनुच्छेद 39A:** मुफ़्त क़ानूनी मदद। NALSA, विधिक सेवा प्राधिकरण अधिनियम 1987 से।"
+    ],
+    "rv": [
+     "34 से 38",
+     "Evening Courts: 3 राज्य, 62 ज़िले",
+     "Nyaya Setu: 22 भाषाएँ"
+    ]
+   },
+   "en": {
+    "tag": "GS 2: Judiciary",
+    "h": "Judiciary: 38 Supreme Court judges and evening courts",
+    "why": [
+     "The strength of the Supreme Court went up **from 34 to 38 judges**, and a pilot of **evening courts** was approved to clear small cases faster."
+    ],
+    "b": [
+     {
+      "h": "Evening Courts scheme",
+      "ul": [
+       "Centrally sponsored pilot in **Delhi, Bihar and Andhra Pradesh**, 62 districts.",
+       "₹90.87 crore, with ₹54.52 crore from the Centre; 2026–27 to 2028–29.",
+       "Work: minor criminal cases such as cheque dishonour, in existing buildings."
+      ]
+     },
+     {
+      "h": "Other steps in the year",
+      "ul": [
+       "87 judges appointed to High Courts; 42 additional judges made permanent.",
+       "**Nyaya Setu** (29 March 2026): legal information in 22 languages.",
+       "**Jan Vishwas (Amendment) Act, 2026:** fines in place of jail for minor defaults."
+      ]
+     }
+    ],
+    "st": [
+     "**Article 124:** Parliament fixes the number of Supreme Court judges by law. It began with the Chief Justice and 7 others.",
+     "For High Courts, the **President** decides the strength (Article 216).",
+     "Retirement age: 65 in the Supreme Court, 62 in High Courts.",
+     "**Article 39A:** free legal aid. NALSA comes from the Legal Services Authorities Act, 1987."
+    ],
+    "rv": [
+     "34 to 38",
+     "Evening Courts: 3 States, 62 districts",
+     "Nyaya Setu: 22 languages"
+    ]
+   }
+  },
+  {
+   "sec": [
+    "राजव्यवस्था, शासन और सुरक्षा",
+    "Polity, governance and security"
+   ],
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2356366",
+   "s": "PIB, MHA; 2348629, Social Justice",
+   "hi": {
+    "tag": "GS 3: संगठित अपराध",
+    "h": "नशे के ख़िलाफ़ 2029 तक की योजना",
+    "why": [
+     "गृह मंत्रालय ने **नारकोटिक्स नियंत्रण का Vision Document 2026–2029** जारी किया। लक्ष्य: 2029 तक नशे के गिरोहों को ख़त्म करना।"
+    ],
+    "b": [
+     {
+      "h": "नीति के तीन शब्द",
+      "flow": [
+       [
+        "Detect",
+        "पहचानना: ख़ुफ़िया जानकारी, तकनीक और community policing"
+       ],
+       [
+        "Disrupt",
+        "पूरे जाल को तोड़ना"
+       ],
+       [
+        "Destroy",
+        "गिरोह और माल को ख़त्म करना"
+       ]
+      ],
+      "on": 2
+     },
+     {
+      "h": "सप्लाई और माँग, दोनों पर काम",
+      "tb": [
+       [
+        "पहल",
+        "क्या है"
+       ],
+       [
+        "NCORD",
+        "नशा रोकने वाली एजेंसियों का तालमेल; 10वीं शीर्ष बैठक 2026 में"
+       ],
+       [
+        "Operation RAGEPILL",
+        "Captagon नाम के नशे की खेप पर कार्रवाई"
+       ],
+       [
+        "Operation Trident",
+        "असम, मिज़ोरम और मणिपुर में 38 जगह एक साथ छापे"
+       ],
+       [
+        "नशा मुक्त भारत अभियान",
+        "15 अगस्त 2020 से, सामाजिक न्याय मंत्रालय; 272 ज़िलों से शुरू, अब सभी ज़िले"
+       ]
+      ]
+     }
+    ],
+    "st": [
+     "**NDPS Act 1985:** मुख्य क़ानून। **NCB** 1986 में बना, गृह मंत्रालय के अधीन।",
+     "**अनुच्छेद 47:** नशीली चीज़ों पर रोक राज्य का कर्तव्य (नीति निदेशक तत्व)।",
+     "**Golden Crescent:** अफ़ग़ानिस्तान, ईरान, पाकिस्तान। **Golden Triangle:** म्यांमार, लाओस, थाईलैंड। भारत दोनों के बीच है।"
+    ],
+    "rv": [
+     "Detect, Disrupt, Destroy",
+     "NMBA: 15 अगस्त 2020, 272 ज़िलों से",
+     "लक्ष्य वर्ष 2029"
+    ]
+   },
+   "en": {
+    "tag": "GS 3: Organised crime",
+    "h": "A plan against drugs up to 2029",
+    "why": [
+     "The Home Ministry released the **Vision Document on Narcotics Control 2026–2029**. The goal is to end drug cartels by 2029."
+    ],
+    "b": [
+     {
+      "h": "Three words of the policy",
+      "flow": [
+       [
+        "Detect",
+        "Human intelligence, technology and community policing"
+       ],
+       [
+        "Disrupt",
+        "Break the whole network"
+       ],
+       [
+        "Destroy",
+        "Finish the cartels and the drugs"
+       ]
+      ],
+      "on": 2
+     },
+     {
+      "h": "Work on both supply and demand",
+      "tb": [
+       [
+        "Step",
+        "What it is"
+       ],
+       [
+        "NCORD",
+        "Coordination among anti-drug agencies; 10th apex meeting in 2026"
+       ],
+       [
+        "Operation RAGEPILL",
+        "Action on a consignment of the drug Captagon"
+       ],
+       [
+        "Operation Trident",
+        "Raids at 38 places at once in Assam, Mizoram and Manipur"
+       ],
+       [
+        "Nasha Mukt Bharat Abhiyaan",
+        "Since 15 August 2020, Social Justice Ministry; began in 272 districts, now in all"
+       ]
+      ]
+     }
+    ],
+    "st": [
+     "**NDPS Act, 1985:** the main law. The **NCB** was set up in 1986 and is under the Home Ministry.",
+     "**Article 47:** the State shall work to prohibit intoxicating drugs (Directive Principle).",
+     "**Golden Crescent:** Afghanistan, Iran, Pakistan. **Golden Triangle:** Myanmar, Laos, Thailand. India lies between the two."
+    ],
+    "rv": [
+     "Detect, Disrupt, Destroy",
+     "NMBA: 15 August 2020, from 272 districts",
+     "Target year 2029"
     ]
    }
   },
@@ -998,6 +1502,994 @@
   },
   {
    "sec": [
+    "अर्थव्यवस्था और बुनियादी ढाँचा",
+    "Economy and infrastructure"
+   ],
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2221458",
+   "s": "PIB, Finance",
+   "hi": {
+    "tag": "GS 3: बजट",
+    "h": "केंद्रीय बजट 2026–27: तीन कर्तव्य",
+    "why": [
+     "**1 फ़रवरी 2026** का बजट कर्तव्य भवन में तैयार हुआ पहला बजट था। इसे तीन \"कर्तव्य\" पर बनाया गया।"
+    ],
+    "b": [
+     {
+      "h": "तीन कर्तव्य",
+      "flow": [
+       [
+        "पहला",
+        "आर्थिक विकास तेज़ करना और बनाए रखना"
+       ],
+       [
+        "दूसरा",
+        "लोगों की आकांक्षाएँ पूरी करना, क्षमता बनाना"
+       ],
+       [
+        "तीसरा",
+        "हर परिवार, समुदाय और क्षेत्र तक संसाधन और मौक़े"
+       ]
+      ],
+      "on": 0
+     },
+     {
+      "h": "बड़े आँकड़े (2026–27 BE)",
+      "tb": [
+       [
+        "मद",
+        "आँकड़ा"
+       ],
+       [
+        "कुल ख़र्च",
+        "₹53.5 लाख करोड़"
+       ],
+       [
+        "पूँजीगत ख़र्च",
+        "₹12.2 लाख करोड़ (पिछले बजट में ₹11.2 लाख करोड़)"
+       ],
+       [
+        "राजकोषीय घाटा",
+        "GDP का 4.3% (2025–26 RE: 4.4%)"
+       ],
+       [
+        "क़र्ज़",
+        "GDP का 55.6%"
+       ],
+       [
+        "केंद्र की शुद्ध कर आय",
+        "₹28.7 लाख करोड़"
+       ]
+      ]
+     },
+     {
+      "h": "मुख्य घोषणाएँ",
+      "ul": [
+       "**Biopharma SHAKTI:** ₹10,000 करोड़, biologics और biosimilars के लिए।",
+       "₹10,000 करोड़ का **SME Growth Fund**; शहरों के आर्थिक क्षेत्र (CER) के लिए हर एक को ₹5,000 करोड़।",
+       "7 high-speed rail corridor, दानकुनी–सूरत freight corridor, 5 साल में 20 नए जलमार्ग।",
+       "**Bharat-VISTAAR:** किसानों के लिए कई भाषाओं वाला AI औज़ार। हर ज़िले में छात्राओं का एक hostel।"
+      ]
+     }
+    ],
+    "st": [
+     "**अनुच्छेद 112:** वार्षिक वित्तीय विवरण; संविधान में \"बजट\" शब्द नहीं।",
+     "**राजकोषीय घाटा** = कुल ख़र्च − (राजस्व प्राप्ति + क़र्ज़ छोड़कर बाकी पूँजी प्राप्ति)।",
+     "**FRBM Act 2003।** राजस्व घाटा और प्राथमिक घाटा (राजकोषीय घाटा − ब्याज) का फ़र्क याद रखें।"
+    ],
+    "rv": [
+     "घाटा 4.3%, क़र्ज़ 55.6%",
+     "Capex ₹12.2 लाख करोड़",
+     "Biopharma SHAKTI ₹10,000 करोड़"
+    ]
+   },
+   "en": {
+    "tag": "GS 3: Budget",
+    "h": "Union Budget 2026–27: three kartavyas",
+    "why": [
+     "The Budget of **1 February 2026** was the first prepared in Kartavya Bhawan. It was built around three duties, or “kartavyas”."
+    ],
+    "b": [
+     {
+      "h": "Three kartavyas",
+      "flow": [
+       [
+        "First",
+        "Speed up and sustain economic growth"
+       ],
+       [
+        "Second",
+        "Fulfil aspirations and build capacity"
+       ],
+       [
+        "Third",
+        "Resources and opportunities for every family, community and region"
+       ]
+      ],
+      "on": 0
+     },
+     {
+      "h": "Big numbers (2026–27 BE)",
+      "tb": [
+       [
+        "Item",
+        "Figure"
+       ],
+       [
+        "Total expenditure",
+        "₹53.5 lakh crore"
+       ],
+       [
+        "Capital expenditure",
+        "₹12.2 lakh crore (₹11.2 lakh crore in the last Budget)"
+       ],
+       [
+        "Fiscal deficit",
+        "4.3% of GDP (2025–26 RE: 4.4%)"
+       ],
+       [
+        "Debt",
+        "55.6% of GDP"
+       ],
+       [
+        "Centre’s net tax receipts",
+        "₹28.7 lakh crore"
+       ]
+      ]
+     },
+     {
+      "h": "Main announcements",
+      "ul": [
+       "**Biopharma SHAKTI:** ₹10,000 crore for biologics and biosimilars.",
+       "A ₹10,000 crore **SME Growth Fund**; ₹5,000 crore for each City Economic Region (CER).",
+       "7 high-speed rail corridors, a Dankuni–Surat freight corridor, 20 new waterways in 5 years.",
+       "**Bharat-VISTAAR:** a multilingual AI tool for farmers. One girls’ hostel in every district."
+      ]
+     }
+    ],
+    "st": [
+     "**Article 112:** Annual Financial Statement; the word “budget” is not in the Constitution.",
+     "**Fiscal deficit** = total expenditure − (revenue receipts + non-debt capital receipts).",
+     "**FRBM Act, 2003.** Know the difference between revenue deficit and primary deficit (fiscal deficit − interest)."
+    ],
+    "rv": [
+     "Deficit 4.3%, debt 55.6%",
+     "Capex ₹12.2 lakh crore",
+     "Biopharma SHAKTI ₹10,000 crore"
+    ]
+   }
+  },
+  {
+   "sec": [
+    "अर्थव्यवस्था और बुनियादी ढाँचा",
+    "Economy and infrastructure"
+   ],
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2221458",
+   "s": "PIB, Finance",
+   "hi": {
+    "tag": "GS 3: कर व्यवस्था",
+    "h": "आयकर अधिनियम 2025 और बजट के कर बदलाव",
+    "why": [
+     "**1 अप्रैल 2026** से आयकर अधिनियम 2025 लागू है। उसने 1961 के क़ानून की जगह ली।"
+    ],
+    "b": [
+     {
+      "h": "पुराना और नया",
+      "tb": [
+       [
+        "बात",
+        "अब"
+       ],
+       [
+        "साल का नाम",
+        "\"Previous year\" और \"Assessment year\" की जगह एक ही Tax Year"
+       ],
+       [
+        "मक़सद",
+        "भाषा सरल और धाराएँ कम; यह क़ानून अपने आप tax की दर नहीं बदलता"
+       ],
+       [
+        "Rules और forms",
+        "नए सिरे से, आसान"
+       ]
+      ]
+     },
+     {
+      "h": "बजट 2026–27 के कर बदलाव",
+      "ul": [
+       "**STT** futures पर 0.02% से **0.05%**।",
+       "Buyback की रक़म पर अब **Capital Gains** की तरह tax।",
+       "विदेश tour package पर TCS घटकर **2%** (पहले 5% और 20%)।",
+       "निजी इस्तेमाल के आयात पर शुल्क 20% से 10%; 17 दवाओं पर सीमा शुल्क माफ़।",
+       "भारत के data centre से दुनिया को cloud सेवा देने वाली विदेशी कंपनी को **2047 तक** tax से छूट।"
+      ]
+     }
+    ],
+    "st": [
+     "**आयकर** केंद्र लगाता है (संघ सूची, प्रविष्टि 82), पर **कृषि आय** पर कर राज्य का विषय है।",
+     "बँटवारा: अनुच्छेद 270। **Cess और surcharge** राज्यों में नहीं बँटते।",
+     "**TDS:** देने वाला काटता है। **TCS:** बेचने वाला ख़रीदार से लेता है। दोनों प्रत्यक्ष कर की वसूली के तरीक़े हैं।"
+    ],
+    "rv": [
+     "लागू: 1 अप्रैल 2026",
+     "Tax Year, एक ही शब्द",
+     "STT futures: 0.05%"
+    ]
+   },
+   "en": {
+    "tag": "GS 3: Taxation",
+    "h": "Income-tax Act, 2025 and tax changes in the Budget",
+    "why": [
+     "The Income-tax Act, 2025 is in force from **1 April 2026**. It replaced the 1961 law."
+    ],
+    "b": [
+     {
+      "h": "Old and new",
+      "tb": [
+       [
+        "Point",
+        "Now"
+       ],
+       [
+        "Name of the year",
+        "One Tax Year in place of “previous year” and “assessment year”"
+       ],
+       [
+        "Aim",
+        "Simpler language and fewer sections; the law by itself does not change tax rates"
+       ],
+       [
+        "Rules and forms",
+        "Redesigned and simpler"
+       ]
+      ]
+     },
+     {
+      "h": "Tax changes in Budget 2026–27",
+      "ul": [
+       "**STT** on futures up from 0.02% to **0.05%**.",
+       "Money from a share buyback is now taxed as **capital gains**.",
+       "TCS on overseas tour packages cut to **2%** (earlier 5% and 20%).",
+       "Duty on goods imported for personal use cut from 20% to 10%; 17 drugs freed from customs duty.",
+       "Foreign firms giving cloud services to the world from Indian data centres get a tax holiday **till 2047**."
+      ]
+     }
+    ],
+    "st": [
+     "The Centre levies **income tax** (Union List, Entry 82), but tax on **agricultural income** is a State subject.",
+     "Sharing: Article 270. **Cess and surcharge** are not shared with States.",
+     "**TDS:** cut by the payer. **TCS:** collected by the seller from the buyer. Both are ways of collecting direct tax."
+    ],
+    "rv": [
+     "In force: 1 April 2026",
+     "One term: Tax Year",
+     "STT on futures: 0.05%"
+    ]
+   }
+  },
+  {
+   "sec": [
+    "अर्थव्यवस्था और बुनियादी ढाँचा",
+    "Economy and infrastructure"
+   ],
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2219912",
+   "s": "PIB, Economic Survey",
+   "hi": {
+    "tag": "GS 3: अर्थव्यवस्था",
+    "h": "आर्थिक समीक्षा 2025–26: मुख्य आँकड़े",
+    "why": [
+     "**29 जनवरी 2026** को संसद में रखी गई समीक्षा ने FY26 की बढ़त **7.4%** और FY27 का अनुमान **6.8 से 7.2%** बताया।"
+    ],
+    "b": [
+     {
+      "h": "बढ़त कहाँ से आई (FY26)",
+      "bar": [
+       [
+        "सेवा",
+        9.1
+       ],
+       [
+        "विनिर्माण",
+        7
+       ],
+       [
+        "कृषि",
+        3.1
+       ],
+       [
+        "GDP",
+        7.4
+       ]
+      ]
+     },
+     {
+      "h": "याद रखने के आँकड़े",
+      "ul": [
+       "निजी उपभोग (PFCE) GDP का **61.5%**; निवेश (GFCF) **30%**।",
+       "महँगाई (CPI, अप्रैल से दिसंबर 2025): **1.7%**।",
+       "बैंकों का सकल NPA **2.2%**, कई दशकों में सबसे कम।",
+       "FY25 में कुल निर्यात **$825.3 अरब**, रिकॉर्ड।",
+       "विदेशी मुद्रा भंडार 11 महीने से ज़्यादा के आयात के बराबर।",
+       "फ़रवरी 2025 से repo दर में कुल 125 basis point की कमी (समीक्षा तक)।"
+      ]
+     }
+    ],
+    "st": [
+     "समीक्षा मुख्य आर्थिक सलाहकार की देखरेख में आर्थिक कार्य विभाग बनाता है। इसे देना संविधान में **ज़रूरी नहीं** है।",
+     "पहली समीक्षा 1950–51 की; 1964 से बजट से अलग।",
+     "**GDP के ख़र्च वाले हिस्से:** C + I + G + (X − M)। भारत में सबसे बड़ा हिस्सा निजी उपभोग।",
+     "ध्यान दें: ये आँकड़े पुरानी GDP series के पहले अग्रिम अनुमान हैं; 27 फ़रवरी 2026 से नई series आई।"
+    ],
+    "rv": [
+     "FY26 7.4%; FY27 6.8 से 7.2%",
+     "PFCE 61.5%",
+     "NPA 2.2%"
+    ]
+   },
+   "en": {
+    "tag": "GS 3: Economy",
+    "h": "Economic Survey 2025–26: key numbers",
+    "why": [
+     "The Survey, placed in Parliament on **29 January 2026**, put FY26 growth at **7.4%** and projected **6.8 to 7.2%** for FY27."
+    ],
+    "b": [
+     {
+      "h": "Where growth came from (FY26)",
+      "bar": [
+       [
+        "Services",
+        9.1
+       ],
+       [
+        "Manufacturing",
+        7
+       ],
+       [
+        "Agriculture",
+        3.1
+       ],
+       [
+        "GDP",
+        7.4
+       ]
+      ]
+     },
+     {
+      "h": "Numbers to remember",
+      "ul": [
+       "Private consumption (PFCE) is **61.5%** of GDP; investment (GFCF) is **30%**.",
+       "Inflation (CPI, April to December 2025): **1.7%**.",
+       "Gross NPA of banks at **2.2%**, a multi-decade low.",
+       "Total exports in FY25: **USD 825.3 billion**, a record.",
+       "Forex reserves cover more than 11 months of imports.",
+       "Repo rate cut by 125 basis points in all since February 2025 (up to the Survey)."
+      ]
+     }
+    ],
+    "st": [
+     "The Department of Economic Affairs prepares it under the Chief Economic Adviser. The Constitution does **not** require it.",
+     "The first Survey was for 1950–51; since 1964 it is separate from the Budget.",
+     "**GDP by expenditure:** C + I + G + (X − M). In India private consumption is the largest part.",
+     "Note: these are first advance estimates in the old GDP series; a new series came on 27 February 2026."
+    ],
+    "rv": [
+     "FY26 7.4%; FY27 6.8 to 7.2%",
+     "PFCE 61.5%",
+     "NPA 2.2%"
+    ]
+   }
+  },
+  {
+   "sec": [
+    "अर्थव्यवस्था और बुनियादी ढाँचा",
+    "Economy and infrastructure"
+   ],
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2357005",
+   "s": "PIB, MoSPI",
+   "hi": {
+    "tag": "GS 3: आँकड़े",
+    "h": "GDP, CPI और IIP का नया आधार वर्ष",
+    "why": [
+     "2026 में देश के तीनों बड़े आर्थिक सूचकांकों का आधार वर्ष बदला, और सेवा क्षेत्र का पहला मासिक सूचकांक आया।"
+    ],
+    "b": [
+     {
+      "h": "चार सूचकांक एक साथ",
+      "tb": [
+       [
+        "सूचकांक",
+        "नया आधार वर्ष",
+        "कब और क्या"
+       ],
+       [
+        "GDP",
+        "2022–23",
+        "27 फ़रवरी 2026"
+       ],
+       [
+        "CPI",
+        "2024",
+        "12 फ़रवरी 2026; 358 चीज़ें: 308 सामान, 50 सेवाएँ"
+       ],
+       [
+        "IIP",
+        "2022–23",
+        "42 की जगह 28 दिन में"
+       ],
+       [
+        "ISP (सेवा)",
+        "2024–25",
+        "पहला कुल सूचकांक 30 नवंबर 2026; सेवा GVA का 78.4%"
+       ]
+      ]
+     },
+     {
+      "h": "और क्या",
+      "ul": [
+       "CPI का वज़न **HCES 2023–24** के ख़र्च सर्वे से; online बाज़ार के दाम भी शामिल।",
+       "**VISTAR योजना** (4 नवंबर 2026): आँकड़ों की व्यवस्था सुधारने के लिए ₹4,371.10 करोड़, 2030–31 तक।",
+       "Indian Statistical Institute विधेयक 2026 संसद की समिति के पास।"
+      ]
+     }
+    ],
+    "st": [
+     "**CPI और IIP** NSO (MoSPI) निकालता है। **WPI** DPIIT (वाणिज्य मंत्रालय) का आर्थिक सलाहकार कार्यालय।",
+     "RBI की महँगाई का लक्ष्य **CPI** पर: 4%, ऊपर-नीचे 2%।",
+     "**WPI में सेवाएँ नहीं** होतीं; CPI में होती हैं।",
+     "IIP के मुख्य हिस्से: खनन, विनिर्माण और बिजली; सबसे ज़्यादा वज़न विनिर्माण का।"
+    ],
+    "rv": [
+     "GDP 2022–23; CPI 2024; IIP 2022–23; ISP 2024–25",
+     "CPI: 358 चीज़ें",
+     "IIP: 28 दिन"
+    ]
+   },
+   "en": {
+    "tag": "GS 3: Statistics",
+    "h": "New base years for GDP, CPI and IIP",
+    "why": [
+     "In 2026 all three big economic measures got a new base year, and the first monthly index for services came out."
+    ],
+    "b": [
+     {
+      "h": "Four measures together",
+      "tb": [
+       [
+        "Measure",
+        "New base year",
+        "When and what"
+       ],
+       [
+        "GDP",
+        "2022–23",
+        "27 February 2026"
+       ],
+       [
+        "CPI",
+        "2024",
+        "12 February 2026; 358 items: 308 goods, 50 services"
+       ],
+       [
+        "IIP",
+        "2022–23",
+        "Out in 28 days instead of 42"
+       ],
+       [
+        "ISP (services)",
+        "2024–25",
+        "First overall index on 30 November 2026; 78.4% of services GVA"
+       ]
+      ]
+     },
+     {
+      "h": "What else",
+      "ul": [
+       "CPI weights come from the **HCES 2023–24** spending survey; online prices are also used.",
+       "**VISTAR scheme** (4 November 2026): ₹4,371.10 crore up to 2030–31 to improve official statistics.",
+       "The Indian Statistical Institute Bill, 2026 is with a parliamentary committee."
+      ]
+     }
+    ],
+    "st": [
+     "**CPI and IIP** are released by the NSO (MoSPI). **WPI** comes from the Office of the Economic Adviser, DPIIT (Commerce Ministry).",
+     "The RBI’s inflation target is on **CPI**: 4%, plus or minus 2%.",
+     "**WPI has no services**; CPI does.",
+     "The main parts of the IIP are mining, manufacturing and electricity; manufacturing has the largest weight."
+    ],
+    "rv": [
+     "GDP 2022–23; CPI 2024; IIP 2022–23; ISP 2024–25",
+     "CPI: 358 items",
+     "IIP: 28 days"
+    ]
+   }
+  },
+  {
+   "sec": [
+    "अर्थव्यवस्था और बुनियादी ढाँचा",
+    "Economy and infrastructure"
+   ],
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2357872",
+   "s": "PIB, Agriculture",
+   "hi": {
+    "tag": "GS 3: कृषि",
+    "h": "खेती: रिकॉर्ड अनाज और किसान की digital पहचान",
+    "why": [
+     "देश का अनाज उत्पादन **378.54 मिलियन टन** के रिकॉर्ड पर पहुँचा। इसी साल AI औज़ार Bharat-VISTAAR शुरू हुआ।"
+    ],
+    "b": [
+     {
+      "h": "उत्पादन (मिलियन टन)",
+      "tb": [
+       [
+        "फ़सल",
+        "उत्पादन"
+       ],
+       [
+        "कुल अनाज",
+        "378.54"
+       ],
+       [
+        "चावल",
+        "155.15"
+       ],
+       [
+        "गेहूँ",
+        "122.06"
+       ],
+       [
+        "मक्का",
+        "55.03"
+       ],
+       [
+        "दालें",
+        "27.24"
+       ],
+       [
+        "तिलहन",
+        "43.26"
+       ],
+       [
+        "बाग़वानी",
+        "386.91 (अनाज से ज़्यादा)"
+       ]
+      ]
+     },
+     {
+      "h": "योजनाएँ",
+      "ul": [
+       "**PM-KISAN:** 24 किस्तों में ₹4.66 लाख करोड़।",
+       "**PMFBY के 10 साल:** ₹2.10 लाख करोड़ का दावा भुगतान; पश्चिम बंगाल और बिहार भी जुड़े।",
+       "**PM धन-धान्य कृषि योजना:** 100 ज़िले, 11 मंत्रालयों की 36 योजनाएँ मिलाकर।",
+       "**दलहन मिशन:** ₹11,440 करोड़। **Farmer ID:** करीब 12 करोड़।",
+       "**प्राकृतिक खेती:** 13.10 लाख हेक्टेयर।"
+      ]
+     }
+    ],
+    "st": [
+     "**PM-KISAN:** केंद्रीय क्षेत्र की योजना, साल में ₹6,000, तीन किस्त, सीधे खाते में।",
+     "**PMFBY प्रीमियम:** खरीफ़ 2%, रबी 1.5%, बाग़वानी और नक़दी फ़सल 5%।",
+     "**MSP** की सिफ़ारिश CACP करता है; मंज़ूरी CCEA की। CACP संवैधानिक या क़ानूनी संस्था नहीं है।",
+     "कृषि **राज्य सूची** का विषय (प्रविष्टि 14)।"
+    ],
+    "rv": [
+     "अनाज 378.54; बाग़वानी 386.91 मिलियन टन",
+     "दालें 27.24",
+     "DDKY: 100 ज़िले, 36 योजनाएँ, 11 मंत्रालय"
+    ]
+   },
+   "en": {
+    "tag": "GS 3: Agriculture",
+    "h": "Farming: record foodgrain and a digital ID for farmers",
+    "why": [
+     "Foodgrain output reached a record **378.54 million tonnes**. The AI tool Bharat-VISTAAR was also launched this year."
+    ],
+    "b": [
+     {
+      "h": "Output (million tonnes)",
+      "tb": [
+       [
+        "Crop",
+        "Output"
+       ],
+       [
+        "All foodgrain",
+        "378.54"
+       ],
+       [
+        "Rice",
+        "155.15"
+       ],
+       [
+        "Wheat",
+        "122.06"
+       ],
+       [
+        "Maize",
+        "55.03"
+       ],
+       [
+        "Pulses",
+        "27.24"
+       ],
+       [
+        "Oilseeds",
+        "43.26"
+       ],
+       [
+        "Horticulture",
+        "386.91 (more than foodgrain)"
+       ]
+      ]
+     },
+     {
+      "h": "Schemes",
+      "ul": [
+       "**PM-KISAN:** ₹4.66 lakh crore in 24 instalments.",
+       "**10 years of PMFBY:** claims of ₹2.10 lakh crore; West Bengal and Bihar have also joined.",
+       "**PM Dhan-Dhaanya Krishi Yojana:** 100 districts, joining 36 schemes of 11 ministries.",
+       "**Pulses Mission:** ₹11,440 crore. **Farmer IDs:** about 12 crore.",
+       "**Natural farming:** 13.10 lakh hectares."
+      ]
+     }
+    ],
+    "st": [
+     "**PM-KISAN:** a central sector scheme, ₹6,000 a year in three instalments, paid straight to the account.",
+     "**PMFBY premium:** 2% for Kharif, 1.5% for Rabi, 5% for horticulture and commercial crops.",
+     "The CACP recommends **MSP**; the CCEA approves it. The CACP is neither constitutional nor statutory.",
+     "Agriculture is in the **State List** (Entry 14)."
+    ],
+    "rv": [
+     "Foodgrain 378.54; horticulture 386.91 million tonnes",
+     "Pulses 27.24",
+     "DDKY: 100 districts, 36 schemes, 11 ministries"
+    ]
+   }
+  },
+  {
+   "sec": [
+    "अर्थव्यवस्था और बुनियादी ढाँचा",
+    "Economy and infrastructure"
+   ],
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2357709",
+   "s": "PIB, Labour",
+   "hi": {
+    "tag": "GS 2, 3: श्रम",
+    "h": "चार श्रम संहिताएँ और EPF की नई सीमा",
+    "why": [
+     "चारों श्रम संहिताएँ **21 नवंबर 2025** से लागू हैं; केंद्र के नियम **8 मई 2026** को आए। EPF की वेतन सीमा भी ₹15,000 से **₹25,000** हुई।"
+    ],
+    "b": [
+     {
+      "h": "29 क़ानूनों की जगह 4",
+      "tb": [
+       [
+        "संहिता",
+        "मुख्य बात"
+       ],
+       [
+        "वेतन 2019",
+        "सबके लिए न्यूनतम वेतन; राष्ट्रीय floor wage"
+       ],
+       [
+        "औद्योगिक संबंध 2020",
+        "छँटनी या बंदी से पहले सरकारी मंज़ूरी 300 कामगार से (पहले 100)"
+       ],
+       [
+        "सामाजिक सुरक्षा 2020",
+        "Gig और platform कामगार पहली बार क़ानून में"
+       ],
+       [
+        "व्यावसायिक सुरक्षा 2020",
+        "महिलाएँ अपनी सहमति से रात में काम कर सकती हैं"
+       ]
+      ]
+     },
+     {
+      "h": "2026 में नया",
+      "ul": [
+       "**17 अगस्त:** EPF की सीमा ₹25,000; 51 लाख से ज़्यादा नए कर्मचारी दायरे में।",
+       "**28 अक्टूबर:** असंगठित, gig और platform कामगारों का राष्ट्रीय सामाजिक सुरक्षा बोर्ड।",
+       "**PM विकसित भारत रोज़गार योजना:** ₹99,446 करोड़, 3.5 करोड़ नौकरियों का लक्ष्य, 31 जुलाई 2027 तक।",
+       "सामाजिक सुरक्षा का दायरा **64.3%** (ILO)। e-Shram पर 32.04 करोड़ पंजीकरण।"
+      ]
+     }
+    ],
+    "st": [
+     "श्रम **समवर्ती सूची** में (प्रविष्टि 22, 23, 24); इसलिए राज्यों के नियम भी ज़रूरी।",
+     "**अनुच्छेद 23, 24, 39(d), 42, 43 और 43A** श्रम से जुड़े हैं।",
+     "**द्वितीय राष्ट्रीय श्रम आयोग (2002)** ने क़ानूनों को मिलाने की सिफ़ारिश की थी।"
+    ],
+    "rv": [
+     "29 क़ानून, 4 संहिता",
+     "300 की सीमा",
+     "EPF: ₹25,000, 17 अगस्त 2026"
+    ]
+   },
+   "en": {
+    "tag": "GS 2, 3: Labour",
+    "h": "Four Labour Codes and the new EPF limit",
+    "why": [
+     "All four Labour Codes are in force since **21 November 2025**; central rules came on **8 May 2026**. The EPF wage ceiling also rose from ₹15,000 to **₹25,000**."
+    ],
+    "b": [
+     {
+      "h": "4 in place of 29 laws",
+      "tb": [
+       [
+        "Code",
+        "Main point"
+       ],
+       [
+        "Wages, 2019",
+        "Minimum wages for all; a national floor wage"
+       ],
+       [
+        "Industrial Relations, 2020",
+        "Government nod for lay-off or closure from 300 workers (earlier 100)"
+       ],
+       [
+        "Social Security, 2020",
+        "Gig and platform workers in law for the first time"
+       ],
+       [
+        "Occupational Safety, 2020",
+        "Women may work at night with their consent"
+       ]
+      ]
+     },
+     {
+      "h": "New in 2026",
+      "ul": [
+       "**17 August:** EPF ceiling of ₹25,000; over 51 lakh more employees covered.",
+       "**28 October:** National Social Security Board for unorganised, gig and platform workers.",
+       "**PM Viksit Bharat Rozgar Yojana:** ₹99,446 crore, target of 3.5 crore jobs, up to 31 July 2027.",
+       "Social protection coverage at **64.3%** (ILO). 32.04 crore registered on e-Shram."
+      ]
+     }
+    ],
+    "st": [
+     "Labour is in the **Concurrent List** (Entries 22, 23, 24), so State rules are needed too.",
+     "**Articles 23, 24, 39(d), 42, 43 and 43A** relate to labour.",
+     "The **Second National Commission on Labour (2002)** had suggested merging the laws."
+    ],
+    "rv": [
+     "29 laws, 4 codes",
+     "Threshold of 300",
+     "EPF: ₹25,000 from 17 August 2026"
+    ]
+   }
+  },
+  {
+   "sec": [
+    "अर्थव्यवस्था और बुनियादी ढाँचा",
+    "Economy and infrastructure"
+   ],
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2357617",
+   "s": "PIB, Corporate Affairs; 2357868, MSME",
+   "hi": {
+    "tag": "GS 3: व्यापार क़ानून",
+    "h": "IBC के 10 साल और बड़ा संशोधन; MSME क़ानून बदला",
+    "why": [
+     "दिवाला क़ानून **IBC के 10 साल** 28 मई 2026 को पूरे हुए। उसी महीने 2026 के संशोधन का बड़ा हिस्सा लागू हुआ।"
+    ],
+    "b": [
+     {
+      "h": "IBC (संशोधन) अधिनियम 2026",
+      "tb": [
+       [
+        "नई बात",
+        "मतलब"
+       ],
+       [
+        "CIIRP",
+        "क़र्ज़ देने वाला बैंक अदालत की पहली मंज़ूरी के बिना प्रक्रिया शुरू कर सकता है; 150 दिन + 45 दिन। पुराना प्रबंधन काम चलाता है"
+       ],
+       [
+        "धारा 12A",
+        "मामला वापस लेने के लिए लेनदार समिति के 90% की हामी"
+       ],
+       [
+        "Group insolvency",
+        "एक ही समूह की कंपनियों के मामले साथ"
+       ],
+       [
+        "Cross-border",
+        "नियम बनाने की शक्ति केंद्र को"
+       ]
+      ]
+     },
+     {
+      "h": "नतीजे और MSME",
+      "ul": [
+       "10 साल में **4,356 कंपनियाँ** बचाई गईं।",
+       "**MSMED (संशोधन) अधिनियम 2026:** MSME को देर से मिलने वाले पैसे का जल्दी निपटारा।",
+       "MSME पंजीकरण 10.26 करोड़। सरकारी ख़रीद का 25% MSME से: 4% SC/ST और 3% महिला उद्यमी।"
+      ]
+     }
+    ],
+    "st": [
+     "**IBC 2016:** बैंकरप्सी क़ानून सुधार समिति (T.K. विश्वनाथन) की सिफ़ारिश पर। नियामक **IBBI**।",
+     "फ़ैसला देने वाली अदालत: कंपनी के लिए **NCLT**, व्यक्ति के लिए **DRT**।",
+     "**MSME की परिभाषा (1 अप्रैल 2025 से):** सूक्ष्म: निवेश ₹2.5 करोड़, कारोबार ₹10 करोड़ तक। लघु: ₹25 और ₹100 करोड़। मध्यम: ₹125 और ₹500 करोड़।"
+    ],
+    "rv": [
+     "CIIRP: 150 + 45 दिन",
+     "12A: 90%",
+     "MSME से ख़रीद 25% (4% SC/ST, 3% महिला)"
+    ]
+   },
+   "en": {
+    "tag": "GS 3: Business law",
+    "h": "10 years of IBC and a big amendment; MSME law changed",
+    "why": [
+     "The insolvency law, the **IBC, completed 10 years** on 28 May 2026. Most of the 2026 amendment came into force in the same month."
+    ],
+    "b": [
+     {
+      "h": "IBC (Amendment) Act, 2026",
+      "tb": [
+       [
+        "New point",
+        "Meaning"
+       ],
+       [
+        "CIIRP",
+        "A lender can begin the process without the tribunal’s prior admission; 150 days + 45 days. Existing management keeps running the firm"
+       ],
+       [
+        "Section 12A",
+        "Withdrawing a case needs 90% of the committee of creditors"
+       ],
+       [
+        "Group insolvency",
+        "Cases of firms in one group handled together"
+       ],
+       [
+        "Cross-border",
+        "The Centre can make rules"
+       ]
+      ]
+     },
+     {
+      "h": "Results and MSMEs",
+      "ul": [
+       "**4,356 companies** rescued in 10 years.",
+       "**MSMED (Amendment) Act, 2026:** quicker settlement of delayed payments to MSMEs.",
+       "10.26 crore MSME registrations. 25% of government buying from MSMEs: 4% SC/ST and 3% women owners."
+      ]
+     }
+    ],
+    "st": [
+     "**IBC, 2016** followed the Bankruptcy Law Reforms Committee (T.K. Viswanathan). Regulator: **IBBI**.",
+     "Tribunal: **NCLT** for companies, **DRT** for individuals.",
+     "**MSME definition (from 1 April 2025):** Micro: investment up to ₹2.5 crore, turnover up to ₹10 crore. Small: ₹25 and ₹100 crore. Medium: ₹125 and ₹500 crore."
+    ],
+    "rv": [
+     "CIIRP: 150 + 45 days",
+     "12A: 90%",
+     "MSME buying 25% (4% SC/ST, 3% women)"
+    ]
+   }
+  },
+  {
+   "sec": [
+    "अर्थव्यवस्था और बुनियादी ढाँचा",
+    "Economy and infrastructure"
+   ],
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2355519",
+   "s": "PIB, Railways; 2352853, Ports",
+   "hi": {
+    "tag": "GS 3: बुनियादी ढाँचा",
+    "h": "Rail और जलमार्ग: Kavach, bullet train और नए corridor",
+    "why": [
+     "Rail पर 2026–27 में **₹2,93,030 करोड़** का पूँजीगत ख़र्च रखा गया, जिसमें करीब ₹1.20 लाख करोड़ सुरक्षा के लिए।"
+    ],
+    "b": [
+     {
+      "h": "प्रगति",
+      "tb": [
+       [
+        "परियोजना",
+        "हाल"
+       ],
+       [
+        "Kavach",
+        "4,309 route km; 2026 में 2,010 km जुड़ा"
+       ],
+       [
+        "मुंबई–अहमदाबाद high-speed rail",
+        "508 km; करीब 64% काम (नवंबर 2026)"
+       ],
+       [
+        "Vande Bharat",
+        "164 chair car और 6 sleeper सेवाएँ (20 दिसंबर 2026)"
+       ],
+       [
+        "दानकुनी–सूरत freight corridor",
+        "2,052 km, बजट में घोषित"
+       ],
+       [
+        "जलमार्ग",
+        "32 चालू; 218 मिलियन टन माल"
+       ]
+      ]
+     },
+     {
+      "h": "सात नए high-speed corridor",
+      "ul": [
+       "मुंबई–पुणे, पुणे–हैदराबाद, हैदराबाद–बेंगलुरु, हैदराबाद–चेन्नई, चेन्नई–बेंगलुरु, दिल्ली–वाराणसी, वाराणसी–सिलीगुड़ी।"
+      ]
+     }
+    ],
+    "st": [
+     "**Kavach:** देसी automatic train protection, RDSO ने बनाया, SIL-4 स्तर। ख़तरे पर ख़ुद ब्रेक लगाता है।",
+     "पहले के freight corridor: **पूर्वी** (लुधियाना–सोननगर) और **पश्चिमी** (दादरी–JNPT)।",
+     "**राष्ट्रीय जलमार्ग अधिनियम 2016:** 111 जलमार्ग। **NW-1:** गंगा, प्रयागराज से हल्दिया, 1,620 km।",
+     "Rail बजट 2017 में आम बजट में मिला।"
+    ],
+    "rv": [
+     "Kavach 4,309 km",
+     "MAHSR 508 km",
+     "7 corridor; दानकुनी–सूरत"
+    ]
+   },
+   "en": {
+    "tag": "GS 3: Infrastructure",
+    "h": "Rail and waterways: Kavach, bullet train and new corridors",
+    "why": [
+     "Railway capital spending for 2026–27 was set at **₹2,93,030 crore**, with about ₹1.20 lakh crore for safety."
+    ],
+    "b": [
+     {
+      "h": "Progress",
+      "tb": [
+       [
+        "Project",
+        "Status"
+       ],
+       [
+        "Kavach",
+        "4,309 route km; 2,010 km added in 2026"
+       ],
+       [
+        "Mumbai–Ahmedabad high-speed rail",
+        "508 km; about 64% done (November 2026)"
+       ],
+       [
+        "Vande Bharat",
+        "164 chair car and 6 sleeper services (20 December 2026)"
+       ],
+       [
+        "Dankuni–Surat freight corridor",
+        "2,052 km, announced in the Budget"
+       ],
+       [
+        "Waterways",
+        "32 in operation; 218 million tonnes of cargo"
+       ]
+      ]
+     },
+     {
+      "h": "Seven new high-speed corridors",
+      "ul": [
+       "Mumbai–Pune, Pune–Hyderabad, Hyderabad–Bengaluru, Hyderabad–Chennai, Chennai–Bengaluru, Delhi–Varanasi, Varanasi–Siliguri."
+      ]
+     }
+    ],
+    "st": [
+     "**Kavach:** Indian automatic train protection, developed by RDSO, SIL-4 level. It applies brakes by itself in danger.",
+     "Earlier freight corridors: **Eastern** (Ludhiana–Sonnagar) and **Western** (Dadri–JNPT).",
+     "**National Waterways Act, 2016:** 111 waterways. **NW-1:** Ganga, Prayagraj to Haldia, 1,620 km.",
+     "The Railway Budget was merged with the Union Budget in 2017."
+    ],
+    "rv": [
+     "Kavach 4,309 km",
+     "MAHSR 508 km",
+     "7 corridors; Dankuni–Surat"
+    ]
+   }
+  },
+  {
+   "sec": [
     "पर्यावरण और ऊर्जा",
     "Environment and energy"
    ],
@@ -1504,6 +2996,128 @@
   },
   {
    "sec": [
+    "पर्यावरण और ऊर्जा",
+    "Environment and energy"
+   ],
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2352234",
+   "s": "PIB, Power; 2355441, Petroleum",
+   "hi": {
+    "tag": "GS 3: ऊर्जा",
+    "h": "बिजली की रिकॉर्ड माँग, GOBARdhan और हवाई जहाज़ का हरा ईंधन",
+    "why": [
+     "देश ने करीब **271 GW** की अब तक की सबसे ज़्यादा बिजली माँग पूरी की। कमी सिर्फ़ 0.2% रही। गोबर और कचरे से गैस बनाने के लिए बड़ी योजना भी आई।"
+    ],
+    "b": [
+     {
+      "h": "GOBARdhan योजना",
+      "ul": [
+       "**₹23,731 करोड़**, 2026–27 से 2035–36, केंद्रीय क्षेत्र की योजना; पेट्रोलियम मंत्रालय।",
+       "मक़सद: **Compressed Biogas (CBG)**। 217 से ज़्यादा plant चालू, 400 से ज़्यादा बन रहे।",
+       "छह हिस्से: ख़रीद की गारंटी, दाम का ढाँचा, पूँजी मदद, pipeline, क़र्ज़ की गारंटी और CBG Challenge Fund।"
+      ]
+     },
+     {
+      "h": "SAF मिलाने का लक्ष्य (अंतरराष्ट्रीय उड़ान)",
+      "flow": [
+       [
+        "2027",
+        "1%"
+       ],
+       [
+        "2028",
+        "2%"
+       ],
+       [
+        "2030",
+        "5%"
+       ],
+       [
+        "18 दिसंबर 2026",
+        "देसी SAF से पहली अंतरराष्ट्रीय उड़ान: Air India; ईंधन पानीपत refinery में, इस्तेमाल हो चुके खाने के तेल से"
+       ]
+      ],
+      "on": 3
+     },
+     {
+      "h": "बिजली",
+      "ul": [
+       "**AT&C हानि** घटकर 15.04% (FY25); FY21 में 21.91% थी।",
+       "2032 तक 458 GW की माँग के लिए राष्ट्रीय विद्युत योजना।",
+       "**CAFE 2027:** गाड़ियों के ईंधन के नए नियम, 1 अप्रैल 2027 से।"
+      ]
+     }
+    ],
+    "st": [
+     "**CBG** में मीथेन 90% से ज़्यादा; CNG की तरह काम आती है। कच्चा माल: गोबर, पराली, press mud, शहर का गीला कचरा।",
+     "**CORSIA:** हवाई जहाज़ों के कार्बन पर ICAO की योजना। **SAF** को साधारण ATF में मिलाया जाता है।",
+     "**AT&C हानि** = तकनीकी हानि + चोरी + बिल न वसूल होना।"
+    ],
+    "rv": [
+     "271 GW; कमी 0.2%",
+     "GOBARdhan ₹23,731 करोड़, 10 साल",
+     "SAF: 1, 2, 5% (2027, 2028, 2030)"
+    ]
+   },
+   "en": {
+    "tag": "GS 3: Energy",
+    "h": "Record power demand, GOBARdhan and green jet fuel",
+    "why": [
+     "India met its highest ever power demand of about **271 GW**, with a shortage of just 0.2%. A large scheme to make gas from dung and waste also came."
+    ],
+    "b": [
+     {
+      "h": "GOBARdhan scheme",
+      "ul": [
+       "**₹23,731 crore**, 2026–27 to 2035–36, a central sector scheme of the Petroleum Ministry.",
+       "Aim: **Compressed Biogas (CBG)**. More than 217 plants running, 400+ being built.",
+       "Six parts: assured offtake, pricing framework, capital help, pipelines, credit guarantee and a CBG Challenge Fund."
+      ]
+     },
+     {
+      "h": "SAF blending targets (international flights)",
+      "flow": [
+       [
+        "2027",
+        "1%"
+       ],
+       [
+        "2028",
+        "2%"
+       ],
+       [
+        "2030",
+        "5%"
+       ],
+       [
+        "18 December 2026",
+        "First international flight on Indian-made SAF: Air India; fuel from the Panipat refinery, made from used cooking oil"
+       ]
+      ],
+      "on": 3
+     },
+     {
+      "h": "Power",
+      "ul": [
+       "**AT&C losses** down to 15.04% (FY25) from 21.91% in FY21.",
+       "National Electricity Plan to meet 458 GW by 2032.",
+       "**CAFE 2027:** new fuel norms for cars from 1 April 2027."
+      ]
+     }
+    ],
+    "st": [
+     "**CBG** has more than 90% methane and works like CNG. Feedstock: dung, crop residue, press mud, wet city waste.",
+     "**CORSIA:** ICAO’s scheme on carbon from aviation. **SAF** is blended into ordinary ATF.",
+     "**AT&C loss** = technical loss + theft + bills not collected."
+    ],
+    "rv": [
+     "271 GW; shortage 0.2%",
+     "GOBARdhan ₹23,731 crore, 10 years",
+     "SAF: 1, 2, 5% (2027, 2028, 2030)"
+    ]
+   }
+  },
+  {
+   "sec": [
     "विज्ञान और तकनीक",
     "Science and technology"
    ],
@@ -1932,6 +3546,750 @@
   },
   {
    "sec": [
+    "रक्षा",
+    "Defence"
+   ],
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2357993",
+   "s": "PIB, Defence",
+   "hi": {
+    "tag": "GS 3: रक्षा",
+    "h": "रक्षा 2026: उत्पादन, निर्यात और नेतृत्व",
+    "why": [
+     "रक्षा निर्यात **₹38,424 करोड़** पर पहुँचा, एक साल में 62.66% की बढ़त। तीनों सेनाओं को नए प्रमुख भी मिले।"
+    ],
+    "b": [
+     {
+      "h": "मुख्य आँकड़े",
+      "tb": [
+       [
+        "बात",
+        "आँकड़ा"
+       ],
+       [
+        "रक्षा बजट 2026–27",
+        "₹7.85 लाख करोड़; GDP का करीब 2%"
+       ],
+       [
+        "पूँजीगत हिस्सा",
+        "₹2.19 लाख करोड़"
+       ],
+       [
+        "उत्पादन (FY26)",
+        "₹1.78 लाख करोड़; निजी क्षेत्र 24%"
+       ],
+       [
+        "निर्यात (FY26)",
+        "₹38,424 करोड़, 80 से ज़्यादा देश"
+       ],
+       [
+        "DAC की मंज़ूरी (AoN)",
+        "₹9.72 लाख करोड़ से ज़्यादा"
+       ]
+      ]
+     },
+     {
+      "h": "कौन किस पद पर",
+      "tb": [
+       [
+        "पद",
+        "नाम"
+       ],
+       [
+        "CDS",
+        "जनरल N.S. राजा सुब्रमणि"
+       ],
+       [
+        "थल सेना प्रमुख",
+        "जनरल धीरज सेठ"
+       ],
+       [
+        "नौसेना प्रमुख",
+        "एडमिरल कृष्णा स्वामीनाथन"
+       ],
+       [
+        "वायु सेना प्रमुख",
+        "एयर चीफ़ मार्शल आशुतोष दीक्षित"
+       ]
+      ]
+     },
+     {
+      "h": "नीति और संख्या",
+      "ul": [
+       "6वीं सकारात्मक स्वदेशीकरण सूची: 405 चीज़ें।",
+       "Military Quantum Mission का ढाँचा: 22 जनवरी 2026।",
+       "**ब्रह्मपुत्र के नीचे सुरंग:** 15.8 km, ₹18,662 करोड़।"
+      ]
+     }
+    ],
+    "st": [
+     "**DAC** के अध्यक्ष रक्षा मंत्री। **AoN** ख़रीद की पहली मंज़ूरी है, अंतिम सौदा नहीं।",
+     "**सशस्त्र बलों के सर्वोच्च कमांडर:** राष्ट्रपति (अनुच्छेद 53)।",
+     "**CDS** का पद 2019 के अंत में बना; वे सैन्य मामलों के विभाग के सचिव भी होते हैं।",
+     "दो रक्षा औद्योगिक corridor: **उत्तर प्रदेश और तमिलनाडु**।"
+    ],
+    "rv": [
+     "निर्यात ₹38,424 करोड़",
+     "उत्पादन ₹1.78 लाख करोड़",
+     "AoN = ज़रूरत की मंज़ूरी"
+    ]
+   },
+   "en": {
+    "tag": "GS 3: Defence",
+    "h": "Defence 2026: production, exports and leadership",
+    "why": [
+     "Defence exports reached **₹38,424 crore**, up 62.66% in one year. All three services also got new chiefs."
+    ],
+    "b": [
+     {
+      "h": "Main numbers",
+      "tb": [
+       [
+        "Point",
+        "Figure"
+       ],
+       [
+        "Defence budget 2026–27",
+        "₹7.85 lakh crore; about 2% of GDP"
+       ],
+       [
+        "Capital part",
+        "₹2.19 lakh crore"
+       ],
+       [
+        "Production (FY26)",
+        "₹1.78 lakh crore; private sector 24%"
+       ],
+       [
+        "Exports (FY26)",
+        "₹38,424 crore, more than 80 countries"
+       ],
+       [
+        "DAC approvals (AoN)",
+        "Over ₹9.72 lakh crore"
+       ]
+      ]
+     },
+     {
+      "h": "Who holds which post",
+      "tb": [
+       [
+        "Post",
+        "Name"
+       ],
+       [
+        "CDS",
+        "General N.S. Raja Subramani"
+       ],
+       [
+        "Army Chief",
+        "General Dhiraj Seth"
+       ],
+       [
+        "Navy Chief",
+        "Admiral Krishna Swaminathan"
+       ],
+       [
+        "Air Force Chief",
+        "Air Chief Marshal Ashutosh Dixit"
+       ]
+      ]
+     },
+     {
+      "h": "Policy",
+      "ul": [
+       "6th Positive Indigenisation List: 405 items.",
+       "Military Quantum Mission framework: 22 January 2026.",
+       "**Tunnel under the Brahmaputra:** 15.8 km, ₹18,662 crore."
+      ]
+     }
+    ],
+    "st": [
+     "The Defence Minister chairs the **DAC**. An **AoN** is the first approval of a need, not the final deal.",
+     "**Supreme Commander of the armed forces:** the President (Article 53).",
+     "The post of **CDS** was created at the end of 2019; the holder is also Secretary of the Department of Military Affairs.",
+     "Two defence industrial corridors: **Uttar Pradesh and Tamil Nadu**."
+    ],
+    "rv": [
+     "Exports ₹38,424 crore",
+     "Production ₹1.78 lakh crore",
+     "AoN = approval of need"
+    ]
+   }
+  },
+  {
+   "sec": [
+    "रक्षा",
+    "Defence"
+   ],
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2357993",
+   "s": "PIB, Defence",
+   "hi": {
+    "tag": "GS 3: रक्षा तकनीक",
+    "h": "नई मिसाइलें, जहाज़ और विमान",
+    "why": [
+     "2026 में DRDO ने कई नई प्रणालियों का पहला परीक्षण किया। Prelims में नाम और काम का मिलान अक्सर पूछा जाता है।"
+    ],
+    "b": [
+     {
+      "h": "नाम और काम",
+      "tb": [
+       [
+        "नाम",
+        "क्या है",
+        "तारीख"
+       ],
+       [
+        "Advanced Agni (MIRV)",
+        "एक मिसाइल, कई लक्ष्य",
+        "8 मई"
+       ],
+       [
+        "TARA",
+        "साधारण बम को सटीक glide हथियार बनाने वाली देसी kit",
+        "7 मई"
+       ],
+       [
+        "Kusha",
+        "ज़मीन से हवा, लंबी दूरी",
+        "23 जुलाई"
+       ],
+       [
+        "SFDR",
+        "Ramjet तकनीक, लंबी दूरी की हवा से हवा मिसाइल के लिए",
+        "3 फ़रवरी"
+       ],
+       [
+        "LRLACM",
+        "ज़मीन पर वार वाली लंबी दूरी की cruise मिसाइल",
+        "15 जून"
+       ],
+       [
+        "Pralay",
+        "Quasi-ballistic, ज़मीन से ज़मीन",
+        "5 नवंबर"
+       ]
+      ]
+     },
+     {
+      "h": "शामिल हुए",
+      "ul": [
+       "**HTT-40 \"अंकुर\":** HAL का देसी trainer विमान, तांबरम, 22 दिसंबर।",
+       "**AK-203 \"शेर\":** देसी राइफ़ल।",
+       "2026 में 13 नए जहाज़; जैसे INS तारागिरी, महेंद्रगिरि, दूनागिरी, संशोधक।",
+       "8 Next Generation Corvette: ₹53,866.50 करोड़; GRSE 5 और GSL 3।"
+      ]
+     }
+    ],
+    "st": [
+     "**Ballistic मिसाइल** ऊपर जाकर गुरुत्व से गिरती है। **Cruise मिसाइल** वायुमंडल में engine से चलती है, नीचे उड़ती है।",
+     "**Quasi-ballistic** रास्ता बीच में बदल सकती है, इसलिए रोकना मुश्किल।",
+     "**IGMDP (1983):** पृथ्वी, अग्नि, त्रिशूल, आकाश, नाग।",
+     "**Ramjet** हवा से oxygen लेता है; **scramjet** में हवा आवाज़ से तेज़ रहती है।"
+    ],
+    "rv": [
+     "MIRV = एक मिसाइल, कई लक्ष्य",
+     "TARA = glide kit",
+     "SFDR = हवा से हवा के लिए"
+    ]
+   },
+   "en": {
+    "tag": "GS 3: Defence technology",
+    "h": "New missiles, ships and aircraft",
+    "why": [
+     "In 2026 DRDO flew many systems for the first time. Prelims often asks you to match a name with its use."
+    ],
+    "b": [
+     {
+      "h": "Name and use",
+      "tb": [
+       [
+        "Name",
+        "What it is",
+        "Date"
+       ],
+       [
+        "Advanced Agni (MIRV)",
+        "One missile, many targets",
+        "8 May"
+       ],
+       [
+        "TARA",
+        "Indian kit that turns an ordinary bomb into a precise glide weapon",
+        "7 May"
+       ],
+       [
+        "Kusha",
+        "Long-range surface-to-air",
+        "23 July"
+       ],
+       [
+        "SFDR",
+        "Ramjet technology for long-range air-to-air missiles",
+        "3 February"
+       ],
+       [
+        "LRLACM",
+        "Long-range land attack cruise missile",
+        "15 June"
+       ],
+       [
+        "Pralay",
+        "Quasi-ballistic, surface-to-surface",
+        "5 November"
+       ]
+      ]
+     },
+     {
+      "h": "Inducted",
+      "ul": [
+       "**HTT-40 “Ankur”:** HAL’s trainer aircraft, at Tambaram, 22 December.",
+       "**AK-203 “Sher”:** rifle made in India.",
+       "13 new ships in 2026, such as INS Taragiri, Mahendragiri, Dunagiri and Sanshodhak.",
+       "8 Next Generation Corvettes: ₹53,866.50 crore; 5 by GRSE and 3 by GSL."
+      ]
+     }
+    ],
+    "st": [
+     "A **ballistic missile** goes up and falls by gravity. A **cruise missile** flies low inside the atmosphere on engine power.",
+     "A **quasi-ballistic** missile can change path midway, so it is hard to stop.",
+     "**IGMDP (1983):** Prithvi, Agni, Trishul, Akash, Nag.",
+     "A **ramjet** takes oxygen from the air; in a **scramjet** the air stays faster than sound."
+    ],
+    "rv": [
+     "MIRV = one missile, many targets",
+     "TARA = glide kit",
+     "SFDR = for air-to-air"
+    ]
+   }
+  },
+  {
+   "sec": [
+    "रक्षा",
+    "Defence"
+   ],
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2357993",
+   "s": "PIB, Defence",
+   "hi": {
+    "tag": "GS 2, 3: सैन्य अभ्यास",
+    "h": "सैन्य अभ्यास और operations: कौन, किसके साथ, कहाँ",
+    "why": [
+     "अभ्यास का नाम, साथी देश और जगह, यह मिलान UPSC और RAS दोनों का पसंदीदा सवाल है।"
+    ],
+    "b": [
+     {
+      "h": "2026 के अभ्यास",
+      "tb": [
+       [
+        "अभ्यास",
+        "किसके साथ",
+        "जगह"
+       ],
+       [
+        "MILAN और Fleet Review",
+        "कई देश",
+        "विशाखापत्तनम, फ़रवरी"
+       ],
+       [
+        "Tarang Shakti (दूसरा)",
+        "41 मित्र देश, वायु सेना",
+        "जोधपुर, सितंबर–अक्टूबर"
+       ],
+       [
+        "Veer Guardian-26",
+        "जापान, वायु सेना",
+        "जोधपुर, सितंबर"
+       ],
+       [
+        "Yudh Abhyas",
+        "अमेरिका, थल सेना",
+        "औली"
+       ],
+       [
+        "SLINEX-26",
+        "श्रीलंका, नौसेना",
+        "विशाखापत्तनम के पास"
+       ],
+       [
+        "Maitree-26",
+        "थाईलैंड, थल सेना",
+        "थाईलैंड"
+       ],
+       [
+        "Dweep Shakti",
+        "भारत की तीनों सेनाएँ",
+        "अंडमान और निकोबार"
+       ],
+       [
+        "Vayushakti",
+        "भारतीय वायु सेना",
+        "पोखरण, 27 फ़रवरी"
+       ]
+      ]
+     },
+     {
+      "h": "Operations",
+      "ul": [
+       "**Urja Suraksha:** होर्मुज़ में व्यापारी जहाज़ों की सुरक्षा; 19 युद्धपोत, 33 जहाज़।",
+       "**Sagar Bandhu:** चक्रवात Ditwah के बाद श्रीलंका की मदद।",
+       "**Amistad:** वेनेज़ुएला के भूकंप में राहत। **Olivia:** Olive Ridley कछुओं की रक्षा (तटरक्षक)।"
+      ]
+     }
+    ],
+    "st": [
+     "**IBSAMAR:** भारत, ब्राज़ील, दक्षिण अफ़्रीका की नौसेनाएँ। **MALABAR:** भारत, अमेरिका, जापान, ऑस्ट्रेलिया।",
+     "**INDRA:** रूस। **Garuda:** फ़्रांस वायु सेना। **Varuna:** फ़्रांस नौसेना। **Surya Kiran:** नेपाल। **Dharma Guardian:** जापान थल सेना।",
+     "**IONS:** हिंद महासागर की नौसेनाओं का मंच, 2008 में भारत ने शुरू किया।"
+    ],
+    "rv": [
+     "Veer Guardian = जापान, वायु सेना",
+     "Tarang Shakti 2026 = जोधपुर",
+     "Urja Suraksha = होर्मुज़"
+    ]
+   },
+   "en": {
+    "tag": "GS 2, 3: Military exercises",
+    "h": "Exercises and operations: who, with whom, where",
+    "why": [
+     "Matching an exercise with its partner country and place is a favourite question in both UPSC and RAS."
+    ],
+    "b": [
+     {
+      "h": "Exercises of 2026",
+      "tb": [
+       [
+        "Exercise",
+        "With whom",
+        "Place"
+       ],
+       [
+        "MILAN and Fleet Review",
+        "Many countries",
+        "Visakhapatnam, February"
+       ],
+       [
+        "Tarang Shakti (2nd)",
+        "41 friendly countries, air forces",
+        "Jodhpur, September–October"
+       ],
+       [
+        "Veer Guardian-26",
+        "Japan, air force",
+        "Jodhpur, September"
+       ],
+       [
+        "Yudh Abhyas",
+        "USA, army",
+        "Auli"
+       ],
+       [
+        "SLINEX-26",
+        "Sri Lanka, navy",
+        "Off Visakhapatnam"
+       ],
+       [
+        "Maitree-26",
+        "Thailand, army",
+        "Thailand"
+       ],
+       [
+        "Dweep Shakti",
+        "India’s three services",
+        "Andaman and Nicobar"
+       ],
+       [
+        "Vayushakti",
+        "Indian Air Force",
+        "Pokhran, 27 February"
+       ]
+      ]
+     },
+     {
+      "h": "Operations",
+      "ul": [
+       "**Urja Suraksha:** guarding merchant ships at Hormuz; 19 warships, 33 vessels.",
+       "**Sagar Bandhu:** help to Sri Lanka after Cyclone Ditwah.",
+       "**Amistad:** relief after the Venezuela earthquake. **Olivia:** protecting Olive Ridley turtles (Coast Guard)."
+      ]
+     }
+    ],
+    "st": [
+     "**IBSAMAR:** navies of India, Brazil and South Africa. **MALABAR:** India, USA, Japan, Australia.",
+     "**INDRA:** Russia. **Garuda:** French air force. **Varuna:** French navy. **Surya Kiran:** Nepal. **Dharma Guardian:** Japanese army.",
+     "**IONS:** forum of Indian Ocean navies, begun by India in 2008."
+    ],
+    "rv": [
+     "Veer Guardian = Japan, air force",
+     "Tarang Shakti 2026 = Jodhpur",
+     "Urja Suraksha = Hormuz"
+    ]
+   }
+  },
+  {
+   "sec": [
+    "भारत और दुनिया",
+    "India and the world"
+   ],
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2309505",
+   "s": "PIB, BRICS Declaration",
+   "hi": {
+    "tag": "GS 2: अंतरराष्ट्रीय समूह",
+    "h": "18वाँ BRICS शिखर सम्मेलन: नई दिल्ली घोषणा",
+    "why": [
+     "भारत की अध्यक्षता में **12 और 13 सितंबर 2026** को नई दिल्ली में BRICS सम्मेलन हुआ। घोषणा में पहलगाम हमले की कड़ी निंदा है।"
+    ],
+    "b": [
+     {
+      "h": "मुख्य बातें",
+      "ul": [
+       "**थीम:** Building for Resilience, Innovation, Cooperation and Sustainability।",
+       "**आतंकवाद:** 22 अप्रैल 2025 के जम्मू-कश्मीर हमले की निंदा; सीमा पार आतंकियों की आवाजाही और उनके पैसे पर भी।",
+       "**सुधार:** संयुक्त राष्ट्र सुरक्षा परिषद, IMF, विश्व बैंक और WTO में सुधार की माँग; IMF की 16वीं quota समीक्षा जल्दी लागू हो।",
+       "**व्यापार:** एकतरफ़ा शुल्क और प्रतिबंधों पर चिंता।"
+      ]
+     },
+     {
+      "h": "भारत में हुई BRICS बैठकें",
+      "tb": [
+       [
+        "विषय",
+        "जगह"
+       ],
+       [
+        "कृषि",
+        "इंदौर (इंदौर घोषणा)"
+       ],
+       [
+        "पर्यटन",
+        "जयपुर (जयपुर घोषणा)"
+       ],
+       [
+        "संस्कृति",
+        "भोपाल (भोपाल घोषणा)"
+       ],
+       [
+        "श्रम",
+        "हैदराबाद"
+       ],
+       [
+        "खेल",
+        "विशाखापत्तनम"
+       ],
+       [
+        "पर्यावरण",
+        "नई दिल्ली"
+       ]
+      ]
+     }
+    ],
+    "st": [
+     "**BRIC** का पहला शिखर सम्मेलन 2009, येकातेरिनबर्ग (रूस)। दक्षिण अफ़्रीका 2010 में जुड़ा।",
+     "**11 सदस्य:** ब्राज़ील, रूस, भारत, चीन, दक्षिण अफ़्रीका, मिस्र, इथियोपिया, ईरान, UAE, इंडोनेशिया, सऊदी अरब।",
+     "**New Development Bank:** फ़ोर्टालेज़ा सम्मेलन 2014 में समझौता, मुख्यालय शंघाई। संस्थापकों का वोट बराबर।",
+     "**Contingent Reserve Arrangement:** $100 अरब, विदेशी मुद्रा संकट में मदद।"
+    ],
+    "rv": [
+     "18वाँ, नई दिल्ली, 12–13 सितंबर 2026",
+     "जयपुर = पर्यटन; इंदौर = कृषि; भोपाल = संस्कृति",
+     "NDB: शंघाई"
+    ]
+   },
+   "en": {
+    "tag": "GS 2: International groups",
+    "h": "18th BRICS Summit: the New Delhi Declaration",
+    "why": [
+     "India hosted the BRICS Summit in New Delhi on **12 and 13 September 2026**. The Declaration strongly condemns the Pahalgam attack."
+    ],
+    "b": [
+     {
+      "h": "Main points",
+      "ul": [
+       "**Theme:** Building for Resilience, Innovation, Cooperation and Sustainability.",
+       "**Terrorism:** condemns the attack of 22 April 2025 in Jammu and Kashmir; also cross-border movement of terrorists and terror finance.",
+       "**Reform:** of the UN Security Council, IMF, World Bank and WTO; early effect for the IMF’s 16th quota review.",
+       "**Trade:** concern over unilateral tariffs and sanctions."
+      ]
+     },
+     {
+      "h": "BRICS meetings held in India",
+      "tb": [
+       [
+        "Subject",
+        "Place"
+       ],
+       [
+        "Agriculture",
+        "Indore (Indore Declaration)"
+       ],
+       [
+        "Tourism",
+        "Jaipur (Jaipur Declaration)"
+       ],
+       [
+        "Culture",
+        "Bhopal (Bhopal Declaration)"
+       ],
+       [
+        "Labour",
+        "Hyderabad"
+       ],
+       [
+        "Sports",
+        "Visakhapatnam"
+       ],
+       [
+        "Environment",
+        "New Delhi"
+       ]
+      ]
+     }
+    ],
+    "st": [
+     "First **BRIC** summit: 2009, Yekaterinburg (Russia). South Africa joined in 2010.",
+     "**11 members:** Brazil, Russia, India, China, South Africa, Egypt, Ethiopia, Iran, UAE, Indonesia, Saudi Arabia.",
+     "**New Development Bank:** agreed at the Fortaleza summit, 2014; headquarters in Shanghai. Founders have equal votes.",
+     "**Contingent Reserve Arrangement:** USD 100 billion, for help in a foreign exchange crisis."
+    ],
+    "rv": [
+     "18th, New Delhi, 12–13 September 2026",
+     "Jaipur = tourism; Indore = agriculture; Bhopal = culture",
+     "NDB: Shanghai"
+    ]
+   }
+  },
+  {
+   "sec": [
+    "भारत और दुनिया",
+    "India and the world"
+   ],
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2352434",
+   "s": "PIB, Commerce (Rajya Sabha statement)",
+   "hi": {
+    "tag": "GS 2, 3: व्यापार समझौते",
+    "h": "FTA का साल: EU, UK, ओमान, न्यूज़ीलैंड, कनाडा, अमेरिका",
+    "why": [
+     "दिसंबर 2026 में पाँच दिन के अंदर तीन बड़े समझौते आगे बढ़े। सरकार के अनुसार छह साल में **10 समझौते, 39 देश**।"
+    ],
+    "b": [
+     {
+      "h": "कौन सा समझौता किस हाल में",
+      "tb": [
+       [
+        "साथी",
+        "हाल"
+       ],
+       [
+        "ओमान (CEPA)",
+        "1 जून 2026 से लागू"
+       ],
+       [
+        "UK (CETA)",
+        "15 जुलाई 2026 से लागू"
+       ],
+       [
+        "न्यूज़ीलैंड",
+        "20 अक्टूबर 2026 से लागू"
+       ],
+       [
+        "यूरोपीय संघ (FTA)",
+        "16 दिसंबर 2026, ब्रसेल्स में हस्ताक्षर; अभी लागू नहीं"
+       ],
+       [
+        "अमेरिका (अंतरिम BTA)",
+        "14 दिसंबर: बातचीत काफ़ी हद तक पूरी"
+       ],
+       [
+        "कनाडा (CEPA)",
+        "12 दिसंबर: बातचीत पूरी"
+       ]
+      ]
+     },
+     {
+      "h": "भारत–EU FTA",
+      "ul": [
+       "भारत के **99.5% निर्यात** (मूल्य से) को रियायत; 90% से ज़्यादा पहले दिन से बिना शुल्क।",
+       "कपड़ा, चमड़ा और समुद्री उत्पाद पर 26% तक का शुल्क शून्य।",
+       "144 सेवा उप-क्षेत्रों में पहुँच। **डेयरी, अनाज और पोल्ट्री बाहर** रखे गए।",
+       "बातचीत 2007 में शुरू, 2013 में रुकी, 2022 में फिर शुरू।"
+      ]
+     }
+    ],
+    "st": [
+     "**PTA → FTA → CEPA/CECA → Customs Union → Common Market:** जुड़ाव बढ़ता जाता है।",
+     "**Customs Union** में बाहर वालों पर भी एक ही शुल्क; FTA में हर देश का अपना।",
+     "**Rules of origin:** तीसरे देश का माल FTA से न घुसे।",
+     "**WTO:** FTA को GATT के अनुच्छेद XXIV से छूट है। **TRQ:** तय मात्रा तक कम शुल्क।"
+    ],
+    "rv": [
+     "EU: हस्ताक्षर 16 दिसंबर, लागू नहीं",
+     "UK: 15 जुलाई; ओमान: 1 जून",
+     "डेयरी बाहर"
+    ]
+   },
+   "en": {
+    "tag": "GS 2, 3: Trade agreements",
+    "h": "A year of FTAs: EU, UK, Oman, New Zealand, Canada, USA",
+    "why": [
+     "In December 2026 three big deals moved ahead within five days. The government counts **10 agreements with 39 countries** in six years."
+    ],
+    "b": [
+     {
+      "h": "Where each deal stands",
+      "tb": [
+       [
+        "Partner",
+        "Status"
+       ],
+       [
+        "Oman (CEPA)",
+        "In force from 1 June 2026"
+       ],
+       [
+        "UK (CETA)",
+        "In force from 15 July 2026"
+       ],
+       [
+        "New Zealand",
+        "In force from 20 October 2026"
+       ],
+       [
+        "European Union (FTA)",
+        "Signed in Brussels on 16 December 2026; not yet in force"
+       ],
+       [
+        "USA (interim BTA)",
+        "14 December: talks substantially concluded"
+       ],
+       [
+        "Canada (CEPA)",
+        "12 December: talks concluded"
+       ]
+      ]
+     },
+     {
+      "h": "India–EU FTA",
+      "ul": [
+       "Concessions on **99.5% of India’s exports** by value; over 90% duty-free from day one.",
+       "Duties of up to 26% on textiles, leather and marine products go to zero.",
+       "Access in 144 services sub-sectors. **Dairy, cereals and poultry are kept out**.",
+       "Talks began in 2007, stopped in 2013 and restarted in 2022."
+      ]
+     }
+    ],
+    "st": [
+     "**PTA → FTA → CEPA/CECA → Customs Union → Common Market:** integration keeps rising.",
+     "A **customs union** has one common duty for outsiders; in an FTA each country has its own.",
+     "**Rules of origin** stop goods of a third country from slipping in.",
+     "**WTO:** FTAs are allowed under Article XXIV of GATT. **TRQ:** lower duty up to a set quantity."
+    ],
+    "rv": [
+     "EU: signed 16 December, not in force",
+     "UK: 15 July; Oman: 1 June",
+     "Dairy kept out"
+    ]
+   }
+  },
+  {
+   "sec": [
     "समाज, संस्कृति और विरासत",
     "Society, culture and heritage"
    ],
@@ -2277,6 +4635,782 @@
      "45th site: Sarnath",
      "Chaukhandi Stupa is part of it",
      "17th on the intangible list: henna"
+    ]
+   }
+  },
+  {
+   "sec": [
+    "समाज, संस्कृति और विरासत",
+    "Society, culture and heritage"
+   ],
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2237550",
+   "s": "PIB, Cabinet",
+   "hi": {
+    "tag": "GS 2: पेयजल",
+    "h": "जल जीवन मिशन 2.0: नल से सेवा तक",
+    "why": [
+     "**10 मार्च 2026** को मंत्रिमंडल ने मिशन को **दिसंबर 2028** तक बढ़ाया। अब ज़ोर पाइप डालने से ज़्यादा पानी पहुँचते रहने पर है।"
+    ],
+    "b": [
+     {
+      "h": "आँकड़े",
+      "tb": [
+       [
+        "बात",
+        "आँकड़ा"
+       ],
+       [
+        "कुल ख़र्च",
+        "₹8.69 लाख करोड़"
+       ],
+       [
+        "केंद्र का हिस्सा",
+        "₹3.59 लाख करोड़ (2019–20 में ₹2.08 लाख करोड़)"
+       ],
+       [
+        "2019 में नल",
+        "3.23 करोड़ ग्रामीण घर (17%)"
+       ],
+       [
+        "मार्च 2026 में",
+        "करीब 15.80 करोड़ (81.61%)"
+       ],
+       [
+        "लक्ष्य",
+        "सभी 19.36 करोड़ घर"
+       ]
+      ]
+     },
+     {
+      "h": "नए शब्द",
+      "ul": [
+       "**सुजलम भारत:** हर गाँव की digital पहचान, स्रोत से नल तक।",
+       "**जल अर्पण:** योजना ग्राम पंचायत को सौंपना। **जल उत्सव:** हर साल गाँव की अपनी समीक्षा।",
+       "**हर घर जल:** घोषणा ग्राम पंचायत करती है, देखरेख का इंतज़ाम होने पर ही।"
+      ]
+     }
+    ],
+    "st": [
+     "शुरू: **15 अगस्त 2019**, जल शक्ति मंत्रालय। केंद्र प्रायोजित।",
+     "मानक: हर व्यक्ति को रोज़ **55 लीटर**, BIS 10500 की गुणवत्ता।",
+     "हिस्सा: सामान्य राज्य 50:50; हिमालयी और पूर्वोत्तर राज्य 90:10; बिना विधानसभा वाले केंद्रशासित प्रदेश 100%।",
+     "जल **राज्य सूची** का विषय (प्रविष्टि 17); साफ़ पानी अनुच्छेद 21 का हिस्सा माना गया है।"
+    ],
+    "rv": [
+     "दिसंबर 2028 तक",
+     "₹8.69 लाख करोड़",
+     "17% से 81.61%"
+    ]
+   },
+   "en": {
+    "tag": "GS 2: Drinking water",
+    "h": "Jal Jeevan Mission 2.0: from taps to service",
+    "why": [
+     "On **10 March 2026** the Cabinet extended the Mission to **December 2028**. The stress is now on water that keeps coming, more than on laying pipes."
+    ],
+    "b": [
+     {
+      "h": "Numbers",
+      "tb": [
+       [
+        "Point",
+        "Figure"
+       ],
+       [
+        "Total outlay",
+        "₹8.69 lakh crore"
+       ],
+       [
+        "Centre’s share",
+        "₹3.59 lakh crore (₹2.08 lakh crore in 2019–20)"
+       ],
+       [
+        "Taps in 2019",
+        "3.23 crore rural homes (17%)"
+       ],
+       [
+        "In March 2026",
+        "About 15.80 crore (81.61%)"
+       ],
+       [
+        "Target",
+        "All 19.36 crore homes"
+       ]
+      ]
+     },
+     {
+      "h": "New terms",
+      "ul": [
+       "**Sujalam Bharat:** a digital ID for each village’s water system, source to tap.",
+       "**Jal Arpan:** handing the scheme to the Gram Panchayat. **Jal Utsav:** the village’s own yearly review.",
+       "**Har Ghar Jal:** declared by the Gram Panchayat, only when upkeep is arranged."
+      ]
+     }
+    ],
+    "st": [
+     "Began **15 August 2019**, Jal Shakti Ministry. Centrally sponsored.",
+     "Norm: **55 litres** per person per day, of BIS 10500 quality.",
+     "Sharing: 50:50 for most States; 90:10 for Himalayan and North-Eastern States; 100% for UTs without a legislature.",
+     "Water is in the **State List** (Entry 17); clean water is read into Article 21."
+    ],
+    "rv": [
+     "Up to December 2028",
+     "₹8.69 lakh crore",
+     "17% to 81.61%"
+    ]
+   }
+  },
+  {
+   "sec": [
+    "समाज, संस्कृति और विरासत",
+    "Society, culture and heritage"
+   ],
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2350162",
+   "s": "PIB, Rural Development; 2348476, 2348655, Social Justice",
+   "hi": {
+    "tag": "GS 2: सामाजिक न्याय",
+    "h": "सामाजिक सुरक्षा: पेंशन के नए नाम, दिव्यांग और transgender क़ानून",
+    "why": [
+     "**NSAP** का नया नाम **प्रधानमंत्री सामाजिक सहायता योजना** हुआ, और दिव्यांग पेंशन की शर्तें आसान हुईं।"
+    ],
+    "b": [
+     {
+      "h": "पेंशन योजना",
+      "tb": [
+       [
+        "बात",
+        "नया"
+       ],
+       [
+        "अवधि और पैसा",
+        "2026–27 से 2030–31, ₹53,428 करोड़"
+       ],
+       [
+        "लाभार्थी",
+        "करीब 3.20 करोड़"
+       ],
+       [
+        "दिव्यांगता की शर्त",
+        "80% की जगह 40%; कम से कम उम्र की शर्त हटी"
+       ],
+       [
+        "दिव्यांग पेंशन",
+        "₹375 महीना; 80 साल से ऊपर ₹625"
+       ],
+       [
+        "उप-योजनाएँ",
+        "PM वृद्धावस्था, विधवा, दिव्यांगजन पेंशन और परिवार लाभ योजना"
+       ]
+      ]
+     },
+     {
+      "h": "दो क़ानूनी बदलाव",
+      "ul": [
+       "**RPwD अधिनियम (22 मई 2026):** acid attack से शरीर के अंदर हुए नुक़सान वाले लोग भी दायरे में।",
+       "**Transgender Persons (संशोधन) अधिनियम 2026** 25 मई से लागू।"
+      ]
+     }
+    ],
+    "st": [
+     "**NSAP:** 15 अगस्त 1995 से, ग्रामीण विकास मंत्रालय; 100% केंद्र का पैसा। आधार: **अनुच्छेद 41**।",
+     "**RPwD अधिनियम 2016:** 21 तरह की दिव्यांगता; सरकारी नौकरी में 4% और उच्च शिक्षा में 5% आरक्षण।",
+     "**NALSA बनाम भारत संघ (2014):** transgender को तीसरे लिंग की पहचान।",
+     "**UDID:** दिव्यांगजन का एक ही पहचान card।"
+    ],
+    "rv": [
+     "80% से 40%",
+     "₹53,428 करोड़",
+     "NSAP: 15 अगस्त 1995, अनुच्छेद 41"
+    ]
+   },
+   "en": {
+    "tag": "GS 2: Social justice",
+    "h": "Social security: new pension names, disability and transgender laws",
+    "why": [
+     "**NSAP** is now the **Pradhan Mantri Samajik Sahayata Yojana**, and the rules for the disability pension have been eased."
+    ],
+    "b": [
+     {
+      "h": "The pension scheme",
+      "tb": [
+       [
+        "Point",
+        "New"
+       ],
+       [
+        "Period and money",
+        "2026–27 to 2030–31, ₹53,428 crore"
+       ],
+       [
+        "Beneficiaries",
+        "About 3.20 crore"
+       ],
+       [
+        "Disability condition",
+        "40% instead of 80%; no minimum age"
+       ],
+       [
+        "Disability pension",
+        "₹375 a month; ₹625 from age 80"
+       ],
+       [
+        "Sub-schemes",
+        "PM Vridhavastha, Vidhawa, Divyangjan pensions and Parivar Labh Yojana"
+       ]
+      ]
+     },
+     {
+      "h": "Two legal changes",
+      "ul": [
+       "**RPwD Act (22 May 2026):** acid attack victims with internal injuries are now covered too.",
+       "**Transgender Persons (Amendment) Act, 2026** in force from 25 May."
+      ]
+     }
+    ],
+    "st": [
+     "**NSAP:** since 15 August 1995, Rural Development Ministry; fully funded by the Centre. Basis: **Article 41**.",
+     "**RPwD Act, 2016:** 21 disabilities; 4% reservation in government jobs and 5% in higher education.",
+     "**NALSA v. Union of India (2014):** recognised transgender persons as a third gender.",
+     "**UDID:** one identity card for persons with disabilities."
+    ],
+    "rv": [
+     "80% to 40%",
+     "₹53,428 crore",
+     "NSAP: 15 August 1995, Article 41"
+    ]
+   }
+  },
+  {
+   "sec": [
+    "समाज, संस्कृति और विरासत",
+    "Society, culture and heritage"
+   ],
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2354495",
+   "s": "PIB, Higher Education; 2356984, School Education",
+   "hi": {
+    "tag": "GS 2: शिक्षा",
+    "h": "शिक्षा: GER 30, दो बार board और पूर्ण साक्षर राज्य",
+    "why": [
+     "उच्च शिक्षा में नामांकन **4.50 करोड़** और GER **30** हुआ। 2026 में 5 और राज्य व केंद्रशासित प्रदेश पूर्ण साक्षर घोषित हुए।"
+    ],
+    "b": [
+     {
+      "h": "स्कूल",
+      "ul": [
+       "**पूर्ण साक्षर: 11**। 2026 में जुड़े: अंडमान और निकोबार, सिक्किम, उत्तराखंड, जम्मू-कश्मीर, लक्षद्वीप।",
+       "**CBSE** ने कक्षा 10 की board परीक्षा साल में दो बार शुरू की।",
+       "**APAAR ID:** 18.90 करोड़। **PM SHRI:** 13,692 स्कूल।"
+      ]
+     },
+     {
+      "h": "उच्च शिक्षा और हुनर",
+      "ul": [
+       "1,442 विश्वविद्यालय। विदेशी विश्वविद्यालयों के 10 campus चालू, GIFT City में 3 और।",
+       "**One Nation One Subscription:** 6,729 सरकारी संस्थान, 13,000 से ज़्यादा पत्रिकाएँ।",
+       "शोध पर ख़र्च (GERD) 2025–26 में GDP का **0.90%** (अनुमान)।",
+       "**PM-SETU:** ₹60,000 करोड़, 1,000 ITI (200 hub, 800 spoke)।",
+       "**विकसित भारत शिक्षा अधिष्ठान विधेयक** लोकसभा से पास।"
+      ]
+     }
+    ],
+    "st": [
+     "**अनुच्छेद 21A** (86वाँ संशोधन, 2002): 6 से 14 साल तक मुफ़्त और अनिवार्य शिक्षा। **RTE अधिनियम 2009**।",
+     "शिक्षा **समवर्ती सूची** में है, 42वें संशोधन (1976) से।",
+     "**NEP 2020:** 5+3+3+4; 2035 तक उच्च शिक्षा में GER 50; शिक्षा पर GDP का 6%।",
+     "**ULLAS:** 15 साल और उससे ऊपर के लोगों की साक्षरता।"
+    ],
+    "rv": [
+     "GER 30; लक्ष्य 50 (2035)",
+     "11 पूर्ण साक्षर",
+     "PM-SETU: 1,000 ITI"
+    ]
+   },
+   "en": {
+    "tag": "GS 2: Education",
+    "h": "Education: GER 30, two board exams and fully literate States",
+    "why": [
+     "Enrolment in higher education reached **4.50 crore** and GER **30**. In 2026, five more States and UTs were declared fully literate."
+    ],
+    "b": [
+     {
+      "h": "School",
+      "ul": [
+       "**Fully literate: 11**. Added in 2026: Andaman and Nicobar, Sikkim, Uttarakhand, Jammu and Kashmir, Lakshadweep.",
+       "**CBSE** began holding the Class 10 board exam twice a year.",
+       "**APAAR ID:** 18.90 crore. **PM SHRI:** 13,692 schools."
+      ]
+     },
+     {
+      "h": "Higher education and skills",
+      "ul": [
+       "1,442 universities. 10 foreign university campuses running, and 3 more in GIFT City.",
+       "**One Nation One Subscription:** 6,729 government institutions, over 13,000 journals.",
+       "Spending on research (GERD) at **0.90%** of GDP in 2025–26 (estimate).",
+       "**PM-SETU:** ₹60,000 crore, 1,000 ITIs (200 hubs, 800 spokes).",
+       "**Viksit Bharat Shiksha Adhishthan Bill** passed by the Lok Sabha."
+      ]
+     }
+    ],
+    "st": [
+     "**Article 21A** (86th Amendment, 2002): free and compulsory education from 6 to 14 years. **RTE Act, 2009**.",
+     "Education is in the **Concurrent List** since the 42nd Amendment (1976).",
+     "**NEP 2020:** 5+3+3+4; GER of 50 in higher education by 2035; 6% of GDP on education.",
+     "**ULLAS:** literacy for people aged 15 and above."
+    ],
+    "rv": [
+     "GER 30; target 50 (2035)",
+     "11 fully literate",
+     "PM-SETU: 1,000 ITIs"
+    ]
+   }
+  },
+  {
+   "sec": [
+    "समाज, संस्कृति और विरासत",
+    "Society, culture and heritage"
+   ],
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2354736",
+   "s": "PIB, DoNER",
+   "hi": {
+    "tag": "GS 1, 2: पूर्वोत्तर",
+    "h": "पूर्वोत्तर: हर राज्य की एक ख़ास पहचान",
+    "why": [
+     "हर राज्य के एक ख़ास उत्पाद को बड़ा ब्रांड बनाने के लिए 2026 में **USP Mission** शुरू हुए।"
+    ],
+    "b": [
+     {
+      "h": "राज्य और उसका Mission",
+      "tb": [
+       [
+        "राज्य",
+        "उत्पाद"
+       ],
+       [
+        "नागालैंड",
+        "Coffee"
+       ],
+       [
+        "अरुणाचल प्रदेश",
+        "Kiwi"
+       ],
+       [
+        "मेघालय",
+        "Golden Spice (हल्दी)"
+       ],
+       [
+        "मिज़ोरम",
+        "अदरक"
+       ],
+       [
+        "सिक्किम",
+        "जैविक उत्पाद"
+       ],
+       [
+        "त्रिपुरा",
+        "Queen अनानास"
+       ],
+       [
+        "असम",
+        "Mission Senehjori"
+       ],
+       [
+        "मणिपुर",
+        "Cradle of Polo (पोलो)"
+       ]
+      ]
+     },
+     {
+      "h": "NEC",
+      "ul": [
+       "73वीं बैठक **शिलांग** में, 4 जून 2026।",
+       "आठ उच्च स्तरीय कार्यदल, हर एक का संयोजक एक मुख्यमंत्री।"
+      ]
+     }
+    ],
+    "st": [
+     "**NEC:** पूर्वोत्तर परिषद अधिनियम 1971; मुख्यालय शिलांग; अध्यक्ष केंद्रीय गृह मंत्री। सिक्किम 2002 में जुड़ा।",
+     "**छठी अनुसूची:** असम, मेघालय, त्रिपुरा, मिज़ोरम की स्वायत्त ज़िला परिषदें।",
+     "**अनुच्छेद 371A** (नागालैंड), **371B** (असम), **371C** (मणिपुर), **371F** (सिक्किम), **371G** (मिज़ोरम), **371H** (अरुणाचल)।"
+    ],
+    "rv": [
+     "अरुणाचल = Kiwi; नागालैंड = Coffee",
+     "NEC: शिलांग, गृह मंत्री अध्यक्ष",
+     "छठी अनुसूची: AMTM"
+    ]
+   },
+   "en": {
+    "tag": "GS 1, 2: North East",
+    "h": "North East: one special identity for each State",
+    "why": [
+     "**USP Missions** began in 2026 to turn one special product of each State into a large brand."
+    ],
+    "b": [
+     {
+      "h": "State and its Mission",
+      "tb": [
+       [
+        "State",
+        "Product"
+       ],
+       [
+        "Nagaland",
+        "Coffee"
+       ],
+       [
+        "Arunachal Pradesh",
+        "Kiwi"
+       ],
+       [
+        "Meghalaya",
+        "Golden Spice (turmeric)"
+       ],
+       [
+        "Mizoram",
+        "Ginger"
+       ],
+       [
+        "Sikkim",
+        "Organic produce"
+       ],
+       [
+        "Tripura",
+        "Queen pineapple"
+       ],
+       [
+        "Assam",
+        "Mission Senehjori"
+       ],
+       [
+        "Manipur",
+        "Cradle of Polo"
+       ]
+      ]
+     },
+     {
+      "h": "NEC",
+      "ul": [
+       "73rd plenary at **Shillong**, 4 June 2026.",
+       "Eight High-Level Task Forces, each led by a Chief Minister."
+      ]
+     }
+    ],
+    "st": [
+     "**NEC:** North Eastern Council Act, 1971; based in Shillong; chaired by the Union Home Minister. Sikkim joined in 2002.",
+     "**Sixth Schedule:** Autonomous District Councils in Assam, Meghalaya, Tripura, Mizoram.",
+     "**Article 371A** (Nagaland), **371B** (Assam), **371C** (Manipur), **371F** (Sikkim), **371G** (Mizoram), **371H** (Arunachal)."
+    ],
+    "rv": [
+     "Arunachal = kiwi; Nagaland = coffee",
+     "NEC: Shillong, Home Minister chairs",
+     "Sixth Schedule: AMTM"
+    ]
+   }
+  },
+  {
+   "sec": [
+    "राजस्थान (RAS के लिए)",
+    "Rajasthan (for RAS)"
+   ],
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2355441",
+   "s": "PIB, Petroleum; 2294817, Atomic Energy",
+   "hi": {
+    "tag": "RAS: ऊर्जा और उद्योग",
+    "h": "पचपदरा refinery और राजस्थान की ऊर्जा",
+    "why": [
+     "**4 जुलाई 2026** को प्रधानमंत्री ने पचपदरा (बालोतरा) की **HPCL राजस्थान Refinery (HRRL)** देश को सौंपी।"
+    ],
+    "b": [
+     {
+      "h": "Refinery एक नज़र में",
+      "tb": [
+       [
+        "बात",
+        "जानकारी"
+       ],
+       [
+        "क्षमता",
+        "9 मिलियन टन साल में; petrochemical के साथ"
+       ],
+       [
+        "हिस्सेदारी",
+        "HPCL 74%, राजस्थान सरकार 26%"
+       ],
+       [
+        "ज़िला",
+        "बालोतरा (पहले बाड़मेर में)"
+       ]
+      ]
+     },
+     {
+      "h": "राज्य की दूसरी ऊर्जा परियोजनाएँ",
+      "ul": [
+       "**माही बाँसवाड़ा परमाणु बिजलीघर:** 4 × 700 MW (PHWR); ASHVINI कंपनी, यानी NPCIL और NTPC का साझा उपक्रम।",
+       "**हरित ऊर्जा corridor:** राजस्थान दोनों चरणों (InSTS) में शामिल।",
+       "राज्य का पहला परमाणु बिजलीघर: **रावतभाटा** (चित्तौड़गढ़)।"
+      ]
+     }
+    ],
+    "st": [
+     "**तेल:** बाड़मेर–सांचौर basin; मंगला, भाग्यम, ऐश्वर्या क्षेत्र। **गैस:** जैसलमेर का तनोट–मनिहारी टिब्बा इलाक़ा।",
+     "**भड़ला solar park:** फलोदी ज़िला, 2,245 MW।",
+     "**Lignite बिजलीघर:** गिरल और भादरेस (बाड़मेर), बरसिंगसर (बीकानेर)।",
+     "राजस्थान में सौर क्षमता सबसे ज़्यादा होने की वजह: साफ़ आसमान, ज़मीन और तेज़ धूप।"
+    ],
+    "rv": [
+     "HRRL: 4 जुलाई 2026",
+     "74:26",
+     "माही बाँसवाड़ा: 4 × 700 MW"
+    ]
+   },
+   "en": {
+    "tag": "RAS: Energy and industry",
+    "h": "Pachpadra refinery and Rajasthan’s energy",
+    "why": [
+     "On **4 July 2026** the Prime Minister dedicated the **HPCL Rajasthan Refinery (HRRL)** at Pachpadra (Balotra) to the nation."
+    ],
+    "b": [
+     {
+      "h": "The refinery at a glance",
+      "tb": [
+       [
+        "Point",
+        "Detail"
+       ],
+       [
+        "Capacity",
+        "9 million tonnes a year; with petrochemicals"
+       ],
+       [
+        "Ownership",
+        "HPCL 74%, Government of Rajasthan 26%"
+       ],
+       [
+        "District",
+        "Balotra (earlier part of Barmer)"
+       ]
+      ]
+     },
+     {
+      "h": "Other energy projects in the State",
+      "ul": [
+       "**Mahi Banswara nuclear plant:** 4 × 700 MW (PHWR); by ASHVINI, a joint venture of NPCIL and NTPC.",
+       "**Green Energy Corridor:** Rajasthan is in both phases (InSTS).",
+       "First nuclear plant of the State: **Rawatbhata** (Chittorgarh)."
+      ]
+     }
+    ],
+    "st": [
+     "**Oil:** Barmer–Sanchore basin; Mangala, Bhagyam and Aishwarya fields. **Gas:** Tanot–Manihari Tibba area of Jaisalmer.",
+     "**Bhadla solar park:** Phalodi district, 2,245 MW.",
+     "**Lignite plants:** Giral and Bhadresh (Barmer), Barsingsar (Bikaner).",
+     "Why Rajasthan leads in solar: clear skies, land and strong sunshine."
+    ],
+    "rv": [
+     "HRRL: 4 July 2026",
+     "74:26",
+     "Mahi Banswara: 4 × 700 MW"
+    ]
+   }
+  },
+  {
+   "sec": [
+    "राजस्थान (RAS के लिए)",
+    "Rajasthan (for RAS)"
+   ],
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2356366",
+   "s": "PIB, MHA; 2350436, CSIR; 2357993, Defence",
+   "hi": {
+    "tag": "RAS: जल और सुरक्षा",
+    "h": "राजस्थान का पानी और सरहद",
+    "why": [
+     "**29 जून 2026** को राजस्थान और हरियाणा ने यमुना के पानी की परियोजना पर समझौता किया। करीब तीन दशक पुराना मामला सुलझा।"
+    ],
+    "b": [
+     {
+      "h": "पानी",
+      "ul": [
+       "**यमुना जल परियोजना:** सीकर, चूरू और झुंझुनूँ को पीने का पानी; हरियाणा के भिवानी और फ़तेहाबाद को भी।",
+       "**किशाऊ बहुउद्देशीय परियोजना:** राजस्थान समेत 6 राज्य शामिल।",
+       "**पोखरण (जैसलमेर):** CSIR–NGRI के सर्वे में 64 जगह भूजल की संभावना, 500 मीटर गहराई तक जाँच।"
+      ]
+     },
+     {
+      "h": "सरहद और सेना",
+      "ul": [
+       "**Tarang Shakti** और **Veer Guardian-26** (जापान के साथ): जोधपुर।",
+       "**Vayushakti:** 27 फ़रवरी, पोखरण। उसी दिन राष्ट्रपति ने जैसलमेर में देसी हेलिकॉप्टर LCH में उड़ान भरी।",
+       "**राजस्थान में BSF की 180 चौकियों** तक pipe से पीने का पानी।"
+      ]
+     }
+    ],
+    "st": [
+     "**यमुना जल समझौता 1994:** हिमाचल, उत्तर प्रदेश, हरियाणा, राजस्थान और दिल्ली के बीच।",
+     "राजस्थान की पाकिस्तान से सीमा **1,070 km**: श्रीगंगानगर, बीकानेर, जैसलमेर और बाड़मेर की तरफ़।",
+     "**अनुच्छेद 262:** नदी जल विवाद; **अंतरराज्यीय नदी जल विवाद अधिनियम 1956**।",
+     "**इंदिरा गांधी नहर:** हरिके बैराज (सतलुज–ब्यास) से। **राम जल सेतु (PKC–ERCP):** पार्वती, कालीसिंध, चंबल।"
+    ],
+    "rv": [
+     "सीकर, चूरू, झुंझुनूँ",
+     "पोखरण: 64 जगह भूजल",
+     "Tarang Shakti: जोधपुर"
+    ]
+   },
+   "en": {
+    "tag": "RAS: Water and security",
+    "h": "Rajasthan’s water and border",
+    "why": [
+     "On **29 June 2026** Rajasthan and Haryana signed an agreement on the Yamuna water project, ending an issue nearly three decades old."
+    ],
+    "b": [
+     {
+      "h": "Water",
+      "ul": [
+       "**Yamuna water project:** drinking water for Sikar, Churu and Jhunjhunu; also Bhiwani and Fatehabad in Haryana.",
+       "**Kishau Multipurpose Project:** 6 States and UTs including Rajasthan.",
+       "**Pokhran (Jaisalmer):** a CSIR–NGRI survey found groundwater potential at 64 sites, mapped to a depth of 500 metres."
+      ]
+     },
+     {
+      "h": "Border and forces",
+      "ul": [
+       "**Tarang Shakti** and **Veer Guardian-26** (with Japan): Jodhpur.",
+       "**Vayushakti:** 27 February, Pokhran. The same day the President flew in the Indian-made LCH helicopter at Jaisalmer.",
+       "Piped drinking water to **180 BSF outposts** in Rajasthan."
+      ]
+     }
+    ],
+    "st": [
+     "**Yamuna water agreement, 1994:** among Himachal, Uttar Pradesh, Haryana, Rajasthan and Delhi.",
+     "Rajasthan’s border with Pakistan is **1,070 km**, along Sri Ganganagar, Bikaner, Jaisalmer and Barmer.",
+     "**Article 262:** river water disputes; **Inter-State River Water Disputes Act, 1956**.",
+     "**Indira Gandhi Canal:** from Harike barrage (Sutlej–Beas). **Ram Jal Setu (PKC–ERCP):** Parbati, Kalisindh, Chambal."
+    ],
+    "rv": [
+     "Sikar, Churu, Jhunjhunu",
+     "Pokhran: groundwater at 64 sites",
+     "Tarang Shakti: Jodhpur"
+    ]
+   }
+  },
+  {
+   "sec": [
+    "राजस्थान (RAS के लिए)",
+    "Rajasthan (for RAS)"
+   ],
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351048",
+   "s": "PIB, Biotechnology; 2357356, Panchayati Raj; 2354870, MoEFCC",
+   "hi": {
+    "tag": "RAS: कृषि, जनजाति, पर्यावरण",
+    "h": "नागौरी पान मेथी, PESA और अरावली",
+    "why": [
+     "**6 मई 2026** को **नागौरी पान मेथी** किसान समुदाय की क़िस्म के रूप में पंजीकृत हुई। पंजीकरण मूंडवा की किसान गीता देवी के नाम है।"
+    ],
+    "b": [
+     {
+      "h": "एक नज़र में",
+      "tb": [
+       [
+        "विषय",
+        "राजस्थान की बात"
+       ],
+       [
+        "नागौरी पान मेथी",
+        "7,000 हेक्टेयर से ज़्यादा; साल में करीब 30,000 टन सूखी पत्ती, ₹450 करोड़"
+       ],
+       [
+        "PESA",
+        "5,531 गाँव, 1,618 पंचायतें, 60 block; 6 ज़िले पूरे और 3 आंशिक"
+       ],
+       [
+        "अरावली Green Wall",
+        "4 राज्य: गुजरात, राजस्थान, हरियाणा, दिल्ली; 29 ज़िले"
+       ],
+       [
+        "सहकारी गोदाम",
+        "PACS के 130 गोदाम राजस्थान में"
+       ],
+       [
+        "विज्ञान",
+        "उदयपुर में Sub-Regional Science Centre, 13 अगस्त 2026"
+       ]
+      ]
+     },
+     {
+      "h": "राजस्थान में हुए आयोजन",
+      "ul": [
+       "BRICS पर्यटन मंत्रियों की बैठक: **जयपुर घोषणा**।",
+       "BRICS महिला नेता सम्मेलन: **वनस्थली विद्यापीठ**, नवंबर।",
+       "अलवर में 140 E-Gurukul पुस्तकालय; UPSC का नया परीक्षा केंद्र भी अलवर।"
+      ]
+     }
+    ],
+    "st": [
+     "**PPVFRA:** पौधा क़िस्म और किसान अधिकार संरक्षण अधिनियम 2001; किसान बीज बचा और बेच सकता है (ब्रांड के बिना)।",
+     "**Ramsar स्थल, राजस्थान (5):** केवलादेव, सांभर, खीचन, मेनार, सिलीसेढ़।",
+     "**बाघ अभयारण्य (5):** रणथंभौर, सरिस्का, मुकुंदरा, रामगढ़ विषधारी, धौलपुर–करौली।",
+     "अरावली की सबसे ऊँची चोटी: **गुरु शिखर**, 1,722 मीटर।"
+    ],
+    "rv": [
+     "6 मई 2026, नागौर",
+     "PESA: 6 पूरे + 3 आंशिक",
+     "5 Ramsar, 5 बाघ अभयारण्य"
+    ]
+   },
+   "en": {
+    "tag": "RAS: Farming, tribes, environment",
+    "h": "Nagauri Paan Methi, PESA and the Aravalli",
+    "why": [
+     "On **6 May 2026**, **Nagauri Paan Methi** was registered as a community farmers’ variety. It is in the name of Geeta Devi, a farmer from Mundwa."
+    ],
+    "b": [
+     {
+      "h": "At a glance",
+      "tb": [
+       [
+        "Subject",
+        "Rajasthan’s part"
+       ],
+       [
+        "Nagauri Paan Methi",
+        "Over 7,000 hectares; about 30,000 tonnes of dried leaf a year, worth ₹450 crore"
+       ],
+       [
+        "PESA",
+        "5,531 villages, 1,618 panchayats, 60 blocks; 6 districts in full and 3 in part"
+       ],
+       [
+        "Aravalli Green Wall",
+        "4 States/UTs: Gujarat, Rajasthan, Haryana, Delhi; 29 districts"
+       ],
+       [
+        "Cooperative godowns",
+        "130 PACS godowns in Rajasthan"
+       ],
+       [
+        "Science",
+        "Sub-Regional Science Centre at Udaipur, 13 August 2026"
+       ]
+      ]
+     },
+     {
+      "h": "Events held in Rajasthan",
+      "ul": [
+       "BRICS tourism ministers’ meeting: the **Jaipur Declaration**.",
+       "BRICS Women Leaders’ Summit: **Banasthali Vidyapith**, November.",
+       "140 E-Gurukul Libraries in Alwar; Alwar is also a new UPSC exam centre."
+      ]
+     }
+    ],
+    "st": [
+     "**PPVFRA:** Protection of Plant Varieties and Farmers’ Rights Act, 2001; a farmer may save and sell seed (without a brand).",
+     "**Ramsar sites, Rajasthan (5):** Keoladeo, Sambhar, Khichan, Menar, Siliserh.",
+     "**Tiger reserves (5):** Ranthambore, Sariska, Mukundra, Ramgarh Vishdhari, Dholpur–Karauli.",
+     "Highest peak of the Aravalli: **Guru Shikhar**, 1,722 metres."
+    ],
+    "rv": [
+     "6 May 2026, Nagaur",
+     "PESA: 6 full + 3 part",
+     "5 Ramsar sites, 5 tiger reserves"
     ]
    }
   }
@@ -2665,90 +5799,648 @@
    ],
    "s": "PIB, Pharmaceuticals",
    "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2350380"
+  },
+  {
+   "h": [
+    "संसद और विधानसभाओं के सम्मेलन",
+    "Conferences of Parliament and Assemblies"
+   ],
+   "p": [
+    "पीठासीन अधिकारियों का 86वाँ अखिल भारतीय सम्मेलन (AIPOC) लखनऊ में, 19 से 21 जनवरी 2026। राष्ट्रमंडल के स्पीकरों का 28वाँ सम्मेलन (CSPOC) भी जनवरी में भारत में हुआ।",
+    "The 86th All India Presiding Officers’ Conference (AIPOC) met in Lucknow, 19 to 21 January 2026. India also hosted the 28th Conference of Commonwealth Speakers (CSPOC) in January."
+   ],
+   "st": [
+    "अनुच्छेद 93: लोकसभा अध्यक्ष और उपाध्यक्ष का चुनाव। अनुच्छेद 178: विधानसभा के लिए।",
+    "Article 93: election of the Speaker and Deputy Speaker of the Lok Sabha. Article 178: for Assemblies."
+   ],
+   "s": "PIB, Lok Sabha",
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2357594"
+  },
+  {
+   "h": [
+    "गाँव की सड़क और घर",
+    "Village roads and homes"
+   ],
+   "p": [
+    "PMGSY-IV: ₹70,125 करोड़, 2024–25 से 2028–29, 25,000 बिना सड़क वाली बस्तियाँ। PMAY-G का कुल लक्ष्य 4.95 करोड़ पक्के घर, 2029 तक।",
+    "PMGSY-IV: ₹70,125 crore, 2024–25 to 2028–29, for 25,000 unconnected habitations. PMAY-G aims at 4.95 crore pucca houses by 2029."
+   ],
+   "st": [
+    "PMGSY दिसंबर 2000 में शुरू हुई। ख़र्च केंद्र और राज्य में 60:40; पूर्वोत्तर और हिमालयी राज्यों में 90:10।",
+    "PMGSY began in December 2000. Cost is shared 60:40 by Centre and State; 90:10 in North-Eastern and Himalayan States."
+   ],
+   "s": "PIB, Rural Development",
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2350162"
+  },
+  {
+   "h": [
+    "उज्ज्वला के 10 साल",
+    "10 years of Ujjwala"
+   ],
+   "p": [
+    "1 नवंबर 2026 तक उज्ज्वला के 10.57 करोड़ लाभार्थी। 2026–27 में साल के 4 cylinder तक ₹300 की मदद।",
+    "10.57 crore Ujjwala beneficiaries as on 1 November 2026. In 2026–27 there is a subsidy of ₹300 on up to 4 refills."
+   ],
+   "st": [
+    "PMUY मई 2016 में बलिया (उत्तर प्रदेश) से शुरू। Connection घर की वयस्क महिला के नाम।",
+    "PMUY began in May 2016 from Ballia (Uttar Pradesh). The connection is in the name of an adult woman."
+   ],
+   "s": "PIB, Petroleum",
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2355441"
+  },
+  {
+   "h": [
+    "बिजली जमा करने वाली battery",
+    "Batteries to store power"
+   ],
+   "p": [
+    "Battery Energy Storage के लिए ₹14,500 करोड़ की नई VGF योजना, 92 GWh क्षमता के लिए।",
+    "A new VGF scheme of ₹14,500 crore for battery energy storage of 92 GWh."
+   ],
+   "st": [
+    "Viability Gap Funding: जो परियोजना ज़रूरी है पर मुनाफ़े वाली नहीं, उसकी कमी सरकार भरती है।",
+    "Viability Gap Funding: the government fills the gap for a project that is needed but not profitable."
+   ],
+   "s": "PIB, Power",
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2352234"
+  },
+  {
+   "h": [
+    "हरे इस्पात की परिभाषा",
+    "A definition of green steel"
+   ],
+   "p": [
+    "सरकार की Green Steel taxonomy के आधार पर इस्पात को star rating। Coking coal का आयात 66.33 मिलियन टन, सबसे ज़्यादा ऑस्ट्रेलिया से।",
+    "Steel gets a star rating under the Green Steel taxonomy. Coking coal imports were 66.33 million tonnes, most of it from Australia."
+   ],
+   "st": [
+    "एक टन तैयार इस्पात पर 2.2 टन CO₂ से कम निकले तो वह \"green steel\" है। भारत दुनिया का दूसरा सबसे बड़ा इस्पात उत्पादक।",
+    "Steel is “green” if it emits less than 2.2 tonnes of CO₂ per tonne. India is the world’s second largest steel maker."
+   ],
+   "s": "PIB, Steel",
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2357575"
+  },
+  {
+   "h": [
+    "PM विश्वकर्मा और पोंडूरु खादी",
+    "PM Vishwakarma and Ponduru Khadi"
+   ],
+   "p": [
+    "PM विश्वकर्मा में 30.86 लाख कारीगर। आंध्र प्रदेश की पोंडूरु खादी को GI tag मिला।",
+    "30.86 lakh artisans under PM Vishwakarma. Ponduru Khadi of Andhra Pradesh got a GI tag."
+   ],
+   "st": [
+    "PM विश्वकर्मा: 17 सितंबर 2023, 18 पारंपरिक काम, 5% ब्याज पर ₹3 लाख तक का क़र्ज़।",
+    "PM Vishwakarma: 17 September 2023, 18 traditional trades, loans up to ₹3 lakh at 5% interest."
+   ],
+   "s": "PIB, MSME",
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2357868"
+  },
+  {
+   "h": [
+    "डाक: 24 घंटे वाला Speed Post और क़तर से UPI",
+    "Post: 24-hour Speed Post and UPI from Qatar"
+   ],
+   "p": [
+    "17 मार्च 2026 से 24 और 48 घंटे वाला Speed Post। 15 अगस्त से क़तर से UPI के ज़रिए पैसे भेजने की सुविधा।",
+    "24-hour and 48-hour Speed Post from 17 March 2026. From 15 August, money can be sent from Qatar through UPI."
+   ],
+   "st": [
+    "डाक संघ सूची का विषय है। नया क़ानून: डाकघर अधिनियम 2023, जिसने 1898 के क़ानून की जगह ली।",
+    "Posts is a Union List subject. The Post Office Act, 2023 replaced the 1898 law."
+   ],
+   "s": "PIB, Posts",
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2357346"
+  },
+  {
+   "h": [
+    "Bharat Taxi: चालकों की अपनी सहकारी टैक्सी",
+    "Bharat Taxi: a cooperative owned by drivers"
+   ],
+   "p": [
+    "16 दिसंबर 2026 तक 80 शहरों में चालू; 11.89 लाख चालक और 78.51 लाख ग्राहक।",
+    "Running in 80 cities by 16 December 2026, with 11.89 lakh drivers and 78.51 lakh customers."
+   ],
+   "st": [
+    "97वाँ संशोधन (2011): सहकारी समिति बनाना मौलिक अधिकार (अनुच्छेद 19(1)(c)), और अनुच्छेद 43B।",
+    "97th Amendment (2011): forming a cooperative is a fundamental right (Article 19(1)(c)), plus Article 43B."
+   ],
+   "s": "PIB, Cooperation",
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2352557"
+  },
+  {
+   "h": [
+    "साफ़ हवा: 130 शहरों का हाल",
+    "Clean air: how 130 cities are doing"
+   ],
+   "p": [
+    "2017–18 के मुक़ाबले 2025–26 में 108 शहरों में PM10 घटा; 26 शहरों में 40% से ज़्यादा। सिर्फ़ 14 शहर राष्ट्रीय मानक पर खरे।",
+    "PM10 fell in 108 cities in 2025–26 over 2017–18, by more than 40% in 26 of them. Only 14 cities meet the national standard."
+   ],
+   "st": [
+    "NCAP जनवरी 2019 में शुरू हुआ। PM10 का सालाना मानक 60, PM2.5 का 40 माइक्रोग्राम प्रति घन मीटर।",
+    "NCAP began in January 2019. Annual standard: PM10 60 and PM2.5 40 micrograms per cubic metre."
+   ],
+   "s": "PIB, MoEFCC",
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2354870"
+  },
+  {
+   "h": [
+    "Ecomark का नया logo",
+    "New logo for Ecomark"
+   ],
+   "p": [
+    "16 सितंबर 2026 को World Circular Economy Forum में logo जारी। 17 तरह के उत्पाद दायरे में।",
+    "The logo was unveiled at the World Circular Economy Forum on 16 September 2026. It covers 17 product categories."
+   ],
+   "st": [
+    "Ecomark Rules 2024 ने 1991 की योजना की जगह ली। ISI mark गुणवत्ता का, Ecomark पर्यावरण का।",
+    "The Ecomark Rules, 2024 replaced the 1991 scheme. The ISI mark is for quality, Ecomark for the environment."
+   ],
+   "s": "PIB, MoEFCC",
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2354870"
+  },
+  {
+   "h": [
+    "Mangrove और Blue Flag समुद्र तट",
+    "Mangroves and Blue Flag beaches"
+   ],
+   "p": [
+    "MISHTI में अब तक 35,469 हेक्टेयर mangrove सुधारे गए। 24 समुद्र तटों को Blue Flag।",
+    "35,469 hectares of mangroves restored so far under MISHTI. 24 beaches have the Blue Flag."
+   ],
+   "st": [
+    "MISHTI: बजट 2023–24 में घोषित। सबसे बड़ा mangrove इलाक़ा पश्चिम बंगाल (सुंदरबन), फिर गुजरात। Blue Flag डेनमार्क की संस्था FEE देती है।",
+    "MISHTI was announced in Budget 2023–24. West Bengal (Sundarbans) has the largest mangrove area, then Gujarat. Blue Flag is given by FEE, Denmark."
+   ],
+   "s": "PIB, MoEFCC",
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2354870"
+  },
+  {
+   "h": [
+    "GenomeIndia: 10,000 से ज़्यादा genome",
+    "GenomeIndia: over 10,000 genomes"
+   ],
+   "p": [
+    "83 आबादी समूहों के 10,000 से ज़्यादा लोगों का genome पढ़ा गया; data Indian Biological Data Centre में।",
+    "Genomes of more than 10,000 people from 83 population groups were sequenced; data is kept at the Indian Biological Data Centre."
+   ],
+   "st": [
+    "Genome: किसी जीव का पूरा DNA। Human Genome Project 2003 में पूरा हुआ। IBDC फ़रीदाबाद में है।",
+    "Genome: the whole DNA of an organism. The Human Genome Project ended in 2003. IBDC is in Faridabad."
+   ],
+   "s": "PIB, Biotechnology",
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351048"
+  },
+  {
+   "h": [
+    "भूकंप की निगरानी बढ़ी",
+    "More stations to watch earthquakes"
+   ],
+   "p": [
+    "राष्ट्रीय भूकंप नेटवर्क 169 से 183 केंद्रों का हुआ; नए केंद्रों में अलवर भी।",
+    "The National Seismological Network grew from 169 to 183 stations; Alwar is one of the new ones."
+   ],
+   "st": [
+    "P तरंग सबसे तेज़ और हर माध्यम में; S तरंग सिर्फ़ ठोस में। Richter: तीव्रता की ऊर्जा; Mercalli: नुक़सान।",
+    "P waves are the fastest and pass through every medium; S waves only through solids. Richter measures magnitude; Mercalli measures damage."
+   ],
+   "s": "PIB, Earth Sciences",
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2355906"
+  },
+  {
+   "h": [
+    "पांडुलिपियों का राष्ट्रीय सर्वे",
+    "National survey of manuscripts"
+   ],
+   "p": [
+    "ज्ञान भारतम् मिशन के सर्वे में अक्टूबर 2026 तक 1.25 करोड़ से ज़्यादा पांडुलिपियाँ दर्ज; 12.10 लाख digital।",
+    "The Gyan Bharatam Mission survey recorded over 1.25 crore manuscripts by October 2026; 12.10 lakh are digitised."
+   ],
+   "st": [
+    "पांडुलिपि: हाथ से लिखी, कम से कम 75 साल पुरानी रचना। भोजपत्र और ताड़पत्र पुराने माध्यम।",
+    "Manuscript: a handwritten work at least 75 years old. Birch bark and palm leaf were early materials."
+   ],
+   "s": "PIB, Culture",
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351088"
+  },
+  {
+   "h": [
+    "युगे युगीन भारत संग्रहालय",
+    "Yuge Yugeen Bharat Museum"
+   ],
+   "p": [
+    "11 नवंबर 2026 को ₹3,230 करोड़ मंज़ूर। यह दिल्ली के North और South Block में बनेगा।",
+    "₹3,230 crore approved on 11 November 2026. It will come up in the North and South Blocks in Delhi."
+   ],
+   "st": [
+    "North और South Block के वास्तुकार हर्बर्ट बेकर थे; राष्ट्रपति भवन के एडविन लुटियंस।",
+    "Herbert Baker designed the North and South Blocks; Edwin Lutyens designed Rashtrapati Bhavan."
+   ],
+   "s": "PIB, Culture",
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351088"
+  },
+  {
+   "h": [
+    "विदेश से लौटीं चोल मूर्तियाँ",
+    "Chola bronzes come home"
+   ],
+   "p": [
+    "मई 2026 में अमेरिका के Smithsonian से तमिलनाडु की 3 कांस्य मूर्तियाँ लौटीं, इनमें 10वीं सदी के चोल नटराज भी।",
+    "In May 2026 three Tamil Nadu bronzes came back from the Smithsonian, USA, including a 10th-century Chola Nataraja."
+   ],
+   "st": [
+    "चोल मूर्तियाँ lost-wax (मधूच्छिष्ट) विधि से। UNESCO संधि 1970: चोरी की धरोहर लौटाना। भारत का क़ानून: पुरावशेष अधिनियम 1972।",
+    "Chola bronzes were made by the lost-wax method. UNESCO Convention, 1970: return of stolen heritage. Indian law: Antiquities Act, 1972."
+   ],
+   "s": "PIB, Culture",
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351088"
+  },
+  {
+   "h": [
+    "शब्दलोक: भाषा का संग्रहालय",
+    "Shabdalok: a museum of language"
+   ],
+   "p": [
+    "19 जुलाई 2026 को कोलकाता के Belvedere House में खुला, 9 दीर्घाओं के साथ।",
+    "Opened on 19 July 2026 at Belvedere House, Kolkata, with nine galleries."
+   ],
+   "st": [
+    "आठवीं अनुसूची में 22 भाषाएँ। शास्त्रीय भाषाएँ 11; अक्टूबर 2024 में मराठी, पाली, प्राकृत, असमिया और बांग्ला जुड़ीं।",
+    "The Eighth Schedule has 22 languages. There are 11 classical languages; Marathi, Pali, Prakrit, Assamese and Bengali joined in October 2024."
+   ],
+   "s": "PIB, Culture",
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351088"
+  },
+  {
+   "h": [
+    "बुद्ध के अवशेष: श्रीलंका और मंगोलिया",
+    "Buddhist relics: Sri Lanka and Mongolia"
+   ],
+   "p": [
+    "देवनीमोरी के अवशेष फ़रवरी में कोलंबो गए। सारिपुत्र और महामोग्गलान के अवशेष मई–जून में मंगोलिया गए।",
+    "The Devnimori relics went to Colombo in February. Relics of Sariputra and Mahamoggallana went to Mongolia in May–June."
+   ],
+   "st": [
+    "देवनीमोरी गुजरात में है। सारिपुत्र और महामोग्गलान बुद्ध के दो मुख्य शिष्य; अवशेष साँची से मिले।",
+    "Devnimori is in Gujarat. Sariputra and Mahamoggallana were the Buddha’s two chief disciples; their relics came from Sanchi."
+   ],
+   "s": "PIB, Culture",
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2351088"
+  },
+  {
+   "h": [
+    "46 बड़े शहरों के अपने आँकड़े",
+    "Separate numbers for 46 big cities"
+   ],
+   "p": [
+    "29 जून 2026 से दस लाख से ज़्यादा आबादी वाले 46 शहरों के रोज़गार और छोटे कारोबार के आँकड़े अलग से।",
+    "Since 29 June 2026 there are separate job and enterprise numbers for 46 million-plus cities."
+   ],
+   "st": [
+    "29 जून: सांख्यिकी दिवस, P.C. महालनोबिस की जयंती। PLFS रोज़गार का, ASUSE असंगठित कारोबार का सर्वे।",
+    "29 June: Statistics Day, birth anniversary of P.C. Mahalanobis. PLFS is the jobs survey; ASUSE covers unincorporated enterprises."
+   ],
+   "s": "PIB, MoSPI",
+   "u": "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2357005"
   }
  ],
- "mains": {
-  "hi": {
-   "q": "\"भारत में ऊर्जा सुरक्षा और ऊर्जा बदलाव एक ही लक्ष्य के दो पहलू हैं।\" 2026 की घटनाओं के उदाहरण से चर्चा कीजिए। (250 शब्द, 15 अंक)",
-   "a": [
-    [
-     "परिचय",
+ "mains": [
+  {
+   "hi": {
+    "q": "\"भारत में ऊर्जा सुरक्षा और ऊर्जा बदलाव एक ही लक्ष्य के दो पहलू हैं।\" 2026 की घटनाओं के उदाहरण से चर्चा कीजिए। (250 शब्द, 15 अंक)",
+    "a": [
      [
-      "2026 में होर्मुज़ के बंद होने से दिखा कि LPG जैसी ज़रूरी चीज़ में भारत बाहर पर कितना निर्भर है: ज़रूरत का करीब 60% आयात, और उसका 90% एक ही रास्ते से।"
-     ]
-    ],
-    [
-     "सुरक्षा के क़दम",
+      "परिचय",
+      [
+       "2026 में होर्मुज़ के बंद होने से दिखा कि LPG जैसी ज़रूरी चीज़ में भारत बाहर पर कितना निर्भर है: ज़रूरत का करीब 60% आयात, और उसका 90% एक ही रास्ते से।"
+      ]
+     ],
      [
-      "**भंडार:** रणनीतिक तेल भंडार 5.33 से 11.83 MMT करने की तैयारी।",
-      "**घर में खोज:** Samudra Manthan, 60 गहरे कुएँ।",
-      "**ज़्यादा देश:** LPG 10 की जगह 15 देशों से।"
-     ]
-    ],
-    [
-     "बदलाव के क़दम",
+      "सुरक्षा के क़दम",
+      [
+       "**भंडार:** रणनीतिक तेल भंडार 5.33 से 11.83 MMT करने की तैयारी।",
+       "**घर में खोज:** Samudra Manthan, 60 गहरे कुएँ।",
+       "**ज़्यादा देश:** LPG 10 की जगह 15 देशों से।"
+      ]
+     ],
      [
-      "ग़ैर-जीवाश्म क्षमता 55.9%; 2035 का लक्ष्य 60%।",
-      "PFBR से परमाणु कार्यक्रम का दूसरा चरण; E20 और जैव ईंधन।"
-     ]
-    ],
-    [
-     "चुनौतियाँ",
+      "बदलाव के क़दम",
+      [
+       "ग़ैर-जीवाश्म क्षमता 55.9%; 2035 का लक्ष्य 60%।",
+       "PFBR से परमाणु कार्यक्रम का दूसरा चरण; E20 और जैव ईंधन।"
+      ]
+     ],
      [
-      "क्षमता ज़्यादा, पर बिजली उत्पादन में हिस्सा कम; भंडारण और तार की कमी।",
-      "Solar, battery और critical minerals में नई निर्भरता।",
-      "Ethanol में भोजन बनाम ईंधन और पानी का सवाल।"
-     ]
-    ],
-    [
-     "आगे का रास्ता",
+      "चुनौतियाँ",
+      [
+       "क्षमता ज़्यादा, पर बिजली उत्पादन में हिस्सा कम; भंडारण और तार की कमी।",
+       "Solar, battery और critical minerals में नई निर्भरता।",
+       "Ethanol में भोजन बनाम ईंधन और पानी का सवाल।"
+      ]
+     ],
      [
-      "भंडारण और ग्रिड पर तेज़ी, critical mineral की साझेदारी, और LPG की जगह बिजली व PNG से खाना। साफ़ और देसी ऊर्जा ही सबसे टिकाऊ सुरक्षा है।"
+      "आगे का रास्ता",
+      [
+       "भंडारण और ग्रिड पर तेज़ी, critical mineral की साझेदारी, और LPG की जगह बिजली व PNG से खाना। साफ़ और देसी ऊर्जा ही सबसे टिकाऊ सुरक्षा है।"
+      ]
      ]
     ]
-   ]
+   },
+   "en": {
+    "q": "“In India, energy security and energy transition are two sides of the same goal.” Discuss with examples from 2026. (250 words, 15 marks)",
+    "a": [
+     [
+      "Introduction",
+      [
+       "The closing of Hormuz in 2026 showed how far India depends on others for something as basic as LPG: about 60% is imported, and 90% of that came through one route."
+      ]
+     ],
+     [
+      "Steps for security",
+      [
+       "**Reserves:** plan to raise strategic oil reserves from 5.33 to 11.83 MMT.",
+       "**Search at home:** Samudra Manthan, 60 deepwater wells.",
+       "**More suppliers:** LPG from 15 countries instead of 10."
+      ]
+     ],
+     [
+      "Steps for transition",
+      [
+       "Non-fossil capacity at 55.9%; the 2035 target is 60%.",
+       "Stage two of the nuclear programme with the PFBR; E20 and biofuels."
+      ]
+     ],
+     [
+      "Challenges",
+      [
+       "High capacity but a lower share in actual power; not enough storage and transmission.",
+       "New dependence in solar, batteries and critical minerals.",
+       "Food versus fuel, and water use, in ethanol."
+      ]
+     ],
+     [
+      "Way forward",
+      [
+       "Faster storage and grids, critical mineral partnerships, and cooking with electricity and PNG in place of LPG. Clean energy made at home is the most lasting security."
+      ]
+     ]
+    ]
+   }
   },
-  "en": {
-   "q": "“In India, energy security and energy transition are two sides of the same goal.” Discuss with examples from 2026. (250 words, 15 marks)",
-   "a": [
-    [
-     "Introduction",
+  {
+   "hi": {
+    "q": "\"परिसीमन में हर वोट की बराबरी और राज्यों के संघीय संतुलन के बीच तनाव है।\" 107वें संविधान संशोधन के संदर्भ में चर्चा कीजिए। (250 शब्द, 15 अंक)",
+    "a": [
      [
-      "The closing of Hormuz in 2026 showed how far India depends on others for something as basic as LPG: about 60% is imported, and 90% of that came through one route."
-     ]
-    ],
-    [
-     "Steps for security",
+      "परिचय",
+      [
+       "107वाँ संशोधन (2026) हर राज्य की सीटें 50% बढ़ाता है, पर राज्यों का हिस्सा 1971 की जनगणना से 2051 तक जोड़े रखता है।"
+      ]
+     ],
      [
-      "**Reserves:** plan to raise strategic oil reserves from 5.33 to 11.83 MMT.",
-      "**Search at home:** Samudra Manthan, 60 deepwater wells.",
-      "**More suppliers:** LPG from 15 countries instead of 10."
-     ]
-    ],
-    [
-     "Steps for transition",
+      "संतुलन कैसे बना",
+      [
+       "**संघवाद:** जिन राज्यों ने आबादी रोकी, उनका हिस्सा नहीं घटता।",
+       "**प्रतिनिधित्व:** राज्य के अंदर सीमाएँ ताज़ा आँकड़ों से; 2024 में मलकाजगिरि में 37.80 लाख मतदाता थे, अरुणाचल पूर्व में 3.78 लाख।",
+       "**महिलाएँ:** एक-तिहाई आरक्षण अगली जनगणना का इंतज़ार नहीं करता।"
+      ]
+     ],
      [
-      "Non-fossil capacity at 55.9%; the 2035 target is 60%.",
-      "Stage two of the nuclear programme with the PFBR; E20 and biofuels."
-     ]
-    ],
-    [
-     "Challenges",
+      "चिंताएँ",
+      [
+       "अलग-अलग राज्यों के बीच एक सीट पर आबादी का फ़र्क बना रहेगा।",
+       "सीटें गिनती में बड़े राज्यों की ज़्यादा बढ़ेंगी।",
+       "सीमाएँ 2011 के आँकड़ों से; बड़ी लोकसभा में चर्चा का समय कम पड़ सकता है।"
+      ]
+     ],
      [
-      "High capacity but a lower share in actual power; not enough storage and transmission.",
-      "New dependence in solar, batteries and critical minerals.",
-      "Food versus fuel, and water use, in ethanol."
-     ]
-    ],
-    [
-     "Way forward",
-     [
-      "Faster storage and grids, critical mineral partnerships, and cooking with electricity and PNG in place of LPG. Clean energy made at home is the most lasting security."
+      "आगे का रास्ता",
+      [
+       "खुली जन-सुनवाई, आयोग के कारण सार्वजनिक, राज्यसभा और अंतरराज्यीय परिषद (अनुच्छेद 263) की मज़बूत भूमिका, और साल में ज़्यादा बैठकें।"
+      ]
      ]
     ]
-   ]
+   },
+   "en": {
+    "q": "“Delimitation creates a tension between equality of votes and the federal balance among States.” Discuss with reference to the 107th Constitutional Amendment. (250 words, 15 marks)",
+    "a": [
+     [
+      "Introduction",
+      [
+       "The 107th Amendment (2026) raises every State’s seats by 50%, but keeps the share of States tied to the 1971 Census until 2051."
+      ]
+     ],
+     [
+      "How it strikes a balance",
+      [
+       "**Federalism:** States that controlled population do not lose their share.",
+       "**Representation:** boundaries inside a State use the latest figures; in 2024 Malkajgiri had 37.80 lakh electors and Arunachal East 3.78 lakh.",
+       "**Women:** one-third reservation no longer waits for the next census."
+      ]
+     ],
+     [
+      "Concerns",
+      [
+       "The gap in people per seat between States will remain.",
+       "In number, large States gain more seats.",
+       "Boundaries rest on 2011 data; a larger House may leave less time for debate."
+      ]
+     ],
+     [
+      "Way forward",
+      [
+       "Open public hearings, published reasons from the Commission, a stronger role for the Rajya Sabha and the Inter-State Council (Article 263), and more sittings each year."
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "hi": {
+    "q": "भारत के नए मुक्त व्यापार समझौते निर्यात के मौक़े तो देते हैं, पर अपने आप निर्यात नहीं बढ़ाते। विश्लेषण कीजिए। (250 शब्द, 15 अंक)",
+    "a": [
+     [
+      "परिचय",
+      [
+       "2026 में ओमान, UK और न्यूज़ीलैंड के समझौते लागू हुए; यूरोपीय संघ के साथ 16 दिसंबर को हस्ताक्षर हुए।"
+      ]
+     ],
+     [
+      "मौक़े",
+      [
+       "EU को 99.5% निर्यात (मूल्य से) पर रियायत; कपड़ा और चमड़ा जैसे रोज़गार वाले क्षेत्र।",
+       "144 सेवा उप-क्षेत्र; पेशेवरों की आवाजाही।",
+       "कई देशों में बाज़ार होने से किसी एक देश के शुल्क का झटका कम।"
+      ]
+     ],
+     [
+      "रुकावटें",
+      [
+       "**ग़ैर-शुल्क बाधाएँ:** गुणवत्ता और पर्यावरण के मानक, जैसे EU का carbon शुल्क (CBAM)।",
+       "Rules of origin के काग़ज़ छोटे कारोबार के लिए मुश्किल।",
+       "सस्ते आयात से घरेलू उद्योग पर दबाव।"
+      ]
+     ],
+     [
+      "आगे का रास्ता",
+      [
+       "MSME के लिए जाँच प्रयोगशाला और मदद केंद्र, सस्ती logistics, दूसरे देशों से मानकों की आपसी मान्यता, और हर समझौते की नियमित समीक्षा।"
+      ]
+     ]
+    ]
+   },
+   "en": {
+    "q": "India’s new free trade agreements open doors for exports but do not raise exports by themselves. Analyse. (250 words, 15 marks)",
+    "a": [
+     [
+      "Introduction",
+      [
+       "In 2026 the pacts with Oman, the UK and New Zealand came into force; the one with the EU was signed on 16 December."
+      ]
+     ],
+     [
+      "Opportunities",
+      [
+       "Concessions on 99.5% of exports (by value) to the EU; job-rich sectors like textiles and leather gain.",
+       "144 services sub-sectors; movement of professionals.",
+       "Many markets reduce the shock from one country’s tariffs."
+      ]
+     ],
+     [
+      "Hurdles",
+      [
+       "**Non-tariff barriers:** quality and environment standards, such as the EU’s carbon charge (CBAM).",
+       "Rules-of-origin paperwork is hard for small firms.",
+       "Cheaper imports may press home industry."
+      ]
+     ],
+     [
+      "Way forward",
+      [
+       "Testing labs and help desks for MSMEs, cheaper logistics, mutual recognition of standards, and a regular review of each pact."
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "hi": {
+    "q": "PESA के 30 साल: पाँचवीं अनुसूची के क्षेत्रों में ग्राम सभा कितनी मज़बूत हुई है? (150 शब्द, 10 अंक)",
+    "a": [
+     [
+      "परिचय",
+      [
+       "PESA अधिनियम 1996 ने भाग IX को पाँचवीं अनुसूची के क्षेत्रों तक बढ़ाया। 24 दिसंबर 2026 को इसके 30 साल पूरे हुए।"
+      ]
+     ],
+     [
+      "उपलब्धियाँ",
+      [
+       "10 में से 9 राज्यों के नियम अधिसूचित; राज्यों की ranking शुरू।",
+       "ग्राम सभा को गौण वन उपज, छोटे जल स्रोत और परंपरागत विवाद सुलझाने का हक़।"
+      ]
+     ],
+     [
+      "कमियाँ",
+      [
+       "ओडिशा के नियम अभी मसौदे में; कई राज्यों के भूमि, खनन और आबकारी क़ानून PESA से मेल नहीं खाते।",
+       "ज़मीन लेने में \"सलाह\" अक्सर सिर्फ़ काग़ज़ी; पैसा और कर्मचारी कम।"
+      ]
+     ],
+     [
+      "निष्कर्ष",
+      [
+       "राज्य के क़ानून बदलें, वन अधिकार अधिनियम 2006 से तालमेल हो, और ग्राम सभा को अपना सचिव और बजट मिले।"
+      ]
+     ]
+    ]
+   },
+   "en": {
+    "q": "Thirty years of PESA: how strong has the Gram Sabha become in Fifth Schedule areas? (150 words, 10 marks)",
+    "a": [
+     [
+      "Introduction",
+      [
+       "The PESA Act, 1996 extended Part IX to Fifth Schedule areas. It completed 30 years on 24 December 2026."
+      ]
+     ],
+     [
+      "Gains",
+      [
+       "9 of 10 States have notified rules; State rankings have begun.",
+       "Gram Sabhas have rights over minor forest produce, minor water bodies and customary settlement of disputes."
+      ]
+     ],
+     [
+      "Gaps",
+      [
+       "Odisha’s rules are still a draft; land, mining and excise laws of many States do not match PESA.",
+       "“Consultation” before taking land is often only on paper; money and staff are short."
+      ]
+     ],
+     [
+      "Conclusion",
+      [
+       "Align State laws, work together with the Forest Rights Act, 2006, and give the Gram Sabha its own secretary and budget."
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "hi": {
+    "q": "(RAS) राजस्थान के जल संकट के हल में अंतरराज्यीय नदी परियोजनाओं की भूमिका बताइए। (100 शब्द, 10 अंक)",
+    "a": [
+     [
+      "परिचय",
+      [
+       "राजस्थान के पास देश की करीब 10% ज़मीन है, पर सतही पानी करीब 1%। इसलिए दूसरे राज्यों की नदियाँ ज़रूरी हैं।"
+      ]
+     ],
+     [
+      "परियोजनाएँ",
+      [
+       "**यमुना जल:** हरियाणा से 29 जून 2026 का समझौता; सीकर, चूरू, झुंझुनूँ।",
+       "**राम जल सेतु (PKC–ERCP):** चंबल की सहायक नदियों का पानी पूर्वी राजस्थान तक।",
+       "**इंदिरा गांधी नहर** और **किशाऊ** परियोजना।"
+      ]
+     ],
+     [
+      "सीमाएँ और रास्ता",
+      [
+       "राज्यों के बीच विवाद, देरी और बढ़ती लागत। साथ में जल संचय, भूजल recharge और कम पानी की फ़सलें भी ज़रूरी।"
+      ]
+     ]
+    ]
+   },
+   "en": {
+    "q": "(RAS) Explain the role of inter-State river projects in solving Rajasthan’s water crisis. (100 words, 10 marks)",
+    "a": [
+     [
+      "Introduction",
+      [
+       "Rajasthan has about 10% of India’s land but only about 1% of its surface water. So rivers from other States matter."
+      ]
+     ],
+     [
+      "Projects",
+      [
+       "**Yamuna water:** agreement with Haryana on 29 June 2026; Sikar, Churu, Jhunjhunu.",
+       "**Ram Jal Setu (PKC–ERCP):** water of Chambal tributaries for eastern Rajasthan.",
+       "**Indira Gandhi Canal** and the **Kishau** project."
+      ]
+     ],
+     [
+      "Limits and way forward",
+      [
+       "Disputes between States, delays and rising cost. Rainwater storage, groundwater recharge and low-water crops are needed too."
+      ]
+     ]
+    ]
+   }
   }
- },
+ ],
  "quiz": [
   {
    "a": 1,
@@ -3323,6 +7015,926 @@
      "Its Home Ministers first met in New Delhi in 2026"
     ],
     "BIMSTEC’s secretariat is in Dhaka; SAARC’s is in Kathmandu."
+   ]
+  },
+  {
+   "a": 1,
+   "hi": [
+    "107वें संशोधन के बारे में कौन से कथन सही हैं?\n1. लोकसभा में 850 तक सदस्य हो सकते हैं।\n2. राज्यों के बीच सीटों का हिस्सा 1971 की जनगणना से जुड़ा है।\n3. महिला आरक्षण राज्यसभा पर भी लागू है।",
+    [
+     "सिर्फ़ 1",
+     "सिर्फ़ 1 और 2",
+     "सिर्फ़ 2 और 3",
+     "1, 2 और 3"
+    ],
+    "1 और 2 सही। आरक्षण सिर्फ़ लोकसभा और विधानसभाओं में है।"
+   ],
+   "en": [
+    "Which statements about the 107th Amendment are correct?\n1. The Lok Sabha can have up to 850 members.\n2. The share of seats among States is tied to the 1971 Census.\n3. Women’s reservation also applies to the Rajya Sabha.",
+    [
+     "1 only",
+     "1 and 2 only",
+     "2 and 3 only",
+     "1, 2 and 3"
+    ],
+    "1 and 2 are correct. The reservation is only for the Lok Sabha and Assemblies."
+   ]
+  },
+  {
+   "a": 2,
+   "hi": [
+    "परिसीमन आयोग के सहयोगी सदस्यों के बारे में क्या सही है?",
+    [
+     "वे राष्ट्रपति के नामित न्यायाधीश हैं",
+     "उनका वोट अध्यक्ष के बराबर है",
+     "वे राज्य के सांसद और विधायक हैं, पर वोट नहीं दे सकते",
+     "वे सिर्फ़ राज्यसभा से आते हैं"
+    ],
+    "हर राज्य से 5 लोकसभा सांसद और 5 विधायक।"
+   ],
+   "en": [
+    "What is true of associate members of the Delimitation Commission?",
+    [
+     "They are judges named by the President",
+     "Their vote equals that of the Chairperson",
+     "They are MPs and MLAs of the State but cannot vote",
+     "They come only from the Rajya Sabha"
+    ],
+    "5 Lok Sabha MPs and 5 MLAs from each State."
+   ]
+  },
+  {
+   "a": 0,
+   "hi": [
+    "कथन I: 107वें संशोधन के लिए आधे राज्यों की मंज़ूरी ज़रूरी थी।\nकथन II: अनुच्छेद 368(2) संसद में राज्यों के प्रतिनिधित्व से जुड़े बदलाव पर यह मंज़ूरी माँगता है।",
+    [
+     "दोनों सही, और II, I को समझाता है",
+     "दोनों सही, पर II, I को नहीं समझाता",
+     "I सही, II ग़लत",
+     "I ग़लत, II सही"
+    ],
+    "28 में से 14 राज्यों की मंज़ूरी 10 दिसंबर 2026 को पूरी हुई।"
+   ],
+   "en": [
+    "Statement I: The 107th Amendment needed approval from half of the States.\nStatement II: Article 368(2) asks for this approval for changes in the representation of States in Parliament.",
+    [
+     "Both correct, and II explains I",
+     "Both correct, but II does not explain I",
+     "I correct, II incorrect",
+     "I incorrect, II correct"
+    ],
+    "14 of 28 States had ratified it by 10 December 2026."
+   ]
+  },
+  {
+   "a": 3,
+   "hi": [
+    "16वें वित्त आयोग के ग्रामीण निकाय अनुदान में basic हिस्सा कितना है?",
+    [
+     "50%",
+     "60%",
+     "70%",
+     "80%"
+    ],
+    "80% basic, 10% performance और 10% राज्य का performance।"
+   ],
+   "en": [
+    "What is the basic part of the 16th Finance Commission grant to rural bodies?",
+    [
+     "50%",
+     "60%",
+     "70%",
+     "80%"
+    ],
+    "80% basic, 10% performance and 10% State performance."
+   ]
+  },
+  {
+   "a": 0,
+   "hi": [
+    "PESA अधिनियम 1996 किन क्षेत्रों पर लागू है?",
+    [
+     "पाँचवीं अनुसूची के क्षेत्र",
+     "छठी अनुसूची के क्षेत्र",
+     "सभी जनजातीय गाँव",
+     "सिर्फ़ पूर्वोत्तर राज्य"
+    ],
+    "यह 10 राज्यों में है; छठी अनुसूची के क्षेत्र इससे बाहर हैं।"
+   ],
+   "en": [
+    "Which areas does the PESA Act, 1996 cover?",
+    [
+     "Fifth Schedule areas",
+     "Sixth Schedule areas",
+     "All tribal villages",
+     "Only North-Eastern States"
+    ],
+    "It covers 10 States; Sixth Schedule areas are outside it."
+   ]
+  },
+  {
+   "a": 1,
+   "hi": [
+    "सुप्रीम कोर्ट में न्यायाधीशों की संख्या कौन बदल सकता है?",
+    [
+     "राष्ट्रपति, अधिसूचना से",
+     "संसद, क़ानून से",
+     "मुख्य न्यायाधीश, आदेश से",
+     "Collegium, प्रस्ताव से"
+    ],
+    "अनुच्छेद 124। 2026 में संख्या 34 से 38 हुई।"
+   ],
+   "en": [
+    "Who can change the number of judges in the Supreme Court?",
+    [
+     "The President, by notification",
+     "Parliament, by law",
+     "The Chief Justice, by order",
+     "The Collegium, by resolution"
+    ],
+    "Article 124. In 2026 the number went from 34 to 38."
+   ]
+  },
+  {
+   "a": 2,
+   "hi": [
+    "Evening Courts के pilot में कौन सा राज्य या केंद्रशासित प्रदेश नहीं है?",
+    [
+     "दिल्ली",
+     "बिहार",
+     "राजस्थान",
+     "आंध्र प्रदेश"
+    ],
+    "Pilot दिल्ली, बिहार और आंध्र प्रदेश के 62 ज़िलों में है।"
+   ],
+   "en": [
+    "Which of these is not in the Evening Courts pilot?",
+    [
+     "Delhi",
+     "Bihar",
+     "Rajasthan",
+     "Andhra Pradesh"
+    ],
+    "The pilot covers 62 districts of Delhi, Bihar and Andhra Pradesh."
+   ]
+  },
+  {
+   "a": 3,
+   "hi": [
+    "बजट 2026–27 के बारे में कितने कथन ग़लत हैं?\n1. राजकोषीय घाटा GDP का 4.3% रखा गया।\n2. पूँजीगत ख़र्च ₹12.2 लाख करोड़ है।\n3. Biopharma SHAKTI के लिए ₹10,000 करोड़ हैं।",
+    [
+     "सिर्फ़ एक",
+     "सिर्फ़ दो",
+     "तीनों",
+     "कोई नहीं"
+    ],
+    "तीनों कथन सही हैं, इसलिए कोई ग़लत नहीं।"
+   ],
+   "en": [
+    "How many statements about Budget 2026–27 are incorrect?\n1. The fiscal deficit is set at 4.3% of GDP.\n2. Capital expenditure is ₹12.2 lakh crore.\n3. Biopharma SHAKTI has ₹10,000 crore.",
+    [
+     "Only one",
+     "Only two",
+     "All three",
+     "None"
+    ],
+    "All three are correct, so none is incorrect."
+   ]
+  },
+  {
+   "a": 1,
+   "hi": [
+    "आयकर अधिनियम 2025 में \"Previous year\" और \"Assessment year\" की जगह कौन सा शब्द आया?",
+    [
+     "Fiscal Year",
+     "Tax Year",
+     "Income Year",
+     "Base Year"
+    ],
+    "क़ानून 1 अप्रैल 2026 से लागू है।"
+   ],
+   "en": [
+    "Which term replaced “previous year” and “assessment year” in the Income-tax Act, 2025?",
+    [
+     "Fiscal Year",
+     "Tax Year",
+     "Income Year",
+     "Base Year"
+    ],
+    "The Act is in force from 1 April 2026."
+   ]
+  },
+  {
+   "a": 0,
+   "hi": [
+    "प्राथमिक घाटा कैसे निकाला जाता है?",
+    [
+     "राजकोषीय घाटा − ब्याज का भुगतान",
+     "राजकोषीय घाटा + ब्याज का भुगतान",
+     "राजस्व घाटा − पूँजीगत ख़र्च",
+     "कुल ख़र्च − कर आय"
+    ],
+    "प्राथमिक घाटा पुराने क़र्ज़ के ब्याज को हटाकर देखा जाता है।"
+   ],
+   "en": [
+    "How is the primary deficit worked out?",
+    [
+     "Fiscal deficit − interest payments",
+     "Fiscal deficit + interest payments",
+     "Revenue deficit − capital expenditure",
+     "Total expenditure − tax revenue"
+    ],
+    "The primary deficit leaves out interest on old loans."
+   ]
+  },
+  {
+   "a": 2,
+   "hi": [
+    "सही मिलान चुनिए:\n1. GDP   2. CPI   3. ISP (सेवा)\nA. 2024   B. 2022–23   C. 2024–25",
+    [
+     "1-A, 2-B, 3-C",
+     "1-C, 2-A, 3-B",
+     "1-B, 2-A, 3-C",
+     "1-B, 2-C, 3-A"
+    ],
+    "GDP 2022–23, CPI 2024 और ISP 2024–25।"
+   ],
+   "en": [
+    "Match the new base years:\n1. GDP   2. CPI   3. ISP (services)\nA. 2024   B. 2022–23   C. 2024–25",
+    [
+     "1-A, 2-B, 3-C",
+     "1-C, 2-A, 3-B",
+     "1-B, 2-A, 3-C",
+     "1-B, 2-C, 3-A"
+    ],
+    "GDP 2022–23, CPI 2024 and ISP 2024–25."
+   ]
+  },
+  {
+   "a": 3,
+   "hi": [
+    "WPI और CPI के बारे में कौन सा कथन सही है?",
+    [
+     "WPI में सेवाएँ शामिल हैं",
+     "CPI वाणिज्य मंत्रालय निकालता है",
+     "RBI का महँगाई लक्ष्य WPI पर है",
+     "नए CPI में सामान और सेवाएँ दोनों हैं"
+    ],
+    "नए CPI में 308 सामान और 50 सेवाएँ हैं। RBI का लक्ष्य CPI पर है।"
+   ],
+   "en": [
+    "Which statement about WPI and CPI is correct?",
+    [
+     "WPI includes services",
+     "CPI is released by the Commerce Ministry",
+     "The RBI’s inflation target is on WPI",
+     "The new CPI has both goods and services"
+    ],
+    "The new CPI has 308 goods and 50 services. The RBI’s target is on CPI."
+   ]
+  },
+  {
+   "a": 1,
+   "hi": [
+    "कृषि के बारे में कौन से कथन सही हैं?\n1. बाग़वानी का उत्पादन अनाज से ज़्यादा है।\n2. PM-KISAN केंद्रीय क्षेत्र की योजना है।\n3. CACP एक संवैधानिक संस्था है।",
+    [
+     "सिर्फ़ 1",
+     "सिर्फ़ 1 और 2",
+     "सिर्फ़ 2 और 3",
+     "1, 2 और 3"
+    ],
+    "1 और 2 सही। CACP कृषि मंत्रालय का सलाहकार निकाय है।"
+   ],
+   "en": [
+    "Which statements about farming are correct?\n1. Horticulture output is more than foodgrain.\n2. PM-KISAN is a central sector scheme.\n3. The CACP is a constitutional body.",
+    [
+     "1 only",
+     "1 and 2 only",
+     "2 and 3 only",
+     "1, 2 and 3"
+    ],
+    "1 and 2 are correct. The CACP is an advisory body of the Agriculture Ministry."
+   ]
+  },
+  {
+   "a": 0,
+   "hi": [
+    "PM धन-धान्य कृषि योजना कितने ज़िलों के लिए है?",
+    [
+     "100",
+     "112",
+     "150",
+     "272"
+    ],
+    "इसमें 11 मंत्रालयों की 36 योजनाएँ मिलाई गई हैं।"
+   ],
+   "en": [
+    "How many districts does the PM Dhan-Dhaanya Krishi Yojana cover?",
+    [
+     "100",
+     "112",
+     "150",
+     "272"
+    ],
+    "It joins 36 schemes of 11 ministries."
+   ]
+  },
+  {
+   "a": 2,
+   "hi": [
+    "चार श्रम संहिताओं के बारे में कौन से कथन सही हैं?\n1. इन्होंने 44 क़ानूनों की जगह ली।\n2. Gig कामगार पहली बार सामाजिक सुरक्षा क़ानून में आए।\n3. छँटनी से पहले मंज़ूरी की सीमा 300 कामगार है।",
+    [
+     "सिर्फ़ 1",
+     "सिर्फ़ 1 और 2",
+     "सिर्फ़ 2 और 3",
+     "1, 2 और 3"
+    ],
+    "2 और 3 सही। संहिताओं ने 29 क़ानूनों की जगह ली।"
+   ],
+   "en": [
+    "Which statements about the four Labour Codes are correct?\n1. They replaced 44 laws.\n2. Gig workers came under social security law for the first time.\n3. The threshold for permission before lay-off is 300 workers.",
+    [
+     "1 only",
+     "1 and 2 only",
+     "2 and 3 only",
+     "1, 2 and 3"
+    ],
+    "2 and 3 are correct. The Codes replaced 29 laws."
+   ]
+  },
+  {
+   "a": 3,
+   "hi": [
+    "17 अगस्त 2026 से EPF में अनिवार्य दायरे की वेतन सीमा कितनी है?",
+    [
+     "₹15,000",
+     "₹18,000",
+     "₹21,000",
+     "₹25,000"
+    ],
+    "पहले ₹15,000 थी। ₹21,000 ESI की सीमा है।"
+   ],
+   "en": [
+    "What is the wage ceiling for compulsory EPF cover from 17 August 2026?",
+    [
+     "₹15,000",
+     "₹18,000",
+     "₹21,000",
+     "₹25,000"
+    ],
+    "It was ₹15,000 earlier. ₹21,000 is the ESI limit."
+   ]
+  },
+  {
+   "a": 1,
+   "hi": [
+    "IBC में CIIRP की ख़ास बात क्या है?",
+    [
+     "कंपनी तुरंत बेच दी जाती है",
+     "मौजूदा प्रबंधन निगरानी में काम चलाता रहता है",
+     "सिर्फ़ सरकार इसे शुरू कर सकती है",
+     "इसकी कोई समय-सीमा नहीं"
+    ],
+    "समय 150 दिन, और 45 दिन बढ़ सकता है।"
+   ],
+   "en": [
+    "What is special about CIIRP under the IBC?",
+    [
+     "The firm is sold at once",
+     "The existing management keeps running it under supervision",
+     "Only the government can begin it",
+     "It has no time limit"
+    ],
+    "Time: 150 days, extendable by 45 days."
+   ]
+  },
+  {
+   "a": 0,
+   "hi": [
+    "Kavach क्या है?",
+    [
+     "Rail की स्वचालित सुरक्षा प्रणाली",
+     "Coast Guard का जहाज़",
+     "साइबर सुरक्षा app",
+     "फ़सल बीमा योजना"
+    ],
+    "यह 4,309 route km पर लग चुका है।"
+   ],
+   "en": [
+    "What is Kavach?",
+    [
+     "An automatic train protection system",
+     "A Coast Guard ship",
+     "A cyber security app",
+     "A crop insurance scheme"
+    ],
+    "It now covers 4,309 route km."
+   ]
+  },
+  {
+   "a": 2,
+   "hi": [
+    "GOBARdhan योजना का मुख्य उत्पाद क्या है?",
+    [
+     "Green hydrogen",
+     "Ethanol",
+     "Compressed Biogas",
+     "Bio-diesel"
+    ],
+    "₹23,731 करोड़, 2026–27 से 2035–36।"
+   ],
+   "en": [
+    "What is the main product of the GOBARdhan scheme?",
+    [
+     "Green hydrogen",
+     "Ethanol",
+     "Compressed biogas",
+     "Biodiesel"
+    ],
+    "₹23,731 crore, 2026–27 to 2035–36."
+   ]
+  },
+  {
+   "a": 3,
+   "hi": [
+    "SAF मिलाने के लक्ष्य का सही क्रम (2027, 2028, 2030) क्या है?",
+    [
+     "2%, 5%, 10%",
+     "1%, 3%, 5%",
+     "5%, 10%, 20%",
+     "1%, 2%, 5%"
+    ],
+    "लक्ष्य पहले अंतरराष्ट्रीय उड़ानों के लिए हैं।"
+   ],
+   "en": [
+    "What is the right order of SAF blending targets (2027, 2028, 2030)?",
+    [
+     "2%, 5%, 10%",
+     "1%, 3%, 5%",
+     "5%, 10%, 20%",
+     "1%, 2%, 5%"
+    ],
+    "The targets are first for international flights."
+   ]
+  },
+  {
+   "a": 0,
+   "hi": [
+    "AoN (Acceptance of Necessity) कौन देता है?",
+    [
+     "रक्षा अधिग्रहण परिषद (DAC)",
+     "संसद की रक्षा समिति",
+     "नीति आयोग",
+     "वित्त आयोग"
+    ],
+    "DAC के अध्यक्ष रक्षा मंत्री हैं। AoN अंतिम सौदा नहीं है।"
+   ],
+   "en": [
+    "Who grants an AoN (Acceptance of Necessity)?",
+    [
+     "Defence Acquisition Council (DAC)",
+     "Parliament’s defence committee",
+     "NITI Aayog",
+     "Finance Commission"
+    ],
+    "The Defence Minister chairs the DAC. An AoN is not the final deal."
+   ]
+  },
+  {
+   "a": 1,
+   "hi": [
+    "सही मिलान चुनिए:\n1. TARA   2. Kusha   3. SFDR\nA. लंबी दूरी की ज़मीन से हवा मिसाइल   B. Glide हथियार की kit   C. हवा से हवा मिसाइल की ramjet तकनीक",
+    [
+     "1-A, 2-B, 3-C",
+     "1-B, 2-A, 3-C",
+     "1-C, 2-B, 3-A",
+     "1-B, 2-C, 3-A"
+    ],
+    "तीनों के पहले परीक्षण या प्रदर्शन 2026 में हुए।"
+   ],
+   "en": [
+    "Match the following:\n1. TARA   2. Kusha   3. SFDR\nA. Long-range surface-to-air missile   B. Glide weapon kit   C. Ramjet technology for air-to-air missiles",
+    [
+     "1-A, 2-B, 3-C",
+     "1-B, 2-A, 3-C",
+     "1-C, 2-B, 3-A",
+     "1-B, 2-C, 3-A"
+    ],
+    "All three were tested or demonstrated in 2026."
+   ]
+  },
+  {
+   "a": 3,
+   "hi": [
+    "MIRV तकनीक का मतलब क्या है?",
+    [
+     "पनडुब्बी से छोड़ना",
+     "ध्वनि से 5 गुना तेज़ उड़ना",
+     "दुश्मन के radar को जाम करना",
+     "एक मिसाइल से कई लक्ष्यों पर वार"
+    ],
+    "Advanced Agni का MIRV परीक्षण 8 मई 2026 को हुआ।"
+   ],
+   "en": [
+    "What does MIRV technology mean?",
+    [
+     "Launch from a submarine",
+     "Flying at 5 times the speed of sound",
+     "Jamming enemy radar",
+     "Hitting many targets with one missile"
+    ],
+    "Advanced Agni was tested with MIRV on 8 May 2026."
+   ]
+  },
+  {
+   "a": 2,
+   "hi": [
+    "सही मिलान चुनिए:\n1. Veer Guardian   2. Yudh Abhyas   3. SLINEX\nA. श्रीलंका   B. अमेरिका   C. जापान",
+    [
+     "1-A, 2-B, 3-C",
+     "1-B, 2-A, 3-C",
+     "1-C, 2-B, 3-A",
+     "1-C, 2-A, 3-B"
+    ],
+    "Veer Guardian वायु सेना का, Yudh Abhyas थल सेना का और SLINEX नौसेना का अभ्यास है।"
+   ],
+   "en": [
+    "Match the following:\n1. Veer Guardian   2. Yudh Abhyas   3. SLINEX\nA. Sri Lanka   B. USA   C. Japan",
+    [
+     "1-A, 2-B, 3-C",
+     "1-B, 2-A, 3-C",
+     "1-C, 2-B, 3-A",
+     "1-C, 2-A, 3-B"
+    ],
+    "Veer Guardian is an air force, Yudh Abhyas an army and SLINEX a naval exercise."
+   ]
+  },
+  {
+   "a": 0,
+   "hi": [
+    "Operation Urja Suraksha किस इलाक़े से जुड़ा है?",
+    [
+     "होर्मुज़ जलडमरूमध्य",
+     "मलक्का जलडमरूमध्य",
+     "पाक जलडमरूमध्य",
+     "बाब-अल-मंदब"
+    ],
+    "19 युद्धपोतों ने 33 जहाज़ों को सुरक्षित निकाला।"
+   ],
+   "en": [
+    "Operation Urja Suraksha is linked to which area?",
+    [
+     "Strait of Hormuz",
+     "Strait of Malacca",
+     "Palk Strait",
+     "Bab-el-Mandeb"
+    ],
+    "19 warships gave safe passage to 33 vessels."
+   ]
+  },
+  {
+   "a": 1,
+   "hi": [
+    "BRICS 2026 की कौन सी बैठक और जगह का जोड़ सही है?",
+    [
+     "कृषि: भोपाल",
+     "पर्यटन: जयपुर",
+     "संस्कृति: इंदौर",
+     "श्रम: विशाखापत्तनम"
+    ],
+    "कृषि इंदौर, संस्कृति भोपाल, श्रम हैदराबाद, खेल विशाखापत्तनम।"
+   ],
+   "en": [
+    "Which BRICS 2026 meeting is matched with the right place?",
+    [
+     "Agriculture: Bhopal",
+     "Tourism: Jaipur",
+     "Culture: Indore",
+     "Labour: Visakhapatnam"
+    ],
+    "Agriculture Indore, culture Bhopal, labour Hyderabad, sports Visakhapatnam."
+   ]
+  },
+  {
+   "a": 2,
+   "hi": [
+    "New Development Bank के बारे में कौन से कथन सही हैं?\n1. इसका मुख्यालय नई दिल्ली में है।\n2. इसका समझौता फ़ोर्टालेज़ा सम्मेलन में हुआ।\n3. संस्थापक देशों का वोट बराबर है।",
+    [
+     "सिर्फ़ 1",
+     "सिर्फ़ 1 और 2",
+     "सिर्फ़ 2 और 3",
+     "1, 2 और 3"
+    ],
+    "2 और 3 सही। मुख्यालय शंघाई में है।"
+   ],
+   "en": [
+    "Which statements about the New Development Bank are correct?\n1. Its headquarters is in New Delhi.\n2. It was agreed at the Fortaleza summit.\n3. Founding members have equal votes.",
+    [
+     "1 only",
+     "1 and 2 only",
+     "2 and 3 only",
+     "1, 2 and 3"
+    ],
+    "2 and 3 are correct. The headquarters is in Shanghai."
+   ]
+  },
+  {
+   "a": 3,
+   "hi": [
+    "31 दिसंबर 2026 तक कौन सा समझौता हस्ताक्षर होने पर भी लागू नहीं हुआ था?",
+    [
+     "भारत–UK CETA",
+     "भारत–ओमान CEPA",
+     "भारत–न्यूज़ीलैंड FTA",
+     "भारत–EU FTA"
+    ],
+    "EU से 16 दिसंबर को हस्ताक्षर हुए; लागू होने के लिए मंज़ूरियाँ बाकी हैं।"
+   ],
+   "en": [
+    "Which pact was signed but not in force on 31 December 2026?",
+    [
+     "India–UK CETA",
+     "India–Oman CEPA",
+     "India–New Zealand FTA",
+     "India–EU FTA"
+    ],
+    "It was signed with the EU on 16 December; approvals are still needed."
+   ]
+  },
+  {
+   "a": 0,
+   "hi": [
+    "कथन I: Customs Union के सदस्य बाहर वालों पर एक जैसा शुल्क लगाते हैं।\nकथन II: FTA के सदस्य देश बाहर वालों के लिए अपना-अपना शुल्क रख सकते हैं।",
+    [
+     "दोनों सही",
+     "दोनों ग़लत",
+     "सिर्फ़ I सही",
+     "सिर्फ़ II सही"
+    ],
+    "इसी वजह से FTA में rules of origin की ज़रूरत पड़ती है।"
+   ],
+   "en": [
+    "Statement I: Members of a customs union charge the same duty to outsiders.\nStatement II: Members of an FTA may each keep their own duty for outsiders.",
+    [
+     "Both correct",
+     "Both incorrect",
+     "Only I is correct",
+     "Only II is correct"
+    ],
+    "This is why an FTA needs rules of origin."
+   ]
+  },
+  {
+   "a": 1,
+   "hi": [
+    "जल जीवन मिशन 2.0 के बारे में कौन से कथन सही हैं?\n1. इसकी अवधि दिसंबर 2028 तक है।\n2. मानक हर व्यक्ति को रोज़ 55 लीटर पानी है।\n3. \"हर घर जल\" की घोषणा केंद्र सरकार करती है।",
+    [
+     "सिर्फ़ 1",
+     "सिर्फ़ 1 और 2",
+     "सिर्फ़ 2 और 3",
+     "1, 2 और 3"
+    ],
+    "1 और 2 सही। घोषणा ग्राम पंचायत करती है।"
+   ],
+   "en": [
+    "Which statements about Jal Jeevan Mission 2.0 are correct?\n1. It runs up to December 2028.\n2. The norm is 55 litres per person per day.\n3. “Har Ghar Jal” is declared by the Central Government.",
+    [
+     "1 only",
+     "1 and 2 only",
+     "2 and 3 only",
+     "1, 2 and 3"
+    ],
+    "1 and 2 are correct. The Gram Panchayat makes the declaration."
+   ]
+  },
+  {
+   "a": 3,
+   "hi": [
+    "प्रधानमंत्री सामाजिक सहायता योजना किसका नया नाम है?",
+    [
+     "अटल पेंशन योजना",
+     "PM-SYM",
+     "राष्ट्रीय पोषण मिशन",
+     "NSAP"
+    ],
+    "NSAP 15 अगस्त 1995 को शुरू हुआ था; आधार अनुच्छेद 41।"
+   ],
+   "en": [
+    "Pradhan Mantri Samajik Sahayata Yojana is the new name of:",
+    [
+     "Atal Pension Yojana",
+     "PM-SYM",
+     "National Nutrition Mission",
+     "NSAP"
+    ],
+    "NSAP began on 15 August 1995; its basis is Article 41."
+   ]
+  },
+  {
+   "a": 2,
+   "hi": [
+    "नई दिव्यांग पेंशन में कम से कम कितनी दिव्यांगता चाहिए?",
+    [
+     "21%",
+     "33%",
+     "40%",
+     "80%"
+    ],
+    "पहले 80% ज़रूरी थी; उम्र की शर्त भी हटी।"
+   ],
+   "en": [
+    "What is the minimum disability needed for the revised disability pension?",
+    [
+     "21%",
+     "33%",
+     "40%",
+     "80%"
+    ],
+    "It was 80% earlier; the age condition is gone too."
+   ]
+  },
+  {
+   "a": 1,
+   "hi": [
+    "सही मिलान चुनिए (पूर्वोत्तर के USP Mission):\n1. नागालैंड   2. अरुणाचल प्रदेश   3. मिज़ोरम\nA. Kiwi   B. Coffee   C. अदरक",
+    [
+     "1-A, 2-B, 3-C",
+     "1-B, 2-A, 3-C",
+     "1-C, 2-B, 3-A",
+     "1-B, 2-C, 3-A"
+    ],
+    "त्रिपुरा का Mission Queen अनानास का है।"
+   ],
+   "en": [
+    "Match the following (USP Missions of the North East):\n1. Nagaland   2. Arunachal Pradesh   3. Mizoram\nA. Kiwi   B. Coffee   C. Ginger",
+    [
+     "1-A, 2-B, 3-C",
+     "1-B, 2-A, 3-C",
+     "1-C, 2-B, 3-A",
+     "1-B, 2-C, 3-A"
+    ],
+    "Tripura’s Mission is for the Queen pineapple."
+   ]
+  },
+  {
+   "a": 0,
+   "hi": [
+    "पूर्वोत्तर परिषद (NEC) के अध्यक्ष कौन होते हैं?",
+    [
+     "केंद्रीय गृह मंत्री",
+     "प्रधानमंत्री",
+     "मेघालय के राज्यपाल",
+     "असम के मुख्यमंत्री"
+    ],
+    "73वीं बैठक 4 जून 2026 को शिलांग में हुई।"
+   ],
+   "en": [
+    "Who chairs the North Eastern Council (NEC)?",
+    [
+     "The Union Home Minister",
+     "The Prime Minister",
+     "The Governor of Meghalaya",
+     "The Chief Minister of Assam"
+    ],
+    "The 73rd plenary was held at Shillong on 4 June 2026."
+   ]
+  },
+  {
+   "a": 3,
+   "hi": [
+    "(RAS) पचपदरा refinery में राजस्थान सरकार की हिस्सेदारी कितनी है?",
+    [
+     "10%",
+     "49%",
+     "51%",
+     "26%"
+    ],
+    "बाकी 74% HPCL की है। Refinery 4 जुलाई 2026 को देश को सौंपी गई।"
+   ],
+   "en": [
+    "(RAS) What is the Rajasthan government’s share in the Pachpadra refinery?",
+    [
+     "10%",
+     "49%",
+     "51%",
+     "26%"
+    ],
+    "HPCL holds the other 74%. It was dedicated on 4 July 2026."
+   ]
+  },
+  {
+   "a": 1,
+   "hi": [
+    "(RAS) राजस्थान–हरियाणा की यमुना जल परियोजना से किन ज़िलों को पानी मिलेगा?",
+    [
+     "अलवर, भरतपुर, धौलपुर",
+     "सीकर, चूरू, झुंझुनूँ",
+     "कोटा, बूँदी, बाराँ",
+     "जैसलमेर, बाड़मेर, जालोर"
+    ],
+    "समझौता 29 जून 2026 को हुआ।"
+   ],
+   "en": [
+    "(RAS) Which districts will get water from the Rajasthan–Haryana Yamuna project?",
+    [
+     "Alwar, Bharatpur, Dholpur",
+     "Sikar, Churu, Jhunjhunu",
+     "Kota, Bundi, Baran",
+     "Jaisalmer, Barmer, Jalore"
+    ],
+    "The agreement was signed on 29 June 2026."
+   ]
+  },
+  {
+   "a": 2,
+   "hi": [
+    "(RAS) नागौरी पान मेथी 2026 में किस क़ानून के तहत पंजीकृत हुई?",
+    [
+     "GI अधिनियम 1999",
+     "बीज अधिनियम 1966",
+     "पौधा क़िस्म और किसान अधिकार संरक्षण अधिनियम 2001",
+     "जैव विविधता अधिनियम 2002"
+    ],
+    "यह किसान समुदाय की क़िस्म है; पंजीकरण 6 मई 2026।"
+   ],
+   "en": [
+    "(RAS) Under which law was Nagauri Paan Methi registered in 2026?",
+    [
+     "GI Act, 1999",
+     "Seeds Act, 1966",
+     "Protection of Plant Varieties and Farmers’ Rights Act, 2001",
+     "Biological Diversity Act, 2002"
+    ],
+    "It is a community farmers’ variety, registered on 6 May 2026."
+   ]
+  },
+  {
+   "a": 0,
+   "hi": [
+    "(RAS) Exercise Tarang Shakti का दूसरा संस्करण 2026 में कहाँ हुआ?",
+    [
+     "जोधपुर",
+     "उत्तरलाई",
+     "सूरतगढ़",
+     "नाल (बीकानेर)"
+    ],
+    "28 सितंबर से 11 अक्टूबर; 41 मित्र देश।"
+   ],
+   "en": [
+    "(RAS) Where was the second edition of Exercise Tarang Shakti held in 2026?",
+    [
+     "Jodhpur",
+     "Uttarlai",
+     "Suratgarh",
+     "Nal (Bikaner)"
+    ],
+    "28 September to 11 October; 41 friendly countries."
+   ]
+  },
+  {
+   "a": 3,
+   "hi": [
+    "(RAS) इनमें से कौन राजस्थान का Ramsar स्थल नहीं है?",
+    [
+     "खीचन",
+     "मेनार",
+     "सिलीसेढ़",
+     "नल सरोवर"
+    ],
+    "नल सरोवर गुजरात में है। बाकी दो राजस्थानी स्थल: केवलादेव और सांभर।"
+   ],
+   "en": [
+    "(RAS) Which of these is not a Ramsar site of Rajasthan?",
+    [
+     "Khichan",
+     "Menar",
+     "Siliserh",
+     "Nal Sarovar"
+    ],
+    "Nal Sarovar is in Gujarat. The other two in Rajasthan are Keoladeo and Sambhar."
+   ]
+  },
+  {
+   "a": 2,
+   "hi": [
+    "(RAS) माही बाँसवाड़ा परमाणु बिजलीघर की योजना क्या है?",
+    [
+     "2 × 220 MW",
+     "6 × 1,000 MW",
+     "4 × 700 MW",
+     "1 × 500 MW"
+    ],
+    "इसे ASHVINI बना रही है, जो NPCIL और NTPC का साझा उपक्रम है।"
+   ],
+   "en": [
+    "(RAS) What is planned at the Mahi Banswara nuclear plant?",
+    [
+     "2 × 220 MW",
+     "6 × 1,000 MW",
+     "4 × 700 MW",
+     "1 × 500 MW"
+    ],
+    "It is being built by ASHVINI, a joint venture of NPCIL and NTPC."
    ]
   }
  ]
