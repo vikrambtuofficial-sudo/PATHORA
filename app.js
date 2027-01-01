@@ -1258,7 +1258,9 @@ function drawCa(){
   const raj=(k,x)=>x?row('rj',`🏜️ ${T('Rajasthan Specific (RAS)','राजस्थान स्पेसिफिक (RAS)')}`,Array.isArray(x)?esc((x[LANG==='hi'?0:1]||[]).join(' · ')):T('The whole month in one PDF','पूरा महीना, एक ही PDF में'),'raj-'+k):'';
   const ds=Object.keys(caI.d||{}).sort().reverse(),ws=[...(caI.w||[])].sort().reverse(),ms=[...new Set([...ds,...ws,...(caI.m||[]),...(caI.pm||[])].map(x=>x.slice(0,7)))].sort().reverse();
   const add=(d,n)=>new Date(Date.parse(d+'T00:00:00Z')+n*864e5).toISOString().slice(0,10);
-  E.innerHTML=ms.map((m,i)=>{
+  // पूरे साल का PIB संकलन, सबसे ऊपर
+  const yr=[...(caI.y||[])].sort().reverse().map(y=>`<div class="panel">${row('mo',`📘 ${y} ${T('Yearly PIB Current Affairs','ईयरली PIB करंट अफेयर्स')}`,T('Yearly PIB compilation for UPSC and PCS, up to 29 December: main topics by subject, static portion, Prelims and Mains questions','UPSC और PCS के लिए ईयरली PIB कंपाइलेशन, 29 दिसंबर तक: विषयवार मुख्य टॉपिक, Static भाग, Prelims और Mains के सवाल'),'y-'+y)}</div>`).join('');
+  E.innerHTML=yr+ms.map((m,i)=>{
     const M=caDay(m+'-01',{month:'long',year:'numeric'});
     const li=[...ds.filter(d=>d.startsWith(m)).map(d=>[d,row('',caDay(d,{weekday:'long',day:'numeric',month:'long'}),esc((caI.d[d][LANG==='hi'?0:1]||[]).join(' · ')),d)+raj(d,(caI.r||{})[d])]),
       ...ws.filter(w=>w.startsWith(m)).map(w=>[w,row('wk',`📚 ${T('Weekly','साप्ताहिक')}: ${caDay(add(w,-6)<'2026-12-30'?'2026-12-30':add(w,-6),{day:'numeric',month:'short'})} – ${caDay(add(w,-1),{day:'numeric',month:'short'})}`,T('The whole week in one PDF','पूरा हफ़्ता, एक ही PDF में'),'w-'+w)])].sort((a,b)=>a[0]<b[0]?1:-1).map(x=>x[1]).join('');
