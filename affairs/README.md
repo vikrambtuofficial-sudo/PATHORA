@@ -10,6 +10,8 @@ App: Free Zone → Daily Current Affairs (`#ca`)। सब कुछ `affairs/da
 | जिस दिन PIB PRiSM का नया अंक आए | `data/prism/YYYY-MM.json` लिखें, फिर `node affairs/build.mjs prism YYYY-MM` |
 | साल पूरा होने पर, PIB के Year End Review आने के बाद | `data/year/YYYY.json` लिखें, फिर `node affairs/build.mjs year YYYY` (PDF) और `node affairs/ppt.cjs YYYY` (PPT) |
 
+**समय (user ने 2 जनवरी 2027 को तय किया): रोज़ की PDF, हिंदी और English दोनों, सुबह 6:00 बजे (भारत का समय) से पहले ऐप में live हो।** काम 4:49 पर शुरू होता है; कोशिश रहे कि 5:15 तक main पर पहुँच जाए, क्योंकि उसी से सुबह का वीडियो बनता है। पहले मुख्य रोज़ की PDF publish करें, फिर Rajasthan, monthly और बाकी। कहीं पुराना समय "7 बजे" लिखा मिले, तो 6:00 बजे मानें। समय बचाने के लिए तथ्य की जाँच कभी न छोड़ें; देर हो तो रिपोर्ट में साफ़ लिखें।
+
 पहले `export NODE_PATH=$(npm root -g)`। PDF, सूची (`index.json`) और 30 दिन से पुरानी रोज़ की PDF हटाना build ख़ुद करता है। `data/` की files, weekly और monthly कभी न हटाएँ।
 
 ## रोज़ की file में क्या हो
